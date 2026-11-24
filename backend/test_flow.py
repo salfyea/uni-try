@@ -1,0 +1,65 @@
+import tempfile
+import time
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from threading import Barrier
+from unittest.mock import patch
+
+from app import app
+
+
+class CampusFlow(unittest.TestCase):
+    def test_from_publication_to_reflection(self):
+        client = app.test_client()
+        cli = app.test_cli_runner()
+        with tempfile.TemporaryDirectory() as directory, patch.dict(app.config, DATABASE=str(Path(directory)/"test.sqlite"), TESTING=True):
+            self.assertEqual(cli.invoke(args=["init-db"]).exit_code, 0)
+            accounts = []
+            for name in ("owner","first","second"):
+                creds = {"email":name+"@example.com","password":"example-password"}
+                uid = client.post("/api/register", json=creds).json["id"]
+                token = client.post("/api/login", json=creds).json["token"]
+                accounts.append((uid, {"Authorization":"Bearer "+token}))
+            owner = accounts[0][1]
+            self.assertEqual(cli.invoke(args=["add-org","Design","owner@example.com"]).exit_code, 0)
+            sprint = {"title":"Design lab","activity":"build a portfolio","topic":"design","level":"beginner"}
+            self.assertEqual(client.post("/api/orgs/1/sprints",headers=accounts[1][1],json=sprint).status_code,403)
+            self.assertEqual(client.post("/api/orgs/1/sprints",headers=owner,json=sprint).status_code,201)
+            now = int(time.time())
+            session = {"starts":now+300,"ends":now+600,"capacity":1,"location":"lab","facilitator":"Kai"}
+            self.assertEqual(client.post("/api/sprints/1/sessions",headers=owner,json=session).status_code,201)
+            path = "/api/sessions/1"
+            self.assertEqual(client.put("/api/sprints/1",headers=owner,json=sprint).status_code,204)
+            self.assertEqual(client.put(path,headers=owner,json=session).status_code,204)
+            self.assertEqual(client.get(path).status_code,404)
+            self.assertEqual(client.post(path+"/publish",headers=owner).status_code,204)
+            self.assertEqual(client.put(path,headers=owner,json=session).status_code,409)
+            self.assertEqual(client.get("/api/sessions?q=design").json[0]["remaining"],1)
+            prefs = {"interest":"design","goal":"portfolio","available_from":now,"available_until":now+900}
+            self.assertEqual(client.put("/api/me/preferences",headers=accounts[1][1],json=prefs).status_code,204)
+            self.assertEqual(len(client.get("/api/me/recommendations",headers=accounts[1][1]).json[0]["reasons"]),3)
+            barrier = Barrier(2)
+            def reserve(account):
+                barrier.wait()
+                return app.test_client().put(path+"/booking",headers=account[1]).status_code
+            with ThreadPoolExecutor(2) as pool:
+                results = list(pool.map(reserve, accounts[1:]))
+            self.assertEqual(sorted(results),[204,409])
+            uid, student = accounts[1+results.index(204)]
+            self.assertEqual(client.put(path+"/booking",headers=student).status_code,204)
+            self.assertEqual(client.delete(path+"/booking",headers=student).status_code,204)
+            self.assertEqual(client.get(path).json["remaining"],1)
+            self.assertEqual(client.put(path+"/booking",headers=student).status_code,204)
+            check = path+f"/participants/{uid}/attendance"
+            reflection = {"note":"enjoyed it","next_step":"join"}
+            self.assertEqual(client.put(check,headers=owner).status_code,409)
+            with patch("app.time.time", return_value=now+700):
+                self.assertEqual(client.put(path+"/reflection",headers=student,json=reflection).status_code,403)
+                self.assertEqual(client.put(check,headers=student).status_code,403)
+                self.assertEqual(client.put(check,headers=owner).status_code,204)
+                self.assertEqual(client.put(path+"/reflection",headers=student,json=reflection).status_code,204)
+                self.assertEqual(client.get(path+"/participants",headers=owner).json[0]["attended"],1)
+            self.assertEqual(client.post("/api/logout",headers=student).status_code,204)
+            self.assertEqual(client.get("/api/me/bookings",headers=student).status_code,401)
+
