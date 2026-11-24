@@ -226,3 +226,52 @@ def detail(sid):
     return result[0]
 
 
+@app.route("/api/sessions/<int:sid>/booking", methods=["PUT","DELETE"])
+@authenticated
+def book(sid):
+    with db():
+        db().execute("begin immediate")
+        session = session_row(sid)
+        if not session["published"]:
+            abort(404)
+        if session["starts"] <= time.time():
+            abort(409, "booking closed")
+        args = (sid, g.uid)
+        if request.method == "DELETE":
+            db().execute("delete from bookings where session_id=? and user_id=?", args)
+        elif not db().execute("select 1 from bookings where session_id=? and user_id=?", args).fetchone():
+            used = db().execute("select count(*) from bookings where session_id=?", (sid,)).fetchone()[0]
+            if used >= session["capacity"]:
+                abort(409, "session full")
+            db().execute("insert into bookings(session_id,user_id) values (?,?)", args)
+    return "", 204
+
+
+@app.get("/api/me/bookings")
+@authenticated
+def my_bookings():
+    return jsonify(rows(CATALOG + " join bookings mine on mine.session_id=s.id where mine.user_id=? order by s.starts", (g.uid,)))
+
+
+@app.get("/api/sessions/<int:sid>/participants")
+@authenticated
+def participants(sid):
+    owned(session_row(sid)["org_id"])
+    return jsonify(rows("select user_id,email,attended from bookings join users on users.id=user_id where session_id=?", (sid,)))
+
+
+@app.put("/api/sessions/<int:sid>/participants/<int:uid>/attendance")
+@authenticated
+def attendance(sid, uid):
+    session = session_row(sid)
+    owned(session["org_id"])
+    if session["starts"] > time.time():
+        abort(409, "session has not started")
+    with db():
+        result = db().execute("update bookings set attended=1 where session_id=? and user_id=?", (sid,uid))
+        if not result.rowcount:
+            abort(404, "participant not registered")
+    return "", 204
+
+
+
