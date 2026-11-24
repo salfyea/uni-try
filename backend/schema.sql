@@ -4,5 +4,8 @@ create table if not exists orgs(id integer primary key, name text not null, owne
 create table if not exists sprints(id integer primary key, org_id integer not null references orgs, title text not null, activity text not null, topic text not null, level text not null);
 create table if not exists sessions(id integer primary key, sprint_id integer not null references sprints, starts integer not null, ends integer not null, location text not null, facilitator text not null, capacity integer not null check(capacity>0), published integer not null default 0);
 create table if not exists bookings(session_id integer not null references sessions, user_id integer not null references users, attended integer not null default 0, primary key(session_id,user_id));
+create table if not exists preferences(user_id integer primary key references users, interest text not null, goal text not null, available_from integer not null, available_until integer not null);
+create table if not exists reflections(session_id integer not null,user_id integer not null, note text not null,next_step text not null,primary key(session_id,user_id), foreign key(session_id,user_id) references bookings);
+
 
 

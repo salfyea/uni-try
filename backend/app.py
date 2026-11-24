@@ -110,6 +110,57 @@ def logout():
     return "", 204
 
 
+@app.route("/api/me/preferences", methods=["GET","PUT"])
+@authenticated
+def preferences():
+    if request.method == "GET":
+        result = rows("select interest,goal,available_from,available_until from preferences where user_id=?", (g.uid,))
+        return jsonify(result[0] if result else None)
+    data = body()
+    start, end = number(data,"available_from"), number(data,"available_until")
+    if start >= end:
+        abort(400, "invalid availability window")
+    with db():
+        db().execute("insert or replace into preferences values (?,?,?,?,?)", (g.uid,string(data,"interest"),string(data,"goal"),start,end))
+    return "", 204
+
+
+@app.get("/api/me/recommendations")
+@authenticated
+def matches():
+    prefs = rows("select * from preferences where user_id=?", (g.uid,))
+    if not prefs:
+        return jsonify([])
+    pref = prefs[0]
+    candidates = rows(CATALOG + """ where s.published=1 and s.starts>? and s.starts>=? and s.ends<=?
+        and remaining>0 and not exists(select 1 from bookings where session_id=s.id and user_id=?) order by s.starts,s.id""",
+        (time.time(),pref["available_from"],pref["available_until"],g.uid))
+    for item in candidates:
+        reasons = ["fits your availability"]
+        if pref["interest"].casefold() in item["topic"].casefold():
+            reasons.append("matches your interest")
+        if pref["goal"].casefold() in (item["title"]+" "+item["activity"]).casefold():
+            reasons.append("matches your goal")
+        item["reasons"] = reasons
+    return jsonify(sorted(candidates, key=lambda item: -len(item["reasons"])))
+
+
+@app.put("/api/sessions/<int:sid>/reflection")
+@authenticated
+def reflect(sid):
+    session = session_row(sid)
+    data = body()
+    note, step = string(data,"note",2000), string(data,"next_step")
+    if step not in ("join","another_session","explore","undecided"):
+        abort(400, "invalid next step")
+    if session["ends"] > time.time() or not rows("select 1 from bookings where session_id=? and user_id=? and attended=1", (sid,g.uid)):
+        abort(403, "reflection requires confirmed attendance and a finished session")
+    with db():
+        db().execute("insert or replace into reflections values (?,?,?,?)", (sid,g.uid,note,step))
+    return "", 204
+
+
+
 @app.cli.command("add-org")
 @click.argument("name")
 @click.argument("organizer_email")
