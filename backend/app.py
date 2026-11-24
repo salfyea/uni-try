@@ -204,7 +204,7 @@ def club_sprints(org):
     data = body()
     fields = [string(data, k, 2000 if k == "activity" else 200) for k in ("title","activity","topic","level")]
     with db():
-        result = db().execute("insert into sprints(org_id,title,activity,topic,level) values (?,?,?,?,?,?)", [org,*fields])
+        result = db().execute("insert into sprints(org_id,title,activity,topic,level) values (?,?,?,?,?)", [org,*fields])
     return {"id": result.lastrowid}, 201
 
 
