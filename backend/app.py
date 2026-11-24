@@ -127,3 +127,102 @@ def add_org(name, organizer_email):
 def my_orgs():
     return jsonify([dict(r) for r in db().execute("select id,name from orgs where owner=?", (g.uid,))])
 
+
+def rows(query, args=()):
+    return [dict(row) for row in db().execute(query, args)]
+
+
+def owned(org):
+    if not db().execute("select 1 from orgs where id=? and owner=?", (org, g.uid)).fetchone():
+        abort(403, "club access required")
+
+
+def number(data, key):
+    value = data.get(key)
+    if type(value) is not int or not 0 < value < 2**53:
+        abort(400, f"invalid {key}")
+    return value
+
+
+@app.route("/api/orgs/<int:org>/sprints", methods=["GET", "POST"])
+@authenticated
+def club_sprints(org):
+    owned(org)
+    if request.method == "GET":
+        return jsonify(rows("select * from sprints where org_id=?", (org,)))
+    data = body()
+    fields = [string(data, k, 2000 if k == "activity" else 200) for k in ("title","activity","topic","level")]
+    with db():
+        result = db().execute("insert into sprints(org_id,title,activity,topic,level) values (?,?,?,?,?,?)", [org,*fields])
+    return {"id": result.lastrowid}, 201
+
+
+def owner_of_sprint(sprint):
+    row = db().execute("select org_id from sprints where id=?", (sprint,)).fetchone()
+    if not row:
+        abort(404)
+    owned(row["org_id"])
+
+
+@app.route("/api/sprints/<int:sprint>/sessions", methods=["GET","POST"])
+@authenticated
+def club_sessions(sprint):
+    owner_of_sprint(sprint)
+    if request.method == "GET":
+        return jsonify(rows("select * from sessions where sprint_id=? order by starts", (sprint,)))
+    data = body()
+    starts, ends, capacity = [number(data,k) for k in ("starts","ends","capacity")]
+    if not time.time() < starts < ends:
+        abort(400, "choose a future start and a later end")
+    with db():
+        result = db().execute("insert into sessions(sprint_id,starts,ends,location,facilitator,capacity) values (?,?,?,?,?,?)",
+                              (sprint, starts, ends, string(data,"location"), string(data,"facilitator"), capacity))
+    return {"id": result.lastrowid}, 201
+
+
+def session_row(sid):
+    row = db().execute("select sessions.*,sprints.org_id from sessions join sprints on sprints.id=sessions.sprint_id where sessions.id=?", (sid,)).fetchone()
+    if not row:
+        abort(404)
+    return row
+
+
+@app.post("/api/sessions/<int:sid>/publish")
+@authenticated
+def publish(sid):
+    session = session_row(sid)
+    owned(session["org_id"])
+    if session["starts"] <= time.time():
+        abort(409, "session already started")
+    with db():
+        db().execute("update sessions set published=1 where id=?", (sid,))
+    return "", 204
+
+
+CATALOG = """select s.*, p.title,p.activity,p.topic,p.level,p.org_id,o.name as organization,
+s.capacity-(select count(*) from bookings b where b.session_id=s.id) as remaining
+from sessions s join sprints p on p.id=s.sprint_id join orgs o on o.id=p.org_id"""
+
+
+@app.get("/api/sessions")
+def discovery():
+    filters = ["s.published=1", "s.starts>?"]
+    args = [time.time()]
+    for key in ("topic","level"):
+        if request.args.get(key):
+            filters.append(f"p.{key}=? collate nocase")
+            args.append(request.args[key])
+    if request.args.get("q"):
+        filters.append("instr(lower(p.title || ' ' || p.activity), lower(?))>0")
+        args.append(request.args["q"])
+    return jsonify(rows(CATALOG + " where " + " and ".join(filters) + " order by s.starts,s.id", args))
+
+
+@app.get("/api/sessions/<int:sid>")
+def detail(sid):
+    result = rows(CATALOG + " where s.published=1 and s.id=?", (sid,))
+    if not result:
+        abort(404)
+    return result[0]
+
+

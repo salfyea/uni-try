@@ -1,4 +1,8 @@
 create table if not exists users(id integer primary key, email text not null unique, password text not null);
 create table if not exists tokens(hash text primary key, user_id integer not null references users, expires integer not null);
 create table if not exists orgs(id integer primary key, name text not null, owner integer not null references users);
+create table if not exists sprints(id integer primary key, org_id integer not null references orgs, title text not null, activity text not null, topic text not null, level text not null);
+create table if not exists sessions(id integer primary key, sprint_id integer not null references sprints, starts integer not null, ends integer not null, location text not null, facilitator text not null, capacity integer not null check(capacity>0), published integer not null default 0);
+create table if not exists bookings(session_id integer not null references sessions, user_id integer not null references users, attended integer not null default 0, primary key(session_id,user_id));
+
 
