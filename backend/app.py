@@ -195,6 +195,10 @@ def number(data, key):
     return value
 
 
+def sprint_fields(data):
+    return [string(data, k, 2000 if k == "activity" else 200) for k in ("title", "activity", "topic", "level")]
+
+
 @app.route("/api/orgs/<int:org>/sprints", methods=["GET", "POST"])
 @authenticated
 def club_sprints(org):
@@ -202,7 +206,7 @@ def club_sprints(org):
     if request.method == "GET":
         return jsonify(rows("select * from sprints where org_id=?", (org,)))
     data = body()
-    fields = [string(data, k, 2000 if k == "activity" else 200) for k in ("title","activity","topic","level")]
+    fields = sprint_fields(data)
     with db():
         result = db().execute("insert into sprints(org_id,title,activity,topic,level) values (?,?,?,?,?)", [org,*fields])
     return {"id": result.lastrowid}, 201
@@ -215,19 +219,43 @@ def owner_of_sprint(sprint):
     owned(row["org_id"])
 
 
+@app.put("/api/sprints/<int:sprint>")
+@authenticated
+def edit_sprint(sprint):
+    owner_of_sprint(sprint)
+    with db():
+        db().execute("update sprints set title=?, activity=?, topic=?, level=? where id=?", [*sprint_fields(body()), sprint])
+    return "", 204
+
+
+def session_fields(data):
+    starts, ends, capacity = [number(data, k) for k in ("starts", "ends", "capacity")]
+    if not time.time() < starts < ends:
+        abort(400, "choose a future start and a later end")
+    return starts, ends, string(data, "location"), string(data, "facilitator"), capacity
+
+
+@app.put("/api/sessions/<int:sid>")
+@authenticated
+def edit_session(sid):
+    owned(session_row(sid)["org_id"])
+    with db():
+        updated = db().execute("update sessions set starts=?, ends=?, location=?, facilitator=?, capacity=? where id=? and published=0",
+                               (*session_fields(body()), sid))
+        if not updated.rowcount:
+            abort(409, "only draft sessions can be edited")
+    return "", 204
+
+
 @app.route("/api/sprints/<int:sprint>/sessions", methods=["GET","POST"])
 @authenticated
 def club_sessions(sprint):
     owner_of_sprint(sprint)
     if request.method == "GET":
         return jsonify(rows("select * from sessions where sprint_id=? order by starts", (sprint,)))
-    data = body()
-    starts, ends, capacity = [number(data,k) for k in ("starts","ends","capacity")]
-    if not time.time() < starts < ends:
-        abort(400, "choose a future start and a later end")
     with db():
         result = db().execute("insert into sessions(sprint_id,starts,ends,location,facilitator,capacity) values (?,?,?,?,?,?)",
-                              (sprint, starts, ends, string(data,"location"), string(data,"facilitator"), capacity))
+                              (sprint, *session_fields(body())))
     return {"id": result.lastrowid}, 201
 
 

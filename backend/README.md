@@ -21,6 +21,8 @@ Send JSON bodies and pass the login token as `Authorization: Bearer <token>`. To
 | GET, POST /orgs/{id}/sprints | List or create activities with title, activity, topic, level. |
 | GET, POST /sprints/{id}/sessions | List or create draft sessions with starts, ends, capacity, location, facilitator. Creation returns id. |
 | POST /sessions/{id}/publish | Publish a future session. |
+| PUT /sprints/{id} | Update the activity using the same fields as creation. |
+| PUT /sessions/{id} | Update a draft using the same fields as creation. Published sessions return 409. |
 | GET /sessions | Public upcoming sessions. Optional q, topic, level filters. |
 | GET /sessions/{id} | Published session details including remaining seats. |
 | PUT, GET /me/preferences | interest, goal, available_from, available_until. One availability window per student. |

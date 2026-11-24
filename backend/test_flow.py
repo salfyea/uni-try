@@ -30,8 +30,11 @@ class CampusFlow(unittest.TestCase):
             session = {"starts":now+300,"ends":now+600,"capacity":1,"location":"lab","facilitator":"Kai"}
             self.assertEqual(client.post("/api/sprints/1/sessions",headers=owner,json=session).status_code,201)
             path = "/api/sessions/1"
+            self.assertEqual(client.put("/api/sprints/1",headers=owner,json=sprint).status_code,204)
+            self.assertEqual(client.put(path,headers=owner,json=session).status_code,204)
             self.assertEqual(client.get(path).status_code,404)
             self.assertEqual(client.post(path+"/publish",headers=owner).status_code,204)
+            self.assertEqual(client.put(path,headers=owner,json=session).status_code,409)
             self.assertEqual(client.get("/api/sessions?q=design").json[0]["remaining"],1)
             prefs = {"interest":"design","goal":"portfolio","available_from":now,"available_until":now+900}
             self.assertEqual(client.put("/api/me/preferences",headers=accounts[1][1],json=prefs).status_code,204)
