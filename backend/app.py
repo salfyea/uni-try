@@ -1,6 +1,10 @@
 import hashlib
 import os
 import secrets
+import re
+import smtplib
+import ssl
+from email.message import EmailMessage
 import sqlite3
 import time
 from functools import wraps
@@ -74,34 +78,111 @@ def health():
     return {"status": "ok"}
 
 
+def send_otp(email, code):
+    message = EmailMessage()
+    message["To"] = email
+    message["Subject"] = "Kode verifikasi UniTRY"
+    message.set_content(f"Kode verifikasi kamu {code}. Berlaku 10 menit.")
+    try:
+        message["From"] = os.environ["SMTP_FROM"]
+        with smtplib.SMTP(os.environ["SMTP_HOST"], int(os.getenv("SMTP_PORT", "587")), timeout=8) as smtp:
+            smtp.starttls(context=ssl.create_default_context())
+            smtp.login(os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"])
+            smtp.send_message(message)
+    except (KeyError, ValueError, OSError, smtplib.SMTPException):
+        abort(503, "Email belum bisa dikirim. Coba lagi nanti.")
+
+
+def issue_code(uid, email):
+    now = int(time.time())
+    previous = db().execute("select sent from verification where user_id=?", (uid,)).fetchone()
+    if previous and now - previous["sent"] < 60:
+        response = jsonify(error="Tunggu sebelum meminta kode berikutnya.")
+        response.status_code = 429
+        response.headers["Retry-After"] = str(60 - (now - previous["sent"]))
+        abort(response)
+    code = f"{secrets.randbelow(1000000):06d}"
+    db().execute("insert or replace into verification values (?,?,?,0)", (uid,generate_password_hash(code),now))
+    send_otp(email, code)
+
+
+def student_email(data):
+    email = string(data, "email").lower()
+    if not re.fullmatch(r"[a-z0-9._%+-]+@mahasiswa[.]itb[.]ac[.]id", email):
+        abort(400, "Gunakan email mahasiswa ITB.")
+    return email
+
+
+@app.post("/api/auth/register")
 @app.post("/api/register")
 def register():
     data = body()
-    email = string(data, "email").lower()
+    email = student_email(data)
     password = data.get("password")
-    if "@" not in email or not isinstance(password, str) or not 10 <= len(password) <= 256:
-        abort(400, "provide an email and a password of 10 to 256 characters")
-    try:
-        with db():
-            cursor = db().execute("insert into users(email,password) values (?,?)", (email, generate_password_hash(password)))
-    except sqlite3.IntegrityError:
-        abort(409, "email already registered")
-    return {"id": cursor.lastrowid}, 201
+    version = string(data, "consent_version")
+    if not isinstance(password, str) or not 8 <= len(password) <= 256:
+        abort(400, "Kata sandi harus 8 sampai 256 karakter.")
+    with db():
+        try:
+            uid = db().execute("insert into users(email,password) values (?,?)", (email,generate_password_hash(password))).lastrowid
+        except sqlite3.IntegrityError:
+            abort(409, "Email sudah terdaftar.")
+        db().execute("insert into consent values (?,?,?,0)", (uid,version,int(time.time())))
+        issue_code(uid,email)
+    return {"id":uid,"email":email}, 201
 
 
+@app.post("/api/auth/resend-otp")
+def resend():
+    email = student_email(body())
+    with db():
+        db().execute("begin immediate")
+        row = db().execute("select users.id from users join consent on consent.user_id=users.id where email=? and verified=0", (email,)).fetchone()
+        if row:
+            issue_code(row["id"],email)
+    return "", 202
+
+
+def signed_in(uid, email):
+    token = secrets.token_urlsafe(32)
+    db().execute("insert into tokens values (?,?,?)", (digest(token),uid,int(time.time())+604800))
+    return {"token":token,"user":{"id":uid,"email":email},"user_id":uid}
+
+
+@app.post("/api/auth/verify")
+def verify():
+    data = body()
+    email = student_email(data)
+    code = string(data,"code",6)
+    with db():
+        db().execute("begin immediate")
+        row = db().execute("select v.* from verification v join users u on u.id=v.user_id where u.email=?", (email,)).fetchone()
+        if row and time.time() < row["sent"]+600 and row["attempts"] < 5:
+            uid = row["user_id"]
+            if check_password_hash(row["hash"],code):
+                db().execute("delete from verification where user_id=?", (uid,))
+                db().execute("update consent set verified=1 where user_id=?", (uid,))
+                return signed_in(uid,email)
+            db().execute("update verification set attempts=attempts+1 where user_id=?", (uid,))
+    abort(400,"Kode salah atau kedaluwarsa.")
+
+
+@app.post("/api/auth/login")
 @app.post("/api/login")
 def login():
     data = body()
-    user = db().execute("select * from users where email=?", (string(data, "email").lower(),)).fetchone()
+    email = student_email(data)
+    user = db().execute("select u.*, c.verified from users u left join consent c on c.user_id=u.id where email=?", (email,)).fetchone()
     password = data.get("password")
-    if not user or not isinstance(password, str) or not check_password_hash(user["password"], password):
-        abort(401, "invalid credentials")
-    token = secrets.token_urlsafe(32)
+    if not user or not isinstance(password,str) or not check_password_hash(user["password"],password):
+        abort(400,"Email atau kata sandi salah.")
+    if not user["verified"]:
+        abort(403,"Akun belum terverifikasi.")
     with db():
-        db().execute("insert into tokens values (?,?,?)", (digest(token), user["id"], int(time.time()) + 604800))
-    return {"token": token, "user_id": user["id"]}
+        return signed_in(user["id"],email)
 
 
+@app.post("/api/auth/logout")
 @app.post("/api/logout")
 @authenticated
 def logout():
