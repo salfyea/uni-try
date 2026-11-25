@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:unitry/data/booking_repository.dart';
 import 'package:unitry/features/booking/booking_controller.dart';
 import 'package:unitry/models/booking.dart';
+import 'package:unitry/models/enums.dart';
 
 class _SlowRepo implements BookingRepository {
   int books = 0;
@@ -19,6 +20,13 @@ class _SlowRepo implements BookingRepository {
   Future<void> cancel(int sessionId) async {}
   @override
   Future<List<Booking>> mine() async => [];
+  @override
+  Future<void> reflect(
+    int sessionId, {
+    int? fitClarity,
+    required String note,
+    required NextStep nextStep,
+  }) async {}
   @override
   Future<DateTime> checkIn(int sessionId, String code) async =>
       DateTime.utc(2026);

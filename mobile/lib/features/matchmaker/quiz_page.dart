@@ -60,7 +60,7 @@ class _QuizPageState extends State<QuizPage> {
       _formats.addAll(current.formatPrefs);
       _duration = current.maxDurationMin;
     }
-    controller.loadTags();
+    controller.ensureTags();
   }
 
   bool get _stepValid => switch (_step) {

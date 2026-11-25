@@ -2,6 +2,7 @@ import '../core/api/api_client.dart';
 import '../core/api/api_exception.dart';
 import '../core/clock.dart';
 import '../models/booking.dart';
+import '../models/enums.dart';
 import '../models/json.dart';
 import '../models/session.dart';
 import 'mock/mock_store.dart';
@@ -11,7 +12,21 @@ abstract class BookingRepository {
   Future<void> cancel(int sessionId);
   Future<List<Booking>> mine();
   Future<DateTime> checkIn(int sessionId, String code);
+
+  /// `fitClarity` wajib untuk Sprint (1 sampai 5) dan null untuk Kumpul Rutin.
+  Future<void> reflect(
+    int sessionId, {
+    int? fitClarity,
+    required String note,
+    required NextStep nextStep,
+  });
 }
+
+Json _reflectionBody(int? fitClarity, String note, NextStep nextStep) => {
+  'fit_clarity': fitClarity,
+  'note': note,
+  'next_step': nextStep.wire,
+};
 
 List<Booking> _bookings(Object? json) => [
   for (final b in json as List) Booking.fromJson(b as Json),
@@ -32,6 +47,17 @@ class HttpBookingRepository implements BookingRepository {
   @override
   Future<List<Booking>> mine() async =>
       _bookings(await _api.get('/api/me/bookings'));
+
+  @override
+  Future<void> reflect(
+    int sessionId, {
+    int? fitClarity,
+    required String note,
+    required NextStep nextStep,
+  }) => _api.put(
+    '/api/sessions/$sessionId/reflection',
+    body: _reflectionBody(fitClarity, note, nextStep),
+  );
 
   @override
   Future<DateTime> checkIn(int sessionId, String code) async {
@@ -155,5 +181,33 @@ class FakeBookingRepository implements BookingRepository {
     }
     booking['attended_at'] ??= now.toIso8601String();
     return DateTime.parse(booking['attended_at'] as String).toUtc();
+  }
+
+  @override
+  Future<void> reflect(
+    int sessionId, {
+    int? fitClarity,
+    required String note,
+    required NextStep nextStep,
+  }) async {
+    final booking = _raw
+        .where(
+          (b) => b['session']['id'] == sessionId && b['attended_at'] != null,
+        )
+        .firstOrNull;
+    final ended =
+        booking != null &&
+        _clock().isAfter(Session.fromJson(booking['session'] as Json).endsAt);
+    if (!ended) {
+      throw const ApiException(
+        'Refleksi hanya setelah hadir dan sesi selesai',
+        status: 403,
+      );
+    }
+    booking['reflection_done'] = true;
+    _store.put('reflections', [
+      ...(_store.json('reflections') as List? ?? const []),
+      {'session_id': sessionId, ..._reflectionBody(fitClarity, note, nextStep)},
+    ]);
   }
 }
