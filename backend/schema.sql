@@ -12,3 +12,5 @@ create table if not exists reflections(session_id integer not null,user_id integ
 
 create table if not exists consent(user_id integer primary key references users, version text not null, accepted integer not null, verified integer not null);
 create table if not exists verification(user_id integer primary key references users, hash text not null, sent integer not null, attempts integer not null);
+
+create table if not exists profiles(user_id integer primary key references users, payload text not null);

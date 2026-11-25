@@ -1,4 +1,5 @@
 import hashlib
+import json
 import os
 import secrets
 import re
@@ -435,3 +436,31 @@ def attendance(sid, uid):
 
 
 
+
+@app.route("/api/me/profile", methods=["GET","PUT"])
+@authenticated
+def profile():
+    if request.method == "GET":
+        row = db().execute("select payload from profiles where user_id=?", (g.uid,)).fetchone()
+        return jsonify(json.loads(row["payload"]) if row else None)
+    data = body()
+    result = {}
+    for key in ("goals","interests","format_prefs"):
+        items = data.get(key)
+        if not isinstance(items,list) or any(not isinstance(x,str) or not x.strip() for x in items):
+            abort(400,"Daftar preferensi tidak valid.")
+        result[key] = list(dict.fromkeys(items))
+    if set(result["format_prefs"]) - {"small_group","large_group","online","offline"}:
+        abort(400,"Format kegiatan tidak valid.")
+    for key, options in (("campus",("ganesha","jatinangor","cirebon")),("experience_level",("beginner","intermediate","advanced"))):
+        if data.get(key) not in options:
+            abort(400,"Pilihan profil tidak valid.")
+        result[key] = data[key]
+    result["max_duration_min"] = number(data,"max_duration_min")
+    slots = data.get("slots")
+    if not isinstance(slots,list) or any(not isinstance(x,dict) or type(x.get("weekday")) is not int or x["weekday"] not in range(7) or x.get("part") not in ("pagi","siang","sore","malam") for x in slots):
+        abort(400,"Slot mingguan tidak valid.")
+    result["slots"] = [{"weekday":x["weekday"],"part":x["part"]} for x in slots]
+    with db():
+        db().execute("insert or replace into profiles values (?,?)",(g.uid,json.dumps(result)))
+    return "",204
