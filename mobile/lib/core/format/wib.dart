@@ -33,3 +33,5 @@ String formatWibRange(DateTime start, DateTime end) {
   if (sameDay) return '${_date(s)} · ${_time(s)}–${_time(e)} WIB';
   return '${_date(s)} · ${_time(s)} – ${_date(e)} · ${_time(e)} WIB';
 }
+
+String formatWibDate(DateTime instant) => _date(_wib(instant));
