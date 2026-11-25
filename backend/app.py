@@ -13,7 +13,7 @@ from functools import wraps
 from pathlib import Path
 
 import click
-from flask import Flask, abort, g, jsonify, request
+from flask import Flask, abort, g, jsonify, request, render_template
 from werkzeug.exceptions import HTTPException
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -618,3 +618,26 @@ def read_notification(nid):
         if not db().execute("update notifications set read=1 where id=? and user_id=?",(nid,g.uid)).rowcount:
             abort(404,"Notifikasi tidak ditemukan.")
     return "",204
+
+@app.get("/dashboard/roster")
+def roster_page():
+    return render_template("roster.html")
+
+
+@app.cli.command("seed-demo")
+@click.argument("owner_email")
+def seed_demo(owner_email):
+    """Create one upcoming pilot session for an already verified organizer."""
+    with db():
+        db().execute("begin immediate")
+        owner = db().execute("select id from users join consent on user_id=id where email=? and verified=1",(owner_email.lower(),)).fetchone()
+        if not owner:
+            raise click.ClickException("Register and verify the organizer first.")
+        org = db().execute("select id from orgs where owner=? and name='UKM Desain (contoh)'",(owner["id"],)).fetchone()
+        oid = org["id"] if org else db().execute("insert into orgs(name,owner) values ('UKM Desain (contoh)',?)",(owner["id"],)).lastrowid
+        sprint = db().execute("select id from sprints where org_id=? and title='Coba desain antarmuka'",(oid,)).fetchone()
+        aid = sprint["id"] if sprint else db().execute("insert into sprints(org_id,title,activity,topic,level) values (?,'Coba desain antarmuka','Latihan desain bersama mentor','desain','beginner')",(oid,)).lastrowid
+        now = int(time.time())
+        existing = db().execute("select id from sessions where sprint_id=? and published=1 and starts>? limit 1",(aid,now)).fetchone()
+        sid = existing["id"] if existing else db().execute("insert into sessions(sprint_id,starts,ends,location,facilitator,capacity,published) values (?,?,?,'Ganesha','Tim demo',5,1)",(aid,now+86400,now+89100)).lastrowid
+    click.echo(f"Demo session {sid}")
