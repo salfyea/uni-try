@@ -8,6 +8,7 @@ import ssl
 from email.message import EmailMessage
 import sqlite3
 import time
+from datetime import datetime, timezone
 from functools import wraps
 from pathlib import Path
 
@@ -210,6 +211,9 @@ def preferences():
 @app.get("/api/me/recommendations")
 @authenticated
 def matches():
+    stored = rows("select payload from profiles where user_id=?", (g.uid,))
+    if stored:
+        return jsonify(profile_matches(json.loads(stored[0]["payload"])))
     prefs = rows("select * from preferences where user_id=?", (g.uid,))
     if not prefs:
         return jsonify([])
@@ -396,14 +400,14 @@ def book(sid):
         if not session["published"]:
             abort(404)
         if session["starts"] <= time.time():
-            abort(409, "booking closed")
+            abort(409, "booking ditutup")
         args = (sid, g.uid)
         if request.method == "DELETE":
             db().execute("delete from bookings where session_id=? and user_id=?", args)
         elif not db().execute("select 1 from bookings where session_id=? and user_id=?", args).fetchone():
             used = db().execute("select count(*) from bookings where session_id=?", (sid,)).fetchone()[0]
             if used >= session["capacity"]:
-                abort(409, "session full")
+                abort(409, "sesi penuh")
             db().execute("insert into bookings(session_id,user_id) values (?,?)", args)
     return "", 204
 
@@ -411,7 +415,15 @@ def book(sid):
 @app.get("/api/me/bookings")
 @authenticated
 def my_bookings():
-    return jsonify(rows(CATALOG + " join bookings mine on mine.session_id=s.id where mine.user_id=? order by s.starts", (g.uid,)))
+    booked = rows(CATALOG + " join bookings mine on mine.session_id=s.id where mine.user_id=? order by s.starts", (g.uid,))
+    result = []
+    for item in booked:
+        activity = activity_json(item["sprint_id"])
+        activity.pop("sessions")
+        at = rows("select at from attendance_times where session_id=? and user_id=?", (item["id"],g.uid))
+        reflected = rows("select 1 from reflections where session_id=? and user_id=?", (item["id"],g.uid))
+        result.append(dict(session=session_json(item),activity=activity,status="booked",attended_at=iso(at[0]["at"]) if at else None,reflection_done=bool(reflected)))
+    return jsonify(result)
 
 
 @app.get("/api/sessions/<int:sid>/participants")
@@ -432,6 +444,7 @@ def attendance(sid, uid):
         result = db().execute("update bookings set attended=1 where session_id=? and user_id=?", (sid,uid))
         if not result.rowcount:
             abort(404, "participant not registered")
+        db().execute("insert or ignore into attendance_times values (?,?,?)",(sid,uid,int(time.time())))
     return "", 204
 
 
@@ -463,4 +476,145 @@ def profile():
     result["slots"] = [{"weekday":x["weekday"],"part":x["part"]} for x in slots]
     with db():
         db().execute("insert or replace into profiles values (?,?)",(g.uid,json.dumps(result)))
+    return "",204
+
+def iso(seconds):
+    return datetime.fromtimestamp(seconds,timezone.utc).isoformat().replace("+00:00","Z")
+
+
+def session_json(item):
+    campus = rows("select campus from session_campus where session_id=?", (item["id"],))
+    return dict(id=item["id"],activity_id=item["sprint_id"],starts_at=iso(item["starts"]),ends_at=iso(item["ends"]),
+                campus=campus[0]["campus"] if campus else "ganesha",location=item["location"],capacity=item["capacity"],
+                remaining=item["remaining"],facilitator=item["facilitator"],status="published",cancel_reason=None)
+
+
+def activity_json(aid):
+    found = rows("select p.*,o.name from sprints p join orgs o on o.id=p.org_id where p.id=?", (aid,))
+    sessions = rows(CATALOG+" where s.sprint_id=? and s.published=1 order by s.starts,s.id",(aid,))
+    if not found or not sessions:
+        abort(404,"Kegiatan tidak ditemukan.")
+    p = found[0]
+    extra = rows("select kind,expectations,requirements,cost,bring_items,dress_code from activity_details where activity_id=?", (aid,))
+    details = extra[0] if extra else dict(kind="sprint",expectations="",requirements="",cost=0,bring_items="",dress_code="")
+    first = sessions[0]
+    return dict(id=aid,provider=dict(id=p["org_id"],name=p["name"],type="ukm"), title=p["title"],description=p["activity"],
+                level=p["level"],tags=[p["topic"]], duration_min=max(1,(first["ends"]-first["starts"])//60),
+                sessions=[session_json(item) for item in sessions],**details)
+
+
+@app.get("/api/activities/<int:aid>")
+@authenticated
+def activity_detail(aid):
+    return activity_json(aid)
+
+
+@app.get("/api/activities")
+@authenticated
+def activities():
+    result = []
+    for row in rows("select distinct sprint_id from sessions where published=1 and starts>? order by sprint_id",(time.time(),)):
+        activity = activity_json(row["sprint_id"])
+        if any(request.args.get(k) and request.args[k]!=activity[k] for k in ("level","kind")):
+            continue
+        if request.args.get("tag") and request.args["tag"] not in activity["tags"]:
+            continue
+        if request.args.get("campus") and not any(s["campus"]==request.args["campus"] for s in activity["sessions"]):
+            continue
+        if request.args.get("q","").casefold() in (activity["title"]+" "+activity["description"]).casefold():
+            result.append(activity)
+    return jsonify(result)
+
+
+@app.get("/api/providers/<int:pid>")
+@authenticated
+def provider_detail(pid):
+    org = rows("select id,name from orgs where id=?",(pid,))
+    if not org:
+        abort(404)
+    active = rows("select distinct sprint_id from sessions s join sprints p on p.id=s.sprint_id where p.org_id=? and s.published=1 and s.starts>?",(pid,time.time()))
+    return dict(**org[0],type="ukm",description="",category="",cover_url=None,join_url=None,oprec_until=None,activities=[activity_json(x["sprint_id"]) for x in active])
+
+
+@app.get("/api/tags")
+@authenticated
+def tags():
+    return jsonify([dict(slug=r["topic"],label=r["topic"],kind="interest") for r in rows("select distinct topic from sprints order by topic")])
+
+
+@app.post("/api/events")
+@authenticated
+def track_view():
+    data = body()
+    aid = number(data,"activity_id")
+    activity_json(aid)
+    if data.get("type")!="view_activity":
+        abort(400,"Jenis event tidak valid.")
+    with db():
+        db().execute("insert into activity_events values (?,?,?,?)",(g.uid,aid,"view_activity",int(time.time())))
+    return "",204
+
+
+@app.post("/api/reports")
+@authenticated
+def report():
+    data = body()
+    aid = number(data,"activity_id")
+    activity_json(aid)
+    with db():
+        db().execute("insert into reports values (?,?,?)",(g.uid,aid,string(data,"reason",2000)))
+    return {},201
+
+def profile_matches(pref):
+    candidates = rows(CATALOG + """ where s.published=1 and s.starts>? and remaining>0
+        and not exists(select 1 from bookings b where b.user_id=? and b.session_id=s.id) order by s.starts,s.id""",(time.time(),g.uid))
+    result = []
+    for row in candidates:
+        local = datetime.fromtimestamp(row["starts"]+7*3600,timezone.utc)
+        part = "pagi" if local.hour<11 else "siang" if local.hour<15 else "sore" if local.hour<18 else "malam"
+        if {"weekday":local.weekday(),"part":part} not in pref["slots"]:
+            continue
+        if pref["experience_level"]=="beginner" and row["level"] not in ("beginner","all"):
+            continue
+        activity = activity_json(row["sprint_id"])
+        activity.pop("sessions")
+        session = session_json(row)
+        reasons = ["Cocok dengan jadwalmu"]
+        if row["topic"] in pref["interests"]:
+            reasons.append("Sesuai minatmu: "+row["topic"])
+        if session["campus"]==pref["campus"]:
+            reasons.append("Di kampus pilihanmu")
+        if activity["duration_min"]<=pref["max_duration_min"]:
+            reasons.append("Sesuai durasi pilihanmu")
+        result.append(dict(activity=activity,session=session,score=len(reasons)/4,reasons=reasons))
+    return sorted(result,key=lambda r:-r["score"])
+
+
+@app.get("/api/me/passport")
+@authenticated
+def passport():
+    data = rows("""select s.id as session_id,p.title as activity_title,o.name as provider_name,p.topic as category,t.at
+        from attendance_times t join sessions s on s.id=t.session_id join sprints p on p.id=s.sprint_id
+        join orgs o on o.id=p.org_id where t.user_id=? order by t.at desc""",(g.uid,))
+    for item in data:
+        item["attended_at"] = iso(item.pop("at"))
+    return jsonify(data)
+
+
+@app.get("/api/me/notifications")
+@authenticated
+def notifications():
+    data = rows("select id,kind,session_id,message,created,read from notifications where user_id=? order by created desc,id desc",(g.uid,))
+    for item in data:
+        item["created_at"] = iso(item.pop("created"))
+        item["read"] = bool(item["read"])
+    return jsonify(data)
+
+
+@app.put("/api/me/notifications/<int:nid>/read")
+@authenticated
+def read_notification(nid):
+    with db():
+        if not db().execute("update notifications set read=1 where id=? and user_id=?",(nid,g.uid)).rowcount:
+            abort(404,"Notifikasi tidak ditemukan.")
     return "",204
