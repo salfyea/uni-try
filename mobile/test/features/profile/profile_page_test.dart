@@ -1,0 +1,44 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../support/app_harness.dart';
+
+void main() {
+  testWidgets('summarises the saved preferences', (tester) async {
+    await pumpApp(tester, auth: await signedIn(), initial: '/profile');
+    expect(find.text('Desain'), findsOneWidget);
+    expect(find.text('Cari teman proyek'), findsOneWidget);
+    expect(find.text('Ganesha'), findsOneWidget);
+    expect(find.text('Pemula'), findsOneWidget);
+    expect(find.text('60 menit'), findsOneWidget);
+    expect(find.text('Sel · sore'), findsOneWidget);
+  });
+
+  testWidgets('edit opens the quiz with the old answers', (tester) async {
+    final h = await pumpApp(
+      tester,
+      auth: await signedIn(),
+      initial: '/profile',
+    );
+    await tester.tap(find.text('Ubah preferensi'));
+    await tester.pumpAndSettle();
+    expect(h.location, '/quiz');
+    expect(
+      tester
+          .widget<FilterChip>(find.widgetWithText(FilterChip, 'Desain'))
+          .selected,
+      isTrue,
+    );
+  });
+
+  testWidgets('sign out returns to login', (tester) async {
+    final h = await pumpApp(
+      tester,
+      auth: await signedIn(),
+      initial: '/profile',
+    );
+    await tester.tap(find.text('Keluar'));
+    await tester.pumpAndSettle();
+    expect(h.location, '/login');
+  });
+}

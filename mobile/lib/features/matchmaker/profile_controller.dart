@@ -42,6 +42,11 @@ class ProfileController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Dipanggil dari initState layar: tag jarang berubah, jadi cukup dimuat sekali.
+  Future<void> ensureTags() async {
+    if (_tags is! AsyncData) await loadTags();
+  }
+
   Future<void> loadTags() async {
     // Tanpa notify bila sudah memuat: dipanggil dari initState saat layar sedang dibangun.
     if (_tags is! AsyncLoading) {
