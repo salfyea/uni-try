@@ -1,0 +1,64 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+import 'auth_controller.dart';
+import 'auth_form.dart';
+
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
+
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<AuthController>().clearError();
+  }
+
+  final _email = TextEditingController();
+  final _password = TextEditingController();
+
+  @override
+  void dispose() {
+    _email.dispose();
+    _password.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final auth = context.watch<AuthController>();
+    return AuthForm(
+      title: 'Masuk',
+      busy: auth.busy,
+      error: auth.error,
+      submitLabel: 'Masuk',
+      onSubmit: () => auth.login(_email.text, _password.text),
+      fields: [
+        TextField(
+          key: const Key('email'),
+          controller: _email,
+          keyboardType: TextInputType.emailAddress,
+          autofillHints: const [AutofillHints.email],
+          decoration: const InputDecoration(labelText: 'Email ITB'),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          key: const Key('password'),
+          controller: _password,
+          obscureText: true,
+          autofillHints: const [AutofillHints.password],
+          decoration: const InputDecoration(labelText: 'Kata sandi'),
+        ),
+      ],
+      footer: TextButton(
+        onPressed: () => context.go('/register'),
+        child: const Text('Belum punya akun? Daftar'),
+      ),
+    );
+  }
+}

@@ -1,0 +1,29 @@
+[
+  {"id": 1, "provider": {"id": 1, "name": "UKM Robotika (contoh)", "type": "ukm"}, "kind": "sprint",
+   "title": "Gerakkan Robot Pertamamu", "description": "Merakit dan memprogram robot sederhana bersama mentor.",
+   "expectations": "Tidak perlu pengalaman. Kerja berkelompok 3 orang.", "requirements": "",
+   "level": "beginner", "duration_min": 45, "tags": ["robotika", "coba-skill"], "cost": 0,
+   "bring_items": "Laptop", "dress_code": "",
+   "sessions": [
+     {"id": 10, "activity_id": 1, "starts_at": "2026-12-03T09:00:00Z", "ends_at": "2026-12-03T09:45:00Z", "campus": "ganesha", "location": "Labtek VIII", "capacity": 5, "remaining": 2, "facilitator": "Kak Rani", "status": "published", "cancel_reason": null},
+     {"id": 11, "activity_id": 1, "starts_at": "2026-12-04T09:00:00Z", "ends_at": "2026-12-04T09:45:00Z", "campus": "ganesha", "location": "Labtek VIII", "capacity": 3, "remaining": 0, "facilitator": "Kak Rani", "status": "published", "cancel_reason": null}
+   ]},
+  {"id": 2, "provider": {"id": 2, "name": "UKM Desain (contoh)", "type": "ukm"}, "kind": "sprint",
+   "title": "Redesain Satu Layar Aplikasi Kampus", "description": "Mengkritik dan memperbaiki satu layar aplikasi.",
+   "expectations": "Diskusi santai, tidak dinilai.", "requirements": "",
+   "level": "all", "duration_min": 30, "tags": ["desain", "teman-proyek"], "cost": 0,
+   "bring_items": "", "dress_code": "",
+   "sessions": [
+     {"id": 20, "activity_id": 2, "starts_at": "2026-12-01T08:45:00Z", "ends_at": "2026-12-01T09:45:00Z", "campus": "ganesha", "location": "CC Barat", "capacity": 8, "remaining": 5, "facilitator": "Kak Bimo", "status": "published", "cancel_reason": null},
+     {"id": 21, "activity_id": 2, "starts_at": "2026-11-30T09:00:00Z", "ends_at": "2026-11-30T09:30:00Z", "campus": "ganesha", "location": "CC Barat", "capacity": 8, "remaining": 6, "facilitator": "Kak Bimo", "status": "published", "cancel_reason": null}
+   ]},
+  {"id": 3, "provider": {"id": 3, "name": "Komunitas Lari Sore (contoh)", "type": "community"}, "kind": "meetup",
+   "title": "Lari Sore Saraga", "description": "Lari santai 5 km, pace bebas.",
+   "expectations": "Datang saja, tidak perlu daftar.", "requirements": "",
+   "level": "all", "duration_min": 60, "tags": ["olahraga", "cari-teman"], "cost": 0,
+   "bring_items": "Air minum", "dress_code": "Pakaian olahraga",
+   "sessions": [
+     {"id": 30, "activity_id": 3, "starts_at": "2026-12-02T09:30:00Z", "ends_at": "2026-12-02T10:30:00Z", "campus": "ganesha", "location": "Lapangan Saraga", "capacity": null, "remaining": null, "facilitator": "Penggagas komunitas", "status": "published", "cancel_reason": null},
+     {"id": 31, "activity_id": 3, "starts_at": "2026-12-01T09:30:00Z", "ends_at": "2026-12-01T10:30:00Z", "campus": "ganesha", "location": "Lapangan Saraga", "capacity": null, "remaining": null, "facilitator": "Penggagas komunitas", "status": "cancelled", "cancel_reason": "Hujan deras"}
+   ]}
+]
