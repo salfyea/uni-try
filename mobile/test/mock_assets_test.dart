@@ -4,8 +4,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const mockFiles = [
-  'activities', 'bookings', 'notifications', 'passport',
-  'profile', 'providers', 'recommendations', 'tags',
+  'activities',
+  'bookings',
+  'notifications',
+  'passport',
+  'profile',
+  'providers',
+  'recommendations',
+  'tags',
 ];
 
 void main() {

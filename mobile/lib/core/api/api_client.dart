@@ -26,22 +26,34 @@ class ApiClient {
 
   Future<dynamic> get(String path, {Map<String, String>? query}) =>
       _send('GET', path, query: query);
-  Future<dynamic> post(String path, {Object? body}) => _send('POST', path, body: body);
-  Future<dynamic> put(String path, {Object? body}) => _send('PUT', path, body: body);
+  Future<dynamic> post(String path, {Object? body}) =>
+      _send('POST', path, body: body);
+  Future<dynamic> put(String path, {Object? body}) =>
+      _send('PUT', path, body: body);
   Future<dynamic> delete(String path) => _send('DELETE', path);
 
-  Future<dynamic> _send(String method, String path,
-      {Map<String, String>? query, Object? body}) async {
-    final request = http.Request(method, baseUrl.resolve(path).replace(queryParameters: query))
-      ..headers['Content-Type'] = 'application/json'
-      ..headers['Accept'] = 'application/json';
+  Future<dynamic> _send(
+    String method,
+    String path, {
+    Map<String, String>? query,
+    Object? body,
+  }) async {
+    final request =
+        http.Request(
+            method,
+            baseUrl.resolve(path).replace(queryParameters: query),
+          )
+          ..headers['Content-Type'] = 'application/json'
+          ..headers['Accept'] = 'application/json';
     final token = await readToken();
     if (token != null) request.headers['Authorization'] = 'Bearer $token';
     if (body != null) request.body = jsonEncode(body);
 
     final http.Response response;
     try {
-      response = await http.Response.fromStream(await client.send(request).timeout(timeout));
+      response = await http.Response.fromStream(
+        await client.send(request).timeout(timeout),
+      );
     } on TimeoutException {
       throw const ApiException('Server sedang bangun, coba lagi.');
     } on SocketException {
@@ -61,7 +73,9 @@ class ApiClient {
   String _errorMessage(String text) {
     try {
       final decoded = jsonDecode(text);
-      if (decoded is Map && decoded['error'] is String) return decoded['error'] as String;
+      if (decoded is Map && decoded['error'] is String) {
+        return decoded['error'] as String;
+      }
     } on FormatException {
       // HTML dari proxy Render saat server belum siap.
     }
