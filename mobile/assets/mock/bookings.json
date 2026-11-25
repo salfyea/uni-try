@@ -1,0 +1,11 @@
+[
+  {"session": {"id": 20, "activity_id": 2, "starts_at": "2026-12-01T08:45:00Z", "ends_at": "2026-12-01T09:45:00Z", "campus": "ganesha", "location": "CC Barat", "capacity": 8, "remaining": 5, "facilitator": "Kak Bimo", "status": "published", "cancel_reason": null},
+   "activity": {"id": 2, "provider": {"id": 2, "name": "UKM Desain (contoh)", "type": "ukm"}, "kind": "sprint", "title": "Redesain Satu Layar Aplikasi Kampus", "description": "", "expectations": "", "requirements": "", "level": "all", "duration_min": 30, "tags": ["desain"], "cost": 0, "bring_items": "", "dress_code": ""},
+   "status": "booked", "attended_at": null, "reflection_done": false},
+  {"session": {"id": 21, "activity_id": 2, "starts_at": "2026-11-30T09:00:00Z", "ends_at": "2026-11-30T09:30:00Z", "campus": "ganesha", "location": "CC Barat", "capacity": 8, "remaining": 6, "facilitator": "Kak Bimo", "status": "published", "cancel_reason": null},
+   "activity": {"id": 2, "provider": {"id": 2, "name": "UKM Desain (contoh)", "type": "ukm"}, "kind": "sprint", "title": "Redesain Satu Layar Aplikasi Kampus", "description": "", "expectations": "", "requirements": "", "level": "all", "duration_min": 30, "tags": ["desain"], "cost": 0, "bring_items": "", "dress_code": ""},
+   "status": "booked", "attended_at": "2026-11-30T09:05:00Z", "reflection_done": false},
+  {"session": {"id": 31, "activity_id": 3, "starts_at": "2026-12-01T09:30:00Z", "ends_at": "2026-12-01T10:30:00Z", "campus": "ganesha", "location": "Lapangan Saraga", "capacity": null, "remaining": null, "facilitator": "Penggagas komunitas", "status": "cancelled", "cancel_reason": "Hujan deras"},
+   "activity": {"id": 3, "provider": {"id": 3, "name": "Komunitas Lari Sore (contoh)", "type": "community"}, "kind": "meetup", "title": "Lari Sore Saraga", "description": "", "expectations": "", "requirements": "", "level": "all", "duration_min": 60, "tags": ["olahraga"], "cost": 0, "bring_items": "", "dress_code": ""},
+   "status": "booked", "attended_at": null, "reflection_done": false}
+]
