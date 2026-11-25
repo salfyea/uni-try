@@ -38,4 +38,8 @@ void main() {
       'Kam, 3 Des · 23.00 – Jum, 4 Des · 01.00 WIB',
     );
   });
+
+  test('formats a WIB date without time', () {
+    expect(formatWibDate(DateTime.utc(2026, 12, 20, 16, 59)), 'Min, 20 Des');
+  });
 }

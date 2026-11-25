@@ -26,6 +26,16 @@ class Organizer {
   final DateTime? oprecUntil;
   final List<Activity> activities;
 
+  /// Hanya tautan web yang boleh dibuka; nilai ini diisi penyelenggara, bukan tim UniTRY.
+  Uri? get safeJoinUri {
+    final uri = Uri.tryParse(joinUrl ?? '');
+    return uri != null &&
+            (uri.isScheme('https') || uri.isScheme('http')) &&
+            uri.host.isNotEmpty
+        ? uri
+        : null;
+  }
+
   bool isOprecOpen(DateTime now) =>
       oprecUntil != null && !now.isAfter(oprecUntil!);
 

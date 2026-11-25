@@ -45,6 +45,7 @@ Future<Harness> pumpApp(
   Profile? profile = sampleProfile,
   Repositories Function(Repositories)? override,
   void Function(MockStore)? seed,
+  OpenLink? openLink,
 }) async {
   final store = await testStore();
   store.put('profile', profile?.toJson());
@@ -59,6 +60,8 @@ Future<Harness> pumpApp(
       auth: a,
       profile: profileController,
       initialLocation: initial,
+      clock: () => MockStore.anchor,
+      openLink: openLink ?? (_) async => true,
     ),
   );
   await tester.pumpAndSettle();

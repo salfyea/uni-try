@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
+import 'package:url_launcher/url_launcher.dart';
 
 import 'app.dart';
 import 'core/api/api_client.dart';
@@ -33,5 +34,13 @@ Future<void> main() async {
   final profile = ProfileController(repos.profile)..follow(auth);
   await auth.restore();
 
-  runApp(UniTryApp(repos: repos, auth: auth, profile: profile));
+  runApp(
+    UniTryApp(
+      repos: repos,
+      auth: auth,
+      profile: profile,
+      clock: DateTime.now,
+      openLink: (uri) => launchUrl(uri, mode: LaunchMode.externalApplication),
+    ),
+  );
 }
