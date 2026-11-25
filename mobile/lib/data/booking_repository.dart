@@ -1,0 +1,159 @@
+import '../core/api/api_client.dart';
+import '../core/api/api_exception.dart';
+import '../core/clock.dart';
+import '../models/booking.dart';
+import '../models/json.dart';
+import '../models/session.dart';
+import 'mock/mock_store.dart';
+
+abstract class BookingRepository {
+  Future<void> book(int sessionId);
+  Future<void> cancel(int sessionId);
+  Future<List<Booking>> mine();
+  Future<DateTime> checkIn(int sessionId, String code);
+}
+
+List<Booking> _bookings(Object? json) => [
+  for (final b in json as List) Booking.fromJson(b as Json),
+];
+
+class HttpBookingRepository implements BookingRepository {
+  HttpBookingRepository(this._api);
+  final ApiClient _api;
+
+  @override
+  Future<void> book(int sessionId) =>
+      _api.put('/api/sessions/$sessionId/booking');
+
+  @override
+  Future<void> cancel(int sessionId) =>
+      _api.delete('/api/sessions/$sessionId/booking');
+
+  @override
+  Future<List<Booking>> mine() async =>
+      _bookings(await _api.get('/api/me/bookings'));
+
+  @override
+  Future<DateTime> checkIn(int sessionId, String code) async {
+    final json = await _api.post(
+      '/api/sessions/$sessionId/checkin',
+      body: {'code': code},
+    );
+    return parseTime((json as Json)['attended_at']);
+  }
+}
+
+/// Meniru aturan server di atas MockStore: kuota, booking ditutup saat mulai, jendela check-in.
+class FakeBookingRepository implements BookingRepository {
+  FakeBookingRepository(this._store, {required this._clock});
+  FakeBookingRepository.from(FakeBookingRepository other)
+    : _store = other._store,
+      _clock = other._clock;
+
+  static const demoCode = '424242';
+
+  final MockStore _store;
+  final Clock _clock;
+
+  List<Json> get _activities =>
+      (_store.json('activities') as List).cast<Json>();
+  List<Json> get _raw => (_store.json('bookings') as List).cast<Json>();
+
+  (Json activity, Json session)? _find(int sessionId) {
+    for (final a in _activities) {
+      for (final s in (a['sessions'] as List).cast<Json>()) {
+        if (s['id'] == sessionId) return (a, s);
+      }
+    }
+    return null;
+  }
+
+  Json? _active(int sessionId) => _raw
+      .where((b) => b['session']['id'] == sessionId && b['status'] == 'booked')
+      .firstOrNull;
+
+  @override
+  Future<void> book(int sessionId) async {
+    final found = _find(sessionId);
+    if (found == null) {
+      throw const ApiException('Sesi tidak ditemukan', status: 404);
+    }
+    final (activity, session) = found;
+    final s = Session.fromJson(session);
+    if (s.isCancelled) throw const ApiException('sesi dibatalkan', status: 409);
+    if (!_clock().isBefore(s.startsAt)) {
+      throw const ApiException('booking ditutup', status: 409);
+    }
+    if (_active(sessionId) != null) return;
+    if (s.isFull) throw const ApiException('sesi penuh', status: 409);
+    if (!s.isUnlimited) session['remaining'] = s.remaining! - 1;
+    _store.put('bookings', [
+      ..._raw.where((b) => b['session']['id'] != sessionId),
+      {
+        'session': session,
+        'activity': {...activity}..remove('sessions'),
+        'status': 'booked',
+        'attended_at': null,
+        'reflection_done': false,
+      },
+    ]);
+  }
+
+  @override
+  Future<void> cancel(int sessionId) async {
+    final booking = _active(sessionId);
+    if (booking == null) return;
+    final session = _find(sessionId)!.$2;
+    if (!_clock().isBefore(Session.fromJson(session).startsAt)) {
+      throw const ApiException('booking ditutup', status: 409);
+    }
+    booking['status'] = 'cancelled';
+    if (session['capacity'] != null) {
+      session['remaining'] = (session['remaining'] as int) + 1;
+    }
+  }
+
+  @override
+  Future<List<Booking>> mine() async => _bookings(_raw);
+
+  @override
+  Future<DateTime> checkIn(int sessionId, String code) async {
+    if (code != demoCode) {
+      throw const ApiException(
+        'Kode tidak valid atau kedaluwarsa',
+        status: 400,
+      );
+    }
+    final found = _find(sessionId);
+    if (found == null) {
+      throw const ApiException('Kamu belum terdaftar di sesi ini', status: 403);
+    }
+    final (activity, session) = found;
+    final s = Session.fromJson(session);
+    final now = _clock();
+    if (!s.isCheckinOpen(now)) {
+      throw const ApiException(
+        'Check-in hanya saat sesi berlangsung',
+        status: 400,
+      );
+    }
+    var booking = _active(sessionId);
+    if (booking == null && activity['kind'] == 'meetup' && s.isUnlimited) {
+      _store.put('bookings', [
+        ..._raw,
+        booking = {
+          'session': session,
+          'activity': {...activity}..remove('sessions'),
+          'status': 'booked',
+          'attended_at': null,
+          'reflection_done': false,
+        },
+      ]);
+    }
+    if (booking == null) {
+      throw const ApiException('Kamu belum terdaftar di sesi ini', status: 403);
+    }
+    booking['attended_at'] ??= now.toIso8601String();
+    return DateTime.parse(booking['attended_at'] as String).toUtc();
+  }
+}
