@@ -40,3 +40,17 @@ For the pilot an administrator provisions each UKM with one owner after that use
 .venv/Scripts/python -m unittest discover
 ```
 
+
+## Staging semifinal
+
+Gunakan satu instance Flask dengan disk persisten. Pada Render set root directory ke `backend`, build command `pip install -r requirements.txt`, start command di bawah, dan health probe `/api/health`. Pilih layanan dan disk sesuai anggaran tim sebelum provisioning.
+
+```sh
+python -m flask --app app init-db && waitress-serve --listen=0.0.0.0:${PORT} app:app
+```
+
+Mount disk pada `/var/data` dan isi `CLUBSPRINT_DB=/var/data/club.sqlite`. Isi SMTP_HOST, SMTP_PORT (587), SMTP_USER, SMTP_PASSWORD, dan SMTP_FROM lewat secret settings. Pengirim harus mendukung STARTTLS.
+
+Daftarkan dan verifikasi satu akun pengurus lewat aplikasi. Pada shell service jalankan `python -m flask --app app seed-demo alamat-pengurus`. Perintah bisa diulang dan mempertahankan booking yang sudah ada. Jalankan Flutter dengan USE_MOCK=false dan API_BASE_URL berisi origin HTTPS service. Setelah mahasiswa booking, buka `/dashboard/roster` dengan akun pengurus dan muat peserta.
+
+Endpoint mobile menggunakan kontrak di docs/api.md. Endpoint pengurus lama menggunakan Unix seconds. Untuk akun legacy yang belum memiliki rekaman consent dan verifikasi, login ditolak.
