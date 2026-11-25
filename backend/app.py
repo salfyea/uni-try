@@ -211,6 +211,9 @@ def preferences():
 @app.get("/api/me/recommendations")
 @authenticated
 def matches():
+    stored = rows("select payload from profiles where user_id=?", (g.uid,))
+    if stored:
+        return jsonify(profile_matches(json.loads(stored[0]["payload"])))
     prefs = rows("select * from preferences where user_id=?", (g.uid,))
     if not prefs:
         return jsonify([])
@@ -561,3 +564,57 @@ def report():
     with db():
         db().execute("insert into reports values (?,?,?)",(g.uid,aid,string(data,"reason",2000)))
     return {},201
+
+def profile_matches(pref):
+    candidates = rows(CATALOG + """ where s.published=1 and s.starts>? and remaining>0
+        and not exists(select 1 from bookings b where b.user_id=? and b.session_id=s.id) order by s.starts,s.id""",(time.time(),g.uid))
+    result = []
+    for row in candidates:
+        local = datetime.fromtimestamp(row["starts"]+7*3600,timezone.utc)
+        part = "pagi" if local.hour<11 else "siang" if local.hour<15 else "sore" if local.hour<18 else "malam"
+        if {"weekday":local.weekday(),"part":part} not in pref["slots"]:
+            continue
+        if pref["experience_level"]=="beginner" and row["level"] not in ("beginner","all"):
+            continue
+        activity = activity_json(row["sprint_id"])
+        activity.pop("sessions")
+        session = session_json(row)
+        reasons = ["Cocok dengan jadwalmu"]
+        if row["topic"] in pref["interests"]:
+            reasons.append("Sesuai minatmu: "+row["topic"])
+        if session["campus"]==pref["campus"]:
+            reasons.append("Di kampus pilihanmu")
+        if activity["duration_min"]<=pref["max_duration_min"]:
+            reasons.append("Sesuai durasi pilihanmu")
+        result.append(dict(activity=activity,session=session,score=len(reasons)/4,reasons=reasons))
+    return sorted(result,key=lambda r:-r["score"])
+
+
+@app.get("/api/me/passport")
+@authenticated
+def passport():
+    data = rows("""select s.id as session_id,p.title as activity_title,o.name as provider_name,p.topic as category,t.at
+        from attendance_times t join sessions s on s.id=t.session_id join sprints p on p.id=s.sprint_id
+        join orgs o on o.id=p.org_id where t.user_id=? order by t.at desc""",(g.uid,))
+    for item in data:
+        item["attended_at"] = iso(item.pop("at"))
+    return jsonify(data)
+
+
+@app.get("/api/me/notifications")
+@authenticated
+def notifications():
+    data = rows("select id,kind,session_id,message,created,read from notifications where user_id=? order by created desc,id desc",(g.uid,))
+    for item in data:
+        item["created_at"] = iso(item.pop("created"))
+        item["read"] = bool(item["read"])
+    return jsonify(data)
+
+
+@app.put("/api/me/notifications/<int:nid>/read")
+@authenticated
+def read_notification(nid):
+    with db():
+        if not db().execute("update notifications set read=1 where id=? and user_id=?",(nid,g.uid)).rowcount:
+            abort(404,"Notifikasi tidak ditemukan.")
+    return "",204

@@ -20,3 +20,4 @@ create table if not exists session_campus(session_id integer primary key referen
 create table if not exists activity_events(user_id integer references users, activity_id integer references sprints, kind text not null, created integer not null);
 create table if not exists reports(user_id integer references users, activity_id integer references sprints, reason text not null);
 create table if not exists attendance_times(session_id integer,user_id integer,at integer not null,primary key(session_id,user_id),foreign key(session_id,user_id) references bookings);
+create table if not exists notifications(id integer primary key,user_id integer not null references users,kind text not null,session_id integer references sessions,message text not null,created integer not null,read integer not null default 0);
