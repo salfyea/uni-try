@@ -32,6 +32,11 @@ class Session {
   bool get isFull => remaining == 0;
   bool get isCancelled => status == SessionStatus.cancelled;
 
+  /// Jendela check-in mengikuti PRD: 15 menit sebelum mulai sampai 30 menit setelah selesai.
+  bool isCheckinOpen(DateTime now) =>
+      !now.isBefore(startsAt.subtract(const Duration(minutes: 15))) &&
+      !now.isAfter(endsAt.add(const Duration(minutes: 30)));
+
   factory Session.fromJson(Json j) => Session(
     id: j['id'] as int,
     activityId: j['activity_id'] as int,

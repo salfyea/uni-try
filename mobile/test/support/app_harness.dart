@@ -46,11 +46,12 @@ Future<Harness> pumpApp(
   Repositories Function(Repositories)? override,
   void Function(MockStore)? seed,
   OpenLink? openLink,
+  CodeScanner? scanner,
 }) async {
   final store = await testStore();
   store.put('profile', profile?.toJson());
   seed?.call(store);
-  final base = mockRepositories(store);
+  final base = mockRepositories(store, clock: () => MockStore.anchor);
   final repos = override?.call(base) ?? base;
   final a = auth ?? fakeAuth();
   final profileController = ProfileController(repos.profile)..follow(a);
@@ -62,6 +63,7 @@ Future<Harness> pumpApp(
       initialLocation: initial,
       clock: () => MockStore.anchor,
       openLink: openLink ?? (_) async => true,
+      scanner: scanner ?? (_) => const SizedBox.shrink(),
     ),
   );
   await tester.pumpAndSettle();
