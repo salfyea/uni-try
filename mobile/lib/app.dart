@@ -9,6 +9,7 @@ import 'core/router/app_router.dart';
 import 'data/booking_repository.dart';
 import 'data/catalog_repository.dart';
 import 'data/mock/mock_store.dart';
+import 'data/passport_repository.dart';
 import 'data/profile_repository.dart';
 import 'data/recommendation_repository.dart';
 import 'features/auth/auth_controller.dart';
@@ -27,23 +28,27 @@ class Repositories {
     required this.recommendations,
     required this.catalog,
     required this.bookings,
+    required this.passport,
   });
 
   final ProfileRepository profile;
   final RecommendationRepository recommendations;
   final CatalogRepository catalog;
   final BookingRepository bookings;
+  final PassportRepository passport;
 
   Repositories copyWith({
     ProfileRepository? profile,
     RecommendationRepository? recommendations,
     CatalogRepository? catalog,
     BookingRepository? bookings,
+    PassportRepository? passport,
   }) => Repositories(
     profile: profile ?? this.profile,
     recommendations: recommendations ?? this.recommendations,
     catalog: catalog ?? this.catalog,
     bookings: bookings ?? this.bookings,
+    passport: passport ?? this.passport,
   );
 }
 
@@ -53,6 +58,7 @@ Repositories mockRepositories(MockStore store, {Clock clock = DateTime.now}) =>
       recommendations: FakeRecommendationRepository(store),
       catalog: FakeCatalogRepository(store),
       bookings: FakeBookingRepository(store, clock: clock),
+      passport: FakePassportRepository(store),
     );
 
 Repositories httpRepositories(ApiClient api) => Repositories(
@@ -60,6 +66,7 @@ Repositories httpRepositories(ApiClient api) => Repositories(
   recommendations: HttpRecommendationRepository(api),
   catalog: HttpCatalogRepository(api),
   bookings: HttpBookingRepository(api),
+  passport: HttpPassportRepository(api),
 );
 
 class UniTryApp extends StatefulWidget {

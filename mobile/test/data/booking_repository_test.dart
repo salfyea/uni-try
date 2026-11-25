@@ -7,6 +7,7 @@ import 'package:unitry/core/api/api_client.dart';
 import 'package:unitry/core/api/api_exception.dart';
 import 'package:unitry/data/booking_repository.dart';
 import 'package:unitry/data/mock/mock_store.dart';
+import 'package:unitry/models/enums.dart';
 
 import '../support/fixtures.dart';
 import '../support/test_store.dart';
@@ -54,6 +55,24 @@ void main() {
     test('mine reads my bookings', () async {
       expect(await repo(fixture('bookings')).mine(), hasLength(3));
       expect(sent.url.path, '/api/me/bookings');
+    });
+
+    test('reflect puts the answers', () async {
+      await repo(null, 204).reflect(
+        21,
+        fitClarity: 4,
+        note: 'seru',
+        nextStep: NextStep.anotherSession,
+      );
+      expect(
+        (sent.method, sent.url.path),
+        ('PUT', '/api/sessions/21/reflection'),
+      );
+      expect(jsonDecode(sent.body), {
+        'fit_clarity': 4,
+        'note': 'seru',
+        'next_step': 'another_session',
+      });
     });
 
     test('checkIn posts the code and returns the attendance time', () async {
@@ -122,5 +141,24 @@ void main() {
         );
       },
     );
+
+    test('reflection needs attendance and a finished session', () async {
+      expect(
+        fake.reflect(20, fitClarity: 3, note: '', nextStep: NextStep.explore),
+        apiError(403, 'Refleksi hanya setelah hadir dan sesi selesai'),
+      );
+      await fake.reflect(
+        21,
+        fitClarity: 5,
+        note: 'mantap',
+        nextStep: NextStep.join,
+      );
+      expect(
+        (await fake.mine())
+            .firstWhere((b) => b.session.id == 21)
+            .reflectionDone,
+        isTrue,
+      );
+    });
   });
 }
