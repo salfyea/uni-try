@@ -1,17 +1,52 @@
-# unitry
+# UniTRY Mobile
 
-A new Flutter project.
+Aplikasi Flutter untuk mahasiswa (User): kuis Matchmaker, jelajah kegiatan, booking, check-in QR, refleksi, dan Passport. Spesifikasi: PRD v0.2; kontrak API: [`../docs/api.md`](../docs/api.md).
 
-## Getting Started
+## Menjalankan
 
-This project is a starting point for a Flutter application.
+```bash
+flutter pub get
 
-A few resources to get you started if this is your first Flutter project:
+# Data contoh (default), tanpa backend
+flutter run
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+# Ke backend staging
+flutter run --dart-define=USE_MOCK=false --dart-define=API_BASE_URL=https://<staging>.onrender.com
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Di mode mock: kode OTP `123456`, QR check-in `unitry:checkin:20:424242`. Waktu data contoh digeser otomatis supaya selalu ada sesi yang sedang berlangsung.
+
+## Tes
+
+```bash
+flutter test                                   # unit + widget
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze
+
+# Smoke test ke staging (butuh device/emulator; hanya membaca data)
+flutter test integration_test \
+  --dart-define=USE_MOCK=false \
+  --dart-define=API_BASE_URL=https://<staging>.onrender.com \
+  --dart-define=SMOKE_EMAIL=<akun uji> --dart-define=SMOKE_PASSWORD=<sandi>
+```
+
+Akun uji dibagikan di grup tim, **jangan** ditulis di repo.
+
+## Struktur
+
+```
+lib/
+  bootstrap.dart   merakit app dari AppConfig (mock atau http)
+  app.dart         Repositories + UniTryApp (provider, router)
+  core/            api client, token, state, format WIB/rupiah, router
+  models/          model sesuai kontrak API
+  data/            repository: Http* (API) dan Fake* (MockStore)
+  features/<fitur> controller + layar
+test/              mencerminkan lib/; test/support berisi harness
+```
+
+## Keamanan
+
+- Token login disimpan di secure storage HP; aplikasi tidak menyimpan kunci API apa pun.
+- Alamat server hanya lewat `--dart-define`, bukan di kode.
+- Tautan dari penyelenggara hanya dibuka bila `http`/`https`.

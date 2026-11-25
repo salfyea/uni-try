@@ -36,8 +36,8 @@ class ProfileController extends ChangeNotifier {
   Future<void> load() async {
     try {
       _state = AsyncData(await _repo.fetch());
-    } on ApiException catch (e) {
-      _state = AsyncFailure(e.message);
+    } catch (e) {
+      _state = AsyncFailure(errorMessage(e));
     }
     notifyListeners();
   }
@@ -55,8 +55,8 @@ class ProfileController extends ChangeNotifier {
     }
     try {
       _tags = AsyncData(await _repo.tags());
-    } on ApiException catch (e) {
-      _tags = AsyncFailure(e.message);
+    } catch (e) {
+      _tags = AsyncFailure(errorMessage(e));
     }
     notifyListeners();
   }
@@ -67,7 +67,7 @@ class ProfileController extends ChangeNotifier {
       _state = AsyncData(profile);
       notifyListeners();
       return true;
-    } on ApiException {
+    } catch (_) {
       return false;
     }
   }

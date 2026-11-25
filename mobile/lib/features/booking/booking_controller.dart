@@ -24,8 +24,8 @@ class BookingController extends ChangeNotifier {
     try {
       await _repo.book(sessionId);
       return BookOutcome.ok;
-    } on ApiException catch (e) {
-      _error = e.message;
+    } catch (e) {
+      _error = errorMessage(e);
       return BookOutcome.failed;
     } finally {
       _busy = false;

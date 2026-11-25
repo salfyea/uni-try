@@ -54,8 +54,8 @@ class ExploreController extends ChangeNotifier {
       next = AsyncData(
         await _repo.activities(kind: _kind, q: _query, campus: _campus),
       );
-    } on ApiException catch (e) {
-      next = AsyncFailure(e.message);
+    } catch (e) {
+      next = AsyncFailure(errorMessage(e));
     }
     // Jawaban lama yang datang terlambat tidak boleh menimpa hasil pencarian terbaru.
     if (request != _request) return;

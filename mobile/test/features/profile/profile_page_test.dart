@@ -11,6 +11,7 @@ void main() {
     expect(find.text('Ganesha'), findsOneWidget);
     expect(find.text('Pemula'), findsOneWidget);
     expect(find.text('60 menit'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Sel · sore'), 200);
     expect(find.text('Sel · sore'), findsOneWidget);
   });
 

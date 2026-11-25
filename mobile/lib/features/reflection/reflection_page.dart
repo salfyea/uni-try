@@ -78,6 +78,7 @@ class _ReflectionFormState extends State<_ReflectionForm> {
       _busy = true;
       _error = null;
     });
+    final now = context.read<Clock>()();
     try {
       await repos.bookings.reflect(
         widget.booking.session.id,
@@ -85,14 +86,19 @@ class _ReflectionFormState extends State<_ReflectionForm> {
         note: _note.text.trim(),
         nextStep: _next!,
       );
-      if (_next == NextStep.join) {
-        _joinUri = (await repos.catalog.organizer(
-          widget.booking.activity.provider.id,
-        )).safeJoinUri;
-      }
       _done = true;
-    } on ApiException catch (e) {
-      _error = e.message;
+    } catch (e) {
+      _error = errorMessage(e);
+    }
+    if (_done && _next == NextStep.join) {
+      try {
+        final o = await repos.catalog.organizer(
+          widget.booking.activity.provider.id,
+        );
+        _joinUri = o.isOprecOpen(now) ? o.safeJoinUri : null;
+      } catch (_) {
+        // Refleksi sudah tersimpan; tautan oprec hanya pelengkap.
+      }
     }
     if (mounted) setState(() => _busy = false);
   }

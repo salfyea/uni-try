@@ -14,10 +14,11 @@ import '../../features/reflection/reflection_page.dart';
 import '../../features/explore/activity_page.dart';
 import '../../features/explore/explore_page.dart';
 import '../../features/explore/organizer_page.dart';
+import '../../features/home/home_page.dart';
+import '../../features/home/home_shell.dart';
 import '../../features/matchmaker/profile_controller.dart';
 import '../../features/matchmaker/quiz_page.dart';
 import '../../features/matchmaker/recommendations_page.dart';
-import '../widgets/placeholder_page.dart';
 
 /// Id rute yang bukan angka diarahkan ke -1 agar layar menampilkan "tidak ditemukan".
 int _id(GoRouterState s, [String name = 'id']) =>
@@ -30,9 +31,6 @@ GoRouter buildRouter(
   ProfileController profile, {
   String initialLocation = '/home',
 }) {
-  GoRoute placeholder(String path, String title) =>
-      GoRoute(path: path, builder: (_, _) => PlaceholderPage(title));
-
   return GoRouter(
     initialLocation: initialLocation,
     refreshListenable: Listenable.merge([auth, profile]),
@@ -44,15 +42,21 @@ GoRouter buildRouter(
       return null;
     },
     routes: [
+      ShellRoute(
+        builder: (_, state, child) =>
+            HomeShell(location: state.matchedLocation, child: child),
+        routes: [
+          GoRoute(path: '/home', builder: (_, _) => const HomePage()),
+          GoRoute(path: '/explore', builder: (_, _) => const ExplorePage()),
+          GoRoute(path: '/schedule', builder: (_, _) => const SchedulePage()),
+          GoRoute(path: '/passport', builder: (_, _) => const PassportPage()),
+          GoRoute(path: '/profile', builder: (_, _) => const ProfilePage()),
+        ],
+      ),
       GoRoute(path: '/login', builder: (_, _) => const LoginPage()),
       GoRoute(path: '/register', builder: (_, _) => const RegisterPage()),
       GoRoute(path: '/verify', builder: (_, _) => const VerifyPage()),
       GoRoute(path: '/quiz', builder: (_, _) => const QuizPage()),
-      placeholder('/home', 'Beranda'),
-      GoRoute(path: '/explore', builder: (_, _) => const ExplorePage()),
-      GoRoute(path: '/schedule', builder: (_, _) => const SchedulePage()),
-      GoRoute(path: '/passport', builder: (_, _) => const PassportPage()),
-      GoRoute(path: '/profile', builder: (_, _) => const ProfilePage()),
       GoRoute(
         path: '/recommendations',
         builder: (_, _) => const RecommendationsPage(),

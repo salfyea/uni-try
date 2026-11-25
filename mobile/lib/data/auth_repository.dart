@@ -64,6 +64,9 @@ class FakeAuthRepository implements AuthRepository {
 
   @override
   Future<String> login(String email, String password) async {
+    if (email.startsWith('belum@')) {
+      throw const ApiException('akun belum diverifikasi', status: 403);
+    }
     if (password.length < 8) {
       throw const ApiException('email atau kata sandi salah', status: 400);
     }

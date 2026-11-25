@@ -36,9 +36,16 @@ class AuthController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<bool> login(String email, String password) => _run(
-    () async => _signIn(await _repo.login(normalizeEmail(email), password)),
-  );
+  /// Akun yang belum diverifikasi (403) diarahkan ke layar OTP dengan email yang sama.
+  Future<bool> login(String email, String password) => _run(() async {
+    final e = normalizeEmail(email);
+    try {
+      await _signIn(await _repo.login(e, password));
+    } on ApiException catch (err) {
+      if (err.status == 403) _pendingEmail = e;
+      rethrow;
+    }
+  });
 
   Future<bool> register(String email, String password) => _run(() async {
     final e = normalizeEmail(email);
@@ -57,8 +64,9 @@ class AuthController extends ChangeNotifier {
 
   Future<void> logout() async {
     try {
-      await _repo.logout();
-    } on ApiException {
+      // Server yang sedang bangun tidak boleh menahan user keluar.
+      await _repo.logout().timeout(const Duration(seconds: 5));
+    } catch (_) {
       // Token lokal tetap dihapus walau server gagal dihubungi.
     }
     await _dropSession();
@@ -88,8 +96,8 @@ class AuthController extends ChangeNotifier {
     try {
       await action();
       return true;
-    } on ApiException catch (e) {
-      _error = e.message;
+    } catch (e) {
+      _error = errorMessage(e);
       return false;
     } finally {
       _busy = false;
