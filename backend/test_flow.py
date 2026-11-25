@@ -42,6 +42,9 @@ class CampusFlow(unittest.TestCase):
             prefs = {"interest":"design","goal":"portfolio","available_from":now,"available_until":now+900}
             self.assertEqual(client.put("/api/me/preferences",headers=accounts[1][1],json=prefs).status_code,204)
             self.assertEqual(len(client.get("/api/me/recommendations",headers=accounts[1][1]).json[0]["reasons"]),3)
+            mobile_list = client.get("/api/activities", headers=accounts[1][1]).json
+            self.assertEqual(mobile_list[0]["sessions"][0]["activity_id"],1)
+            self.assertTrue(mobile_list[0]["sessions"][0]["starts_at"].endswith("Z"))
             barrier = Barrier(2)
             def reserve(account):
                 barrier.wait()
