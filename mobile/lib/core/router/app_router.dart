@@ -8,6 +8,9 @@ import '../../features/auth/verify_page.dart';
 import '../../features/booking/schedule_page.dart';
 import '../../features/booking/ticket_page.dart';
 import '../../features/checkin/scan_page.dart';
+import '../../features/passport/passport_page.dart';
+import '../../features/profile/profile_page.dart';
+import '../../features/reflection/reflection_page.dart';
 import '../../features/explore/activity_page.dart';
 import '../../features/explore/explore_page.dart';
 import '../../features/explore/organizer_page.dart';
@@ -48,8 +51,8 @@ GoRouter buildRouter(
       placeholder('/home', 'Beranda'),
       GoRoute(path: '/explore', builder: (_, _) => const ExplorePage()),
       GoRoute(path: '/schedule', builder: (_, _) => const SchedulePage()),
-      placeholder('/passport', 'Passport'),
-      placeholder('/profile', 'Profil'),
+      GoRoute(path: '/passport', builder: (_, _) => const PassportPage()),
+      GoRoute(path: '/profile', builder: (_, _) => const ProfilePage()),
       GoRoute(
         path: '/recommendations',
         builder: (_, _) => const RecommendationsPage(),
@@ -67,7 +70,10 @@ GoRouter buildRouter(
         builder: (_, s) => TicketPage(sessionId: _id(s, 'sessionId')),
       ),
       GoRoute(path: '/scan', builder: (_, _) => const ScanPage()),
-      placeholder('/reflect/:sessionId', 'Refleksi'),
+      GoRoute(
+        path: '/reflect/:sessionId',
+        builder: (_, s) => ReflectionPage(sessionId: _id(s, 'sessionId')),
+      ),
     ],
   );
 }
