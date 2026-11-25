@@ -17,12 +17,15 @@ class CampusFlow(unittest.TestCase):
             self.assertEqual(cli.invoke(args=["init-db"]).exit_code, 0)
             accounts = []
             for name in ("owner","first","second"):
-                creds = {"email":name+"@example.com","password":"example-password"}
-                uid = client.post("/api/register", json=creds).json["id"]
+                creds = {"email":name+"@mahasiswa.itb.ac.id","password":"example-password"}
+                with patch("app.send_otp") as mail:
+                    uid = client.post("/api/auth/register", json={**creds,"consent_version":"v1"}).json["id"]
+                code = mail.call_args.args[1]
+                self.assertEqual(client.post("/api/auth/verify",json={"email":creds["email"],"code":code}).status_code,200)
                 token = client.post("/api/login", json=creds).json["token"]
                 accounts.append((uid, {"Authorization":"Bearer "+token}))
             owner = accounts[0][1]
-            self.assertEqual(cli.invoke(args=["add-org","Design","owner@example.com"]).exit_code, 0)
+            self.assertEqual(cli.invoke(args=["add-org","Design","owner@mahasiswa.itb.ac.id"]).exit_code, 0)
             sprint = {"title":"Design lab","activity":"build a portfolio","topic":"design","level":"beginner"}
             self.assertEqual(client.post("/api/orgs/1/sprints",headers=accounts[1][1],json=sprint).status_code,403)
             self.assertEqual(client.post("/api/orgs/1/sprints",headers=owner,json=sprint).status_code,201)
