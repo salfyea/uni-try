@@ -9,7 +9,9 @@ import '../../core/format/wib.dart';
 import '../../core/state/loader.dart';
 import '../../core/widgets/async_view.dart';
 import '../../models/activity.dart';
+import '../../models/enums.dart';
 import '../../models/session.dart';
+import '../booking/booking_controller.dart';
 import 'labels.dart';
 
 /// Detail kegiatan dan sesi-sesinya (M08).
@@ -20,11 +22,19 @@ class ActivityPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final catalog = context.read<Repositories>().catalog;
-    return ChangeNotifierProvider(
-      create: (_) {
-        catalog.logView(id).ignore();
-        return Loader(() => catalog.activity(id))..load();
-      },
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) {
+            catalog.logView(id).ignore();
+            return Loader(() => catalog.activity(id))..load();
+          },
+        ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              BookingController(context.read<Repositories>().bookings),
+        ),
+      ],
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Kegiatan'),
@@ -96,7 +106,7 @@ class _ActivityBody extends StatelessWidget {
         const SizedBox(height: 16),
         Text('Jadwal', style: text.titleMedium),
         if (a.sessions.isEmpty) const Text('Belum ada jadwal.'),
-        for (final s in a.sessions) _SessionTile(s),
+        for (final s in a.sessions) _SessionTile(s, a.kind),
       ],
     );
   }
@@ -124,18 +134,51 @@ class _Info extends StatelessWidget {
 }
 
 class _SessionTile extends StatelessWidget {
-  const _SessionTile(this.s);
+  const _SessionTile(this.s, this.kind);
   final Session s;
+  final ActivityKind kind;
+
+  Future<void> _book(BuildContext context) async {
+    final booking = context.read<BookingController>();
+    final outcome = await booking.book(s.id);
+    if (!context.mounted) return;
+    switch (outcome) {
+      case BookOutcome.ok:
+        context.push('/tickets/${s.id}');
+      case BookOutcome.failed:
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(booking.error!)));
+        context.read<Loader<Activity>>().load();
+      case BookOutcome.ignored:
+        break;
+    }
+  }
 
   @override
-  Widget build(BuildContext context) => ListTile(
-    contentPadding: EdgeInsets.zero,
-    title: Text(formatWibRange(s.startsAt, s.endsAt)),
-    subtitle: Text(
-      '${s.location} · ${campusLabels[s.campus]} · ${s.facilitator}',
-    ),
-    trailing: Text(seatStatus(s)),
-  );
+  Widget build(BuildContext context) {
+    final busy = context.watch<BookingController>().busy;
+    final open = !s.isCancelled && context.read<Clock>()().isBefore(s.startsAt);
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(formatWibRange(s.startsAt, s.endsAt)),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('${s.location} · ${campusLabels[s.campus]} · ${s.facilitator}'),
+          Text(seatStatus(s)),
+        ],
+      ),
+      isThreeLine: true,
+      trailing: s.isCancelled
+          ? null
+          : FilledButton(
+              onPressed: open && !s.isFull && !busy
+                  ? () => _book(context)
+                  : null,
+              child: Text(kind == ActivityKind.meetup ? 'Aku ikut' : 'Daftar'),
+            ),
+    );
+  }
 }
 
 class _ReportDialog extends StatefulWidget {

@@ -41,6 +41,7 @@ Future<void> main() async {
       profile: profile,
       clock: DateTime.now,
       openLink: (uri) => launchUrl(uri, mode: LaunchMode.externalApplication),
+      scanner: cameraScanner,
     ),
   );
 }
