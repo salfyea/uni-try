@@ -6,7 +6,7 @@
 
 - Prefix `/api`, JSON, field `snake_case`.
 - Waktu ISO 8601 UTC: `"2026-12-03T09:00:00Z"`. Aplikasi menampilkan WIB.
-- Auth: header `Authorization: Bearer <token>`. Semua endpoint butuh token kecuali `auth/*`.
+- Auth: header `Authorization: Bearer <token>`. Registrasi, verifikasi, kirim ulang OTP, dan login dapat diakses sebelum login. Logout memerlukan token.
 - Error: `{"error": "pesan Bahasa Indonesia"}` dengan 400 input salah, 401 belum login/token tidak berlaku, 403 tidak berwenang, 404 tidak ada, 409 konflik.
 - Daftar dikembalikan sebagai array. Field opsional bernilai `null`, tidak dihilangkan.
 
@@ -50,8 +50,11 @@
 |---|---|---|---|
 | `POST /auth/register` | `{email, password, consent_version}` | 201 `{id, email}` | 400 domain bukan `@mahasiswa.itb.ac.id`, sandi < 8 |
 | `POST /auth/verify` | `{email, code}` | 200 `{token, user: {id, email}}` | 400 kode salah/kedaluwarsa |
+| `POST /auth/resend-otp` | `{email}` | 202 tanpa body, termasuk untuk alamat yang sudah aktif atau tidak terdaftar | 400 format salah, 429 terlalu sering (Retry-After dalam detik) |
 | `POST /auth/login` | `{email, password}` | 200 `{token, user}` | 400 salah, 403 belum verifikasi |
 | `POST /auth/logout` | | 204 | |
+| `DELETE /me/consent` | | 204, catat penarikan dan cabut semua token | 401 |
+| `DELETE /me/account` | `{password}` dengan token aktif | 204, hapus akun dan data pribadi, anonimkan sisa statistik kehadiran | 401 token atau kredensial salah |
 | `GET /tags` | | `[Tag]` | |
 | `GET /me/profile` | | `Profile` atau `null` | |
 | `PUT /me/profile` | `Profile` | 204 | 400 |
@@ -64,8 +67,10 @@
 | `GET /me/bookings` | | `[{session, activity, status, attended_at, reflection_done}]` | |
 | `POST /sessions/{id}/checkin` | `{code}` | 200 `{attended_at}` (idempoten) | 400 kode tidak valid, 403 belum booking |
 | `PUT /sessions/{id}/reflection` | `{fit_clarity, note, next_step}` | 204 | 400, 403 belum hadir / sesi belum selesai |
+| `GET /sessions/{id}/reflection` | | 200 `{fit_clarity, note, next_step}` milik pengguna atau `null` bila belum diisi | 403 belum hadir / sesi belum selesai, 404 sesi tidak ada |
 | `GET /me/passport` | | `[{session_id, activity_title, provider_name, category, attended_at}]` | |
 | `GET /me/notifications` | | `[{id, kind, session_id, message, created_at, read}]` | |
+| `PUT /me/notifications/{id}/read` | | 204, termasuk jika sudah dibaca | 404 ID tidak ditemukan atau milik pengguna lain |
 | `POST /events` | `{type: "view_activity", activity_id}` | 204 | |
 | `POST /reports` | `{activity_id, reason}` | 201 | 400 alasan kosong |
 
@@ -73,3 +78,11 @@
 - `next_step`: `join | another_session | explore | undecided | come_again`.
 - Notifikasi `kind`: `cancelled | changed | reminder`.
 - **QR check-in** berisi teks `unitry:checkin:<session_id>:<code>`; kode berganti tiap 20 detik.
+
+## Usulan untuk review integrasi
+
+- Kirim ulang OTP membatalkan kode sebelumnya ketika kode pengganti diterbitkan. Aplikasi menunggu sesuai header `Retry-After` saat menerima 429.
+- Setelah penarikan consent, login biasa mengembalikan 403. Untuk tetap memungkinkan penghapusan akun setelah logout otomatis, usulan jalur pemulihan adalah `POST /auth/delete-account` dengan `{email, password, code}` dan OTP khusus penghapusan. Minta kode lewat `POST /auth/deletion-otp` dengan `{email, password}` (202 tanpa body). Login normal tidak dibutuhkan untuk dua endpoint ini. Kredensial/kode salah mengembalikan 400 dan permintaan berlebihan 429. Penghapusan sukses mengembalikan 204. Kode verifikasi pendaftaran dan penghapusan hanya berlaku untuk tujuan masing-masing.
+- Update refleksi memakai PUT yang sama dan mengganti jawaban sebelumnya untuk satu booking. Membuka kembali formulir memakai GET. Revisi mempertahankan satu stempel dan satu refleksi dalam funnel.
+- Pada jadwal, tampilkan “Tidak hadir” jika booking masih `booked`, sesi tidak dibatalkan, `attended_at` bernilai null, dan waktu sudah melewati `ends_at + 30 menit`. Saat absensi manual tercatat, gunakan nilai `attended_at` terbaru. Nilai status booking tetap kompatibel dengan Flutter.
+- Check-in Sprint dan Kumpul berkuota memerlukan booking aktif. Pada Kumpul tanpa kuota, check-in valid membuat booking serta mencatat hadir dalam satu transaksi. Retry mengembalikan waktu kehadiran pertama. Sesi dibatalkan menolak check-in. Kode terikat sesi, diterima untuk interval sekarang atau satu interval sebelumnya dalam rentang 15 menit sebelum mulai sampai 30 menit setelah selesai.
