@@ -14,3 +14,9 @@ create table if not exists consent(user_id integer primary key references users,
 create table if not exists verification(user_id integer primary key references users, hash text not null, sent integer not null, attempts integer not null);
 
 create table if not exists profiles(user_id integer primary key references users, payload text not null);
+
+create table if not exists activity_details(activity_id integer primary key references sprints, kind text not null default 'sprint', expectations text not null default '', requirements text not null default '', cost integer not null default 0, bring_items text not null default '', dress_code text not null default '');
+create table if not exists session_campus(session_id integer primary key references sessions, campus text not null);
+create table if not exists activity_events(user_id integer references users, activity_id integer references sprints, kind text not null, created integer not null);
+create table if not exists reports(user_id integer references users, activity_id integer references sprints, reason text not null);
+create table if not exists attendance_times(session_id integer,user_id integer,at integer not null,primary key(session_id,user_id),foreign key(session_id,user_id) references bookings);
