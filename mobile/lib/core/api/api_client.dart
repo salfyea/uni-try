@@ -56,7 +56,7 @@ class ApiClient {
       );
     } on TimeoutException {
       throw const ApiException('Server sedang bangun, coba lagi.');
-    } on SocketException {
+    } on IOException {
       throw const ApiException('Tidak ada koneksi internet.');
     } on http.ClientException {
       throw const ApiException('Tidak ada koneksi internet.');
@@ -64,7 +64,13 @@ class ApiClient {
 
     final text = utf8.decode(response.bodyBytes);
     if (response.statusCode >= 200 && response.statusCode < 300) {
-      return text.isEmpty ? null : jsonDecode(text);
+      if (text.isEmpty) return null;
+      try {
+        return jsonDecode(text);
+      } on FormatException {
+        // Mis. halaman login Wi-Fi kampus yang membalas 200 berisi HTML.
+        throw ApiException(genericError, status: response.statusCode);
+      }
     }
     if (response.statusCode == 401) onUnauthorized?.call();
     throw ApiException(_errorMessage(text), status: response.statusCode);
@@ -79,6 +85,6 @@ class ApiClient {
     } on FormatException {
       // HTML dari proxy Render saat server belum siap.
     }
-    return 'Server bermasalah, coba lagi sebentar.';
+    return genericError;
   }
 }

@@ -42,4 +42,19 @@ void main() {
   test('formats a WIB date without time', () {
     expect(formatWibDate(DateTime.utc(2026, 12, 20, 16, 59)), 'Min, 20 Des');
   });
+
+  test('same WIB day uses the WIB calendar, not UTC', () {
+    // 18.00 UTC tanggal 3 sudah tanggal 4 di WIB.
+    expect(
+      isSameWibDay(DateTime.utc(2026, 12, 3, 18), DateTime.utc(2026, 12, 4, 2)),
+      isTrue,
+    );
+    expect(
+      isSameWibDay(
+        DateTime.utc(2026, 12, 3, 16),
+        DateTime.utc(2026, 12, 3, 18),
+      ),
+      isFalse,
+    );
+  });
 }

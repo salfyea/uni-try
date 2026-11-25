@@ -68,8 +68,8 @@ class ActivityPage extends StatelessWidget {
     try {
       await catalog.report(id, reason);
       messenger.showSnackBar(const SnackBar(content: Text('Laporan terkirim')));
-    } on ApiException catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(e.message)));
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(errorMessage(e))));
     }
   }
 }

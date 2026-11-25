@@ -41,7 +41,7 @@ void main() {
       tester,
       auth: await signedIn(),
       initial: '/activities/1',
-      override: (r) => r.copyWith(
+      override: (r, store) => r.copyWith(
         bookings: _AlwaysFull(r.bookings as FakeBookingRepository),
       ),
     );
@@ -99,7 +99,7 @@ void main() {
       seed: (s) => s.put('bookings', []),
     );
     expect(find.text('Belum ada jadwal. Yuk cari kegiatan!'), findsOneWidget);
-    await tester.tap(find.text('Jelajah'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Jelajah'));
     await tester.pumpAndSettle();
     expect(h.location, '/explore');
   });

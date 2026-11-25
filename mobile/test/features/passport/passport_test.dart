@@ -88,7 +88,7 @@ void main() {
       find.text('Belum ada stempel. Yuk coba satu kegiatan!'),
       findsOneWidget,
     );
-    await tester.tap(find.text('Jelajah'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Jelajah'));
     await tester.pumpAndSettle();
     expect(h.location, '/explore');
   });
