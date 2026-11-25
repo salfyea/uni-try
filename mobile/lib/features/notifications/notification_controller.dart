@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 
-import '../../core/api/api_exception.dart';
 import '../../data/passport_repository.dart';
 import '../../models/app_notification.dart';
 
@@ -18,7 +17,7 @@ class NotificationController extends ChangeNotifier {
     try {
       _items = await _repo.notifications();
       notifyListeners();
-    } on ApiException {
+    } catch (_) {
       return;
     }
   }

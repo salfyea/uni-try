@@ -39,8 +39,8 @@ class _ScanPageState extends State<ScanPage> {
       );
       _doneSession = parsed.sessionId;
       _message = 'Check-in berhasil';
-    } on ApiException catch (e) {
-      _message = e.message;
+    } catch (e) {
+      _message = errorMessage(e);
     }
     if (mounted) setState(() => _busy = false);
   }
@@ -63,8 +63,9 @@ class _ScanPageState extends State<ScanPage> {
               ),
               if (_doneSession != null)
                 FilledButton(
-                  onPressed: () => context.go('/tickets/$_doneSession'),
-                  child: const Text('Lihat tiket'),
+                  onPressed: () =>
+                      context.canPop() ? context.pop() : context.go('/home'),
+                  child: const Text('Selesai'),
                 ),
             ],
           ),

@@ -35,3 +35,8 @@ String formatWibRange(DateTime start, DateTime end) {
 }
 
 String formatWibDate(DateTime instant) => _date(_wib(instant));
+
+bool isSameWibDay(DateTime a, DateTime b) {
+  final x = _wib(a), y = _wib(b);
+  return x.year == y.year && x.month == y.month && x.day == y.day;
+}
