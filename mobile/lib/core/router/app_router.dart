@@ -5,10 +5,16 @@ import '../../features/auth/auth_controller.dart';
 import '../../features/auth/login_page.dart';
 import '../../features/auth/register_page.dart';
 import '../../features/auth/verify_page.dart';
+import '../../features/explore/activity_page.dart';
+import '../../features/explore/explore_page.dart';
+import '../../features/explore/organizer_page.dart';
 import '../../features/matchmaker/profile_controller.dart';
 import '../../features/matchmaker/quiz_page.dart';
 import '../../features/matchmaker/recommendations_page.dart';
 import '../widgets/placeholder_page.dart';
+
+/// Id rute yang bukan angka diarahkan ke -1 agar layar menampilkan "tidak ditemukan".
+int _id(GoRouterState s) => int.tryParse(s.pathParameters['id'] ?? '') ?? -1;
 
 const _authRoutes = {'/login', '/register', '/verify'};
 
@@ -36,7 +42,7 @@ GoRouter buildRouter(
       GoRoute(path: '/verify', builder: (_, _) => const VerifyPage()),
       GoRoute(path: '/quiz', builder: (_, _) => const QuizPage()),
       placeholder('/home', 'Beranda'),
-      placeholder('/explore', 'Jelajah'),
+      GoRoute(path: '/explore', builder: (_, _) => const ExplorePage()),
       placeholder('/schedule', 'Jadwal saya'),
       placeholder('/passport', 'Passport'),
       placeholder('/profile', 'Profil'),
@@ -44,8 +50,14 @@ GoRouter buildRouter(
         path: '/recommendations',
         builder: (_, _) => const RecommendationsPage(),
       ),
-      placeholder('/providers/:id', 'Penyelenggara'),
-      placeholder('/activities/:id', 'Kegiatan'),
+      GoRoute(
+        path: '/providers/:id',
+        builder: (_, s) => OrganizerPage(id: _id(s)),
+      ),
+      GoRoute(
+        path: '/activities/:id',
+        builder: (_, s) => ActivityPage(id: _id(s)),
+      ),
       placeholder('/tickets/:sessionId', 'Tiket'),
       placeholder('/scan', 'Scan check-in'),
       placeholder('/reflect/:sessionId', 'Refleksi'),
