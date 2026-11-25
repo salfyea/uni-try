@@ -156,6 +156,7 @@ class FakeBookingRepository implements BookingRepository {
     }
     final (activity, session) = found;
     final s = Session.fromJson(session);
+    if (s.isCancelled) throw const ApiException('sesi dibatalkan', status: 409);
     final now = _clock();
     if (!s.isCheckinOpen(now)) {
       throw const ApiException(

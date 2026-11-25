@@ -37,7 +37,12 @@ class _LoginPageState extends State<LoginPage> {
       busy: auth.busy,
       error: auth.error,
       submitLabel: 'Masuk',
-      onSubmit: () => auth.login(_email.text, _password.text),
+      onSubmit: () async {
+        final ok = await auth.login(_email.text, _password.text);
+        if (!ok && auth.pendingEmail != null && context.mounted) {
+          context.go('/verify');
+        }
+      },
       fields: [
         TextField(
           key: const Key('email'),

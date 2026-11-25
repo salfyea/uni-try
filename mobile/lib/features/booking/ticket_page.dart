@@ -78,8 +78,8 @@ class _TicketBody extends StatelessWidget {
         const SnackBar(content: Text('Booking dibatalkan')),
       );
       if (context.mounted) context.go('/schedule');
-    } on ApiException catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(e.message)));
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(errorMessage(e))));
     }
   }
 
@@ -107,7 +107,11 @@ class _TicketBody extends StatelessWidget {
         const SizedBox(height: 24),
         if (canScan)
           FilledButton(
-            onPressed: () => context.push('/scan'),
+            onPressed: () async {
+              final loader = context.read<Loader<Booking?>>();
+              await context.push('/scan');
+              loader.load();
+            },
             child: const Text('Scan check-in'),
           ),
         if (canReflect)

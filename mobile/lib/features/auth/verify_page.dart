@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import 'auth_controller.dart';
@@ -49,6 +50,10 @@ class _VerifyPageState extends State<VerifyPage> {
           decoration: const InputDecoration(labelText: 'Kode verifikasi'),
         ),
       ],
+      footer: TextButton(
+        onPressed: () => context.go('/register'),
+        child: const Text('Ganti email'),
+      ),
     );
   }
 }

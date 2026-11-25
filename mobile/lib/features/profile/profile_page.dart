@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/state/async_state.dart';
 import '../../core/widgets/async_view.dart';
 import '../../models/enums.dart';
 import '../../models/profile.dart';
@@ -60,6 +61,16 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
             ),
             const SizedBox(height: 16),
+            if (controller.state case AsyncFailure(:final message)) ...[
+              Text(message),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  onPressed: controller.load,
+                  child: const Text('Coba lagi'),
+                ),
+              ),
+            ],
             if (profile != null) ..._summary(profile, tags),
           ],
         ),

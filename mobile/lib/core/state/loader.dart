@@ -19,8 +19,8 @@ class Loader<T> extends ChangeNotifier {
     }
     try {
       _state = AsyncData(await _fetch());
-    } on ApiException catch (e) {
-      _state = AsyncFailure(e.message);
+    } catch (e) {
+      _state = AsyncFailure(errorMessage(e));
     }
     notifyListeners();
   }

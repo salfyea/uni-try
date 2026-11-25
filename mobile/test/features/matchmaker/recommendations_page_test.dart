@@ -70,7 +70,7 @@ void main() {
       tester,
       auth: await signedIn(),
       initial: '/recommendations',
-      override: (r) =>
+      override: (r, store) =>
           r.copyWith(recommendations: flaky = _FlakyRecs(r.recommendations)),
     );
     expect(find.text('Server sedang bangun, coba lagi.'), findsOneWidget);

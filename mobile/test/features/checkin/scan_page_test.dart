@@ -24,7 +24,7 @@ void main() {
       tester,
       auth: await signedIn(),
       initial: '/scan',
-      override: (r) => r.copyWith(
+      override: (r, store) => r.copyWith(
         bookings: repo = _CountingCheckIn(r.bookings as FakeBookingRepository),
       ),
       scanner: (onCode) {
