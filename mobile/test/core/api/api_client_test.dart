@@ -12,14 +12,13 @@ ApiClient clientWith(
   String? token = 't1',
   void Function()? onUnauthorized,
   Duration timeout = const Duration(seconds: 5),
-}) =>
-    ApiClient(
-      baseUrl: Uri.parse('https://api.test'),
-      client: MockClient(handler),
-      readToken: () async => token,
-      onUnauthorized: onUnauthorized,
-      timeout: timeout,
-    );
+}) => ApiClient(
+  baseUrl: Uri.parse('https://api.test'),
+  client: MockClient(handler),
+  readToken: () async => token,
+  onUnauthorized: onUnauthorized,
+  timeout: timeout,
+);
 
 void main() {
   test('sends bearer token and json headers', () async {
@@ -72,29 +71,45 @@ void main() {
   });
 
   test('decodes non-ascii text as utf8', () async {
-    final api = clientWith((_) async => http.Response.bytes(
-        utf8.encode('{"name": "Sénior"}'), 200,
-        headers: {'content-type': 'application/json'}));
+    final api = clientWith(
+      (_) async => http.Response.bytes(
+        utf8.encode('{"name": "Sénior"}'),
+        200,
+        headers: {'content-type': 'application/json'},
+      ),
+    );
     expect(await api.get('/x'), {'name': 'Sénior'});
   });
 
   test('maps {"error":"sesi penuh"} 409 to ApiException', () async {
-    final api = clientWith((_) async => http.Response('{"error": "sesi penuh"}', 409));
+    final api = clientWith(
+      (_) async => http.Response('{"error": "sesi penuh"}', 409),
+    );
     await expectLater(
       api.put('/api/sessions/1/booking'),
-      throwsA(isA<ApiException>()
-          .having((e) => e.status, 'status', 409)
-          .having((e) => e.message, 'message', 'sesi penuh')),
+      throwsA(
+        isA<ApiException>()
+            .having((e) => e.status, 'status', 409)
+            .having((e) => e.message, 'message', 'sesi penuh'),
+      ),
     );
   });
 
   test('non-json 502 body gives generic message', () async {
-    final api = clientWith((_) async => http.Response('<html>Bad Gateway</html>', 502));
+    final api = clientWith(
+      (_) async => http.Response('<html>Bad Gateway</html>', 502),
+    );
     await expectLater(
       api.get('/x'),
-      throwsA(isA<ApiException>()
-          .having((e) => e.status, 'status', 502)
-          .having((e) => e.message, 'message', 'Server bermasalah, coba lagi sebentar.')),
+      throwsA(
+        isA<ApiException>()
+            .having((e) => e.status, 'status', 502)
+            .having(
+              (e) => e.message,
+              'message',
+              'Server bermasalah, coba lagi sebentar.',
+            ),
+      ),
     );
   });
 
@@ -105,8 +120,13 @@ void main() {
     );
     await expectLater(
       api.get('/x'),
-      throwsA(isA<ApiException>()
-          .having((e) => e.message, 'message', 'Server sedang bangun, coba lagi.')),
+      throwsA(
+        isA<ApiException>().having(
+          (e) => e.message,
+          'message',
+          'Server sedang bangun, coba lagi.',
+        ),
+      ),
     );
   });
 
@@ -114,8 +134,13 @@ void main() {
     final api = clientWith((_) async => throw http.ClientException('no route'));
     await expectLater(
       api.get('/x'),
-      throwsA(isA<ApiException>()
-          .having((e) => e.message, 'message', 'Tidak ada koneksi internet.')),
+      throwsA(
+        isA<ApiException>().having(
+          (e) => e.message,
+          'message',
+          'Tidak ada koneksi internet.',
+        ),
+      ),
     );
   });
 

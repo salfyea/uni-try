@@ -3,7 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:unitry/core/state/async_state.dart';
 import 'package:unitry/core/widgets/async_view.dart';
 
-Widget host(AsyncState<List<int>> state, {VoidCallback? onRetry}) => MaterialApp(
+Widget host(AsyncState<List<int>> state, {VoidCallback? onRetry}) =>
+    MaterialApp(
       home: AsyncView<List<int>>(
         state: state,
         onRetry: onRetry ?? () {},
@@ -21,7 +22,9 @@ void main() {
 
   testWidgets('shows the message and retries on failure', (tester) async {
     var retried = 0;
-    await tester.pumpWidget(host(const AsyncFailure('Gagal memuat'), onRetry: () => retried++));
+    await tester.pumpWidget(
+      host(const AsyncFailure('Gagal memuat'), onRetry: () => retried++),
+    );
 
     expect(find.text('Gagal memuat'), findsOneWidget);
     await tester.tap(find.text('Coba lagi'));

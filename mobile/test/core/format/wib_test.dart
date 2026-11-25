@@ -7,7 +7,10 @@ void main() {
   });
 
   test('crosses into the next WIB day', () {
-    expect(formatWib(DateTime.utc(2026, 12, 3, 18, 5)), 'Jum, 4 Des · 01.05 WIB');
+    expect(
+      formatWib(DateTime.utc(2026, 12, 3, 18, 5)),
+      'Jum, 4 Des · 01.05 WIB',
+    );
   });
 
   test('ignores the device time zone', () {
@@ -17,12 +20,22 @@ void main() {
   });
 
   test('formats a same-day range compactly', () {
-    expect(formatWibRange(DateTime.utc(2026, 12, 3, 9), DateTime.utc(2026, 12, 3, 10)),
-        'Kam, 3 Des · 16.00–17.00 WIB');
+    expect(
+      formatWibRange(
+        DateTime.utc(2026, 12, 3, 9),
+        DateTime.utc(2026, 12, 3, 10),
+      ),
+      'Kam, 3 Des · 16.00–17.00 WIB',
+    );
   });
 
   test('formats a range across days in full', () {
-    expect(formatWibRange(DateTime.utc(2026, 12, 3, 16), DateTime.utc(2026, 12, 3, 18)),
-        'Kam, 3 Des · 23.00 – Jum, 4 Des · 01.00 WIB');
+    expect(
+      formatWibRange(
+        DateTime.utc(2026, 12, 3, 16),
+        DateTime.utc(2026, 12, 3, 18),
+      ),
+      'Kam, 3 Des · 23.00 – Jum, 4 Des · 01.00 WIB',
+    );
   });
 }

@@ -22,15 +22,17 @@ class AsyncView<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => switch (state) {
-        AsyncLoading() => const Center(child: CircularProgressIndicator()),
-        AsyncFailure(:final message) => _Message(
-            text: message,
-            action: FilledButton(onPressed: onRetry, child: const Text('Coba lagi')),
-          ),
-        AsyncData(:final value) when isEmpty?.call(value) ?? false =>
-          _Message(text: emptyText, action: emptyAction),
-        AsyncData(:final value) => builder(value),
-      };
+    AsyncLoading() => const Center(child: CircularProgressIndicator()),
+    AsyncFailure(:final message) => _Message(
+      text: message,
+      action: FilledButton(onPressed: onRetry, child: const Text('Coba lagi')),
+    ),
+    AsyncData(:final value) when isEmpty?.call(value) ?? false => _Message(
+      text: emptyText,
+      action: emptyAction,
+    ),
+    AsyncData(:final value) => builder(value),
+  };
 }
 
 class _Message extends StatelessWidget {
@@ -41,12 +43,15 @@ class _Message extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text(text, textAlign: TextAlign.center),
-            if (action != null) ...[const SizedBox(height: 16), action!],
-          ]),
-        ),
-      );
+    child: Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(text, textAlign: TextAlign.center),
+          if (action != null) ...[const SizedBox(height: 16), action!],
+        ],
+      ),
+    ),
+  );
 }

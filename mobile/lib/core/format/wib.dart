@@ -1,11 +1,25 @@
 const _days = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
-const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const _months = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'Mei',
+  'Jun',
+  'Jul',
+  'Agu',
+  'Sep',
+  'Okt',
+  'Nov',
+  'Des',
+];
 
 // WIB tidak punya DST, jadi offset tetap lebih andal daripada zona waktu HP.
 DateTime _wib(DateTime t) => t.toUtc().add(const Duration(hours: 7));
 
 String _two(int n) => n.toString().padLeft(2, '0');
-String _date(DateTime w) => '${_days[w.weekday - 1]}, ${w.day} ${_months[w.month - 1]}';
+String _date(DateTime w) =>
+    '${_days[w.weekday - 1]}, ${w.day} ${_months[w.month - 1]}';
 String _time(DateTime w) => '${_two(w.hour)}.${_two(w.minute)}';
 
 String formatWib(DateTime instant) {
