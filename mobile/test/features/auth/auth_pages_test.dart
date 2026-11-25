@@ -21,13 +21,13 @@ void main() {
   });
 
   testWidgets('login success lands on home', (tester) async {
-    final router = await pumpApp(tester, initial: '/login');
+    final h = await pumpApp(tester, initial: '/login');
     await fill(tester, 'email', 'a@mahasiswa.itb.ac.id');
     await fill(tester, 'password', 'rahasia123');
     await tester.tap(find.byKey(const Key('submit')));
     await tester.pumpAndSettle();
 
-    expect(location(router), '/home');
+    expect(h.location, '/home');
   });
 
   testWidgets('register needs consent before the button works', (tester) async {
@@ -58,14 +58,14 @@ void main() {
   testWidgets('register then verify with the right code signs in', (
     tester,
   ) async {
-    final router = await pumpApp(tester, initial: '/register');
+    final h = await pumpApp(tester, initial: '/register');
     await fill(tester, 'email', 'a@mahasiswa.itb.ac.id');
     await fill(tester, 'password', 'rahasia123');
     await tester.tap(find.byKey(const Key('consent')));
     await tester.pump();
     await tester.tap(find.byKey(const Key('submit')));
     await tester.pumpAndSettle();
-    expect(location(router), '/verify');
+    expect(h.location, '/verify');
 
     await fill(tester, 'code', '000000');
     await tester.tap(find.byKey(const Key('submit')));
@@ -75,7 +75,7 @@ void main() {
     await fill(tester, 'code', FakeAuthRepository.demoCode);
     await tester.tap(find.byKey(const Key('submit')));
     await tester.pumpAndSettle();
-    expect(location(router), '/home');
+    expect(h.location, '/home');
   });
 
   testWidgets('a login error does not follow the user to register', (
