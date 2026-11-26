@@ -16,7 +16,7 @@ summary{cursor:pointer;font-weight:bold;padding:.5rem}h1,h2,h3{line-height:1.2}#
 <div id="workspace" hidden><button id="logout">Keluar</button><label>Provider<select id="org"></select></label>
 <section><h2>Ringkasan</h2><p id="overview"></p></section>
 <details id="owner"><summary>Profil dan tim</summary><form id="profile"><fieldset>
-<label>Nama provider<input name="name" required></label><label>Kategori<input name="category"></label><label>Deskripsi<textarea name="description"></textarea></label>
+<label>Nama provider<input name="name" required></label><label>Jenis provider<select name="type"><option value="ukm">UKM</option><option value="community">Komunitas</option></select></label><label>Kategori<input name="category"></label><label>Deskripsi<textarea name="description"></textarea></label>
 <label>Link rekrutmen<input type="url" name="join_url"></label><label>Oprec sampai<input type="date" name="oprec_until"></label></fieldset><button>Simpan profil</button></form>
 <h3>Pengurus</h3><ul id="members"></ul><form id="team"><fieldset><label>Email terverifikasi<input type="email" name="email" required></label><label>Peran<select name="role"><option value="staff">Staf</option><option value="facilitator">Fasilitator</option></select></label></fieldset><button>Simpan pengurus</button></form></details>
 <div id="management"><section><h2>Kegiatan</h2><label>Pilih kegiatan<select id="activity"></select></label><form id="activityForm"><fieldset>
