@@ -2,7 +2,7 @@ create table if not exists users(id integer primary key, email text not null uni
 create table if not exists tokens(hash text primary key, user_id integer not null references users, expires integer not null);
 create table if not exists orgs(id integer primary key, name text not null, owner integer not null references users);
 create table if not exists sprints(id integer primary key, org_id integer not null references orgs, title text not null, activity text not null, topic text not null, level text not null);
-create table if not exists sessions(id integer primary key, sprint_id integer not null references sprints, starts integer not null, ends integer not null, location text not null, facilitator text not null, capacity integer not null check(capacity>0), published integer not null default 0);
+create table if not exists sessions(id integer primary key, sprint_id integer not null references sprints, starts integer not null, ends integer not null, location text not null, facilitator text not null, capacity integer check(capacity>0), published integer not null default 0);
 create table if not exists bookings(session_id integer not null references sessions, user_id integer not null references users, attended integer not null default 0, primary key(session_id,user_id));
 create table if not exists preferences(user_id integer primary key references users, interest text not null, goal text not null, available_from integer not null, available_until integer not null);
 create table if not exists reflections(session_id integer not null,user_id integer not null, note text not null,next_step text not null,primary key(session_id,user_id), foreign key(session_id,user_id) references bookings);
@@ -19,5 +19,7 @@ create table if not exists activity_details(activity_id integer primary key refe
 create table if not exists session_campus(session_id integer primary key references sessions, campus text not null);
 create table if not exists activity_events(user_id integer references users, activity_id integer references sprints, kind text not null, created integer not null);
 create table if not exists reports(user_id integer references users, activity_id integer references sprints, reason text not null);
+create table if not exists qr_keys(session_id integer primary key references sessions, secret blob not null);
+create table if not exists qr_attempts(user_id integer primary key references users, bucket integer, attempts integer);
 create table if not exists attendance_times(session_id integer,user_id integer,at integer not null,primary key(session_id,user_id),foreign key(session_id,user_id) references bookings);
 create table if not exists notifications(id integer primary key,user_id integer not null references users,kind text not null,session_id integer references sessions,message text not null,created integer not null,read integer not null default 0);
