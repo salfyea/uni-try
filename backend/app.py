@@ -387,6 +387,10 @@ def owned(org, roles=("owner","staff")):
 
 
 TEAM = ("owner","staff","facilitator")
+GOALS = {"teman-proyek":"Cari teman proyek", "coba-skill":"Coba skill baru",
+         "cari-teman":"Perluas pertemanan", "kontribusi":"Kontribusi sosial"}
+FORMATS = {"small_group":"Kelompok kecil", "large_group":"Kelompok besar",
+           "online":"Daring", "offline":"Tatap muka"}
 
 
 def number(data, key):
@@ -405,7 +409,13 @@ def sprint_fields(data):
 def club_sprints(org):
     owned(org, TEAM if request.method == "GET" else ("owner","staff"))
     if request.method == "GET":
-        return jsonify(rows("select p.*, d.kind,d.expectations,d.requirements,d.cost,d.bring_items,d.dress_code from sprints p left join activity_details d on d.activity_id=p.id where org_id=?", (org,)))
+        activities = rows("""select p.*, d.kind,d.expectations,d.requirements,d.cost,d.bring_items,d.dress_code,
+                             m.goals,m.formats from sprints p left join activity_details d on d.activity_id=p.id
+                             left join activity_preferences m on m.activity_id=p.id where p.org_id=?""",(org,))
+        for activity in activities:
+            for key in ("goals","formats"):
+                activity[key] = json.loads(activity[key] or "[]")
+        return jsonify(activities)
     data = body()
     fields = sprint_fields(data)
     with db():
@@ -433,6 +443,14 @@ def edit_sprint(sprint):
 
 
 def save_details(aid, data):
+    for key, choices in (("goals",GOALS),("formats",FORMATS)):
+        if key in data:
+            selected = data[key]
+            if not isinstance(selected,list) or any(not isinstance(v,str) or v not in choices for v in selected):
+                abort(400,"Pilihan tujuan atau format tidak valid.")
+            db().execute(f"""insert into activity_preferences(activity_id,{key}) values (?,?)
+                          on conflict(activity_id) do update set {key}=excluded.{key}""",
+                         (aid,json.dumps(list(dict.fromkeys(selected)))))
     current = rows("select * from activity_details where activity_id=?",(aid,))
     values = {**(current[0] if current else {}), **data}
     kind = values.get("kind","sprint")
@@ -696,7 +714,8 @@ def provider_detail(pid):
 @app.get("/api/tags")
 @authenticated
 def tags():
-    return jsonify([dict(slug=r["topic"],label=r["topic"],kind="interest") for r in rows("select distinct topic from sprints order by topic")])
+    interests = [dict(slug=r["topic"],label=r["topic"],kind="interest") for r in rows("select distinct topic from sprints order by topic")]
+    return jsonify(interests + [dict(slug=slug,label=label,kind="goal") for slug,label in GOALS.items()])
 
 
 @app.post("/api/events")
@@ -1001,7 +1020,7 @@ def overview(org):
 
 @app.get("/dashboard")
 def dashboard():
-    return render_template("dashboard.html")
+    return render_template("dashboard.html", goals=GOALS, formats=FORMATS)
 
 
 @app.get("/dashboard/roster")
