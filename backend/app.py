@@ -104,6 +104,16 @@ def authenticated(fn):
     return wrapped
 
 
+@app.after_request
+def cors(response):
+    # JSON API only, no cookie session: a permissive origin carries no CSRF risk.
+    if request.path.startswith("/api/"):
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS"
+        response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+    return response
+
+
 @app.get("/api/health")
 def health():
     if app.config["DATABASE_URL"] or os.getenv("VERCEL"):
