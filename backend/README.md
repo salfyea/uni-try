@@ -56,3 +56,42 @@ Daftarkan dan verifikasi satu akun pengurus lewat aplikasi. Pada shell service j
 Endpoint mobile menggunakan kontrak di docs/api.md. Endpoint pengurus lama menggunakan Unix seconds. Untuk akun legacy yang belum memiliki rekaman consent dan verifikasi, login ditolak.
 
 Pengurus masuk di `/dashboard` untuk mengelola profil, tim, kegiatan, sesi, dan hasil. Fasilitator membuka `/dashboard/roster` saat sesi berlangsung. Setelah memperbarui kode, jalankan `python -m flask --app app init-db` untuk menyiapkan tabel. Jalankan `python -m flask --app app send-pending-mail` secara berkala dengan konfigurasi SMTP yang sama dengan OTP. Pembatalan langsung masuk ke notifikasi aplikasi dan antrean email.
+
+
+## Deploy Flask ke Vercel
+
+Impor repo dengan **Root Directory** `backend`, **Framework Preset** `Flask`,
+dan **Production Branch** `main`. Biarkan build dan output memakai default.
+Tambahkan variabel berikut di environment yang akan dipakai.
+
+- `DATABASE_URL` berisi URI PostgreSQL dengan TLS dari Supabase. Pakai Transaction
+  Pooler untuk Function. Pisahkan database Preview dan Production kalau keduanya dipakai.
+- `SMTP_HOST`, `SMTP_PORT` (default `587`), `SMTP_USER`, `SMTP_PASSWORD`, dan
+  `SMTP_FROM` memakai kredensial pengirim yang mendukung STARTTLS.
+- `CRON_SECRET` berisi string acak dan panjang untuk mengautentikasi panggilan Vercel Cron.
+
+Inisialisasi tabel sekali sebelum smoke test. Dari folder `backend` dengan dependensi
+terpasang, set `DATABASE_URL` di terminal ke URI Supabase Direct atau Session Pooler
+untuk database tujuan, lalu jalankan perintah berikut. Ulangi `init-db` saat ada
+perubahan skema. Perintah ini menyiapkan skema dan tidak mengimpor isi SQLite lama.
+
+```powershell
+.venv/Scripts/python -m flask --app app init-db
+```
+
+Setelah deploy, buka `/api/health` untuk cek koneksi dan tabel, `/dashboard` untuk
+login pengurus, dan `/assets/dashboard.js` untuk cek aset. Daftar dan verifikasi akun
+pengurus, lalu jalankan `flask --app app add-org "Nama UKM" email-pengurus` dengan URI
+database yang sama. Flutter memakai origin HTTPS Vercel tanpa akhiran `/api`.
+
+Vercel Production Cron memanggil `GET /api/internal/cancellation-mail` sekali sehari
+pukul 00.00 UTC dan mengirim maksimal lima email per panggilan. Jadwal ini bisa
+dideploy di Hobby, yang menjalankan cron dalam rentang satu jam. Untuk pengiriman
+lebih cepat di Hobby, panggil endpoint dari scheduler eksternal dengan header
+`Authorization: Bearer <CRON_SECRET>`, atau jalankan `flask --app app send-pending-mail`
+dengan env database dan SMTP. Pada Pro, interval cron juga bisa dipersingkat di
+`vercel.json`. Notifikasi di aplikasi tetap tercatat langsung saat sesi dibatalkan.
+
+Tes konkurensi Postgres membuat skema sementara. Set `UNITRY_TEST_POSTGRES_URL`
+ke database pengujian yang user-nya boleh membuat skema, lalu jalankan
+`python -m unittest discover -s backend -v` dari root repo.
