@@ -38,6 +38,8 @@ def close_db(error):
 @app.cli.command("init-db")
 def init_db():
     db().executescript(Path(__file__).with_name("schema.sql").read_text())
+    if "fit_clarity" not in {row["name"] for row in db().execute("pragma table_info(reflections)")}:
+        db().execute("alter table reflections add column fit_clarity integer")
 
 
 @app.errorhandler(HTTPException)
@@ -231,20 +233,27 @@ def matches():
     return jsonify(sorted(candidates, key=lambda item: -len(item["reasons"])))
 
 
-@app.put("/api/sessions/<int:sid>/reflection")
+@app.route("/api/sessions/<int:sid>/reflection", methods=["GET", "PUT"])
 @authenticated
 def reflect(sid):
     session = session_row(sid)
+    booking = (sid, g.uid)
+    if session["ends"] > time.time() or not rows("select 1 from bookings where session_id=? and user_id=? and attended=1", booking):
+        abort(403, "Refleksi tersedia setelah hadir dan sesi selesai.")
+    if request.method == "GET":
+        saved = rows("select fit_clarity,note,next_step from reflections where session_id=? and user_id=?", booking)
+        return jsonify(saved[0] if saved else None)
     data = body()
-    note, step = string(data,"note",2000), string(data,"next_step")
-    if step not in ("join","another_session","explore","undecided"):
-        abort(400, "invalid next step")
-    if session["ends"] > time.time() or not rows("select 1 from bookings where session_id=? and user_id=? and attended=1", (sid,g.uid)):
-        abort(403, "reflection requires confirmed attendance and a finished session")
+    note, step, clarity = data.get("note", ""), data.get("next_step"), data.get("fit_clarity")
+    meetup = rows("select 1 from activity_details where activity_id=? and kind='meetup'", (session["sprint_id"],))
+    if meetup and clarity is not None or not meetup and (type(clarity) is not int or not 1 <= clarity <= 5):
+        abort(400, "Nilai kecocokan tidak sesuai jenis kegiatan.")
+    if not isinstance(note, str) or len(note)>2000 or step not in ("join","another_session","explore","undecided","come_again"):
+        abort(400, "Isi refleksi tidak valid.")
     with db():
-        db().execute("insert or replace into reflections values (?,?,?,?)", (sid,g.uid,note,step))
+        db().execute("insert or replace into reflections(session_id,user_id,note,next_step,fit_clarity) values (?,?,?,?,?)",
+                     (*booking,note.strip(),step,clarity))
     return "", 204
-
 
 
 @app.cli.command("add-org")
@@ -422,7 +431,8 @@ def my_bookings():
         activity.pop("sessions")
         at = rows("select at from attendance_times where session_id=? and user_id=?", (item["id"],g.uid))
         reflected = rows("select 1 from reflections where session_id=? and user_id=?", (item["id"],g.uid))
-        result.append(dict(session=session_json(item),activity=activity,status="booked",attended_at=iso(at[0]["at"]) if at else None,reflection_done=bool(reflected)))
+        result.append(dict(session=session_json(item),activity=activity,status="booked",attended_at=iso(at[0]["at"]) if at else None,reflection_done=bool(reflected),
+                           no_show=not at and bool(item["published"]) and time.time()>item["ends"]+1800))
     return jsonify(result)
 
 
