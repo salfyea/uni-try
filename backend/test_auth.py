@@ -7,6 +7,17 @@ from app import app
 
 
 class VerificationFlow(unittest.TestCase):
+    def test_accepted_email_domains(self):
+        client = app.test_client()
+        with tempfile.TemporaryDirectory() as directory, patch.dict(app.config, DATABASE=str(Path(directory)/"test.sqlite")), patch("app.send_otp"):
+            self.assertEqual(app.test_cli_runner().invoke(args=["init-db"]).exit_code,0)
+            def register(email):
+                return client.post("/api/auth/register",json={"email":email,"password":"student-password","consent_version":"v1"}).status_code
+            self.assertEqual(register("Student@UI.ac.id"),201)
+            self.assertEqual(register("student@mahasiswa.itb.ac.id"),201)
+            for email in ("student@gmail.com","student@ui.ac.id.example.com","student@notui.ac.id"):
+                self.assertEqual(register(email),400,email)
+
     def test_resend_expiry_and_token_revocation(self):
         client = app.test_client()
         credentials = {"email":"student@mahasiswa.itb.ac.id","password":"student-password"}

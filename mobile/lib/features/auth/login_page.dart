@@ -49,7 +49,7 @@ class _LoginPageState extends State<LoginPage> {
           controller: _email,
           keyboardType: TextInputType.emailAddress,
           autofillHints: const [AutofillHints.email],
-          decoration: const InputDecoration(labelText: 'Email ITB'),
+          decoration: const InputDecoration(labelText: 'Email kampus'),
         ),
         const SizedBox(height: 12),
         TextField(

@@ -59,16 +59,19 @@ void main() {
     expect(notified, greaterThan(0));
   });
 
-  group('validateItbEmail', () {
+  group('validateCampusEmail', () {
     test('rejects other domains', () {
       expect(
-        validateItbEmail('a@gmail.com'),
-        'Pakai email @mahasiswa.itb.ac.id',
+        validateCampusEmail('a@gmail.com'),
+        'Pakai email @mahasiswa.itb.ac.id atau @ui.ac.id',
       );
-      expect(validateItbEmail('a@mahasiswa.itb.ac.id.evil.com'), isNotNull);
+      expect(validateCampusEmail('a@mahasiswa.itb.ac.id.evil.com'), isNotNull);
+      expect(validateCampusEmail('a@notui.ac.id'), isNotNull);
+      expect(validateCampusEmail('@ui.ac.id'), isNotNull);
     });
-    test('accepts ITB student email in any case', () {
-      expect(validateItbEmail(' A@Mahasiswa.ITB.ac.id '), isNull);
+    test('accepts ITB and UI email in any case', () {
+      expect(validateCampusEmail(' A@Mahasiswa.ITB.ac.id '), isNull);
+      expect(validateCampusEmail(' A@UI.ac.id '), isNull);
     });
   });
 }

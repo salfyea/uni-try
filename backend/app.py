@@ -145,8 +145,8 @@ def issue_code(uid, email):
 
 def student_email(data):
     email = string(data, "email").lower()
-    if not re.fullmatch(r"[a-z0-9._%+-]+@mahasiswa[.]itb[.]ac[.]id", email):
-        abort(400, "Gunakan email mahasiswa ITB.")
+    if not re.fullmatch(r"[a-z0-9._%+-]+@(mahasiswa[.]itb|ui)[.]ac[.]id", email):
+        abort(400, "Gunakan email mahasiswa ITB atau email UI.")
     return email
 
 
