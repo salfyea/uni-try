@@ -146,6 +146,8 @@ def resend():
 
 
 def signed_in(uid, email):
+    if db().execute("select 1 from withdrawals where user_id=?", (uid,)).fetchone():
+        abort(403, "Persetujuan akun sudah ditarik.")
     token = secrets.token_urlsafe(32)
     db().execute("insert into tokens values (?,?,?)", (digest(token),uid,int(time.time())+604800))
     return {"token":token,"user":{"id":uid,"email":email},"user_id":uid}
@@ -181,6 +183,7 @@ def login():
     if not user["verified"]:
         abort(403,"Akun belum terverifikasi.")
     with db():
+        db().execute("begin immediate")
         return signed_in(user["id"],email)
 
 
@@ -191,6 +194,76 @@ def logout():
     with db():
         db().execute("delete from tokens where hash=?", (digest(request.headers["Authorization"].removeprefix("Bearer ")),))
     return "", 204
+
+
+@app.delete("/api/me/consent")
+@authenticated
+def withdraw():
+    with db():
+        db().execute("insert or replace into withdrawals values (?,?)",(g.uid,int(time.time())))
+        db().execute("delete from tokens where user_id=?",(g.uid,))
+    return "", 204
+
+
+def erase_account(uid):
+    conn = db()
+    conn.execute("""insert into anonymous_attendance(session_id,total)
+        select session_id,1 from bookings where user_id=? and attended=1
+        on conflict(session_id) do update set total=total+1""",(uid,))
+    if conn.execute("select 1 from orgs where owner=?", (uid,)).fetchone():
+        # Keep the provider and its sessions accessible to its students.
+        placeholder = conn.execute("insert into users(email,password) values (?, '')",
+                                   (secrets.token_hex(24)+"@deleted.invalid",)).lastrowid
+        conn.execute("update orgs set owner=? where owner=?",(placeholder,uid))
+    for table in ("reflections","attendance_times","bookings","preferences","profiles","activity_events",
+                  "reports","notifications","verification","deletion_codes","withdrawals","tokens","consent"):
+        conn.execute(f"delete from {table} where user_id=?", (uid,))
+    if conn.execute("select 1 from sqlite_master where type='table' and name='qr_attempts'").fetchone():
+        conn.execute("delete from qr_attempts where user_id=?", (uid,))
+    conn.execute("delete from users where id=?", (uid,))
+
+
+@app.delete("/api/me/account")
+@authenticated
+def delete_account():
+    password = body().get("password")
+    with db():
+        db().execute("begin immediate")
+        row = db().execute("select password from users where id=?", (g.uid,)).fetchone()
+        if not row or not isinstance(password,str) or not check_password_hash(row["password"],password):
+            abort(401, "Kata sandi salah.")
+        erase_account(g.uid)
+    return "", 204
+
+
+@app.post("/api/auth/deletion-otp")
+@app.post("/api/auth/delete-account")
+def recover_deletion():
+    data = body()
+    email = student_email(data)
+    password = data.get("password")
+    with db():
+        db().execute("begin immediate")
+        user = db().execute("select * from users where email=?", (email,)).fetchone()
+        if not user or not isinstance(password,str) or not check_password_hash(user["password"],password):
+            abort(400, "Kredensial salah.")
+        uid, now = user["id"], int(time.time())
+        saved = db().execute("select * from deletion_codes where user_id=?", (uid,)).fetchone()
+        if request.path.endswith("/deletion-otp"):
+            if saved and now-saved["sent"] < 60:
+                return {"error":"Tunggu sebelum meminta kode berikutnya."},429,{"Retry-After":str(60-now+saved["sent"])}
+            code = f"{secrets.randbelow(1000000):06d}"
+            db().execute("insert or replace into deletion_codes values (?,?,?,0)",(uid,generate_password_hash(code),now))
+            send_otp(email,code)
+            return "",202
+        if saved and now < saved["sent"]+600:
+            if saved["attempts"] >= 5:
+                abort(429, "Minta kode penghapusan baru.")
+            if check_password_hash(saved["hash"],string(data,"code",6)):
+                erase_account(uid)
+                return "",204
+            db().execute("update deletion_codes set attempts=attempts+1 where user_id=?",(uid,))
+    abort(400, "Kode penghapusan salah atau kedaluwarsa.")
 
 
 @app.route("/api/me/preferences", methods=["GET","PUT"])
