@@ -60,10 +60,16 @@ class CampusFlow(unittest.TestCase):
             check = path+f"/participants/{uid}/attendance"
             reflection = {"fit_clarity":4,"note":"enjoyed it","next_step":"join"}
             self.assertEqual(client.put(check,headers=owner).status_code,409)
-            with patch("app.time.time", return_value=now+700):
+            with patch("app.time.time", return_value=now+2400):
+                self.assertFalse(client.get("/api/me/bookings",headers=student).json[0]["no_show"])
+            with patch("app.time.time", return_value=now+2401):
+                self.assertTrue(client.get("/api/me/bookings",headers=student).json[0]["no_show"])
                 self.assertEqual(client.put(path+"/reflection",headers=student,json=reflection).status_code,403)
                 self.assertEqual(client.put(check,headers=student).status_code,403)
                 self.assertEqual(client.put(check,headers=owner).status_code,204)
+                self.assertFalse(client.get("/api/me/bookings",headers=student).json[0]["no_show"])
+                self.assertIsNone(client.get(path+"/reflection",headers=student).json)
+                self.assertEqual(client.put(path+"/reflection",headers=student,json={**reflection,"fit_clarity":True}).status_code,400)
                 self.assertEqual(client.put(path+"/reflection",headers=student,json=reflection).status_code,204)
                 self.assertEqual(client.get(path+"/reflection",headers=student).json,reflection)
                 revised = {**reflection,"fit_clarity":5}
