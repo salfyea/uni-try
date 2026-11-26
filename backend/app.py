@@ -1,4 +1,6 @@
 import hashlib
+import hmac
+import segno
 import json
 import os
 import secrets
@@ -37,6 +39,21 @@ def close_db(error):
 
 @app.cli.command("init-db")
 def init_db():
+    conn = db()
+    if any(row["name"] == "capacity" and row["notnull"] for row in conn.execute("pragma table_info(sessions)")):
+        conn.execute("pragma foreign_keys=off")
+        try:
+            with conn:
+                conn.execute("begin immediate")
+                schema = conn.execute("select sql from sqlite_master where name='sessions'").fetchone()[0]
+                conn.execute(schema.replace("sessions(", "sessions_new(", 1).replace("capacity integer not null", "capacity integer"))
+                conn.execute("insert into sessions_new select * from sessions")
+                conn.execute("drop table sessions")
+                conn.execute("alter table sessions_new rename to sessions")
+                if conn.execute("pragma foreign_key_check").fetchone():
+                    raise ValueError("invalid session references")
+        finally:
+            conn.execute("pragma foreign_keys=on")
     db().executescript(Path(__file__).with_name("schema.sql").read_text())
 
 
@@ -219,7 +236,7 @@ def matches():
         return jsonify([])
     pref = prefs[0]
     candidates = rows(CATALOG + """ where s.published=1 and s.starts>? and s.starts>=? and s.ends<=?
-        and remaining>0 and not exists(select 1 from bookings where session_id=s.id and user_id=?) order by s.starts,s.id""",
+        and (remaining is null or remaining>0) and not exists(select 1 from bookings where session_id=s.id and user_id=?) order by s.starts,s.id""",
         (time.time(),pref["available_from"],pref["available_until"],g.uid))
     for item in candidates:
         reasons = ["fits your availability"]
@@ -314,8 +331,11 @@ def edit_sprint(sprint):
     return "", 204
 
 
-def session_fields(data):
-    starts, ends, capacity = [number(data, k) for k in ("starts", "ends", "capacity")]
+def session_fields(data, sprint):
+    starts, ends = number(data, "starts"), number(data, "ends")
+    unlimited = "capacity" in data and data["capacity"] is None and rows(
+        "select 1 from activity_details where activity_id=? and kind='meetup'", (sprint,))
+    capacity = None if unlimited else number(data, "capacity")
     if not time.time() < starts < ends:
         abort(400, "choose a future start and a later end")
     return starts, ends, string(data, "location"), string(data, "facilitator"), capacity
@@ -327,7 +347,7 @@ def edit_session(sid):
     owned(session_row(sid)["org_id"])
     with db():
         updated = db().execute("update sessions set starts=?, ends=?, location=?, facilitator=?, capacity=? where id=? and published=0",
-                               (*session_fields(body()), sid))
+                               (*session_fields(body(), session_row(sid)["sprint_id"]), sid))
         if not updated.rowcount:
             abort(409, "only draft sessions can be edited")
     return "", 204
@@ -341,7 +361,7 @@ def club_sessions(sprint):
         return jsonify(rows("select * from sessions where sprint_id=? order by starts", (sprint,)))
     with db():
         result = db().execute("insert into sessions(sprint_id,starts,ends,location,facilitator,capacity) values (?,?,?,?,?,?)",
-                              (sprint, *session_fields(body())))
+                              (sprint, *session_fields(body(), sprint)))
     return {"id": result.lastrowid}, 201
 
 
@@ -403,10 +423,12 @@ def book(sid):
             abort(409, "booking ditutup")
         args = (sid, g.uid)
         if request.method == "DELETE":
+            if rows("select 1 from bookings where session_id=? and user_id=? and attended=1",args):
+                abort(409,"Kehadiran sudah tercatat.")
             db().execute("delete from bookings where session_id=? and user_id=?", args)
         elif not db().execute("select 1 from bookings where session_id=? and user_id=?", args).fetchone():
             used = db().execute("select count(*) from bookings where session_id=?", (sid,)).fetchone()[0]
-            if used >= session["capacity"]:
+            if session["capacity"] is not None and used >= session["capacity"]:
                 abort(409, "sesi penuh")
             db().execute("insert into bookings(session_id,user_id) values (?,?)", args)
     return "", 204
@@ -566,7 +588,7 @@ def report():
     return {},201
 
 def profile_matches(pref):
-    candidates = rows(CATALOG + """ where s.published=1 and s.starts>? and remaining>0
+    candidates = rows(CATALOG + """ where s.published=1 and s.starts>? and (remaining is null or remaining>0)
         and not exists(select 1 from bookings b where b.user_id=? and b.session_id=s.id) order by s.starts,s.id""",(time.time(),g.uid))
     result = []
     for row in candidates:
@@ -588,6 +610,57 @@ def profile_matches(pref):
             reasons.append("Sesuai durasi pilihanmu")
         result.append(dict(activity=activity,session=session,score=len(reasons)/4,reasons=reasons))
     return sorted(result,key=lambda r:-r["score"])
+
+
+def checkin_code(secret, tick):
+    return hmac.digest(secret, str(tick).encode(), "sha256").hex()[:20]
+
+
+def checkin_window(session, now):
+    if not session["published"] or not session["starts"]-900 <= now <= session["ends"]+1800:
+        abort(409, "Check-in sesi ini ditutup.")
+
+
+@app.get("/api/sessions/<int:sid>/qr")
+@authenticated
+def session_qr(sid):
+    session = session_row(sid)
+    owned(session["org_id"])
+    now = int(time.time())
+    checkin_window(session,now)
+    with db():
+        db().execute("insert or ignore into qr_keys values (?,?)",(sid,secrets.token_bytes(32)))
+        secret = db().execute("select secret from qr_keys where session_id=?",(sid,)).fetchone()[0]
+    code = checkin_code(secret,now//20)
+    image = segno.make_qr(f"unitry:checkin:{sid}:{code}").png_data_uri(scale=5)
+    return {"image":image},200,{"Cache-Control":"no-store"}
+
+
+@app.post("/api/sessions/<int:sid>/checkin")
+@authenticated
+def checkin(sid):
+    code = string(body(),"code",64)
+    now = int(time.time())
+    with db():
+        db().execute("begin immediate")
+        session = session_row(sid)
+        checkin_window(session,now)
+        booking = rows("select attended from bookings where session_id=? and user_id=?",(sid,g.uid))
+        unlimited = rows("select 1 from activity_details where activity_id=? and kind='meetup'",(session["sprint_id"],)) and session["capacity"] is None
+        if not booking and not unlimited:
+            abort(403,"Daftar ke sesi ini dahulu.")
+        key = rows("select secret from qr_keys where session_id=?",(sid,))
+        attempts = rows("select attempts from qr_attempts where user_id=? and bucket=?",(g.uid,now//60))
+        if attempts and attempts[0]["attempts"]>=6:
+            abort(429,"Terlalu banyak percobaan.")
+        if key and any(hmac.compare_digest(code.encode(),checkin_code(key[0]["secret"],tick).encode()) for tick in (now//20,now//20-1)):
+            db().execute("insert or ignore into bookings(session_id,user_id) values (?,?)",(sid,g.uid))
+            db().execute("update bookings set attended=1 where session_id=? and user_id=?",(sid,g.uid))
+            db().execute("insert or ignore into attendance_times values (?,?,?)",(sid,g.uid,now))
+            at = rows("select at from attendance_times where session_id=? and user_id=?",(sid,g.uid))[0]["at"]
+            return {"attended_at":iso(at)}
+        db().execute("insert or replace into qr_attempts values (?,?,?)",(g.uid,now//60,1+(attempts[0]["attempts"] if attempts else 0)))
+    abort(400,"Kode QR tidak valid.")
 
 
 @app.get("/api/me/passport")
