@@ -1,0 +1,11 @@
+[
+  {"slug": "robotika", "label": "Robotika", "kind": "interest"},
+  {"slug": "ai", "label": "AI & Data", "kind": "interest"},
+  {"slug": "desain", "label": "Desain", "kind": "interest"},
+  {"slug": "olahraga", "label": "Olahraga", "kind": "interest"},
+  {"slug": "seni", "label": "Seni", "kind": "interest"},
+  {"slug": "teman-proyek", "label": "Cari teman proyek", "kind": "goal"},
+  {"slug": "coba-skill", "label": "Coba skill baru", "kind": "goal"},
+  {"slug": "cari-teman", "label": "Perluas pertemanan", "kind": "goal"},
+  {"slug": "kontribusi", "label": "Kontribusi sosial", "kind": "goal"}
+]

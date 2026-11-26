@@ -1,0 +1,5 @@
+[
+  {"id": 1, "type": "ukm", "name": "UKM Robotika (contoh)", "description": "Data contoh untuk pengembangan.", "category": "Teknologi", "cover_url": null, "join_url": "https://example.com/oprec-robotika", "oprec_until": "2026-12-20T16:59:59Z"},
+  {"id": 2, "type": "ukm", "name": "UKM Desain (contoh)", "description": "Data contoh untuk pengembangan.", "category": "Desain", "cover_url": null, "join_url": null, "oprec_until": null},
+  {"id": 3, "type": "community", "name": "Komunitas Lari Sore (contoh)", "description": "Data contoh untuk pengembangan.", "category": "Olahraga", "cover_url": null, "join_url": null, "oprec_until": null}
+]
