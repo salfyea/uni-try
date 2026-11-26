@@ -33,3 +33,9 @@ create table if not exists qr_keys(session_id integer primary key references ses
 create table if not exists qr_attempts(user_id integer primary key references users, bucket integer, attempts integer);
 create table if not exists attendance_times(session_id integer,user_id integer,at integer not null,primary key(session_id,user_id),foreign key(session_id,user_id) references bookings);
 create table if not exists notifications(id integer primary key,user_id integer not null references users,kind text not null,session_id integer references sessions,message text not null,created integer not null,read integer not null default 0);
+
+create table if not exists activity_preferences(
+    activity_id integer primary key references sprints on delete cascade,
+    goals text not null default '[]',
+    formats text not null default '[]'
+);

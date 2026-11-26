@@ -33,7 +33,10 @@ function options(id,records,label,empty,chosen) {
 function fill(id,row) {
   const form=el(id);
   form.reset();
-  for (const field of form.elements) if (field.name && row[field.name]!=null) field.value=row[field.name];
+  for (const field of form.elements) {
+    if (field.type==="checkbox") field.checked=(row[field.name] || []).includes(field.value);
+    else if (field.name && row[field.name]!=null) field.value=row[field.name];
+  }
 }
 function localDate(epoch) {
   const date=new Date(epoch*1000);
@@ -108,6 +111,8 @@ bind("profile","submit",async()=>{
 bind("team","submit",async()=>{await api(orgPath()+"/team","PUT",data(el("team")));el("team").reset();await loadOrg();});
 bind("activityForm","submit",async()=>{
   const id=el("activity").value, payload=data(el("activityForm"));payload.cost=Number(payload.cost);
+  const formData=new FormData(el("activityForm"));
+  for (const key of ["goals","formats"]) payload[key]=formData.getAll(key);
   const result=await api(id?sprintPath():orgPath()+"/sprints",id?"PUT":"POST",payload);await loadOrg(id || result.id);
 });
 bind("deleteActivity","click",async()=>{if(confirm("Hapus kegiatan ini?")){await api(sprintPath(),"DELETE");await loadOrg();}});

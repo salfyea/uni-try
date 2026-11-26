@@ -22,7 +22,10 @@ summary{cursor:pointer;font-weight:bold;padding:.5rem}h1,h2,h3{line-height:1.2}#
 <div id="management"><section><h2>Kegiatan</h2><label>Pilih kegiatan<select id="activity"></select></label><form id="activityForm"><fieldset>
 <label>Judul<input name="title" required></label><label>Jenis<select name="kind"><option value="sprint">Sprint</option><option value="meetup">Kumpul rutin</option></select></label>
 <label>Topik<input name="topic" required></label><label>Level<select name="level"><option value="beginner">Pemula</option><option value="all">Semua</option><option value="intermediate">Menengah</option></select></label>
-<label>Deskripsi<textarea name="activity" required></textarea></label><label>Ekspektasi<textarea name="expectations"></textarea></label><label>Syarat<input name="requirements"></label>
+<label>Deskripsi<textarea name="activity" required></textarea></label>{% for field, label, choices in [('goals','Tujuan mahasiswa',goals),('formats','Format kegiatan',formats)] %}
+<fieldset><legend>{{ label }}</legend>{% for value, text in choices.items() %}
+<label><input type="checkbox" name="{{ field }}" value="{{ value }}">{{ text }}</label>{% endfor %}</fieldset>
+{% endfor %}<label>Ekspektasi<textarea name="expectations"></textarea></label><label>Syarat<input name="requirements"></label>
 <label>Biaya (Rp)<input type="number" name="cost" min="0" value="0"></label><label>Barang bawaan<input name="bring_items"></label><label>Pakaian<input name="dress_code"></label>
 </fieldset><button>Simpan kegiatan</button><button id="deleteActivity" type="button">Hapus kegiatan</button></form></section>
 <div id="activityPanel"><section><h2>Sesi</h2><label>Pilih sesi<select id="session"></select></label><form id="sessionForm"><fieldset>
