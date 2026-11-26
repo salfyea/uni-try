@@ -563,7 +563,7 @@ def activity_json(aid):
     extra = rows("select kind,expectations,requirements,cost,bring_items,dress_code from activity_details where activity_id=?", (aid,))
     details = extra[0] if extra else dict(kind="sprint",expectations="",requirements="",cost=0,bring_items="",dress_code="")
     first = sessions[0]
-    return dict(id=aid,provider=dict(id=p["org_id"],name=p["name"],type="ukm"), title=p["title"],description=p["activity"],
+    return dict(id=aid,provider=dict(id=p["org_id"],name=p["name"],type=provider_type(p["org_id"])), title=p["title"],description=p["activity"],
                 level=p["level"],tags=[p["topic"]], duration_min=max(1,(first["ends"]-first["starts"])//60),
                 sessions=[session_json(item) for item in sessions],**details)
 
@@ -598,7 +598,11 @@ def provider_detail(pid):
     if not org:
         abort(404)
     active = rows("select distinct sprint_id from sessions s join sprints p on p.id=s.sprint_id where p.org_id=? and s.published=1 and s.starts>?",(pid,time.time()))
-    return dict(**org[0],type="ukm",cover_url=None,**provider_fields(pid),activities=[activity_json(x["sprint_id"]) for x in active])
+    profile = provider_fields(pid)
+    if profile["oprec_until"]:
+        # The provider selects the last open day in WIB.
+        profile["oprec_until"] = profile["oprec_until"]+"T16:59:59Z"
+    return dict(**org[0],cover_url=None,**profile,activities=[activity_json(x["sprint_id"]) for x in active])
 
 
 @app.get("/api/tags")
@@ -684,9 +688,14 @@ def read_notification(nid):
             abort(404,"Notifikasi tidak ditemukan.")
     return "",204
 
+def provider_type(org):
+    return "community" if rows("select 1 from community_providers where org_id=?",(org,)) else "ukm"
+
+
 def provider_fields(org):
     record = rows("select description,category,join_url,oprec_until from provider_profile where org_id=?", (org,))
-    return record[0] if record else dict(description="",category="",join_url=None,oprec_until=None)
+    profile = record[0] if record else dict(description="",category="",join_url=None,oprec_until=None)
+    return dict(type=provider_type(org),**profile)
 
 
 @app.route("/api/orgs/<int:org>/profile", methods=["GET","PUT"])
@@ -709,6 +718,13 @@ def manage_provider(org):
     except (AttributeError,TypeError,ValueError):
         abort(400,"Tanggal atau tautan rekrutmen tidak valid.")
     with db():
+        kind = data.get("type",provider_type(org))
+        if kind not in ("ukm","community"):
+            abort(400,"Jenis provider tidak valid.")
+        if kind == "community":
+            db().execute("insert or ignore into community_providers values (?)",(org,))
+        else:
+            db().execute("delete from community_providers where org_id=?",(org,))
         db().execute("update orgs set name=? where id=?",(name,org))
         db().execute("insert or replace into provider_profile values (?,?,?,?,?)",(org,description,category,link,until))
     return "",204
@@ -809,6 +825,10 @@ def remove_activity(aid):
 @authenticated
 def activity_results(aid):
     owner_of_sprint(aid)
+    return funnel(aid)
+
+
+def funnel(aid):
     views = rows("select count(distinct user_id) as n from activity_events where activity_id=? and kind='view_activity'",(aid,))[0]["n"]
     counts = rows("""select count(*) as booked,coalesce(sum(attended),0) as attended from bookings b
                      join sessions s on s.id=b.session_id where sprint_id=?""",(aid,))[0]
@@ -828,7 +848,16 @@ def overview(org):
     base = " from sessions s join sprints p on p.id=s.sprint_id where p.org_id=?"
     drafts = rows("select count(*) as n"+base+" and s.published=0 and s.id not in (select session_id from cancellations)",(org,))[0]["n"]
     upcoming = rows("select p.title,s.starts"+base+" and s.published=1 and s.starts>? order by s.starts limit 1",(org,time.time()))
-    return dict(drafts=drafts,next=upcoming[0] if upcoming else None)
+    summary = dict(drafts=drafts,next=upcoming[0] if upcoming else None)
+    if rows("select 1 from orgs where id=? and owner=?",(org,g.uid)) or rows(
+            "select 1 from provider_members where org_id=? and user_id=? and role='staff'",(org,g.uid)):
+        totals = dict(views=0, booked=0, attended=0, continuing=0)
+        for activity in rows("select id from sprints where org_id=?",(org,)):
+            stats = funnel(activity["id"])
+            for key in totals:
+                totals[key] += stats[key]
+        summary["funnel"] = totals
+    return summary
 
 
 @app.get("/dashboard")

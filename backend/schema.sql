@@ -16,6 +16,7 @@ create table if not exists verification(user_id integer primary key references u
 create table if not exists profiles(user_id integer primary key references users, payload text not null);
 
 create table if not exists provider_members(org_id integer references orgs, user_id integer references users on delete cascade, role text not null, primary key(org_id,user_id));
+create table if not exists community_providers(org_id integer primary key references orgs);
 create table if not exists provider_profile(org_id integer primary key references orgs, description text not null, category text not null, join_url text, oprec_until text);
 create table if not exists cancellations(session_id integer primary key references sessions, reason text not null);
 create table if not exists cancellation_mail(notification_id integer primary key references notifications on delete cascade);

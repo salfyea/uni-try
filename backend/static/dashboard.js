@@ -57,6 +57,10 @@ async function loadOrg(chosen) {
   }
   const summary=await api(orgPath()+"/overview");
   el("overview").textContent=summary.drafts+" sesi draf. Sesi terdekat: "+(summary.next ? summary.next.title+" - "+new Date(summary.next.starts*1000).toLocaleString("id-ID") : "belum ada")+".";
+  if (summary.funnel) {
+    const f=summary.funnel;
+    el("overview").textContent += " Seluruh kegiatan: "+f.views+" dilihat, "+f.booked+" terdaftar, "+f.attended+" hadir, "+f.continuing+" lanjut.";
+  }
   if (org.role==="facilitator") return;
   activities=await api(orgPath()+"/sprints");
   options("activity",activities,r=>r.title,"+ Kegiatan baru",chosen || activities[0]?.id);
