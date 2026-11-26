@@ -38,6 +38,21 @@ def close_db(error):
 
 @app.cli.command("init-db")
 def init_db():
+    conn = db()
+    if any(row["name"] == "capacity" and row["notnull"] for row in conn.execute("pragma table_info(sessions)")):
+        conn.execute("pragma foreign_keys=off")
+        try:
+            with conn:
+                conn.execute("begin immediate")
+                schema = conn.execute("select sql from sqlite_master where name='sessions'").fetchone()[0]
+                conn.execute(schema.replace("sessions(", "sessions_new(", 1).replace("capacity integer not null", "capacity integer"))
+                conn.execute("insert into sessions_new select * from sessions")
+                conn.execute("drop table sessions")
+                conn.execute("alter table sessions_new rename to sessions")
+                if conn.execute("pragma foreign_key_check").fetchone():
+                    raise ValueError("invalid session references")
+        finally:
+            conn.execute("pragma foreign_keys=on")
     db().executescript(Path(__file__).with_name("schema.sql").read_text())
 
 
@@ -224,7 +239,7 @@ def matches():
         return jsonify([])
     pref = prefs[0]
     candidates = rows(CATALOG + """ where s.published=1 and s.starts>? and s.starts>=? and s.ends<=?
-        and remaining>0 and not exists(select 1 from bookings where session_id=s.id and user_id=?) order by s.starts,s.id""",
+        and (remaining is null or remaining>0) and not exists(select 1 from bookings where session_id=s.id and user_id=?) order by s.starts,s.id""",
         (time.time(),pref["available_from"],pref["available_until"],g.uid))
     for item in candidates:
         reasons = ["fits your availability"]
@@ -353,8 +368,11 @@ def save_campus(sid, data):
         db().execute("insert or replace into session_campus values (?,?)",(sid,data["campus"]))
 
 
-def session_fields(data):
-    starts, ends, capacity = [number(data, k) for k in ("starts", "ends", "capacity")]
+def session_fields(data, sprint):
+    starts, ends = number(data, "starts"), number(data, "ends")
+    unlimited = "capacity" in data and data["capacity"] is None and rows(
+        "select 1 from activity_details where activity_id=? and kind='meetup'", (sprint,))
+    capacity = None if unlimited else number(data, "capacity")
     if not time.time() < starts < ends:
         abort(400, "choose a future start and a later end")
     return starts, ends, string(data, "location"), string(data, "facilitator"), capacity
@@ -366,7 +384,7 @@ def edit_session(sid):
     owned(session_row(sid)["org_id"])
     with db():
         updated = db().execute("update sessions set starts=?, ends=?, location=?, facilitator=?, capacity=? where id=? and published=0 and id not in (select session_id from cancellations)",
-                               (*session_fields(body()), sid))
+                               (*session_fields(body(), session_row(sid)["sprint_id"]), sid))
         save_campus(sid,body())
         if not updated.rowcount:
             abort(409, "only draft sessions can be edited")
@@ -381,7 +399,7 @@ def club_sessions(sprint):
         return jsonify(rows("select s.*,c.reason as cancel_reason,coalesce(k.campus,'ganesha') as campus from sessions s left join cancellations c on c.session_id=s.id left join session_campus k on k.session_id=s.id where sprint_id=? order by starts", (sprint,)))
     with db():
         result = db().execute("insert into sessions(sprint_id,starts,ends,location,facilitator,capacity) values (?,?,?,?,?,?)",
-                              (sprint, *session_fields(body())))
+                              (sprint, *session_fields(body(), sprint)))
         save_campus(result.lastrowid,body())
     return {"id": result.lastrowid}, 201
 
@@ -445,10 +463,12 @@ def book(sid):
             abort(409, "booking ditutup")
         args = (sid, g.uid)
         if request.method == "DELETE":
+            if rows("select 1 from bookings where session_id=? and user_id=? and attended=1",args):
+                abort(409,"Kehadiran sudah tercatat.")
             db().execute("delete from bookings where session_id=? and user_id=?", args)
         elif not db().execute("select 1 from bookings where session_id=? and user_id=?", args).fetchone():
             used = db().execute("select count(*) from bookings where session_id=?", (sid,)).fetchone()[0]
-            if used >= session["capacity"]:
+            if session["capacity"] is not None and used >= session["capacity"]:
                 abort(409, "sesi penuh")
             db().execute("insert into bookings(session_id,user_id) values (?,?)", args)
     return "", 204
@@ -611,7 +631,7 @@ def report():
     return {},201
 
 def profile_matches(pref):
-    candidates = rows(CATALOG + """ where s.published=1 and s.starts>? and remaining>0
+    candidates = rows(CATALOG + """ where s.published=1 and s.starts>? and (remaining is null or remaining>0)
         and not exists(select 1 from bookings b where b.user_id=? and b.session_id=s.id) order by s.starts,s.id""",(time.time(),g.uid))
     result = []
     for row in candidates:
