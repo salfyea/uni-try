@@ -1105,6 +1105,11 @@ def overview(org):
     return summary
 
 
+@app.get("/")
+def landing():
+    return render_template("landing.html")
+
+
 @app.get("/dashboard")
 def dashboard():
     return render_template("dashboard.html", goals=GOALS, formats=FORMATS)
