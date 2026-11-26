@@ -39,21 +39,25 @@ void main() {
     expect(button.onPressed, isNull);
   });
 
-  testWidgets('register rejects a non-ITB email without calling the server', (
-    tester,
-  ) async {
-    final auth = fakeAuth();
-    await pumpApp(tester, auth: auth, initial: '/register');
-    await fill(tester, 'email', 'a@gmail.com');
-    await fill(tester, 'password', 'rahasia123');
-    await tester.tap(find.byKey(const Key('consent')));
-    await tester.pump();
-    await tester.tap(find.byKey(const Key('submit')));
-    await tester.pumpAndSettle();
+  testWidgets(
+    'register rejects a non-campus email without calling the server',
+    (tester) async {
+      final auth = fakeAuth();
+      await pumpApp(tester, auth: auth, initial: '/register');
+      await fill(tester, 'email', 'a@gmail.com');
+      await fill(tester, 'password', 'rahasia123');
+      await tester.tap(find.byKey(const Key('consent')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('submit')));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Pakai email @mahasiswa.itb.ac.id'), findsOneWidget);
-    expect(auth.pendingEmail, isNull);
-  });
+      expect(
+        find.text('Pakai email @mahasiswa.itb.ac.id atau @ui.ac.id'),
+        findsOneWidget,
+      );
+      expect(auth.pendingEmail, isNull);
+    },
+  );
 
   testWidgets('register then verify with the right code signs in', (
     tester,
