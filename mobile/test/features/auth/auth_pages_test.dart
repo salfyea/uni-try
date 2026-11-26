@@ -20,6 +20,14 @@ void main() {
     expect(find.text('email atau kata sandi salah'), findsOneWidget);
   });
 
+  testWidgets('login offers campus SSO as not yet available', (tester) async {
+    await pumpApp(tester, initial: '/login');
+
+    final sso = tester.widget<OutlinedButton>(find.byKey(const Key('sso')));
+    expect(sso.onPressed, isNull);
+    expect(find.textContaining('segera hadir'), findsOneWidget);
+  });
+
   testWidgets('login success lands on home', (tester) async {
     final h = await pumpApp(tester, initial: '/login');
     await fill(tester, 'email', 'a@mahasiswa.itb.ac.id');
