@@ -7,6 +7,15 @@ from app import app
 
 
 class VerificationFlow(unittest.TestCase):
+    def test_api_responses_allow_cross_origin_calls(self):
+        client = app.test_client()
+        with tempfile.TemporaryDirectory() as directory, patch.dict(app.config, DATABASE=str(Path(directory)/"test.sqlite")):
+            self.assertEqual(app.test_cli_runner().invoke(args=["init-db"]).exit_code,0)
+            response = client.get("/api/sessions")
+            self.assertEqual(response.headers["Access-Control-Allow-Origin"],"*")
+            self.assertIn("Authorization",response.headers["Access-Control-Allow-Headers"])
+            self.assertNotIn("Access-Control-Allow-Origin",client.get("/dashboard").headers)
+
     def test_accepted_email_domains(self):
         client = app.test_client()
         with tempfile.TemporaryDirectory() as directory, patch.dict(app.config, DATABASE=str(Path(directory)/"test.sqlite")), patch("app.send_otp"):
