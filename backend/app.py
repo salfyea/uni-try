@@ -17,15 +17,21 @@ from pathlib import Path
 
 import click
 from flask import Flask, abort, g, jsonify, request, render_template
+from database import PostgresConnection, init_postgres
 from werkzeug.exceptions import HTTPException
 from werkzeug.security import check_password_hash, generate_password_hash
 
-app = Flask(__name__)
-app.config.update(DATABASE=os.getenv("CLUBSPRINT_DB", str(Path(__file__).with_name("club.sqlite"))), MAX_CONTENT_LENGTH=32768)
+app = Flask(__name__, static_folder="public", static_url_path="")
+app.config.update(DATABASE_URL=os.getenv("DATABASE_URL"), DATABASE=os.getenv("CLUBSPRINT_DB", str(Path(__file__).with_name("club.sqlite"))), MAX_CONTENT_LENGTH=32768)
 
 
 def db():
     if "db" not in g:
+        if app.config["DATABASE_URL"]:
+            g.db = PostgresConnection(app.config["DATABASE_URL"])
+            return g.db
+        if os.getenv("VERCEL"):
+            raise RuntimeError("Configure DATABASE_URL for Vercel.")
         g.db = sqlite3.connect(app.config["DATABASE"], timeout=10)
         g.db.row_factory = sqlite3.Row
         g.db.execute("pragma foreign_keys=on")
@@ -41,6 +47,9 @@ def close_db(error):
 @app.cli.command("init-db")
 def init_db():
     conn = db()
+    if isinstance(conn, PostgresConnection):
+        init_postgres(conn)
+        return
     if any(row["name"] == "capacity" and row["notnull"] for row in conn.execute("pragma table_info(sessions)")):
         conn.execute("pragma foreign_keys=off")
         try:
@@ -87,7 +96,7 @@ def authenticated(fn):
     @wraps(fn)
     def wrapped(*args, **kwargs):
         token = request.headers.get("Authorization", "").removeprefix("Bearer ")
-        user = db().execute("select user_id from tokens where hash=? and expires>?", (digest(token), time.time())).fetchone()
+        user = db().execute("select user_id from tokens where hash=? and expires>?", (digest(token), int(time.time()))).fetchone()
         if not user:
             abort(401, "sign in first")
         g.uid = user["user_id"]
@@ -97,6 +106,8 @@ def authenticated(fn):
 
 @app.get("/api/health")
 def health():
+    if app.config["DATABASE_URL"] or os.getenv("VERCEL"):
+        db().execute("select id from sessions limit 1")
     return {"status": "ok"}
 
 
@@ -128,7 +139,7 @@ def issue_code(uid, email):
         response.headers["Retry-After"] = str(60 - (now - previous["sent"]))
         abort(response)
     code = f"{secrets.randbelow(1000000):06d}"
-    db().execute("insert or replace into verification values (?,?,?,0)", (uid,generate_password_hash(code),now))
+    db().execute("insert into verification values (?,?,?,0) on conflict(user_id) do update set hash=excluded.hash,sent=excluded.sent,attempts=excluded.attempts", (uid,generate_password_hash(code),now))
     send_otp(email, code)
 
 
@@ -149,10 +160,11 @@ def register():
     if not isinstance(password, str) or not 8 <= len(password) <= 256:
         abort(400, "Kata sandi harus 8 sampai 256 karakter.")
     with db():
-        try:
-            uid = db().execute("insert into users(email,password) values (?,?)", (email,generate_password_hash(password))).lastrowid
-        except sqlite3.IntegrityError:
+        user = db().execute("insert into users(email,password) values (?,?) on conflict(email) do nothing returning id",
+                            (email,generate_password_hash(password))).fetchone()
+        if not user:
             abort(409, "Email sudah terdaftar.")
+        uid = user["id"]
         db().execute("insert into consent values (?,?,?,0)", (uid,version,int(time.time())))
         issue_code(uid,email)
     return {"id":uid,"email":email}, 201
@@ -224,7 +236,8 @@ def logout():
 @authenticated
 def withdraw():
     with db():
-        db().execute("insert or replace into withdrawals values (?,?)",(g.uid,int(time.time())))
+        db().execute("begin immediate")
+        db().execute("insert into withdrawals values (?,?) on conflict(user_id) do update set withdrawn_at=excluded.withdrawn_at",(g.uid,int(time.time())))
         db().execute("delete from tokens where user_id=?",(g.uid,))
     return "", 204
 
@@ -236,14 +249,13 @@ def erase_account(uid):
         on conflict(session_id) do update set total=total+1""",(uid,))
     if conn.execute("select 1 from orgs where owner=?", (uid,)).fetchone():
         # Keep the provider and its sessions accessible to its students.
-        placeholder = conn.execute("insert into users(email,password) values (?, '')",
-                                   (secrets.token_hex(24)+"@deleted.invalid",)).lastrowid
+        placeholder = conn.execute("insert into users(email,password) values (?, '') returning id",
+                                   (secrets.token_hex(24)+"@deleted.invalid",)).fetchone()["id"]
         conn.execute("update orgs set owner=? where owner=?",(placeholder,uid))
     for table in ("reflections","attendance_times","bookings","preferences","profiles","activity_events",
                   "reports","notifications","verification","deletion_codes","withdrawals","tokens","consent"):
         conn.execute(f"delete from {table} where user_id=?", (uid,))
-    if conn.execute("select 1 from sqlite_master where type='table' and name='qr_attempts'").fetchone():
-        conn.execute("delete from qr_attempts where user_id=?", (uid,))
+    conn.execute("delete from qr_attempts where user_id=?", (uid,))
     conn.execute("delete from users where id=?", (uid,))
 
 
@@ -277,7 +289,7 @@ def recover_deletion():
             if saved and now-saved["sent"] < 60:
                 return {"error":"Tunggu sebelum meminta kode berikutnya."},429,{"Retry-After":str(60-now+saved["sent"])}
             code = f"{secrets.randbelow(1000000):06d}"
-            db().execute("insert or replace into deletion_codes values (?,?,?,0)",(uid,generate_password_hash(code),now))
+            db().execute("insert into deletion_codes values (?,?,?,0) on conflict(user_id) do update set hash=excluded.hash,sent=excluded.sent,attempts=excluded.attempts",(uid,generate_password_hash(code),now))
             send_otp(email,code)
             return "",202
         if saved and now < saved["sent"]+600:
@@ -301,7 +313,7 @@ def preferences():
     if start >= end:
         abort(400, "invalid availability window")
     with db():
-        db().execute("insert or replace into preferences values (?,?,?,?,?)", (g.uid,string(data,"interest"),string(data,"goal"),start,end))
+        db().execute("insert into preferences values (?,?,?,?,?) on conflict(user_id) do update set interest=excluded.interest,goal=excluded.goal,available_from=excluded.available_from,available_until=excluded.available_until", (g.uid,string(data,"interest"),string(data,"goal"),start,end))
     return "", 204
 
 
@@ -315,7 +327,7 @@ def matches():
     if not prefs:
         return jsonify([])
     pref = prefs[0]
-    candidates = rows(CATALOG + """ where s.published=1 and s.starts>? and s.starts>=? and s.ends<=?
+    candidates = rows(f"""select * from ({CATALOG}) s where s.published=1 and s.starts>? and s.starts>=? and s.ends<=?
         and (remaining is null or remaining>0) and not exists(select 1 from bookings where session_id=s.id and user_id=?) order by s.starts,s.id""",
         (time.time(),pref["available_from"],pref["available_until"],g.uid))
     for item in candidates:
@@ -349,7 +361,7 @@ def reflect(sid):
     if not isinstance(note, str) or len(note)>2000 or step not in steps:
         abort(400, "Isi refleksi tidak valid.")
     with db():
-        db().execute("insert or replace into reflections(session_id,user_id,note,next_step,fit_clarity) values (?,?,?,?,?)",
+        db().execute("insert into reflections(session_id,user_id,note,next_step,fit_clarity) values (?,?,?,?,?) on conflict(session_id,user_id) do update set note=excluded.note,next_step=excluded.next_step,fit_clarity=excluded.fit_clarity",
                      (*booking,note.strip(),step,clarity))
     return "", 204
 
@@ -362,8 +374,8 @@ def add_org(name, organizer_email):
     if not user:
         raise click.ClickException("register this user first")
     with db():
-        org = db().execute("insert into orgs(name,owner) values (?,?)", (name, user["id"]))
-    click.echo(org.lastrowid)
+        org = db().execute("insert into orgs(name,owner) values (?,?) returning id", (name, user["id"])).fetchone()["id"]
+    click.echo(org)
 
 
 @app.get("/api/me/orgs")
@@ -419,9 +431,9 @@ def club_sprints(org):
     data = body()
     fields = sprint_fields(data)
     with db():
-        result = db().execute("insert into sprints(org_id,title,activity,topic,level) values (?,?,?,?,?)", [org,*fields])
-        save_details(result.lastrowid,data)
-    return {"id": result.lastrowid}, 201
+        result = db().execute("insert into sprints(org_id,title,activity,topic,level) values (?,?,?,?,?) returning id", [org,*fields]).fetchone()["id"]
+        save_details(result,data)
+    return {"id": result}, 201
 
 
 def owner_of_sprint(sprint, roles=("owner","staff")):
@@ -462,7 +474,7 @@ def save_details(aid, data):
     details = [values.get(k,"") for k in ("expectations","requirements","bring_items","dress_code")]
     if any(not isinstance(v,str) or len(v)>2000 for v in details):
         abort(400,"Info kegiatan terlalu panjang.")
-    db().execute("insert or replace into activity_details values (?,?,?,?,?,?,?)",
+    db().execute("insert into activity_details values (?,?,?,?,?,?,?) on conflict(activity_id) do update set kind=excluded.kind,expectations=excluded.expectations,requirements=excluded.requirements,cost=excluded.cost,bring_items=excluded.bring_items,dress_code=excluded.dress_code",
                  (aid,kind,*details[:2],cost,*details[2:]))
 
 
@@ -470,7 +482,7 @@ def save_campus(sid, data):
     if "campus" in data:
         if data["campus"] not in ("ganesha","jatinangor","cirebon"):
             abort(400,"Kampus tidak valid.")
-        db().execute("insert or replace into session_campus values (?,?)",(sid,data["campus"]))
+        db().execute("insert into session_campus values (?,?) on conflict(session_id) do update set campus=excluded.campus",(sid,data["campus"]))
 
 
 def session_fields(data, sprint):
@@ -486,8 +498,9 @@ def session_fields(data, sprint):
 @app.put("/api/sessions/<int:sid>")
 @authenticated
 def edit_session(sid):
-    owned(session_row(sid)["org_id"])
     with db():
+        db().execute("begin immediate")
+        owned(session_row(sid)["org_id"])
         updated = db().execute("update sessions set starts=?, ends=?, location=?, facilitator=?, capacity=? where id=? and published=0 and id not in (select session_id from cancellations)",
                                (*session_fields(body(), session_row(sid)["sprint_id"]), sid))
         save_campus(sid,body())
@@ -503,10 +516,10 @@ def club_sessions(sprint):
     if request.method == "GET":
         return jsonify(rows("select s.*,c.reason as cancel_reason,coalesce(k.campus,'ganesha') as campus from sessions s left join cancellations c on c.session_id=s.id left join session_campus k on k.session_id=s.id where sprint_id=? order by starts", (sprint,)))
     with db():
-        result = db().execute("insert into sessions(sprint_id,starts,ends,location,facilitator,capacity) values (?,?,?,?,?,?)",
-                              (sprint, *session_fields(body(), sprint)))
-        save_campus(result.lastrowid,body())
-    return {"id": result.lastrowid}, 201
+        result = db().execute("insert into sessions(sprint_id,starts,ends,location,facilitator,capacity) values (?,?,?,?,?,?) returning id",
+                              (sprint, *session_fields(body(), sprint))).fetchone()["id"]
+        save_campus(result,body())
+    return {"id": result}, 201
 
 
 def session_row(sid):
@@ -519,11 +532,12 @@ def session_row(sid):
 @app.post("/api/sessions/<int:sid>/publish")
 @authenticated
 def publish(sid):
-    session = session_row(sid)
-    owned(session["org_id"])
-    if session["starts"] <= time.time():
-        abort(409, "session already started")
     with db():
+        db().execute("begin immediate")
+        session = session_row(sid)
+        owned(session["org_id"])
+        if session["starts"] <= time.time():
+            abort(409, "session already started")
         if not db().execute("update sessions set published=1 where id=? and id not in (select session_id from cancellations)",(sid,)).rowcount:
             abort(409,"Sesi sudah dibatalkan.")
     return "", 204
@@ -540,11 +554,11 @@ def discovery():
     args = [time.time()]
     for key in ("topic","level"):
         if request.args.get(key):
-            filters.append(f"p.{key}=? collate nocase")
+            filters.append(f"lower(p.{key})=lower(?)")
             args.append(request.args[key])
     if request.args.get("q"):
-        filters.append("instr(lower(p.title || ' ' || p.activity), lower(?))>0")
-        args.append(request.args["q"])
+        filters.append("lower(p.title || ' ' || p.activity) like lower(?) escape '!'")
+        args.append("%" + request.args["q"].replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%")
     return jsonify(rows(CATALOG + " where " + " and ".join(filters) + " order by s.starts,s.id", args))
 
 
@@ -572,7 +586,7 @@ def book(sid):
                 abort(409,"Kehadiran sudah tercatat.")
             db().execute("delete from bookings where session_id=? and user_id=?", args)
         elif not db().execute("select 1 from bookings where session_id=? and user_id=?", args).fetchone():
-            used = db().execute("select count(*) from bookings where session_id=?", (sid,)).fetchone()[0]
+            used = db().execute("select count(*) as used from bookings where session_id=?", (sid,)).fetchone()["used"]
             if session["capacity"] is not None and used >= session["capacity"]:
                 abort(409, "sesi penuh")
             db().execute("insert into bookings(session_id,user_id) values (?,?)", args)
@@ -604,17 +618,18 @@ def participants(sid):
 @app.put("/api/sessions/<int:sid>/participants/<int:uid>/attendance")
 @authenticated
 def attendance(sid, uid):
-    session = session_row(sid)
-    owned(session["org_id"], TEAM)
-    if not session["published"]:
-        abort(409,"Sesi tidak aktif.")
-    if session["starts"] > time.time():
-        abort(409, "session has not started")
     with db():
+        db().execute("begin immediate")
+        session = session_row(sid)
+        owned(session["org_id"], TEAM)
+        if not session["published"]:
+            abort(409,"Sesi tidak aktif.")
+        if session["starts"] > time.time():
+            abort(409, "session has not started")
         result = db().execute("update bookings set attended=1 where session_id=? and user_id=?", (sid,uid))
         if not result.rowcount:
             abort(404, "participant not registered")
-        db().execute("insert or ignore into attendance_times values (?,?,?)",(sid,uid,int(time.time())))
+        db().execute("insert into attendance_times values (?,?,?) on conflict do nothing",(sid,uid,int(time.time())))
     return "", 204
 
 
@@ -645,7 +660,7 @@ def profile():
         abort(400,"Slot mingguan tidak valid.")
     result["slots"] = [{"weekday":x["weekday"],"part":x["part"]} for x in slots]
     with db():
-        db().execute("insert or replace into profiles values (?,?)",(g.uid,json.dumps(result)))
+        db().execute("insert into profiles values (?,?) on conflict(user_id) do update set payload=excluded.payload",(g.uid,json.dumps(result)))
     return "",204
 
 def iso(seconds):
@@ -816,13 +831,14 @@ def checkin_window(session, now):
 @app.get("/api/sessions/<int:sid>/qr")
 @authenticated
 def session_qr(sid):
-    session = session_row(sid)
-    owned(session["org_id"])
-    now = int(time.time())
-    checkin_window(session,now)
     with db():
-        db().execute("insert or ignore into qr_keys values (?,?)",(sid,secrets.token_bytes(32)))
-        secret = db().execute("select secret from qr_keys where session_id=?",(sid,)).fetchone()[0]
+        db().execute("begin immediate")
+        session = session_row(sid)
+        owned(session["org_id"])
+        now = int(time.time())
+        checkin_window(session,now)
+        db().execute("insert into qr_keys values (?,?) on conflict do nothing",(sid,secrets.token_bytes(32)))
+        secret = db().execute("select secret from qr_keys where session_id=?",(sid,)).fetchone()["secret"]
     code = checkin_code(secret,now//20)
     image = segno.make_qr(f"unitry:checkin:{sid}:{code}").png_data_uri(scale=5)
     return {"image":image},200,{"Cache-Control":"no-store"}
@@ -846,12 +862,12 @@ def checkin(sid):
         if attempts and attempts[0]["attempts"]>=6:
             abort(429,"Terlalu banyak percobaan.")
         if key and any(hmac.compare_digest(code.encode(),checkin_code(key[0]["secret"],tick).encode()) for tick in (now//20,now//20-1)):
-            db().execute("insert or ignore into bookings(session_id,user_id) values (?,?)",(sid,g.uid))
+            db().execute("insert into bookings(session_id,user_id) values (?,?) on conflict do nothing",(sid,g.uid))
             db().execute("update bookings set attended=1 where session_id=? and user_id=?",(sid,g.uid))
-            db().execute("insert or ignore into attendance_times values (?,?,?)",(sid,g.uid,now))
+            db().execute("insert into attendance_times values (?,?,?) on conflict do nothing",(sid,g.uid,now))
             at = rows("select at from attendance_times where session_id=? and user_id=?",(sid,g.uid))[0]["at"]
             return {"attended_at":iso(at)}
-        db().execute("insert or replace into qr_attempts values (?,?,?)",(g.uid,now//60,1+(attempts[0]["attempts"] if attempts else 0)))
+        db().execute("insert into qr_attempts values (?,?,?) on conflict(user_id) do update set bucket=excluded.bucket,attempts=excluded.attempts",(g.uid,now//60,1+(attempts[0]["attempts"] if attempts else 0)))
     abort(400,"Kode QR tidak valid.")
 
 
@@ -918,11 +934,11 @@ def manage_provider(org):
         if kind not in ("ukm","community"):
             abort(400,"Jenis provider tidak valid.")
         if kind == "community":
-            db().execute("insert or ignore into community_providers values (?)",(org,))
+            db().execute("insert into community_providers values (?) on conflict do nothing",(org,))
         else:
             db().execute("delete from community_providers where org_id=?",(org,))
         db().execute("update orgs set name=? where id=?",(name,org))
-        db().execute("insert or replace into provider_profile values (?,?,?,?,?)",(org,description,category,link,until))
+        db().execute("insert into provider_profile values (?,?,?,?,?) on conflict(org_id) do update set description=excluded.description,category=excluded.category,join_url=excluded.join_url,oprec_until=excluded.oprec_until",(org,description,category,link,until))
     return "",204
 
 
@@ -947,7 +963,7 @@ def team(org):
             role = data.get("role")
             if role not in ("staff","facilitator"):
                 abort(400,"Peran tidak valid.")
-            db().execute("insert or replace into provider_members values (?,?,?)",(org,uid,role))
+            db().execute("insert into provider_members values (?,?,?) on conflict(org_id,user_id) do update set role=excluded.role",(org,uid,role))
     return "",204
 
 
@@ -971,23 +987,46 @@ def cancel_session(sid):
     return "",204
 
 
+def deliver_cancellation():
+    with db() as conn:
+        query = """select n.id,u.email,n.message from cancellation_mail q
+                   join notifications n on n.id=q.notification_id
+                   join users u on u.id=n.user_id order by n.id limit 1"""
+        if isinstance(conn, PostgresConnection):
+            query += " for update of q skip locked"
+        else:
+            conn.execute("begin immediate")
+        item = conn.execute(query).fetchone()
+        if not item:
+            return False
+        message = EmailMessage()
+        message["To"] = item["email"]
+        message["Subject"] = "Pembatalan sesi UniTRY"
+        message.set_content(item["message"])
+        send_email(message)
+        conn.execute("delete from cancellation_mail where notification_id=?", (item["id"],))
+        return True
+
+
 @app.cli.command("send-pending-mail")
 def pending_mail():
     """Deliver queued cancellations using the configured SMTP service."""
-    while True:
-        with db():
-            db().execute("begin immediate")
-            pending = rows("""select n.id,u.email,n.message from cancellation_mail q join notifications n on n.id=q.notification_id
-                              join users u on u.id=n.user_id order by n.id limit 1""")
-            if not pending:
-                return
-            item = pending[0]
-            message = EmailMessage()
-            message["To"] = item["email"]
-            message["Subject"] = "Pembatalan sesi UniTRY"
-            message.set_content(item["message"])
-            send_email(message)
-            db().execute("delete from cancellation_mail where notification_id=?",(item["id"],))
+    while deliver_cancellation():
+        pass
+
+
+@app.get("/api/internal/cancellation-mail")
+def trigger_cancellation_mail():
+    secret = os.getenv("CRON_SECRET")
+    if not secret or not hmac.compare_digest(request.headers.get("Authorization", "").encode(),
+                                             f"Bearer {secret}".encode()):
+        abort(401, "Akses penjadwal diperlukan.")
+    sent = 0
+    for _ in range(5):
+        if not deliver_cancellation():
+            break
+        sent += 1
+    return {"sent": sent}, 200, {"Cache-Control": "no-store"}
 
 
 @app.delete("/api/sessions/<int:sid>")
@@ -1029,8 +1068,8 @@ def funnel(aid):
     counts = rows("""select count(*) as booked,coalesce(sum(attended),0) as attended from bookings b
                      join sessions s on s.id=b.session_id where sprint_id=?""",(aid,))[0]
     anonymous = rows("select coalesce(sum(total),0) as n from anonymous_attendance a join sessions s on s.id=a.session_id where sprint_id=?",(aid,))[0]["n"]
-    counts["booked"] += anonymous
-    counts["attended"] += anonymous
+    counts["booked"] += int(anonymous)
+    counts["attended"] = int(counts["attended"]) + int(anonymous)
     steps = rows("""select next_step,count(*) as total from reflections r join sessions s on s.id=r.session_id
                     where sprint_id=? group by next_step""",(aid,))
     return dict(views=views,**counts,next_steps=steps,reflections=sum(r["total"] for r in steps),
@@ -1076,10 +1115,10 @@ def seed_demo(owner_email):
         if not owner:
             raise click.ClickException("Register and verify the organizer first.")
         org = db().execute("select id from orgs where owner=? and name='UKM Desain (contoh)'",(owner["id"],)).fetchone()
-        oid = org["id"] if org else db().execute("insert into orgs(name,owner) values ('UKM Desain (contoh)',?)",(owner["id"],)).lastrowid
+        oid = org["id"] if org else db().execute("insert into orgs(name,owner) values ('UKM Desain (contoh)',?) returning id",(owner["id"],)).fetchone()["id"]
         sprint = db().execute("select id from sprints where org_id=? and title='Coba desain antarmuka'",(oid,)).fetchone()
-        aid = sprint["id"] if sprint else db().execute("insert into sprints(org_id,title,activity,topic,level) values (?,'Coba desain antarmuka','Latihan desain bersama mentor','desain','beginner')",(oid,)).lastrowid
+        aid = sprint["id"] if sprint else db().execute("insert into sprints(org_id,title,activity,topic,level) values (?,'Coba desain antarmuka','Latihan desain bersama mentor','desain','beginner') returning id",(oid,)).fetchone()["id"]
         now = int(time.time())
         existing = db().execute("select id from sessions where sprint_id=? and published=1 and starts>? limit 1",(aid,now)).fetchone()
-        sid = existing["id"] if existing else db().execute("insert into sessions(sprint_id,starts,ends,location,facilitator,capacity,published) values (?,?,?,'Ganesha','Tim demo',5,1)",(aid,now+86400,now+89100)).lastrowid
+        sid = existing["id"] if existing else db().execute("insert into sessions(sprint_id,starts,ends,location,facilitator,capacity,published) values (?,?,?,'Ganesha','Tim demo',5,1) returning id",(aid,now+86400,now+89100)).fetchone()["id"]
     click.echo(f"Demo session {sid}")
