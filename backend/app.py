@@ -248,7 +248,10 @@ def reflect(sid):
     meetup = rows("select 1 from activity_details where activity_id=? and kind='meetup'", (session["sprint_id"],))
     if meetup and clarity is not None or not meetup and (type(clarity) is not int or not 1 <= clarity <= 5):
         abort(400, "Nilai kecocokan tidak sesuai jenis kegiatan.")
-    if not isinstance(note, str) or len(note)>2000 or step not in ("join","another_session","explore","undecided","come_again"):
+    steps = ("join","another_session","explore","undecided")
+    if meetup:
+        steps += ("come_again",)
+    if not isinstance(note, str) or len(note)>2000 or step not in steps:
         abort(400, "Isi refleksi tidak valid.")
     with db():
         db().execute("insert or replace into reflections(session_id,user_id,note,next_step,fit_clarity) values (?,?,?,?,?)",
