@@ -10,8 +10,9 @@ import ssl
 from email.message import EmailMessage
 import sqlite3
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from functools import wraps
+from urllib.parse import urlsplit
 from pathlib import Path
 
 import click
@@ -104,6 +105,10 @@ def send_otp(email, code):
     message["To"] = email
     message["Subject"] = "Kode verifikasi UniTRY"
     message.set_content(f"Kode verifikasi kamu {code}. Berlaku 10 menit.")
+    send_email(message)
+
+
+def send_email(message):
     try:
         message["From"] = os.environ["SMTP_FROM"]
         with smtplib.SMTP(os.environ["SMTP_HOST"], int(os.getenv("SMTP_PORT", "587")), timeout=8) as smtp:
@@ -364,16 +369,24 @@ def add_org(name, organizer_email):
 @app.get("/api/me/orgs")
 @authenticated
 def my_orgs():
-    return jsonify([dict(r) for r in db().execute("select id,name from orgs where owner=?", (g.uid,))])
+    return jsonify(rows("""select o.id,o.name,case when o.owner=? then 'owner' else m.role end as role
+        from orgs o left join provider_members m on m.org_id=o.id and m.user_id=? where o.owner=? or m.user_id=?""",(g.uid,)*4))
 
 
 def rows(query, args=()):
     return [dict(row) for row in db().execute(query, args)]
 
 
-def owned(org):
-    if not db().execute("select 1 from orgs where id=? and owner=?", (org, g.uid)).fetchone():
-        abort(403, "club access required")
+def owned(org, roles=("owner","staff")):
+    access = rows("""select case when owner=? then 'owner' else m.role end as role
+        from orgs left join provider_members m on m.org_id=orgs.id and m.user_id=? where orgs.id=?""",(g.uid,g.uid,org))
+    if request.endpoint == "session_qr":
+        roles = TEAM
+    if not access or access[0]["role"] not in roles:
+        abort(403, "Akses pengurus diperlukan.")
+
+
+TEAM = ("owner","staff","facilitator")
 
 
 def number(data, key):
@@ -390,21 +403,22 @@ def sprint_fields(data):
 @app.route("/api/orgs/<int:org>/sprints", methods=["GET", "POST"])
 @authenticated
 def club_sprints(org):
-    owned(org)
+    owned(org, TEAM if request.method == "GET" else ("owner","staff"))
     if request.method == "GET":
-        return jsonify(rows("select * from sprints where org_id=?", (org,)))
+        return jsonify(rows("select p.*, d.kind,d.expectations,d.requirements,d.cost,d.bring_items,d.dress_code from sprints p left join activity_details d on d.activity_id=p.id where org_id=?", (org,)))
     data = body()
     fields = sprint_fields(data)
     with db():
         result = db().execute("insert into sprints(org_id,title,activity,topic,level) values (?,?,?,?,?)", [org,*fields])
+        save_details(result.lastrowid,data)
     return {"id": result.lastrowid}, 201
 
 
-def owner_of_sprint(sprint):
+def owner_of_sprint(sprint, roles=("owner","staff")):
     row = db().execute("select org_id from sprints where id=?", (sprint,)).fetchone()
     if not row:
         abort(404)
-    owned(row["org_id"])
+    owned(row["org_id"], roles)
 
 
 @app.put("/api/sprints/<int:sprint>")
@@ -412,8 +426,33 @@ def owner_of_sprint(sprint):
 def edit_sprint(sprint):
     owner_of_sprint(sprint)
     with db():
-        db().execute("update sprints set title=?, activity=?, topic=?, level=? where id=?", [*sprint_fields(body()), sprint])
+        data = body()
+        save_details(sprint,data)
+        db().execute("update sprints set title=?, activity=?, topic=?, level=? where id=?", [*sprint_fields(data), sprint])
     return "", 204
+
+
+def save_details(aid, data):
+    current = rows("select * from activity_details where activity_id=?",(aid,))
+    values = {**(current[0] if current else {}), **data}
+    kind = values.get("kind","sprint")
+    cost = values.get("cost",0)
+    if kind not in ("meetup","sprint") or type(cost) is not int or not 0<=cost<=10**12:
+        abort(400,"Jenis atau biaya kegiatan tidak valid.")
+    if current and current[0]["kind"] != kind and rows("select 1 from sessions where sprint_id=?",(aid,)):
+        abort(409,"Jenis kegiatan sudah dipakai oleh sesi.")
+    details = [values.get(k,"") for k in ("expectations","requirements","bring_items","dress_code")]
+    if any(not isinstance(v,str) or len(v)>2000 for v in details):
+        abort(400,"Info kegiatan terlalu panjang.")
+    db().execute("insert or replace into activity_details values (?,?,?,?,?,?,?)",
+                 (aid,kind,*details[:2],cost,*details[2:]))
+
+
+def save_campus(sid, data):
+    if "campus" in data:
+        if data["campus"] not in ("ganesha","jatinangor","cirebon"):
+            abort(400,"Kampus tidak valid.")
+        db().execute("insert or replace into session_campus values (?,?)",(sid,data["campus"]))
 
 
 def session_fields(data, sprint):
@@ -431,8 +470,9 @@ def session_fields(data, sprint):
 def edit_session(sid):
     owned(session_row(sid)["org_id"])
     with db():
-        updated = db().execute("update sessions set starts=?, ends=?, location=?, facilitator=?, capacity=? where id=? and published=0",
+        updated = db().execute("update sessions set starts=?, ends=?, location=?, facilitator=?, capacity=? where id=? and published=0 and id not in (select session_id from cancellations)",
                                (*session_fields(body(), session_row(sid)["sprint_id"]), sid))
+        save_campus(sid,body())
         if not updated.rowcount:
             abort(409, "only draft sessions can be edited")
     return "", 204
@@ -441,12 +481,13 @@ def edit_session(sid):
 @app.route("/api/sprints/<int:sprint>/sessions", methods=["GET","POST"])
 @authenticated
 def club_sessions(sprint):
-    owner_of_sprint(sprint)
+    owner_of_sprint(sprint, TEAM if request.method == "GET" else ("owner","staff"))
     if request.method == "GET":
-        return jsonify(rows("select * from sessions where sprint_id=? order by starts", (sprint,)))
+        return jsonify(rows("select s.*,c.reason as cancel_reason,coalesce(k.campus,'ganesha') as campus from sessions s left join cancellations c on c.session_id=s.id left join session_campus k on k.session_id=s.id where sprint_id=? order by starts", (sprint,)))
     with db():
         result = db().execute("insert into sessions(sprint_id,starts,ends,location,facilitator,capacity) values (?,?,?,?,?,?)",
                               (sprint, *session_fields(body(), sprint)))
+        save_campus(result.lastrowid,body())
     return {"id": result.lastrowid}, 201
 
 
@@ -465,7 +506,8 @@ def publish(sid):
     if session["starts"] <= time.time():
         abort(409, "session already started")
     with db():
-        db().execute("update sessions set published=1 where id=?", (sid,))
+        if not db().execute("update sessions set published=1 where id=? and id not in (select session_id from cancellations)",(sid,)).rowcount:
+            abort(409,"Sesi sudah dibatalkan.")
     return "", 204
 
 
@@ -537,7 +579,7 @@ def my_bookings():
 @app.get("/api/sessions/<int:sid>/participants")
 @authenticated
 def participants(sid):
-    owned(session_row(sid)["org_id"])
+    owned(session_row(sid)["org_id"], TEAM)
     return jsonify(rows("select user_id,email,attended from bookings join users on users.id=user_id where session_id=?", (sid,)))
 
 
@@ -545,7 +587,9 @@ def participants(sid):
 @authenticated
 def attendance(sid, uid):
     session = session_row(sid)
-    owned(session["org_id"])
+    owned(session["org_id"], TEAM)
+    if not session["published"]:
+        abort(409,"Sesi tidak aktif.")
     if session["starts"] > time.time():
         abort(409, "session has not started")
     with db():
@@ -592,21 +636,22 @@ def iso(seconds):
 
 def session_json(item):
     campus = rows("select campus from session_campus where session_id=?", (item["id"],))
+    cancelled = rows("select reason from cancellations where session_id=?", (item["id"],))
     return dict(id=item["id"],activity_id=item["sprint_id"],starts_at=iso(item["starts"]),ends_at=iso(item["ends"]),
                 campus=campus[0]["campus"] if campus else "ganesha",location=item["location"],capacity=item["capacity"],
-                remaining=item["remaining"],facilitator=item["facilitator"],status="published",cancel_reason=None)
+                remaining=item["remaining"],facilitator=item["facilitator"],status="cancelled" if cancelled else "published",cancel_reason=cancelled[0]["reason"] if cancelled else None)
 
 
 def activity_json(aid):
     found = rows("select p.*,o.name from sprints p join orgs o on o.id=p.org_id where p.id=?", (aid,))
-    sessions = rows(CATALOG+" where s.sprint_id=? and s.published=1 order by s.starts,s.id",(aid,))
+    sessions = rows(CATALOG+" where s.sprint_id=? and (s.published=1 or s.id in (select session_id from cancellations)) order by s.starts,s.id",(aid,))
     if not found or not sessions:
         abort(404,"Kegiatan tidak ditemukan.")
     p = found[0]
     extra = rows("select kind,expectations,requirements,cost,bring_items,dress_code from activity_details where activity_id=?", (aid,))
     details = extra[0] if extra else dict(kind="sprint",expectations="",requirements="",cost=0,bring_items="",dress_code="")
     first = sessions[0]
-    return dict(id=aid,provider=dict(id=p["org_id"],name=p["name"],type="ukm"), title=p["title"],description=p["activity"],
+    return dict(id=aid,provider=dict(id=p["org_id"],name=p["name"],type=provider_type(p["org_id"])), title=p["title"],description=p["activity"],
                 level=p["level"],tags=[p["topic"]], duration_min=max(1,(first["ends"]-first["starts"])//60),
                 sessions=[session_json(item) for item in sessions],**details)
 
@@ -641,7 +686,11 @@ def provider_detail(pid):
     if not org:
         abort(404)
     active = rows("select distinct sprint_id from sessions s join sprints p on p.id=s.sprint_id where p.org_id=? and s.published=1 and s.starts>?",(pid,time.time()))
-    return dict(**org[0],type="ukm",description="",category="",cover_url=None,join_url=None,oprec_until=None,activities=[activity_json(x["sprint_id"]) for x in active])
+    profile = provider_fields(pid)
+    if profile["oprec_until"]:
+        # The provider selects the last open day in WIB.
+        profile["oprec_until"] = profile["oprec_until"]+"T16:59:59Z"
+    return dict(**org[0],cover_url=None,**profile,activities=[activity_json(x["sprint_id"]) for x in active])
 
 
 @app.get("/api/tags")
@@ -777,6 +826,183 @@ def read_notification(nid):
         if not db().execute("update notifications set read=1 where id=? and user_id=?",(nid,g.uid)).rowcount:
             abort(404,"Notifikasi tidak ditemukan.")
     return "",204
+
+def provider_type(org):
+    return "community" if rows("select 1 from community_providers where org_id=?",(org,)) else "ukm"
+
+
+def provider_fields(org):
+    record = rows("select description,category,join_url,oprec_until from provider_profile where org_id=?", (org,))
+    profile = record[0] if record else dict(description="",category="",join_url=None,oprec_until=None)
+    return dict(type=provider_type(org),**profile)
+
+
+@app.route("/api/orgs/<int:org>/profile", methods=["GET","PUT"])
+@authenticated
+def manage_provider(org):
+    owned(org, ("owner",))
+    if request.method == "GET":
+        return provider_fields(org)
+    data = body()
+    name = string(data,"name")
+    description, category = data.get("description",""), data.get("category","")
+    link, until = data.get("join_url") or None, data.get("oprec_until") or None
+    if any(not isinstance(v,str) or len(v)>2000 for v in (description,category)):
+        abort(400,"Profil tidak valid.")
+    try:
+        if until:
+            date.fromisoformat(until)
+        if link and (urlsplit(link).scheme != "https" or not urlsplit(link).hostname):
+            raise ValueError
+    except (AttributeError,TypeError,ValueError):
+        abort(400,"Tanggal atau tautan rekrutmen tidak valid.")
+    with db():
+        kind = data.get("type",provider_type(org))
+        if kind not in ("ukm","community"):
+            abort(400,"Jenis provider tidak valid.")
+        if kind == "community":
+            db().execute("insert or ignore into community_providers values (?)",(org,))
+        else:
+            db().execute("delete from community_providers where org_id=?",(org,))
+        db().execute("update orgs set name=? where id=?",(name,org))
+        db().execute("insert or replace into provider_profile values (?,?,?,?,?)",(org,description,category,link,until))
+    return "",204
+
+
+@app.route("/api/orgs/<int:org>/team", methods=["GET","PUT","DELETE"])
+@authenticated
+def team(org):
+    owned(org, ("owner",))
+    if request.method == "GET":
+        return jsonify(rows("select u.email,m.role from provider_members m join users u on m.user_id=u.id where org_id=?",(org,)))
+    data = body()
+    email = student_email(data)
+    with db():
+        found = rows("select u.id from users u join consent c on c.user_id=u.id where u.email=? and c.verified=1",(email,))
+        if not found:
+            abort(404,"Akun pengurus tidak ditemukan.")
+        uid = found[0]["id"]
+        if uid == g.uid:
+            abort(409,"Pemilik tetap menjadi pengurus.")
+        if request.method == "DELETE":
+            db().execute("delete from provider_members where org_id=? and user_id=?",(org,uid))
+        else:
+            role = data.get("role")
+            if role not in ("staff","facilitator"):
+                abort(400,"Peran tidak valid.")
+            db().execute("insert or replace into provider_members values (?,?,?)",(org,uid,role))
+    return "",204
+
+
+@app.post("/api/sessions/<int:sid>/cancel")
+@authenticated
+def cancel_session(sid):
+    reason = string(body(),"reason",500)
+    with db():
+        db().execute("begin immediate")
+        session = session_row(sid)
+        owned(session["org_id"])
+        if not session["published"] or session["starts"]<=time.time():
+            abort(409,"Hanya sesi terbit yang belum mulai bisa dibatalkan.")
+        db().execute("insert into cancellations values (?,?)",(sid,reason))
+        db().execute("update sessions set published=0 where id=?",(sid,))
+        title = rows("select title from sprints where id=?",(session["sprint_id"],))[0]["title"]
+        message = f"{title} dibatalkan. {reason}"
+        db().execute("""insert into notifications(user_id,kind,session_id,message,created)
+                        select user_id,'cancelled',session_id,?,? from bookings where session_id=?""",(message,int(time.time()),sid))
+        db().execute("insert into cancellation_mail select id from notifications where kind='cancelled' and session_id=?",(sid,))
+    return "",204
+
+
+@app.cli.command("send-pending-mail")
+def pending_mail():
+    """Deliver queued cancellations using the configured SMTP service."""
+    while True:
+        with db():
+            db().execute("begin immediate")
+            pending = rows("""select n.id,u.email,n.message from cancellation_mail q join notifications n on n.id=q.notification_id
+                              join users u on u.id=n.user_id order by n.id limit 1""")
+            if not pending:
+                return
+            item = pending[0]
+            message = EmailMessage()
+            message["To"] = item["email"]
+            message["Subject"] = "Pembatalan sesi UniTRY"
+            message.set_content(item["message"])
+            send_email(message)
+            db().execute("delete from cancellation_mail where notification_id=?",(item["id"],))
+
+
+@app.delete("/api/sessions/<int:sid>")
+@authenticated
+def remove_draft(sid):
+    with db():
+        db().execute("begin immediate")
+        session = session_row(sid)
+        owned(session["org_id"])
+        if session["published"] or rows("select 1 from cancellations where session_id=?",(sid,)):
+            abort(409,"Hanya draf bisa dihapus.")
+        db().execute("delete from session_campus where session_id=?",(sid,))
+        db().execute("delete from sessions where id=?",(sid,))
+    return "",204
+
+
+@app.delete("/api/sprints/<int:aid>")
+@authenticated
+def remove_activity(aid):
+    with db():
+        db().execute("begin immediate")
+        owner_of_sprint(aid)
+        if rows("select 1 from sessions where sprint_id=?",(aid,)):
+            abort(409,"Hapus sesi draf terlebih dahulu.")
+        db().execute("delete from activity_details where activity_id=?",(aid,))
+        db().execute("delete from sprints where id=?",(aid,))
+    return "",204
+
+
+@app.get("/api/sprints/<int:aid>/results")
+@authenticated
+def activity_results(aid):
+    owner_of_sprint(aid)
+    return funnel(aid)
+
+
+def funnel(aid):
+    views = rows("select count(distinct user_id) as n from activity_events where activity_id=? and kind='view_activity'",(aid,))[0]["n"]
+    counts = rows("""select count(*) as booked,coalesce(sum(attended),0) as attended from bookings b
+                     join sessions s on s.id=b.session_id where sprint_id=?""",(aid,))[0]
+    anonymous = rows("select coalesce(sum(total),0) as n from anonymous_attendance a join sessions s on s.id=a.session_id where sprint_id=?",(aid,))[0]["n"]
+    counts["booked"] += anonymous
+    counts["attended"] += anonymous
+    steps = rows("""select next_step,count(*) as total from reflections r join sessions s on s.id=r.session_id
+                    where sprint_id=? group by next_step""",(aid,))
+    return dict(views=views,**counts,next_steps=steps,reflections=sum(r["total"] for r in steps),
+                continuing=sum(r["total"] for r in steps if r["next_step"] in ("join","another_session","come_again")))
+
+
+@app.get("/api/orgs/<int:org>/overview")
+@authenticated
+def overview(org):
+    owned(org, TEAM)
+    base = " from sessions s join sprints p on p.id=s.sprint_id where p.org_id=?"
+    drafts = rows("select count(*) as n"+base+" and s.published=0 and s.id not in (select session_id from cancellations)",(org,))[0]["n"]
+    upcoming = rows("select p.title,s.starts"+base+" and s.published=1 and s.starts>? order by s.starts limit 1",(org,time.time()))
+    summary = dict(drafts=drafts,next=upcoming[0] if upcoming else None)
+    if rows("select 1 from orgs where id=? and owner=?",(org,g.uid)) or rows(
+            "select 1 from provider_members where org_id=? and user_id=? and role='staff'",(org,g.uid)):
+        totals = dict(views=0, booked=0, attended=0, continuing=0)
+        for activity in rows("select id from sprints where org_id=?",(org,)):
+            stats = funnel(activity["id"])
+            for key in totals:
+                totals[key] += stats[key]
+        summary["funnel"] = totals
+    return summary
+
+
+@app.get("/dashboard")
+def dashboard():
+    return render_template("dashboard.html")
+
 
 @app.get("/dashboard/roster")
 def roster_page():
