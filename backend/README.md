@@ -54,3 +54,5 @@ Mount disk pada `/var/data` dan isi `CLUBSPRINT_DB=/var/data/club.sqlite`. Isi S
 Daftarkan dan verifikasi satu akun pengurus lewat aplikasi. Pada shell service jalankan `python -m flask --app app seed-demo alamat-pengurus`. Perintah bisa diulang dan mempertahankan booking yang sudah ada. Jalankan Flutter dengan USE_MOCK=false dan API_BASE_URL berisi origin HTTPS service. Setelah mahasiswa booking, buka `/dashboard/roster` dengan akun pengurus dan muat peserta.
 
 Endpoint mobile menggunakan kontrak di docs/api.md. Endpoint pengurus lama menggunakan Unix seconds. Untuk akun legacy yang belum memiliki rekaman consent dan verifikasi, login ditolak.
+
+Pengurus masuk di `/dashboard` untuk mengelola profil, tim, kegiatan, sesi, dan hasil. Fasilitator membuka `/dashboard/roster` saat sesi berlangsung. Setelah memperbarui kode, jalankan `python -m flask --app app init-db` untuk menyiapkan tabel. Jalankan `python -m flask --app app send-pending-mail` secara berkala dengan konfigurasi SMTP yang sama dengan OTP. Pembatalan langsung masuk ke notifikasi aplikasi dan antrean email.
