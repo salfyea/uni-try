@@ -5,7 +5,7 @@
 <form id="login"><label>Email <input name="email" type="email" required></label>
 <label>Kata sandi <input name="password" type="password" required></label><button>Masuk</button></form>
 <section id="panel" hidden><label>Sesi <select id="sessions"></select></label>
-<button id="refresh">Muat peserta</button><button id="logout">Keluar</button><ul id="participants"></ul></section>
+<button id="refresh">Muat peserta</button><button id="logout">Keluar</button><button id="showQr">Tampilkan QR</button><img id="qr" alt="QR check-in" hidden><ul id="participants"></ul></section>
 <p id="status" role="status"></p></main>
 <script type="module">
 const el = id => document.getElementById(id);
@@ -20,7 +20,29 @@ async function api(path, options = {}) {
   return data;
 }
 function report(error) { el("status").textContent = error.message; }
+let timer;
+let revision = 0;
+function stopQr() {
+  revision++;
+  clearTimeout(timer);
+  el("qr").hidden = true;
+}
+el("showQr").onclick = async () => {
+  stopQr();
+  const version = revision;
+  async function update() {
+    try {
+      const data = await api("sessions/" + el("sessions").value + "/qr");
+      if (revision !== version) return;
+      el("qr").src = data.image;
+      el("qr").hidden = false;
+      timer = setTimeout(update, 20000);
+    } catch (error) { if (revision === version) { stopQr(); report(error); } }
+  }
+  await update();
+};
 async function roster() {
+  stopQr();
   el("participants").replaceChildren();
   if (!el("sessions").value) return;
   const people = await api("sessions/" + el("sessions").value + "/participants");
