@@ -5,7 +5,7 @@ create table if not exists sprints(id integer primary key, org_id integer not nu
 create table if not exists sessions(id integer primary key, sprint_id integer not null references sprints, starts integer not null, ends integer not null, location text not null, facilitator text not null, capacity integer check(capacity>0), published integer not null default 0);
 create table if not exists bookings(session_id integer not null references sessions, user_id integer not null references users, attended integer not null default 0, primary key(session_id,user_id));
 create table if not exists preferences(user_id integer primary key references users, interest text not null, goal text not null, available_from integer not null, available_until integer not null);
-create table if not exists reflections(session_id integer not null,user_id integer not null, note text not null,next_step text not null,primary key(session_id,user_id), foreign key(session_id,user_id) references bookings);
+create table if not exists reflections(session_id integer not null,user_id integer not null, note text not null,next_step text not null,fit_clarity integer,primary key(session_id,user_id), foreign key(session_id,user_id) references bookings);
 
 
 
@@ -23,8 +23,6 @@ create table if not exists provider_members(org_id integer references orgs, user
 create table if not exists community_providers(org_id integer primary key references orgs);
 create table if not exists provider_profile(org_id integer primary key references orgs, description text not null, category text not null, join_url text, oprec_until text);
 create table if not exists cancellations(session_id integer primary key references sessions, reason text not null);
-create table if not exists cancellation_mail(notification_id integer primary key references notifications on delete cascade);
-create table if not exists anonymous_attendance(session_id integer primary key references sessions,total integer not null);
 create table if not exists activity_details(activity_id integer primary key references sprints, kind text not null default 'sprint', expectations text not null default '', requirements text not null default '', cost integer not null default 0, bring_items text not null default '', dress_code text not null default '');
 create table if not exists session_campus(session_id integer primary key references sessions, campus text not null);
 create table if not exists activity_events(user_id integer references users, activity_id integer references sprints, kind text not null, created integer not null);
@@ -33,6 +31,7 @@ create table if not exists qr_keys(session_id integer primary key references ses
 create table if not exists qr_attempts(user_id integer primary key references users, bucket integer, attempts integer);
 create table if not exists attendance_times(session_id integer,user_id integer,at integer not null,primary key(session_id,user_id),foreign key(session_id,user_id) references bookings);
 create table if not exists notifications(id integer primary key,user_id integer not null references users,kind text not null,session_id integer references sessions,message text not null,created integer not null,read integer not null default 0);
+create table if not exists cancellation_mail(notification_id integer primary key references notifications on delete cascade);
 
 create table if not exists activity_preferences(
     activity_id integer primary key references sprints on delete cascade,
