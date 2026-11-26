@@ -13,6 +13,10 @@ create table if not exists reflections(session_id integer not null,user_id integ
 create table if not exists consent(user_id integer primary key references users, version text not null, accepted integer not null, verified integer not null);
 create table if not exists verification(user_id integer primary key references users, hash text not null, sent integer not null, attempts integer not null);
 
+create table if not exists withdrawals(user_id integer primary key references users, withdrawn_at integer not null);
+create table if not exists deletion_codes(user_id integer primary key references users, hash text not null, sent integer not null, attempts integer not null);
+create table if not exists anonymous_attendance(session_id integer primary key references sessions, total integer not null);
+
 create table if not exists profiles(user_id integer primary key references users, payload text not null);
 
 create table if not exists activity_details(activity_id integer primary key references sprints, kind text not null default 'sprint', expectations text not null default '', requirements text not null default '', cost integer not null default 0, bring_items text not null default '', dress_code text not null default '');
