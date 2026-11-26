@@ -1110,6 +1110,14 @@ def landing():
     return render_template("landing.html")
 
 
+@app.get("/app")
+@app.get("/app/")
+def student_app():
+    # Prebuilt Flutter web release in public/app/, committed as a snapshot: rebuild
+    # with `flutter build web --release --base-href=/app/` after mobile/ changes.
+    return app.send_static_file("app/index.html")
+
+
 @app.get("/dashboard")
 def dashboard():
     return render_template("dashboard.html", goals=GOALS, formats=FORMATS)
