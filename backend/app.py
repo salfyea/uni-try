@@ -10,7 +10,7 @@ import ssl
 from email.message import EmailMessage
 import sqlite3
 import time
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from functools import wraps
 from urllib.parse import urlsplit
 from pathlib import Path
@@ -741,28 +741,66 @@ def report():
         db().execute("insert into reports values (?,?,?)",(g.uid,aid,string(data,"reason",2000)))
     return {},201
 
+app.config["MATCH_WEIGHTS"] = {"interest":0.35, "goal":0.25, "duration":0.20, "format":0.10, "campus":0.10}
+DAY_PARTS = {"pagi":(0,11), "siang":(11,15), "sore":(15,18), "malam":(18,24)}
+WEEKDAYS = ("Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu")
+WIB = timezone(timedelta(hours=7))
+
+
+def matching_slot(starts, ends, slots):
+    local = datetime.fromtimestamp(starts,WIB)
+    midnight = local.replace(hour=0,minute=0,second=0,microsecond=0)
+    for slot in slots:
+        first,last = DAY_PARTS[slot["part"]]
+        day = midnight + timedelta(days=(slot["weekday"]-local.weekday()) % 7)
+        if (day+timedelta(hours=last)).timestamp() <= starts:
+            day += timedelta(days=7)
+        if (day+timedelta(hours=first)).timestamp() < ends:
+            return f'Cocok dengan jadwal {WEEKDAYS[slot["weekday"]]} {slot["part"]}'
+
+
 def profile_matches(pref):
-    candidates = rows(CATALOG + """ where s.published=1 and s.starts>? and (remaining is null or remaining>0)
-        and not exists(select 1 from bookings b where b.user_id=? and b.session_id=s.id) order by s.starts,s.id""",(time.time(),g.uid))
+    candidates = rows(f"""select s.*,m.goals as match_goals,m.formats as match_formats from ({CATALOG}) s
+        left join activity_preferences m on m.activity_id=s.sprint_id
+        where s.published=1 and s.starts>? and (remaining is null or remaining>0)
+        and not exists(select 1 from bookings b where b.user_id=? and b.session_id=s.id)
+        order by s.starts,s.id""",(time.time(),g.uid))
     result = []
+    weights = app.config["MATCH_WEIGHTS"]
+    interests = {item.casefold() for item in pref["interests"]}
+    goals, formats = set(pref["goals"]), set(pref["format_prefs"])
     for row in candidates:
-        local = datetime.fromtimestamp(row["starts"]+7*3600,timezone.utc)
-        part = "pagi" if local.hour<11 else "siang" if local.hour<15 else "sore" if local.hour<18 else "malam"
-        if {"weekday":local.weekday(),"part":part} not in pref["slots"]:
-            continue
-        if pref["experience_level"]=="beginner" and row["level"] not in ("beginner","all"):
+        schedule = matching_slot(row["starts"],row["ends"],pref["slots"])
+        if not schedule or (pref["experience_level"]=="beginner" and row["level"] not in ("beginner","all")):
             continue
         activity = activity_json(row["sprint_id"])
         activity.pop("sessions")
         session = session_json(row)
-        reasons = ["Cocok dengan jadwalmu"]
-        if row["topic"] in pref["interests"]:
-            reasons.append("Sesuai minatmu: "+row["topic"])
-        if session["campus"]==pref["campus"]:
-            reasons.append("Di kampus pilihanmu")
-        if activity["duration_min"]<=pref["max_duration_min"]:
-            reasons.append("Sesuai durasi pilihanmu")
-        result.append(dict(activity=activity,session=session,score=len(reasons)/4,reasons=reasons))
+        duration = (row["ends"]-row["starts"]+59)//60
+        activity["duration_min"] = duration
+        topics = {tag.casefold() for tag in activity["tags"]}
+        goal_hits = sorted(goals.intersection(json.loads(row["match_goals"] or "[]")))
+        format_hits = sorted(formats.intersection(json.loads(row["match_formats"] or "[]")))
+        limit = pref["max_duration_min"]
+        contributions = []
+        if topics & interests:
+            contributions.append((weights["interest"]*len(topics & interests)/len(topics | interests),
+                                  "Sesuai minatmu: "+row["topic"]))
+        if goal_hits:
+            contributions.append((weights["goal"]*len(goal_hits)/len(goals),
+                                  "Pas untuk tujuanmu: "+", ".join(GOALS[key] for key in goal_hits)))
+        duration_fit = max(0, 1-max(0,duration-limit)/limit)
+        if duration_fit:
+            contributions.append((weights["duration"]*duration_fit, f"Durasi {duration} menit"))
+        if format_hits:
+            contributions.append((weights["format"]*len(format_hits)/len(formats),
+                                  "Format pilihanmu: "+", ".join(FORMATS[key] for key in format_hits)))
+        if session["campus"] == pref["campus"]:
+            contributions.append((weights["campus"],"Di kampus pilihanmu"))
+        contributions.sort(key=lambda pair:-pair[0])
+        reasons = [reason for _,reason in contributions[:2]] + [schedule]
+        score = round(sum(value for value,_ in contributions),6)
+        result.append(dict(activity=activity,session=session,score=score,reasons=reasons))
     return sorted(result,key=lambda r:-r["score"])
 
 
