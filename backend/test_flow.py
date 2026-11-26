@@ -58,13 +58,18 @@ class CampusFlow(unittest.TestCase):
             self.assertEqual(client.get(path).json["remaining"],1)
             self.assertEqual(client.put(path+"/booking",headers=student).status_code,204)
             check = path+f"/participants/{uid}/attendance"
-            reflection = {"note":"enjoyed it","next_step":"join"}
+            reflection = {"fit_clarity":4,"note":"enjoyed it","next_step":"join"}
             self.assertEqual(client.put(check,headers=owner).status_code,409)
             with patch("app.time.time", return_value=now+700):
                 self.assertEqual(client.put(path+"/reflection",headers=student,json=reflection).status_code,403)
                 self.assertEqual(client.put(check,headers=student).status_code,403)
                 self.assertEqual(client.put(check,headers=owner).status_code,204)
                 self.assertEqual(client.put(path+"/reflection",headers=student,json=reflection).status_code,204)
+                self.assertEqual(client.get(path+"/reflection",headers=student).json,reflection)
+                revised = {**reflection,"fit_clarity":5}
+                self.assertEqual(client.put(path+"/reflection",headers=student,json=revised).status_code,204)
+                self.assertEqual(client.get(path+"/reflection",headers=student).json,revised)
+                self.assertEqual(len(client.get("/api/me/passport",headers=student).json),1)
                 self.assertEqual(client.get(path+"/participants",headers=owner).json[0]["attended"],1)
             self.assertEqual(client.post("/api/logout",headers=student).status_code,204)
             self.assertEqual(client.get("/api/me/bookings",headers=student).status_code,401)
