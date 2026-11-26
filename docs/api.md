@@ -48,7 +48,7 @@
 
 | Endpoint | Request | Sukses | Error |
 |---|---|---|---|
-| `POST /auth/register` | `{email, password, consent_version}` | 201 `{id, email}` | 400 domain bukan `@mahasiswa.itb.ac.id`, sandi < 8 |
+| `POST /auth/register` | `{email, password, consent_version}` | 201 `{id, email}` | 400 domain bukan `@mahasiswa.itb.ac.id` atau `@ui.ac.id`, sandi < 8 |
 | `POST /auth/verify` | `{email, code}` | 200 `{token, user: {id, email}}` | 400 kode salah/kedaluwarsa |
 | `POST /auth/resend-otp` | `{email}` | 202 tanpa body, termasuk untuk alamat yang sudah aktif atau tidak terdaftar | 400 format salah, 429 terlalu sering (Retry-After dalam detik) |
 | `POST /auth/login` | `{email, password}` | 200 `{token, user}` | 400 salah, 403 belum verifikasi |

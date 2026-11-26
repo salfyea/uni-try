@@ -32,7 +32,7 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   Future<void> _submit(AuthController auth) async {
-    setState(() => _emailError = validateItbEmail(_email.text));
+    setState(() => _emailError = validateCampusEmail(_email.text));
     if (_emailError != null) return;
     if (await auth.register(_email.text, _password.text) && mounted) {
       context.go('/verify');
@@ -54,9 +54,10 @@ class _RegisterPageState extends State<RegisterPage> {
           controller: _email,
           keyboardType: TextInputType.emailAddress,
           decoration: InputDecoration(
-            labelText: 'Email ITB',
-            hintText: 'nama@mahasiswa.itb.ac.id',
+            labelText: 'Email kampus',
+            hintText: 'nama@ui.ac.id',
             errorText: _emailError,
+            errorMaxLines: 2,
           ),
         ),
         const SizedBox(height: 12),

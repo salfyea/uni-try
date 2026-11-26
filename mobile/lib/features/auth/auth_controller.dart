@@ -4,15 +4,16 @@ import '../../core/api/api_exception.dart';
 import '../../core/auth/token_store.dart';
 import '../../data/auth_repository.dart';
 
-const _itbDomain = '@mahasiswa.itb.ac.id';
+const _campusDomains = ['@mahasiswa.itb.ac.id', '@ui.ac.id'];
 
 String normalizeEmail(String email) => email.trim().toLowerCase();
 
-String? validateItbEmail(String email) {
+String? validateCampusEmail(String email) {
   final e = normalizeEmail(email);
-  return e.endsWith(_itbDomain) && e.length > _itbDomain.length
-      ? null
-      : 'Pakai email $_itbDomain';
+  final accepted = _campusDomains.any(
+    (domain) => e.endsWith(domain) && e.length > domain.length,
+  );
+  return accepted ? null : 'Pakai email ${_campusDomains.join(' atau ')}';
 }
 
 class AuthController extends ChangeNotifier {
