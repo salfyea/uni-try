@@ -60,9 +60,21 @@ class _LoginPageState extends State<LoginPage> {
           decoration: const InputDecoration(labelText: 'Kata sandi'),
         ),
       ],
-      footer: TextButton(
-        onPressed: () => context.go('/register'),
-        child: const Text('Belum punya akun? Daftar'),
+      footer: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Belum tersambung ke penyedia identitas kampus, jadi tidak bisa ditekan.
+          const OutlinedButton(
+            key: Key('sso'),
+            onPressed: null,
+            child: Text('Masuk dengan SSO kampus (segera hadir)'),
+          ),
+          const SizedBox(height: 12),
+          TextButton(
+            onPressed: () => context.go('/register'),
+            child: const Text('Belum punya akun? Daftar'),
+          ),
+        ],
       ),
     );
   }
