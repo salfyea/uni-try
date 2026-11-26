@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Roster pengurus UniTRY</title>
-<main><h1>Roster pengurus UniTRY</h1>
+<main><a href="/dashboard">Dashboard pengurus</a><h1>Roster pengurus UniTRY</h1>
 <form id="login"><label>Email <input name="email" type="email" required></label>
 <label>Kata sandi <input name="password" type="password" required></label><button>Masuk</button></form>
 <section id="panel" hidden><label>Sesi <select id="sessions"></select></label>
@@ -49,6 +49,17 @@ async function roster() {
   for (const person of people) {
     const li = document.createElement("li");
     li.textContent = person.email + (person.attended ? " ? Hadir" : " ? Terdaftar");
+    if (!person.attended) {
+      const button = document.createElement("button");
+      button.textContent = "Tandai hadir";
+      button.onclick = async () => {
+        try {
+          await api("sessions/" + el("sessions").value + "/participants/" + person.user_id + "/attendance", {method:"PUT"});
+          await roster();
+        } catch (error) { report(error); }
+      };
+      li.append(" ",button);
+    }
     el("participants").append(li);
   }
   el("status").textContent = people.length + " peserta";
