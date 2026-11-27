@@ -1,0 +1,2736 @@
+[
+  {
+    "id": "ukm-8-eh-radio",
+    "kind": "ukm",
+    "name": "8EH Radio ITB",
+    "short_name": "8EH Radio ITB",
+    "category": "media",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-media/8-eh-radio",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/8ehradioitb"
+    ],
+    "description": "Radio kampus untuk mahasiswa yang tertarik pada penyiaran."
+  },
+  {
+    "id": "ukm-aapg",
+    "kind": "ukm",
+    "name": "AAPG ITB",
+    "short_name": "AAPG ITB",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/aapg",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/aapgitb/"
+    ],
+    "aliases": [
+      "Advance Association of Petroleum Geologists Institut Teknologi Bandung"
+    ]
+  },
+  {
+    "id": "ukm-aksantara",
+    "kind": "ukm",
+    "name": "Aksantara",
+    "short_name": "Aksantara",
+    "category": "pendidikan",
+    "guide_id": "aksantara",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/aksantara",
+      "https://kemahasiswaan.itb.ac.id/students-organization",
+      "https://itb.ac.id/news/61215"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/aksantaraitb"
+    ],
+    "aliases": [
+      "Aksantara ITB"
+    ],
+    "description": "Tim riset pesawat tanpa awak untuk kompetisi."
+  },
+  {
+    "id": "ukm-arc",
+    "kind": "ukm",
+    "name": "Amateur Radio Club",
+    "short_name": "ARC",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/arc"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "description": "Komunitas untuk mengeksplorasi jaringan komputer, pengembangan web, dan IoT."
+  },
+  {
+    "id": "ukm-apres-itb",
+    "kind": "ukm",
+    "name": "Apres! ITB",
+    "short_name": "Apres! ITB",
+    "category": "seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/apres-itb"
+    ],
+    "campuses": [],
+    "study_programs": []
+  },
+  {
+    "id": "ukm-atlas",
+    "kind": "ukm",
+    "name": "Atletik Ganesha",
+    "short_name": "ATLAS",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/atlas",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/atletikganesha"
+    ]
+  },
+  {
+    "id": "ukm-boulevard",
+    "kind": "ukm",
+    "name": "Boulevard ITB",
+    "short_name": "Boulevard ITB",
+    "category": "media",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-media/boulevard"
+    ],
+    "campuses": [],
+    "study_programs": []
+  },
+  {
+    "id": "ukm-capoeira-brasil",
+    "kind": "ukm",
+    "name": "Capoeira Brasil",
+    "short_name": "Capoeira Brasil",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/capoeira-brasil",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/capoeirabrasilitb"
+    ],
+    "aliases": [
+      "Capoeira Brasil ITB"
+    ]
+  },
+  {
+    "id": "ukm-cirebon-boardgame-community",
+    "kind": "ukm",
+    "name": "Cirebon Boardgame Community",
+    "short_name": "Cirebon Boardgame Community",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/cirebon-boardgame-community",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "aliases": [
+      "Cirebon Boardgame Community ITB"
+    ]
+  },
+  {
+    "id": "ukm-fit-levitating",
+    "kind": "ukm",
+    "name": "Fit Levitating",
+    "short_name": "Fit Levitating",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/fit-levitating",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/fitlevitating.itb"
+    ],
+    "aliases": [
+      "Fit Levitating ITB"
+    ]
+  },
+  {
+    "id": "ukm-gajah-ngomik",
+    "kind": "ukm",
+    "name": "Gajah Ngomik",
+    "short_name": "Gajah Ngomik",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/gajah-ngomik",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/gajahngomik"
+    ]
+  },
+  {
+    "id": "ukm-ganesha-boardgame-united-tabletop",
+    "kind": "ukm",
+    "name": "Ganesha Boardgame United Tabletop",
+    "short_name": "Ganesha Boardgame United Tabletop",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/ganesha-boardgame-united-tabletop"
+    ],
+    "campuses": [],
+    "study_programs": []
+  },
+  {
+    "id": "ukm-ganesha-caffeine-society",
+    "kind": "ukm",
+    "name": "Ganesha Caffeine Society",
+    "short_name": "Ganesha Caffeine Society",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/ganesha-caffeine-society"
+    ],
+    "campuses": [],
+    "study_programs": []
+  },
+  {
+    "id": "ukm-gim",
+    "kind": "ukm",
+    "name": "Ganesha Interactive Media ITB",
+    "short_name": "GIM",
+    "category": "media",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-media/gim",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/gim.itb"
+    ],
+    "description": "Komunitas pengembangan gim dan media interaktif."
+  },
+  {
+    "id": "ukm-gmunc",
+    "kind": "ukm",
+    "name": "Ganesha Model United Nations Club",
+    "short_name": "GMUNC",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/gmunc",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": []
+  },
+  {
+    "id": "ukm-gebrak-indonesia",
+    "kind": "ukm",
+    "name": "Gebrak Indonesia",
+    "short_name": "Gebrak Indonesia",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/gebrak-indonesia",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/gebrakid"
+    ]
+  },
+  {
+    "id": "ukm-genshiken-itb",
+    "kind": "ukm",
+    "name": "Genshiken ITB",
+    "short_name": "Genshiken ITB",
+    "category": "seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/genshiken-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": []
+  },
+  {
+    "id": "ukm-itb-boxing-club",
+    "kind": "ukm",
+    "name": "ITB Boxing Club",
+    "short_name": "ITB Boxing Club",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/itb-boxing-club"
+    ],
+    "campuses": [],
+    "study_programs": []
+  },
+  {
+    "id": "ukm-infinity-itb",
+    "kind": "ukm",
+    "name": "ITB Dance and Performance Art Community",
+    "short_name": "INFINITY ITB",
+    "category": "seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/infinity-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/infinity_itb"
+    ]
+  },
+  {
+    "id": "ukm-itb-fellowship-club",
+    "kind": "ukm",
+    "name": "ITB Fellowship Club",
+    "short_name": "ITB Fellowship Club",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/itb-fellowship-club"
+    ],
+    "campuses": [],
+    "study_programs": []
+  },
+  {
+    "id": "ukm-iso",
+    "kind": "ukm",
+    "name": "ITB Student Orchestra",
+    "short_name": "ISO",
+    "category": "seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/iso",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/itborchestra"
+    ]
+  },
+  {
+    "id": "ukm-itbjazz",
+    "kind": "ukm",
+    "name": "ITBJazz",
+    "short_name": "ITBJazz",
+    "category": "seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/itbjazz",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/itbjazz"
+    ]
+  },
+  {
+    "id": "ukm-ksep",
+    "kind": "ukm",
+    "name": "Kelompok Studi Ekonomi dan Pasar Modal",
+    "short_name": "KSEP",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/ksep",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/ksepitb"
+    ],
+    "aliases": [
+      "Kelompok Studi Ekonomi dan Pasar Modal ITB"
+    ]
+  },
+  {
+    "id": "ukm-kmb-itb",
+    "kind": "ukm",
+    "name": "Keluarga Mahasiswa Buddhis Dhammañano ITB",
+    "short_name": "KMB ITB",
+    "category": "agama",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-agama/kmb-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/kmb_itb"
+    ],
+    "aliases": [
+      "Keluarga Mahasiswa Buddhis 'Dhammañano' ITB"
+    ]
+  },
+  {
+    "id": "ukm-kmh-itb",
+    "kind": "ukm",
+    "name": "Keluarga Mahasiswa Hindu Vidya Dharma Putra Ganesha ITB",
+    "short_name": "KMH",
+    "category": "agama",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-agama/kmh-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/kmh_itb"
+    ],
+    "aliases": [
+      "Keluarga Mahasiswa Hindu  Vidya Dharma Putra Ganesha ITB"
+    ]
+  },
+  {
+    "id": "ukm-gamais-itb",
+    "kind": "ukm",
+    "name": "Keluarga Mahasiswa Islam ITB ",
+    "short_name": "GAMAIS",
+    "category": "agama",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-agama/gamais-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/gamaisitb"
+    ],
+    "aliases": [
+      "Keluarga Mahasiswa Islam ITB"
+    ]
+  },
+  {
+    "id": "ukm-kawai-itb",
+    "kind": "ukm",
+    "name": "Keluarga Mahasiswa Islam ITB Cirebon",
+    "short_name": "KAWAI ITB",
+    "category": "agama",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-agama/kawai-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/kawai.cirebon"
+    ],
+    "aliases": [
+      "Keluarga Mahasiswa Islam ITB Kampus Cirebon"
+    ]
+  },
+  {
+    "id": "ukm-kmj-itb",
+    "kind": "ukm",
+    "name": "Keluarga Mahasiswa Jambi",
+    "short_name": "KMJ ITB",
+    "category": "seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/kmj-itb"
+    ],
+    "campuses": [],
+    "study_programs": []
+  },
+  {
+    "id": "ukm-kmk-itb",
+    "kind": "ukm",
+    "name": "Keluarga Mahasiswa Katolik ITB",
+    "short_name": "KMK ITB",
+    "category": "agama",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-agama/kmk-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/kmk.itb"
+    ],
+    "aliases": [
+      "Keluarga Mahasiswa Katolik Institut Teknologi Bandung"
+    ]
+  },
+  {
+    "id": "ukm-kmpa",
+    "kind": "ukm",
+    "name": "Keluarga Mahasiswa Pencinta Alam",
+    "short_name": "KMPA ITB",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/kmpa",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/kmpaganeshaitb"
+    ],
+    "aliases": [
+      "Keluarga Mahasiswa Pencinta Alam Ganesha Institut Teknologi Bandung"
+    ]
+  },
+  {
+    "id": "ukm-kpa-itb",
+    "kind": "ukm",
+    "name": "Keluarga Paduan Angklung",
+    "short_name": "KPA ITB",
+    "category": "seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/kpa-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/kpa.itb"
+    ],
+    "aliases": [
+      "Keluarga Paduan Angklung - ITB"
+    ]
+  },
+  {
+    "id": "ukm-kokesma",
+    "kind": "ukm",
+    "name": "KOPERASI KESEJAHTERAAN MAHASISWA",
+    "short_name": "KOKESMA",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/kokesma",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/kokesmaitb"
+    ],
+    "aliases": [
+      "Koperasi Kesejahteraan Mahasiswa ITB"
+    ]
+  },
+  {
+    "id": "ukm-korean-culture-club",
+    "kind": "ukm",
+    "name": "Korean Culture Club",
+    "short_name": "KCC",
+    "category": "seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/korean-culture-club",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/kcc_itb"
+    ]
+  },
+  {
+    "id": "ukm-ksr-pmi-unit",
+    "kind": "ukm",
+    "name": "KSR PMI Unit",
+    "short_name": "KSR PMI Unit",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/ksr-pmi-unit",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/ksrpmi_itb"
+    ],
+    "aliases": [
+      "Korps Sukarela Palang Merah Indonesia Unit Institut Teknologi Bandung"
+    ],
+    "description": "Kegiatan kepalangmerahan, termasuk pertolongan pertama dan donor darah."
+  },
+  {
+    "id": "ukm-lfm-itb",
+    "kind": "ukm",
+    "name": "Liga Film Mahasiswa",
+    "short_name": "LFM ITB",
+    "category": "media",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-media/lfm-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization",
+      "https://itb.ac.id/unit-kegiatan-mahasiswa"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/lfmitb"
+    ],
+    "aliases": [
+      "Liga Film Mahasiswa Institut Teknologi Bandung"
+    ],
+    "description": "Wadah berkarya dalam film dan fotografi, termasuk pemutaran film dan pameran."
+  },
+  {
+    "id": "ukm-lss",
+    "kind": "ukm",
+    "name": "Lingkung Seni Sunda",
+    "short_name": "LSS",
+    "category": "seni budaya",
+    "guide_id": "mimitraan",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/lss"
+    ],
+    "campuses": [],
+    "study_programs": []
+  },
+  {
+    "id": "ukm-musi",
+    "kind": "ukm",
+    "name": "Mahasiswa Bumi Sriwijaya ITB",
+    "short_name": "MUSI",
+    "category": "seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/musi",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/musi_itb"
+    ],
+    "aliases": [
+      "Mahasiswa Bumi Sriwijaya Institut Teknologi Bandung"
+    ]
+  },
+  {
+    "id": "ukm-majalah-ganesha",
+    "kind": "ukm",
+    "name": "Majalah Ganesha-Kelompok Studi Sejarah Ekonomi Politik",
+    "short_name": "Majalah Ganesha",
+    "category": "kajian",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-kajian/majalah-ganesha"
+    ],
+    "campuses": [],
+    "study_programs": []
+  },
+  {
+    "id": "ukm-mbwg-itb",
+    "kind": "ukm",
+    "name": "Marching Band Waditra Ganesha ITB",
+    "short_name": "MBWG ITB",
+    "category": "seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/mbwg-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "aliases": [
+      "Marching Band Waditra Ganesha"
+    ]
+  },
+  {
+    "id": "ukm-psm-itb",
+    "kind": "ukm",
+    "name": "Paduan Suara Mahasiswa ITB",
+    "short_name": "PSM ITB",
+    "category": "seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/psm-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/psmitb"
+    ]
+  },
+  {
+    "id": "ukm-pelita-muda",
+    "kind": "ukm",
+    "name": "Pelita Muda",
+    "short_name": "Pelita Muda",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/pelita-muda",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/pelitamuda.itb"
+    ],
+    "aliases": [
+      "Pelita Muda ITB"
+    ]
+  },
+  {
+    "id": "ukm-perisai-diri",
+    "kind": "ukm",
+    "name": "Perisai Diri",
+    "short_name": "Perisai Diri",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/perisai-diri"
+    ],
+    "campuses": [],
+    "study_programs": []
+  },
+  {
+    "id": "ukm-pstk-itb",
+    "kind": "ukm",
+    "name": "Perkumpulan Seni Tari dan Karawitan Jawa ITB",
+    "short_name": "PSTK ITB",
+    "category": "seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/pstk-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/pstkitb"
+    ],
+    "aliases": [
+      "PERKUMPULAN SENI TARI DAN KARAWITAN JAWA INSTITUT TEKNOLOGI BANDUNG"
+    ]
+  },
+  {
+    "id": "ukm-percama",
+    "kind": "ukm",
+    "name": "Persatuan Catur Mahasiswa",
+    "short_name": "Percama",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/percama",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "aliases": [
+      "Persatuan Catur Mahasiswa ITB"
+    ]
+  },
+  {
+    "id": "ukm-persatuan-sepak-bola",
+    "kind": "ukm",
+    "name": "Persatuan Sepak Bola",
+    "short_name": "PS",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/persatuan-sepak-bola",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/ps_itb"
+    ],
+    "aliases": [
+      "Persatuan Sepakbola Institut Teknologi Bandung"
+    ]
+  },
+  {
+    "id": "ukm-psht",
+    "kind": "ukm",
+    "name": "Persaudaraan Setia Hati Terate",
+    "short_name": "PSHT",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/psht",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/pshtitb"
+    ],
+    "aliases": [
+      "Persaudaraan Setia Hati Terate Insitut Teknologi Bandung"
+    ]
+  },
+  {
+    "id": "ukm-pmk-itb",
+    "kind": "ukm",
+    "name": "Persekutuan Mahasiswa Kristen ITB",
+    "short_name": "PMK ITB",
+    "category": "agama",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-agama/pmk-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/pmkitb"
+    ],
+    "aliases": [
+      "Persekutuan Mahasiswa Kristen"
+    ]
+  },
+  {
+    "id": "ukm-pramuka",
+    "kind": "ukm",
+    "name": "Pramuka",
+    "short_name": "Pramuka",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/pramuka"
+    ],
+    "campuses": [],
+    "study_programs": []
+  },
+  {
+    "id": "ukm-rakata",
+    "kind": "ukm",
+    "name": "RAKATA ITB",
+    "short_name": "RAKATA ITB",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/rakata",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/rakata.itb"
+    ],
+    "aliases": [
+      "Unit Otomotif Rakata ITB"
+    ]
+  },
+  {
+    "id": "ukm-menwa",
+    "kind": "ukm",
+    "name": "Resimen Mahasiswa Mahawarman Batalyon I",
+    "short_name": "Menwa ITB",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/menwa",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/menwaitb"
+    ],
+    "aliases": [
+      "Resimen Mahasiswa Mahawarman Batalyon I/ITB"
+    ]
+  },
+  {
+    "id": "ukm-share-itb",
+    "kind": "ukm",
+    "name": "shARE ITB",
+    "short_name": "shARE ITB",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/share-itb"
+    ],
+    "campuses": [],
+    "study_programs": []
+  },
+  {
+    "id": "ukm-sre",
+    "kind": "ukm",
+    "name": "Society of Renewable Energy ITB",
+    "short_name": "SRE ITB",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/sre",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": []
+  },
+  {
+    "id": "ukm-solve-it",
+    "kind": "ukm",
+    "name": "Solve-It",
+    "short_name": "Solve-It",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/solve-it"
+    ],
+    "campuses": [],
+    "study_programs": []
+  },
+  {
+    "id": "ukm-student-english-forum",
+    "kind": "ukm",
+    "name": "Student English Forum ITB",
+    "short_name": "Student English Forum ITB",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/student-english-forum",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/sef.itb"
+    ],
+    "aliases": [
+      "Student English Forum Institut Teknologi Bandung"
+    ]
+  },
+  {
+    "id": "ukm-stema-itb",
+    "kind": "ukm",
+    "name": "Studi Teater Mahasiswa ITB",
+    "short_name": "STEMA ITB",
+    "category": "seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/stema-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "aliases": [
+      "STEMA (Studi Teater Mahasiswa)"
+    ]
+  },
+  {
+    "id": "ukm-tec",
+    "kind": "ukm",
+    "name": "Techno Entrepreneur Club ITB",
+    "short_name": "TEC ITB",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/tec",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/tec.itb"
+    ]
+  },
+  {
+    "id": "ukm-u-green",
+    "kind": "ukm",
+    "name": "U-Green",
+    "short_name": "U-Green",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/u-green",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/ugreen.itb"
+    ],
+    "aliases": [
+      "U-Green Institut Teknologi Bandung"
+    ]
+  },
+  {
+    "id": "ukm-uab",
+    "kind": "ukm",
+    "name": "Unit Aktivitas Bridge",
+    "short_name": "UAB",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/uab",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/uab_itb"
+    ],
+    "aliases": [
+      "Unit Aktivitas Bridge ITB"
+    ]
+  },
+  {
+    "id": "ukm-unit-aktivitas-tenis-meja",
+    "kind": "ukm",
+    "name": "Unit Aktivitas Tenis Meja",
+    "short_name": "UATM",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/unit-aktivitas-tenis-meja",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/uatmitb"
+    ],
+    "aliases": [
+      "Unit Aktivitas Tenis Meja ITB"
+    ]
+  },
+  {
+    "id": "ukm-ubg",
+    "kind": "ukm",
+    "name": "Unit Basket Ganesha",
+    "short_name": "UBG",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/ubg",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/ubg_itb"
+    ],
+    "aliases": [
+      "Unit Basket Ganesha Institut Teknologi Bandung"
+    ]
+  },
+  {
+    "id": "ukm-ubv",
+    "kind": "ukm",
+    "name": "Unit Bola Voli",
+    "short_name": "UBV",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/ubv",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/unitbolavoliitb"
+    ]
+  },
+  {
+    "id": "ukm-ubala-itb",
+    "kind": "ukm",
+    "name": "Unit Budaya Lampung ITB",
+    "short_name": "Ubala ITB",
+    "category": "seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/ubala-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/ubalaitb"
+    ]
+  },
+  {
+    "id": "ukm-ubt",
+    "kind": "ukm",
+    "name": "Unit Bulu Tangkis",
+    "short_name": "UBT",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/ubt",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/ubt_itb"
+    ],
+    "aliases": [
+      "Unit Bulu Tangkis Institut Teknologi Bandung"
+    ]
+  },
+  {
+    "id": "ukm-cisco-itb",
+    "kind": "ukm",
+    "name": "Unit Cirebon Sport Community",
+    "short_name": "CISCO ITB",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/cisco-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/cisco_itb"
+    ],
+    "aliases": [
+      "Cirebon Sport Community ITB"
+    ]
+  },
+  {
+    "id": "ukm-uff-itb-gt",
+    "kind": "ukm",
+    "name": "Unit Flag Football ITB - Ganesha Touchdown",
+    "short_name": "UFF ITB - GT",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/uff-itb-gt",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/ganeshatouchdown"
+    ]
+  },
+  {
+    "id": "ukm-unit-ganesha-golf",
+    "kind": "ukm",
+    "name": "Unit Ganesha Golf",
+    "short_name": "Unit Ganesha Golf",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/unit-ganesha-golf"
+    ],
+    "campuses": [],
+    "study_programs": []
+  },
+  {
+    "id": "ukm-uka-itb",
+    "kind": "ukm",
+    "name": "Unit Kebudayaan Aceh ITB",
+    "short_name": "UKA-ITB",
+    "category": "seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/uka-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "aliases": [
+      "Unit Kebudayaan Aceh"
+    ]
+  },
+  {
+    "id": "ukm-ukj-itb",
+    "kind": "ukm",
+    "name": "Unit Kebudayaan Jepang ITB",
+    "short_name": "UKJ ITB",
+    "category": "seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/ukj-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "aliases": [
+      "Unit Kebudayaan Jepang Institut Teknologi Bandung"
+    ]
+  },
+  {
+    "id": "ukm-ukmr-itb",
+    "kind": "ukm",
+    "name": "Unit Kebudayaan Melayu Riau",
+    "short_name": "UKMR ITB",
+    "category": "seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/ukmr-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/UKMR_ITB"
+    ]
+  },
+  {
+    "id": "ukm-ukt-itb",
+    "kind": "ukm",
+    "name": "Unit Kebudayaan Tionghoa",
+    "short_name": "UKT ITB",
+    "category": "seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/ukt-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/ukt_itb"
+    ]
+  },
+  {
+    "id": "ukm-unit-kendo",
+    "kind": "ukm",
+    "name": "Unit Kendo",
+    "short_name": "Unit Kendo",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/unit-kendo",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/kendoitb?igshid=pzo0rjrbzrup"
+    ],
+    "aliases": [
+      "Unit Kendo ITB"
+    ]
+  },
+  {
+    "id": "ukm-ukm-itb",
+    "kind": "ukm",
+    "name": "Unit Kesenian Minangkabau ITB",
+    "short_name": "UKM-ITB",
+    "category": "seni budaya",
+    "guide_id": "ppab-minangkabau",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/ukm-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization",
+      "https://itb.ac.id/unit-kegiatan-mahasiswa"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/UKM.ITB"
+    ],
+    "description": "Latihan tari, musik, dan randai Minangkabau. Mahasiswa dari latar budaya lain juga dapat bergabung."
+  },
+  {
+    "id": "ukm-uksu-itb",
+    "kind": "ukm",
+    "name": "Unit Kesenian Sumatera Utara ITB",
+    "short_name": "UKSU ITB",
+    "category": "seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/uksu-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/uksuitbofficial"
+    ],
+    "aliases": [
+      "Unit Kesenian Sumatera Utara"
+    ]
+  },
+  {
+    "id": "ukm-uob",
+    "kind": "ukm",
+    "name": "Unit Olahraga Biliar",
+    "short_name": "UOB",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/uob"
+    ],
+    "campuses": [],
+    "study_programs": []
+  },
+  {
+    "id": "ukm-unit-panahan-pasopati",
+    "kind": "ukm",
+    "name": "Unit Panahan Pasopati",
+    "short_name": "Unit Panahan Pasopati",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/unit-panahan-pasopati",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/pasopatiitb"
+    ],
+    "aliases": [
+      "Unit Panahan Pasopati ITB"
+    ]
+  },
+  {
+    "id": "ukm-urpa",
+    "kind": "ukm",
+    "name": "Unit Renang dan Polo Air",
+    "short_name": "URPA",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/urpa",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/urpa_itb"
+    ]
+  },
+  {
+    "id": "ukm-uro",
+    "kind": "ukm",
+    "name": "Unit Robotika",
+    "short_name": "URO",
+    "category": "pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/uro",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/uro_itb"
+    ],
+    "aliases": [
+      "Unit Robotika ITB"
+    ]
+  },
+  {
+    "id": "ukm-us",
+    "kind": "ukm",
+    "name": "Unit Softball",
+    "short_name": "US",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/us",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/unitsoftballitb"
+    ],
+    "aliases": [
+      "Unit Softball ITB"
+    ]
+  },
+  {
+    "id": "ukm-unit-taekwondo",
+    "kind": "ukm",
+    "name": "Unit Taekwondo",
+    "short_name": "Unit Taekwondo",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/unit-taekwondo",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/taekwondo_itb"
+    ],
+    "aliases": [
+      "Unit Taekwondo ITB"
+    ]
+  },
+  {
+    "id": "ukm-unit-tenis",
+    "kind": "ukm",
+    "name": "Unit Tenis",
+    "short_name": "Unit Tenis",
+    "category": "olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/unit-tenis",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/ut_Itb"
+    ],
+    "aliases": [
+      "Unit Tenis ITB"
+    ]
+  },
+  {
+    "id": "hmps-komisariat-terikat-cirebon-itb",
+    "kind": "hmps",
+    "name": "“Komisariat TERIKAT” ITB Kampus Cirebon",
+    "short_name": "Komisariat TERIKAT",
+    "category": "FSRD",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/komisariat-terikat-cirebon-itb"
+    ],
+    "campuses": [
+      "Cirebon"
+    ],
+    "study_programs": [
+      "Kriya"
+    ]
+  },
+  {
+    "id": "hmps-bso-hima-tg-terra-itb",
+    "kind": "hmps",
+    "name": "BSO HIMA TG \"TERRA\" ITB",
+    "short_name": "BSO HIMA TG \"TERRA\" ITB",
+    "category": "FTTM",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/bso-hima-tg-terra-itb"
+    ],
+    "campuses": [
+      "Cirebon"
+    ],
+    "study_programs": [
+      "Teknik Geofisika"
+    ]
+  },
+  {
+    "id": "hmps-himastron-itb",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Astronomi ITB",
+    "short_name": "Himastron ITB",
+    "category": "FMIPA",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/himastron-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Astronomi"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/himastronitb"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Astronomi Institut Teknologi Bandung"
+    ]
+  },
+  {
+    "id": "hmps-himabio-nymphaea-itb",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Biologi \"Nymphaea\" ITB",
+    "short_name": "HIMABIO \"Nymphaea\" ITB",
+    "category": "SITH",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/himabio-nymphaea-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Biologi"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/nymphaea_itb"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Biologi"
+    ]
+  },
+  {
+    "id": "hmps-hmdp-inddes-itb",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Desain Produk “INDDES” ITB",
+    "short_name": "HMDP “INDDES” ITB",
+    "category": "FSRD",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hmdp-inddes-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Desain Produk"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/inddesitb"
+    ],
+    "aliases": [
+      "INDUSTRIAL DESIGN STUDENT SOCIETY"
+    ]
+  },
+  {
+    "id": "hmps-hme-itb",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Elektroteknik ITB",
+    "short_name": "HME ITB",
+    "category": "STEI",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hme-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Teknik Elektro",
+      "Teknik Tenaga Listrik",
+      "Teknik Biomedis"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/hmeitb"
+    ]
+  },
+  {
+    "id": "hmps-hmf-ars-praeparandi-itb",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Farmasi 'Ars Praeparandi' ITB",
+    "short_name": "HMF 'Ars Praeparandi' ITB",
+    "category": "SF",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hmf-ars-praeparandi-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Sains dan Teknologi Farmasi",
+      "Farmasi Klinik dan Komunitas"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/arspraeparandi"
+    ]
+  },
+  {
+    "id": "hmps-himafi-itb",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Fisika ITB",
+    "short_name": "HIMAFI ITB",
+    "category": "FMIPA",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/himafi-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Fisika"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/himafi.itb"
+    ]
+  },
+  {
+    "id": "hmps-hmft-itb",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Fisika Teknik ITB",
+    "short_name": "HMFT-ITB",
+    "category": "FTI",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hmft-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Teknik Fisika"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/hmft_itb"
+    ],
+    "aliases": [
+      "HIMPUNAN MAHASISWA FISIKA TEKNIK INSTITUT TEKNOLOGI BANDUNG"
+    ]
+  },
+  {
+    "id": "hmps-hmif-itb",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Informatika ITB",
+    "short_name": "HMIF ITB",
+    "category": "STEI",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hmif-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Teknik Informatika",
+      "Sistem dan Teknologi Informasi"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/hmif_itb"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Informatika Institut Teknologi Bandung"
+    ]
+  },
+  {
+    "id": "hmps-hmh-selva",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Kehutanan 'Selva' ITB",
+    "short_name": "HMH 'Selva' ITB",
+    "category": "SITH",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hmh-selva",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Jatinangor"
+    ],
+    "study_programs": [
+      "Rekayasa Kehutanan"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/selva_itb"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Rekayasa Kehutanan 'Selva' ITB"
+    ]
+  },
+  {
+    "id": "hmps-hmk-amisca-itb",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Kimia 'AMISCA' ITB",
+    "short_name": "HMK 'AMISCA' ITB",
+    "category": "FMIPA",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hmk-amisca-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Kimia"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/amiscaitb"
+    ]
+  },
+  {
+    "id": "hmps-terikat",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Kriya Tekstil dan Keramik",
+    "short_name": "TERIKAT-G",
+    "category": "FSRD",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/terikat",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Kriya"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/terikat.itb"
+    ],
+    "aliases": [
+      "TERIKAT"
+    ]
+  },
+  {
+    "id": "hmps-himatika-itb",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Matematika dan Aktuaria ITB",
+    "short_name": "HIMATIKA ITB",
+    "category": "FMIPA",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/himatika-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Matematika",
+      "Aktuaria"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/himatikaitb"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Matematika dan Aktuaria Institut Teknologi Bandung"
+    ]
+  },
+  {
+    "id": "hmps-hmm",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Mesin",
+    "short_name": "HMM ITB",
+    "category": "FTMD",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hmm",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Teknik Mesin"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Mesin ITB"
+    ]
+  },
+  {
+    "id": "hmps-hmme-atmosphaira",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Meteorologi \"Atmosphaira\" ITB",
+    "short_name": "HMME \"Atmosphaira\" ITB",
+    "category": "FITB",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hmme-atmosphaira",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Meteorologi"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/atmosphairaitb"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Meteorologi"
+    ]
+  },
+  {
+    "id": "hmps-himamikro-archaea",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Mikrobiologi \"Archaea\" ITB",
+    "short_name": "HIMAMIKRO \"Archaea\" ITB",
+    "category": "SITH",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/himamikro-archaea",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Mikrobiologi"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/archaea_itb"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Mikrobiologi 'Archaea' Institut Teknologi Bandung"
+    ]
+  },
+  {
+    "id": "hmps-hmo-triton",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Oseanografi \"TRITON\" ITB",
+    "short_name": "HMO \"TRITON\" ITB",
+    "category": "FITB",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hmo-triton",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Oseanografi"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/hmotritonitb"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Oseanografi"
+    ]
+  },
+  {
+    "id": "hmps-hmp-pangripta-loka",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Perencanaan Wilayah dan Kota 'Pangripta Loka' ITB",
+    "short_name": "HMP 'Pangripta Loka' ITB",
+    "category": "SAPPK",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hmp-pangripta-loka",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Perencanaan WIlayah dan Kota"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/HMP_ITB"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Teknik Perencanaan Wilayah dan Kota Pangripta Loka ITB"
+    ]
+  },
+  {
+    "id": "hmps-hmp-pl-komisariat",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Perencanaan Wilayah dan Kota 'Pangripta Loka' ITB Komisariat",
+    "short_name": "HMP PL Komisariat ITB",
+    "category": "SAPPK",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hmp-pl-komisariat"
+    ],
+    "campuses": [
+      "Cirebon"
+    ],
+    "study_programs": [
+      "Perencanaan WIlayah dan Kota"
+    ]
+  },
+  {
+    "id": "hmps-hmrh",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Rekayasa Hayati \"HMRH\" ITB",
+    "short_name": "HMRH ITB",
+    "category": "SITH",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hmrh",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Jatinangor"
+    ],
+    "study_programs": [
+      "Rekayasa Hayati"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/hmrh_itb"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Rekayasa Hayati ITB"
+    ]
+  },
+  {
+    "id": "hmps-himarekta-agrapana",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Rekayasa Pertanian \"Agrapana\" ITB",
+    "short_name": "HIMAREKTA \"Agrapana\" ITB",
+    "category": "SITH",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/himarekta-agrapana",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Jatinangor"
+    ],
+    "study_programs": [
+      "Rekayasa Pertanian"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/AgrapanaITB"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Rekayasa Pertanian ''Agrapana"
+    ]
+  },
+  {
+    "id": "hmps-hms",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Sipil ITB",
+    "short_name": "HMS ITB",
+    "category": "FTSL",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hms",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Teknik Sipil"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/hms.itb"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Sipil Institut Teknologi Bandung"
+    ]
+  },
+  {
+    "id": "hmps-himasda",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Sumber Daya Air ITB",
+    "short_name": "Himasda-ITB",
+    "category": "FTSL",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/himasda",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Jatinangor"
+    ],
+    "study_programs": [
+      "Teknik dan Pengelolaan Sumber Daya Air"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/himasda_itb"
+    ]
+  },
+  {
+    "id": "hmps-hmt",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Tambang ITB",
+    "short_name": "HMT-ITB",
+    "category": "FTTM",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hmt",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Teknik Pertambangan"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/yudhabumi"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Tambang Institut Teknologi Bandung"
+    ]
+  },
+  {
+    "id": "hmps-hmtb-rinuva",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Teknik Bioenergi dan Kemurgi \"RINUVA\" ITB",
+    "short_name": "HMTB \"RINUVA\" ITB",
+    "category": "FTI",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hmtb-rinuva",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Jatinangor"
+    ],
+    "study_programs": [
+      "Teknik Bioenergi dan Kemurgi"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/hmtb.itb"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Teknik Bioenergi dan Kemurgi"
+    ]
+  },
+  {
+    "id": "hmps-himatg-terra",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Teknik Geofisika \"TERRA\" ITB",
+    "short_name": "HIMA TG “TERRA” ITB",
+    "category": "FTTM",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/himatg-terra",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Teknik Geofisika"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/terra.itb"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Teknik Geofisika"
+    ]
+  },
+  {
+    "id": "hmps-hmtg-gea-itb",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Teknik Geologi “GEA” ITB",
+    "short_name": "HMTG \"GEA\" ITB",
+    "category": "FITB",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hmtg-gea-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Teknik Geologi"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/suaragea"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Teknik Geologi"
+    ]
+  },
+  {
+    "id": "hmps-himatek",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Teknik Kimia ITB",
+    "short_name": "HIMATEK-ITB",
+    "category": "FTI",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/himatek",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Teknik Kimia"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/himatekitb"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Teknik Kimia"
+    ]
+  },
+  {
+    "id": "hmps-hmtl",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Teknik Lingkungan ITB",
+    "short_name": "HMTL ITB",
+    "category": "FTSL",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hmtl",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Teknik Lingkungan"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/hmtl_itb"
+    ]
+  },
+  {
+    "id": "hmps-mtm",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Teknik Material ITB",
+    "short_name": "MTM ITB",
+    "category": "FTMD",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/mtm",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Teknik Material"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/mtmitb"
+    ]
+  },
+  {
+    "id": "hmps-hmpg",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Teknik Pangan ITB",
+    "short_name": "HMPG ITB",
+    "category": "FTI",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hmpg",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Jatinangor"
+    ],
+    "study_programs": [
+      "Teknik Pangan"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/hmpgitb"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Teknik Pangan"
+    ]
+  },
+  {
+    "id": "hmps-hmtm-patra",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Teknik Perminyakan “PATRA” ITB",
+    "short_name": "HMTM “PATRA” ITB",
+    "category": "FTTM",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hmtm-patra",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Teknik Perminyakan"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/hmtmpatraitb"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Teknik Perminyakan PATRA ITB"
+    ]
+  },
+  {
+    "id": "hmps-hmpp-vadra",
+    "kind": "hmps",
+    "name": "Himpunan Mahasiswa Teknologi Pasca Panen 'Vadra' ITB",
+    "short_name": "HMPP 'Vadra' ITB",
+    "category": "SITH",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/hmpp-vadra",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Jatinangor"
+    ],
+    "study_programs": [
+      "Teknologi Pasca Panen"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/hmppvadraitb"
+    ],
+    "aliases": [
+      "Himpunan Mahasiswa Teknologi Pascapanen 'VADRA' ITB"
+    ]
+  },
+  {
+    "id": "hmps-ima-g",
+    "kind": "hmps",
+    "name": "Ikatan Mahasiswa Arsitektur Gunadharma ITB",
+    "short_name": "IMA-G ITB",
+    "category": "SAPPK",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/ima-g",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Arsitektur"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/galerigunadharma"
+    ],
+    "aliases": [
+      "Ikatan Mahasiswa Arsitektur-Gunadharma"
+    ]
+  },
+  {
+    "id": "hmps-imdi-itb",
+    "kind": "hmps",
+    "name": "Ikatan Mahasiswa Desain Interior ITB",
+    "short_name": "IMDI ITB",
+    "category": "FSRD",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/imdi-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/imdi_itb"
+    ],
+    "aliases": [
+      "Ikatan Mahasiswa Desain Interior",
+      "IKATAN MAHASISWADESAIN INTERIOR"
+    ]
+  },
+  {
+    "id": "hmps-img",
+    "kind": "hmps",
+    "name": "Ikatan Mahasiswa Geodesi ITB",
+    "short_name": "IMG-ITB",
+    "category": "FITB",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/img",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Teknik Geodesi dan Geomatika"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/imgitb"
+    ],
+    "aliases": [
+      "Ikatan Mahasiswa Geodesi - Institut Teknologi Bandung"
+    ]
+  },
+  {
+    "id": "hmps-imk-artha",
+    "kind": "hmps",
+    "name": "Ikatan Mahasiswa Kewirausahaan ITB",
+    "short_name": "IMK \"ARTHA\" ITB",
+    "category": "SBM",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/imk-artha"
+    ],
+    "campuses": [
+      "Ganesha",
+      "Jatinangor"
+    ],
+    "study_programs": [
+      "Kewirausahaan"
+    ]
+  },
+  {
+    "id": "hmps-immg",
+    "kind": "hmps",
+    "name": "Ikatan Mahasiswa Metalurgi ITB",
+    "short_name": "IMMG ITB",
+    "category": "FTTM",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/immg",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Teknik Metalurgi"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/immgitb"
+    ],
+    "aliases": [
+      "Ikatan Mahasiswa Metalurgi"
+    ]
+  },
+  {
+    "id": "hmps-imt-signum-itb",
+    "kind": "hmps",
+    "name": "Ikatan Mahasiswa Telekomunikasi ITB",
+    "short_name": "IMT “Signum” ITB",
+    "category": "STEI",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/imt-signum-itb",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Teknik Telekomunikasi"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/imtsignumitb"
+    ],
+    "aliases": [
+      "Ikatan Mahasiswa Telekomunikasi \"Signum\" ITB"
+    ]
+  },
+  {
+    "id": "hmps-ippdig",
+    "kind": "hmps",
+    "name": "Ikatan Pemuda Pemudi Desain Grafis ITB",
+    "short_name": "IPPDIG ITB",
+    "category": "FSRD",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/ippdig",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Desain Komunikasi Visual"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/ippdig"
+    ]
+  },
+  {
+    "id": "hmps-kmil",
+    "kind": "hmps",
+    "name": "Keluarga Mahasiswa Infrastruktur Lingkungan ITB",
+    "short_name": "KMIL ITB",
+    "category": "FTSL",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/kmil",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Jatinangor"
+    ],
+    "study_programs": [
+      "Rekayasa Infrastruktur Lingkungan"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/kmil_itb"
+    ]
+  },
+  {
+    "id": "hmps-kmm",
+    "kind": "hmps",
+    "name": "Keluarga Mahasiswa Manajemen ITB",
+    "short_name": "KMM ITB",
+    "category": "SBM",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/kmm",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Manajemen"
+    ],
+    "aliases": [
+      "Keluarga Mahasiswa Manajemen"
+    ]
+  },
+  {
+    "id": "hmps-kmsr-itb",
+    "kind": "hmps",
+    "name": "Keluarga Mahasiswa Seni Rupa ITB",
+    "short_name": "KMSR ITB",
+    "category": "FSRD",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/kmsr-itb"
+    ],
+    "campuses": [
+      "Ganesha",
+      "Jatinangor",
+      "Cirebon"
+    ],
+    "study_programs": [
+      "Seni Rupa",
+      "Desain Produk",
+      "Desain Komunikasi Visual",
+      "Kriya",
+      "Desain Interior"
+    ]
+  },
+  {
+    "id": "hmps-mti",
+    "kind": "hmps",
+    "name": "Keluarga Mahasiswa Teknik Industri ITB",
+    "short_name": "MTI ITB",
+    "category": "FTI",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/mti",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Manajemen Rekayasa",
+      "Teknik Industri"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/mti_itb"
+    ]
+  },
+  {
+    "id": "hmps-kmkl",
+    "kind": "hmps",
+    "name": "Keluarga Mahasiswa Teknik Kelautan ITB",
+    "short_name": "KMKL-ITB",
+    "category": "FTSL",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/kmkl",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Teknik Kelautan"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/kmkl_itb"
+    ]
+  },
+  {
+    "id": "hmps-kmpn",
+    "kind": "hmps",
+    "name": "Keluarga Mahasiswa Teknik Penerbangan",
+    "short_name": "KMPN",
+    "category": "FTMD",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/kmpn",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Teknik Dirgantara"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/kmpn_itb"
+    ]
+  },
+  {
+    "id": "hmps-komisariat-hmo-triton-itb",
+    "kind": "hmps",
+    "name": "Komisariat Himpunan Mahasiswa Oseanografi “TRITON” ITB",
+    "short_name": "Komisariat HMO \"TRITON\" ITB",
+    "category": "FITB",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/komisariat-hmo-triton-itb"
+    ],
+    "campuses": [
+      "Cirebon"
+    ],
+    "study_programs": [
+      "Oseanografi"
+    ]
+  },
+  {
+    "id": "hmps-komisariat-hmt",
+    "kind": "hmps",
+    "name": "Komisariat Himpunan Mahasiswa Tambang - ITB",
+    "short_name": "Komisariat HMT-ITB",
+    "category": "FTTM",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/komisariat-hmt"
+    ],
+    "campuses": [
+      "Cirebon"
+    ],
+    "study_programs": [
+      "Teknik Pertambangan"
+    ]
+  },
+  {
+    "id": "hmps-komisariat-hmtm-patra-itb",
+    "kind": "hmps",
+    "name": "Komisariat Himpunan Mahasiswa Teknik Perminyakan “PATRA” ITB",
+    "short_name": "Komisariat HMTM \"PATRA\" ITB",
+    "category": "FTTM",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/komisariat-hmtm-patra-itb"
+    ],
+    "campuses": [
+      "Cirebon"
+    ],
+    "study_programs": [
+      "Teknik Perminyakan"
+    ]
+  },
+  {
+    "id": "hmps-re-mti-cirebon-itb",
+    "kind": "hmps",
+    "name": "Region Eksekutif Keluarga Mahasiswa Teknik Industri (MTI) Cirebon Institut Teknologi Bandung",
+    "short_name": "RE MTI Cirebon ITB",
+    "category": "FTI",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/re-mti-cirebon-itb"
+    ],
+    "campuses": [
+      "Cirebon"
+    ],
+    "study_programs": [
+      "Teknik Industri"
+    ]
+  },
+  {
+    "id": "hmps-vasa",
+    "kind": "hmps",
+    "name": "Visual Art Student Aggregate",
+    "short_name": "VASA",
+    "category": "FSRD",
+    "guide_id": "hmps",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/hmps/vasa",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [
+      "Ganesha"
+    ],
+    "study_programs": [
+      "Seni Rupa"
+    ],
+    "instagram_urls": [
+      "https://instagram.com/kotakmerah_"
+    ],
+    "aliases": [
+      "Visual Art Student Aggregate Institut Teknologi Bandung"
+    ]
+  },
+  {
+    "id": "bso-skhole-itb-mengajar",
+    "kind": "bso",
+    "name": "Skhole—ITB Mengajar",
+    "short_name": null,
+    "category": "Badan semi otonom",
+    "guide_id": "bso",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/bso/skhole-itb-mengajar"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "description": "Kegiatan belajar bersama anak-anak di Rumah Belajar."
+  },
+  {
+    "id": "bso-pmk-cirebon",
+    "kind": "bso",
+    "name": "Persekutuan Mahasiswa Kristen ITB Cirebon (PMK Cirebon)",
+    "short_name": null,
+    "category": "Badan semi otonom",
+    "guide_id": "bso",
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/bso/pmk-cirebon"
+    ],
+    "campuses": [],
+    "study_programs": []
+  },
+  {
+    "id": "ukm-aikido",
+    "kind": "ukm",
+    "name": "AIKIDO",
+    "short_name": "AIKIDO ITB",
+    "category": "Olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/aikidoitbofficial"
+    ]
+  },
+  {
+    "id": "ukm-cerberus",
+    "kind": "ukm",
+    "name": "Cerberus Racing Team ITB",
+    "short_name": "CRT",
+    "category": "Pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/cerberusracingitb"
+    ]
+  },
+  {
+    "id": "ukm-ganesha-pintar",
+    "kind": "ukm",
+    "name": "Ganesha Pintar",
+    "short_name": "GANESHA PINTAR",
+    "category": "Pendidikan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/fmk_itb"
+    ]
+  },
+  {
+    "id": "ukm-uri",
+    "kind": "ukm",
+    "name": "Unit Rebana ITB",
+    "short_name": "URI",
+    "category": "Seni budaya",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/unitrebanaitb"
+    ]
+  },
+  {
+    "id": "ukm-nautika",
+    "kind": "ukm",
+    "name": "Unit Selam Nautika ITB",
+    "short_name": "NAUTIKA ITB",
+    "category": "Olahraga dan kesehatan",
+    "guide_id": "ukm",
+    "source_urls": [
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/nautika_itb"
+    ]
+  },
+  {
+    "id": "komunitas-kamil",
+    "kind": "komunitas",
+    "name": "KELUARGA MAHASISWA ISLAM PASCASARJANA ITB",
+    "short_name": "KAMIL PASCASARJANA ITB",
+    "category": "Kajian",
+    "guide_id": "komunitas",
+    "source_urls": [
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "campuses": [],
+    "study_programs": [],
+    "instagram_urls": [
+      "https://instagram.com/kamilpascaitb"
+    ]
+  },
+  {
+    "id": "pusat-km",
+    "kind": "pusat",
+    "name": "Keluarga Mahasiswa ITB",
+    "short_name": null,
+    "category": "Kemahasiswaan pusat",
+    "guide_id": "anggota-km",
+    "source_urls": [
+      "https://itb.ac.id/keluarga-mahasiswa"
+    ],
+    "description": "Wadah kemahasiswaan tingkat institut."
+  },
+  {
+    "id": "pusat-kabinet",
+    "kind": "pusat",
+    "name": "Kabinet KM ITB",
+    "short_name": null,
+    "category": "Kemahasiswaan pusat",
+    "guide_id": "kabinet",
+    "source_urls": [
+      "https://itb.ac.id/keluarga-mahasiswa"
+    ],
+    "description": "Menjalankan program kerja kemahasiswaan lintas lembaga."
+  },
+  {
+    "id": "pusat-kongres",
+    "kind": "pusat",
+    "name": "Kongres KM ITB",
+    "short_name": null,
+    "category": "Kemahasiswaan pusat",
+    "guide_id": "senator",
+    "source_urls": [
+      "https://itb.ac.id/keluarga-mahasiswa"
+    ],
+    "description": "Forum perwakilan himpunan melalui senator."
+  },
+  {
+    "id": "pusat-mwa-wm",
+    "kind": "pusat",
+    "name": "MWA Wakil Mahasiswa ITB",
+    "short_name": null,
+    "category": "Kemahasiswaan pusat",
+    "guide_id": "wakil",
+    "source_urls": [
+      "https://itb.ac.id/keluarga-mahasiswa"
+    ],
+    "description": "Perwakilan mahasiswa di Majelis Wali Amanat."
+  }
+]
