@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login SSO ITB Berhasil | UniTRY</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f2f5ee;
+      color: #1c3028;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1rem;
+    }
+    .card {
+      background: white;
+      border: 1px solid #b3c7bb;
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(22, 61, 50, 0.08);
+    }
+    .badge {
+      display: inline-block;
+      background: #163d32;
+      color: white;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 20px; margin: 0 0 8px; color: #163d32; }
+    p { font-size: 14px; color: #40574f; margin: 0 0 16px; line-height: 1.5; }
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid #d5e2d9;
+      border-top-color: #215744;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 16px auto;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">SSO ITB</span>
+    <h1>Berhasil Masuk</h1>
+    <p>Selamat datang, <strong>{{ identity.name }}</strong> ({{ identity.email }})</p>
+    <div class="spinner"></div>
+    <p style="font-size: 12px; color: #6b8277;">Mengarahkan ke aplikasi UniTRY...</p>
+  </div>
+
+  <script>
+    const token = "{{ token }}";
+    const nextUrl = "{{ next_url }}";
+
+    try {
+      localStorage.setItem("token", token);
+      localStorage.setItem("user_email", "{{ identity.email }}");
+      localStorage.setItem("user_name", "{{ identity.name }}");
+    } catch (_) {}
+
+    // Arahkan ke halaman tujuan dengan token di URL hash
+    setTimeout(() => {
+      window.location.href = nextUrl + (nextUrl.includes("#") ? "" : "#token=" + token);
+    }, 600);
+  </script>
+</body>
+</html>

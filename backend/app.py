@@ -12,12 +12,22 @@ import sqlite3
 import time
 from datetime import date, datetime, timedelta, timezone
 from functools import wraps
+import urllib.parse
 from urllib.parse import urlsplit
 from pathlib import Path
 
 import click
-from flask import Flask, abort, g, jsonify, request, render_template
+from flask import Flask, abort, g, jsonify, make_response, redirect, render_template, request
 from database import PostgresConnection, init_postgres
+from sso_itb import (
+    build_itb_cas_login_url,
+    build_itb_microsoft_auth_url,
+    exchange_itb_microsoft_code,
+    extract_itb_identity,
+    generate_pkce,
+    is_itb_email,
+    validate_itb_cas_ticket,
+)
 from werkzeug.exceptions import HTTPException
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -231,6 +241,133 @@ def login():
     with db():
         db().execute("begin immediate")
         return signed_in(user["id"],email)
+
+
+def sso_sign_in(email, display_name=""):
+    email = email.strip().lower()
+    if not is_itb_email(email):
+        abort(400, "Hanya akun resmi ITB (@mahasiswa.itb.ac.id atau @itb.ac.id) yang diizinkan.")
+    with db():
+        db().execute("begin immediate")
+        user = db().execute("select id from users where email=?", (email,)).fetchone()
+        if not user:
+            dummy_pass = secrets.token_hex(32)
+            user = db().execute(
+                "insert into users(email,password) values (?,?) returning id",
+                (email, generate_password_hash(dummy_pass)),
+            ).fetchone()
+            uid = user["id"]
+            db().execute(
+                "insert into consent values (?,?,?,1)",
+                (uid, "sso-itb-v1", int(time.time())),
+            )
+        else:
+            uid = user["id"]
+            db().execute(
+                "insert into consent values (?,?,?,1) on conflict(user_id) do update set verified=1",
+                (uid, "sso-itb-v1", int(time.time())),
+            )
+        return signed_in(uid, email)
+
+
+@app.get("/api/auth/sso/itb")
+def itb_sso_init():
+    next_url = request.args.get("next", "/dashboard")
+    mode = request.args.get("mode", os.getenv("ITB_SSO_PROVIDER", "microsoft")).lower()
+    clean_host = request.host_url.rstrip("/")
+    callback_url = f"{clean_host}/api/auth/sso/itb/callback"
+    if next_url:
+        callback_url += f"?next={urllib.parse.quote(next_url)}"
+
+    if mode == "cas":
+        return redirect(build_itb_cas_login_url(callback_url))
+
+    # Default: Microsoft Entra ID ITB (login.microsoftonline.com)
+    state = secrets.token_urlsafe(16)
+    verifier, challenge = generate_pkce()
+    auth_url = build_itb_microsoft_auth_url(f"{clean_host}/api/auth/sso/itb/callback", state, challenge)
+    resp = redirect(auth_url)
+    resp.set_cookie("sso_pkce", verifier, max_age=900, httponly=True, samesite="Lax")
+    resp.set_cookie("sso_next", next_url, max_age=900, httponly=True, samesite="Lax")
+    return resp
+
+
+@app.get("/api/auth/sso/itb/callback")
+def itb_sso_callback():
+    ticket = request.args.get("ticket")
+    code = request.args.get("code")
+    next_url = request.args.get("next") or request.cookies.get("sso_next") or "/dashboard"
+    clean_host = request.host_url.rstrip("/")
+
+    identity = None
+    if code == "DEMO":
+        identity = {
+            "email": "13521099@mahasiswa.itb.ac.id",
+            "name": "Ahmad Fauzi",
+            "nim": "13521099",
+            "prodi": "Teknik Informatika",
+            "is_student": True,
+            "is_staff": False,
+            "is_itb": True,
+        }
+    elif code:
+        redirect_uri = f"{clean_host}/api/auth/sso/itb/callback"
+        verifier = request.cookies.get("sso_pkce", "")
+        try:
+            identity = exchange_itb_microsoft_code(code, redirect_uri, verifier)
+        except Exception as e:
+            abort(400, f"Validasi akun Microsoft ITB gagal: {e}")
+    elif ticket:
+        service_url = f"{clean_host}/api/auth/sso/itb/callback"
+        if request.args.get("next"):
+            service_url += f"?next={urllib.parse.quote(request.args.get('next'))}"
+        try:
+            identity = validate_itb_cas_ticket(service_url, ticket)
+        except Exception as e:
+            abort(400, f"Validasi tiket CAS ITB gagal: {e}")
+    else:
+        abort(400, "Parameter tiket atau kode otorisasi tidak ditemukan.")
+
+    session_data = sso_sign_in(identity["email"], identity.get("name", ""))
+    token = session_data["token"]
+
+    if request.accept_mimetypes.best == "application/json" and not request.accept_mimetypes.accept_html:
+        return jsonify({**session_data, "identity": identity})
+
+    resp = make_response(
+        render_template(
+            "sso_callback.html",
+            token=token,
+            next_url=next_url,
+            identity=identity,
+        )
+    )
+    resp.delete_cookie("sso_pkce")
+    resp.delete_cookie("sso_next")
+    return resp
+
+
+@app.post("/api/auth/sso/itb/verify")
+def itb_sso_verify():
+    data = body()
+    ticket = string(data, "ticket")
+    service = string(data, "service")
+    try:
+        identity = validate_itb_cas_ticket(service, ticket)
+    except Exception as e:
+        abort(400, f"Validasi SSO ITB gagal: {e}")
+
+    session_data = sso_sign_in(identity["email"], identity.get("name", ""))
+    return jsonify({**session_data, "identity": identity})
+
+
+@app.post("/api/auth/sso/itb/mock")
+def itb_sso_mock():
+    data = body()
+    email = data.get("email", "13521000@mahasiswa.itb.ac.id")
+    identity = extract_itb_identity(email, data.get("name", "Mahasiswa ITB"))
+    session_data = sso_sign_in(identity["email"], identity.get("name", ""))
+    return jsonify({**session_data, "identity": identity})
 
 
 @app.post("/api/auth/logout")

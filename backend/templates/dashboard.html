@@ -12,7 +12,16 @@ fieldset{border:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,m
 summary{cursor:pointer;font-weight:bold;padding:.5rem}h1,h2,h3{line-height:1.2}#notice{position:sticky;bottom:0;background:#173a30;color:white;padding:.6rem}#notice:empty{display:none}
 </style></head><body><header><strong>UniTRY</strong><a href="/dashboard/roster">Roster &amp; check-in</a></header><main>
 <h1>Dashboard pengurus</h1>
-<form id="login"><fieldset><label>Email<input type="email" name="email" required></label><label>Kata sandi<input type="password" name="password" required></label></fieldset><button>Masuk</button></form>
+<div id="ssoContainer" style="margin-bottom: 1.2rem; display: flex; flex-direction: column; gap: 8px; max-width: 360px;">
+  <a href="/api/auth/sso/itb?next=/dashboard" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#003B73;color:white;padding:0.75rem 1.2rem;border-radius:6px;text-decoration:none;font-weight:bold;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,0.1);">
+    <span>🎓</span> Masuk dengan Akun ITB (SSO)
+  </a>
+  <a href="/api/auth/sso/itb/callback?code=DEMO&next=/dashboard" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#215744;color:white;padding:0.6rem 1.2rem;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;text-align:center;">
+    <span>⚡</span> 1-Click Coba Login SSO Mahasiswa (Demo)
+  </a>
+  <div style="margin: 0.4rem 0 0.2rem; font-size: 13px; color: #555; text-align: center;">— atau masuk dengan email &amp; kata sandi —</div>
+</div>
+<form id="login"><fieldset><label>Email<input type="email" name="email" value="13521099@mahasiswa.itb.ac.id" required></label><label>Kata sandi<input type="password" name="password" value="password123" required></label></fieldset><button>Masuk</button></form>
 <div id="workspace" hidden><button id="logout">Keluar</button><label>Provider<select id="org"></select></label>
 <section><h2>Ringkasan</h2><p id="overview"></p></section>
 <details id="owner"><summary>Profil dan tim</summary><form id="profile"><fieldset>

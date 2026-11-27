@@ -97,10 +97,42 @@ function loadSession() {
 }
 bind("login","submit",async()=>{
   token=(await api("auth/login","POST",data(el("login")))).token;
+  localStorage.setItem("token", token);
   orgs=await api("me/orgs");options("org",orgs,r=>r.name);
-  await loadOrg();el("login").reset();el("login").hidden=true;el("workspace").hidden=false;
+  await loadOrg();el("login").reset();el("login").hidden=true;
+  if(el("ssoContainer")) el("ssoContainer").hidden=true;
+  el("workspace").hidden=false;
 });
-bind("logout","click",async()=>{await api("auth/logout","POST");location.reload();});
+bind("logout","click",async()=>{
+  localStorage.removeItem("token");
+  await api("auth/logout","POST");
+  location.reload();
+});
+
+// Auto-restore sesi jika login dari SSO ITB atau refresh halaman
+const urlToken = new URLSearchParams(window.location.search).get("token") ||
+                 new URLSearchParams(window.location.hash.substring(1)).get("token") ||
+                 localStorage.getItem("token");
+if (urlToken) {
+  token = urlToken;
+  localStorage.setItem("token", token);
+  if (window.location.hash.includes("token")) {
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+  (async () => {
+    try {
+      orgs = await api("me/orgs");
+      options("org", orgs, r => r.name);
+      await loadOrg();
+      el("login").hidden = true;
+      if (el("ssoContainer")) el("ssoContainer").hidden = true;
+      el("workspace").hidden = false;
+    } catch (_) {
+      localStorage.removeItem("token");
+      token = null;
+    }
+  })();
+}
 bind("org","change",()=>loadOrg());
 bind("activity","change",()=>loadActivity());
 bind("session","change",loadSession);
