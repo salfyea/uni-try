@@ -65,14 +65,22 @@
 
     try {
       localStorage.setItem("token", token);
+      localStorage.setItem("unitry_token", token);
       localStorage.setItem("user_email", "{{ identity.email }}");
       localStorage.setItem("user_name", "{{ identity.name }}");
     } catch (_) {}
 
-    // Arahkan ke halaman tujuan dengan token di query parameter dan URL hash
+    // Arahkan ke halaman tujuan.
+    // Untuk Flutter web, hash harus berupa rute sah seperti #/home, BUKAN #token=...
     setTimeout(() => {
-      const sep = nextUrl.includes("?") ? "&" : "?";
-      window.location.href = nextUrl + sep + "token=" + encodeURIComponent(token) + "#token=" + token;
+      let target = nextUrl;
+      const sep = target.includes("?") ? "&" : "?";
+      if (target.startsWith("/app")) {
+        target = target + sep + "token=" + encodeURIComponent(token) + "#/home";
+      } else {
+        target = target + sep + "token=" + encodeURIComponent(token);
+      }
+      window.location.href = target;
     }, 600);
   </script>
 </body>
