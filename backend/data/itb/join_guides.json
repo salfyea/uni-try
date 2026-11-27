@@ -1,0 +1,151 @@
+{
+  "ukm": {
+    "title": "Kenalan dan daftar ke unit",
+    "basis": "panduan_praktis",
+    "steps": [
+      "Pilih unit berdasarkan kegiatan yang ingin kamu coba. Buka kanal unit atau temui anggotanya saat Open House Unit (OHU).",
+      "Tanyakan apakah angkatan dan kampusmu bisa ikut, kapan latihan berlangsung, serta apakah ada biaya atau peralatan.",
+      "Jika penerimaan dibuka, ikuti formulir dan tahapan yang diumumkan unit untuk periode itu."
+    ],
+    "source_urls": [
+      "https://ohu-kat.itb.ac.id/",
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ]
+  },
+  "hmps": {
+    "title": "Masuk melalui program studi",
+    "basis": "panduan_praktis",
+    "steps": [
+      "Cocokkan program studi dan kampusmu dengan profil himpunan. Periksa apakah kampusmu memiliki komisariat.",
+      "Hubungi pengurus himpunan atau komisariat untuk informasi pengenalan mahasiswa prodi pada angkatanmu.",
+      "Minta jadwal, syarat keanggotaan, dan cara konfirmasi langsung dari pengurus."
+    ],
+    "source_urls": [
+      "https://itb.ac.id/himpunan-mahasiswa",
+      "https://km.itb.ac.id/lembaga/hmps"
+    ]
+  },
+  "bso": {
+    "title": "Ikut kegiatan badan semi otonom",
+    "basis": "panduan_praktis",
+    "steps": [
+      "Baca profil dan hubungi pengelola lewat kanal yang dicantumkan.",
+      "Sebutkan kegiatan yang diminati. Tanyakan perbedaan peran peserta, relawan, dan pengurus serta syaratnya.",
+      "Ikuti petunjuk pengelola untuk periode dan peran yang kamu pilih."
+    ],
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/bso"
+    ]
+  },
+  "komunitas": {
+    "title": "Ikut kegiatan komunitas",
+    "basis": "panduan_praktis",
+    "steps": [
+      "Baca profil dan hubungi pengelola lewat kanal yang dicantumkan.",
+      "Sebutkan kegiatan yang diminati. Tanyakan perbedaan peran peserta, relawan, dan pengurus serta syaratnya.",
+      "Ikuti petunjuk pengelola untuk periode dan peran yang kamu pilih."
+    ],
+    "source_urls": [
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ]
+  },
+  "anggota-km": {
+    "title": "Keanggotaan KM ITB",
+    "basis": "terdokumentasi",
+    "steps": [
+      "Mahasiswa S1 ITB merupakan anggota KM ITB."
+    ],
+    "source_urls": [
+      "https://itb.ac.id/keluarga-mahasiswa"
+    ]
+  },
+  "kabinet": {
+    "title": "Terlibat di kabinet",
+    "basis": "panduan_praktis",
+    "steps": [
+      "Kenali program dan kementerian pada kabinet periode berjalan.",
+      "Hubungi kanal Kabinet KM ITB untuk menanyakan penerimaan staf atau kepanitiaan program yang diminati."
+    ],
+    "source_urls": [
+      "https://itb.ac.id/keluarga-mahasiswa",
+      "https://km.itb.ac.id/"
+    ]
+  },
+  "senator": {
+    "title": "Perwakilan di Kongres",
+    "basis": "panduan_praktis",
+    "steps": [
+      "Kongres beranggotakan senator dari himpunan. Hubungi himpunanmu untuk mengetahui mekanisme perwakilan dan masa jabatannya."
+    ],
+    "source_urls": [
+      "https://itb.ac.id/keluarga-mahasiswa"
+    ]
+  },
+  "wakil": {
+    "title": "Perwakilan di MWA",
+    "basis": "panduan_praktis",
+    "steps": [
+      "Untuk jabatan wakil mahasiswa, periksa ketentuan pemilihan raya pada periode berjalan.",
+      "Jika ingin membantu tim pendukung, tanyakan jalur keterlibatan kepada tim MWA-WM."
+    ],
+    "source_urls": [
+      "https://itb.ac.id/keluarga-mahasiswa"
+    ]
+  },
+  "aksantara": {
+    "title": "Penerimaan anggota Aksantara",
+    "basis": "terdokumentasi",
+    "steps": [
+      "Daftar saat rekrutmen anggota diumumkan.",
+      "Pilih departemen sesuai minat.",
+      "Ikuti pelatihan atau lokakarya calon anggota.",
+      "Jalani seleksi departemen sesuai pengumuman periode tersebut."
+    ],
+    "source_urls": [
+      "https://itb.ac.id/news/61215"
+    ]
+  },
+  "ppab-minangkabau": {
+    "title": "Penerimaan anggota Unit Kesenian Minangkabau",
+    "basis": "terdokumentasi",
+    "steps": [
+      "Penerimaan anggota dilakukan melalui PPAB tahunan. Mahasiswa dengan latar belakang budaya apa pun dapat ikut."
+    ],
+    "source_urls": [
+      "https://itb.ac.id/unit-kegiatan-mahasiswa"
+    ]
+  },
+  "mimitraan": {
+    "title": "Regenerasi Lingkung Seni Sunda",
+    "basis": "terdokumentasi",
+    "steps": [
+      "LSS mencatat Program Mimitraan Anyar sebagai jalur regenerasi. Konfirmasikan pelaksanaan periode terbaru kepada unit."
+    ],
+    "source_urls": [
+      "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/lss"
+    ]
+  },
+  "panitia": {
+    "title": "Mencari posisi panitia",
+    "basis": "panduan_praktis",
+    "steps": [
+      "Cari pengumuman penerimaan panitia untuk nama acara dan edisi yang sama pada kanal penyelenggara.",
+      "Cek peran yang ditawarkan, kampus penugasan, syarat angkatan, dan komitmen dari persiapan sampai hari acara.",
+      "Gunakan formulir khusus panitia jika tersedia. Ikuti seleksi atau pembekalan hanya jika tercantum di pengumuman."
+    ],
+    "source_urls": [
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ]
+  },
+  "tpkk-2026": {
+    "title": "Rekrutmen TPKK 2026",
+    "basis": "terdokumentasi",
+    "steps": [
+      "Perpanjangan berlaku untuk mahasiswa S1 ITB angkatan 2023 dan 2024.",
+      "Pengumuman mengarahkan pendaftar ke kanal TPKK 2026 selama 12–15 Februari 2026."
+    ],
+    "source_urls": [
+      "https://multikampus.itb.ac.id/perpanjangan-pendaftaranrekrutmen-tpkk-itb-2026/"
+    ]
+  }
+}

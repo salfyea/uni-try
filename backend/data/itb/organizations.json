@@ -4,7 +4,7 @@
     "kind": "ukm",
     "name": "8EH Radio ITB",
     "short_name": "8EH Radio ITB",
-    "category": "media",
+    "category": "Media",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-media/8-eh-radio",
@@ -15,14 +15,18 @@
     "instagram_urls": [
       "https://instagram.com/8ehradioitb"
     ],
-    "description": "Radio kampus untuk mahasiswa yang tertarik pada penyiaran."
+    "description": "Radio kampus untuk mahasiswa yang tertarik pada penyiaran.",
+    "topics": [
+      "penyiaran",
+      "radio"
+    ]
   },
   {
     "id": "ukm-aapg",
     "kind": "ukm",
     "name": "AAPG ITB",
     "short_name": "AAPG ITB",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/aapg",
@@ -35,14 +39,19 @@
     ],
     "aliases": [
       "Advance Association of Petroleum Geologists Institut Teknologi Bandung"
-    ]
+    ],
+    "topics": [
+      "geologi",
+      "perminyakan"
+    ],
+    "description": "Unit pendidikan dengan fokus pada geologi dan perminyakan."
   },
   {
     "id": "ukm-aksantara",
     "kind": "ukm",
     "name": "Aksantara",
     "short_name": "Aksantara",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "aksantara",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/aksantara",
@@ -57,41 +66,54 @@
     "aliases": [
       "Aksantara ITB"
     ],
-    "description": "Tim riset pesawat tanpa awak untuk kompetisi."
+    "description": "Tim riset pesawat tanpa awak untuk kompetisi.",
+    "topics": [
+      "pesawat tanpa awak",
+      "kompetisi"
+    ]
   },
   {
     "id": "ukm-arc",
     "kind": "ukm",
     "name": "Amateur Radio Club",
     "short_name": "ARC",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/arc"
     ],
     "campuses": [],
     "study_programs": [],
-    "description": "Komunitas untuk mengeksplorasi jaringan komputer, pengembangan web, dan IoT."
+    "description": "Komunitas untuk mengeksplorasi jaringan komputer, pengembangan web, dan IoT.",
+    "topics": [
+      "jaringan komputer",
+      "IoT"
+    ]
   },
   {
     "id": "ukm-apres-itb",
     "kind": "ukm",
     "name": "Apres! ITB",
     "short_name": "Apres! ITB",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/apres-itb"
     ],
     "campuses": [],
-    "study_programs": []
+    "study_programs": [],
+    "topics": [
+      "musik",
+      "produksi acara"
+    ],
+    "description": "Unit seni budaya dengan fokus pada musik dan produksi acara."
   },
   {
     "id": "ukm-atlas",
     "kind": "ukm",
     "name": "Atletik Ganesha",
     "short_name": "ATLAS",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/atlas",
@@ -101,27 +123,36 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/atletikganesha"
-    ]
+    ],
+    "topics": [
+      "atletik"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada atletik."
   },
   {
     "id": "ukm-boulevard",
     "kind": "ukm",
     "name": "Boulevard ITB",
     "short_name": "Boulevard ITB",
-    "category": "media",
+    "category": "Media",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-media/boulevard"
     ],
     "campuses": [],
-    "study_programs": []
+    "study_programs": [],
+    "topics": [
+      "jurnalistik",
+      "isu kampus"
+    ],
+    "description": "Unit media dengan fokus pada jurnalistik dan isu kampus."
   },
   {
     "id": "ukm-capoeira-brasil",
     "kind": "ukm",
     "name": "Capoeira Brasil",
     "short_name": "Capoeira Brasil",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/capoeira-brasil",
@@ -134,14 +165,18 @@
     ],
     "aliases": [
       "Capoeira Brasil ITB"
-    ]
+    ],
+    "topics": [
+      "capoeira"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada capoeira."
   },
   {
     "id": "ukm-cirebon-boardgame-community",
     "kind": "ukm",
     "name": "Cirebon Boardgame Community",
     "short_name": "Cirebon Boardgame Community",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/cirebon-boardgame-community",
@@ -151,14 +186,19 @@
     "study_programs": [],
     "aliases": [
       "Cirebon Boardgame Community ITB"
-    ]
+    ],
+    "topics": [
+      "permainan papan",
+      "Cirebon"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada permainan papan dan Cirebon."
   },
   {
     "id": "ukm-fit-levitating",
     "kind": "ukm",
     "name": "Fit Levitating",
     "short_name": "Fit Levitating",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/fit-levitating",
@@ -171,14 +211,18 @@
     ],
     "aliases": [
       "Fit Levitating ITB"
-    ]
+    ],
+    "topics": [
+      "kebugaran"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada kebugaran."
   },
   {
     "id": "ukm-gajah-ngomik",
     "kind": "ukm",
     "name": "Gajah Ngomik",
     "short_name": "Gajah Ngomik",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/gajah-ngomik",
@@ -188,40 +232,52 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/gajahngomik"
-    ]
+    ],
+    "topics": [
+      "komik"
+    ],
+    "description": "Unit pendidikan dengan fokus pada komik."
   },
   {
     "id": "ukm-ganesha-boardgame-united-tabletop",
     "kind": "ukm",
     "name": "Ganesha Boardgame United Tabletop",
     "short_name": "Ganesha Boardgame United Tabletop",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/ganesha-boardgame-united-tabletop"
     ],
     "campuses": [],
-    "study_programs": []
+    "study_programs": [],
+    "topics": [
+      "permainan meja"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada permainan meja."
   },
   {
     "id": "ukm-ganesha-caffeine-society",
     "kind": "ukm",
     "name": "Ganesha Caffeine Society",
     "short_name": "Ganesha Caffeine Society",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/ganesha-caffeine-society"
     ],
     "campuses": [],
-    "study_programs": []
+    "study_programs": [],
+    "topics": [
+      "kopi"
+    ],
+    "description": "Unit pendidikan dengan fokus pada kopi."
   },
   {
     "id": "ukm-gim",
     "kind": "ukm",
     "name": "Ganesha Interactive Media ITB",
     "short_name": "GIM",
-    "category": "media",
+    "category": "Media",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-media/gim",
@@ -232,28 +288,37 @@
     "instagram_urls": [
       "https://instagram.com/gim.itb"
     ],
-    "description": "Komunitas pengembangan gim dan media interaktif."
+    "description": "Komunitas pengembangan gim dan media interaktif.",
+    "topics": [
+      "gim",
+      "media interaktif"
+    ]
   },
   {
     "id": "ukm-gmunc",
     "kind": "ukm",
     "name": "Ganesha Model United Nations Club",
     "short_name": "GMUNC",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/gmunc",
       "https://kemahasiswaan.itb.ac.id/students-organization"
     ],
     "campuses": [],
-    "study_programs": []
+    "study_programs": [],
+    "topics": [
+      "diplomasi",
+      "simulasi PBB"
+    ],
+    "description": "Unit pendidikan dengan fokus pada diplomasi dan simulasi PBB."
   },
   {
     "id": "ukm-gebrak-indonesia",
     "kind": "ukm",
     "name": "Gebrak Indonesia",
     "short_name": "Gebrak Indonesia",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/gebrak-indonesia",
@@ -263,41 +328,53 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/gebrakid"
-    ]
+    ],
+    "topics": [
+      "sosial kemasyarakatan"
+    ],
+    "description": "Unit pendidikan dengan fokus pada sosial kemasyarakatan."
   },
   {
     "id": "ukm-genshiken-itb",
     "kind": "ukm",
     "name": "Genshiken ITB",
     "short_name": "Genshiken ITB",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/genshiken-itb",
       "https://kemahasiswaan.itb.ac.id/students-organization"
     ],
     "campuses": [],
-    "study_programs": []
+    "study_programs": [],
+    "topics": [
+      "budaya populer"
+    ],
+    "description": "Unit seni budaya dengan fokus pada budaya populer."
   },
   {
     "id": "ukm-itb-boxing-club",
     "kind": "ukm",
     "name": "ITB Boxing Club",
     "short_name": "ITB Boxing Club",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/itb-boxing-club"
     ],
     "campuses": [],
-    "study_programs": []
+    "study_programs": [],
+    "topics": [
+      "tinju"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada tinju."
   },
   {
     "id": "ukm-infinity-itb",
     "kind": "ukm",
     "name": "ITB Dance and Performance Art Community",
     "short_name": "INFINITY ITB",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/infinity-itb",
@@ -307,27 +384,36 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/infinity_itb"
-    ]
+    ],
+    "topics": [
+      "tari",
+      "seni pertunjukan"
+    ],
+    "description": "Unit seni budaya dengan fokus pada tari dan seni pertunjukan."
   },
   {
     "id": "ukm-itb-fellowship-club",
     "kind": "ukm",
     "name": "ITB Fellowship Club",
     "short_name": "ITB Fellowship Club",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/itb-fellowship-club"
     ],
     "campuses": [],
-    "study_programs": []
+    "study_programs": [],
+    "topics": [
+      "pendidikan"
+    ],
+    "description": "Unit pendidikan dengan fokus pada pendidikan."
   },
   {
     "id": "ukm-iso",
     "kind": "ukm",
     "name": "ITB Student Orchestra",
     "short_name": "ISO",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/iso",
@@ -337,14 +423,18 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/itborchestra"
-    ]
+    ],
+    "topics": [
+      "orkestra"
+    ],
+    "description": "Unit seni budaya dengan fokus pada orkestra."
   },
   {
     "id": "ukm-itbjazz",
     "kind": "ukm",
     "name": "ITBJazz",
     "short_name": "ITBJazz",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/itbjazz",
@@ -354,14 +444,18 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/itbjazz"
-    ]
+    ],
+    "topics": [
+      "musik jazz"
+    ],
+    "description": "Unit seni budaya dengan fokus pada musik jazz."
   },
   {
     "id": "ukm-ksep",
     "kind": "ukm",
     "name": "Kelompok Studi Ekonomi dan Pasar Modal",
     "short_name": "KSEP",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/ksep",
@@ -374,14 +468,19 @@
     ],
     "aliases": [
       "Kelompok Studi Ekonomi dan Pasar Modal ITB"
-    ]
+    ],
+    "topics": [
+      "ekonomi",
+      "pasar modal"
+    ],
+    "description": "Unit pendidikan dengan fokus pada ekonomi dan pasar modal."
   },
   {
     "id": "ukm-kmb-itb",
     "kind": "ukm",
     "name": "Keluarga Mahasiswa Buddhis Dhammañano ITB",
     "short_name": "KMB ITB",
-    "category": "agama",
+    "category": "Agama",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-agama/kmb-itb",
@@ -394,14 +493,18 @@
     ],
     "aliases": [
       "Keluarga Mahasiswa Buddhis 'Dhammañano' ITB"
-    ]
+    ],
+    "topics": [
+      "agama Buddha"
+    ],
+    "description": "Unit agama dengan fokus pada agama Buddha."
   },
   {
     "id": "ukm-kmh-itb",
     "kind": "ukm",
     "name": "Keluarga Mahasiswa Hindu Vidya Dharma Putra Ganesha ITB",
     "short_name": "KMH",
-    "category": "agama",
+    "category": "Agama",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-agama/kmh-itb",
@@ -414,14 +517,18 @@
     ],
     "aliases": [
       "Keluarga Mahasiswa Hindu  Vidya Dharma Putra Ganesha ITB"
-    ]
+    ],
+    "topics": [
+      "agama Hindu"
+    ],
+    "description": "Unit agama dengan fokus pada agama Hindu."
   },
   {
     "id": "ukm-gamais-itb",
     "kind": "ukm",
     "name": "Keluarga Mahasiswa Islam ITB ",
     "short_name": "GAMAIS",
-    "category": "agama",
+    "category": "Agama",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-agama/gamais-itb",
@@ -434,14 +541,18 @@
     ],
     "aliases": [
       "Keluarga Mahasiswa Islam ITB"
-    ]
+    ],
+    "topics": [
+      "agama Islam"
+    ],
+    "description": "Unit agama dengan fokus pada agama Islam."
   },
   {
     "id": "ukm-kawai-itb",
     "kind": "ukm",
     "name": "Keluarga Mahasiswa Islam ITB Cirebon",
     "short_name": "KAWAI ITB",
-    "category": "agama",
+    "category": "Agama",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-agama/kawai-itb",
@@ -454,27 +565,36 @@
     ],
     "aliases": [
       "Keluarga Mahasiswa Islam ITB Kampus Cirebon"
-    ]
+    ],
+    "topics": [
+      "agama Islam",
+      "Cirebon"
+    ],
+    "description": "Unit agama dengan fokus pada agama Islam dan Cirebon."
   },
   {
     "id": "ukm-kmj-itb",
     "kind": "ukm",
     "name": "Keluarga Mahasiswa Jambi",
     "short_name": "KMJ ITB",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/kmj-itb"
     ],
     "campuses": [],
-    "study_programs": []
+    "study_programs": [],
+    "topics": [
+      "budaya Jambi"
+    ],
+    "description": "Unit seni budaya dengan fokus pada budaya Jambi."
   },
   {
     "id": "ukm-kmk-itb",
     "kind": "ukm",
     "name": "Keluarga Mahasiswa Katolik ITB",
     "short_name": "KMK ITB",
-    "category": "agama",
+    "category": "Agama",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-agama/kmk-itb",
@@ -487,14 +607,18 @@
     ],
     "aliases": [
       "Keluarga Mahasiswa Katolik Institut Teknologi Bandung"
-    ]
+    ],
+    "topics": [
+      "agama Katolik"
+    ],
+    "description": "Unit agama dengan fokus pada agama Katolik."
   },
   {
     "id": "ukm-kmpa",
     "kind": "ukm",
     "name": "Keluarga Mahasiswa Pencinta Alam",
     "short_name": "KMPA ITB",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/kmpa",
@@ -507,14 +631,19 @@
     ],
     "aliases": [
       "Keluarga Mahasiswa Pencinta Alam Ganesha Institut Teknologi Bandung"
-    ]
+    ],
+    "topics": [
+      "alam bebas",
+      "lingkungan"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada alam bebas dan lingkungan."
   },
   {
     "id": "ukm-kpa-itb",
     "kind": "ukm",
     "name": "Keluarga Paduan Angklung",
     "short_name": "KPA ITB",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/kpa-itb",
@@ -527,14 +656,18 @@
     ],
     "aliases": [
       "Keluarga Paduan Angklung - ITB"
-    ]
+    ],
+    "topics": [
+      "angklung"
+    ],
+    "description": "Unit seni budaya dengan fokus pada angklung."
   },
   {
     "id": "ukm-kokesma",
     "kind": "ukm",
     "name": "KOPERASI KESEJAHTERAAN MAHASISWA",
     "short_name": "KOKESMA",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/kokesma",
@@ -547,14 +680,19 @@
     ],
     "aliases": [
       "Koperasi Kesejahteraan Mahasiswa ITB"
-    ]
+    ],
+    "topics": [
+      "koperasi",
+      "kewirausahaan"
+    ],
+    "description": "Unit pendidikan dengan fokus pada koperasi dan kewirausahaan."
   },
   {
     "id": "ukm-korean-culture-club",
     "kind": "ukm",
     "name": "Korean Culture Club",
     "short_name": "KCC",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/korean-culture-club",
@@ -564,14 +702,18 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/kcc_itb"
-    ]
+    ],
+    "topics": [
+      "budaya Korea"
+    ],
+    "description": "Unit seni budaya dengan fokus pada budaya Korea."
   },
   {
     "id": "ukm-ksr-pmi-unit",
     "kind": "ukm",
     "name": "KSR PMI Unit",
     "short_name": "KSR PMI Unit",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/ksr-pmi-unit",
@@ -585,14 +727,18 @@
     "aliases": [
       "Korps Sukarela Palang Merah Indonesia Unit Institut Teknologi Bandung"
     ],
-    "description": "Kegiatan kepalangmerahan, termasuk pertolongan pertama dan donor darah."
+    "description": "Kegiatan kepalangmerahan, termasuk pertolongan pertama dan donor darah.",
+    "topics": [
+      "pertolongan pertama",
+      "donor darah"
+    ]
   },
   {
     "id": "ukm-lfm-itb",
     "kind": "ukm",
     "name": "Liga Film Mahasiswa",
     "short_name": "LFM ITB",
-    "category": "media",
+    "category": "Media",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-media/lfm-itb",
@@ -607,27 +753,35 @@
     "aliases": [
       "Liga Film Mahasiswa Institut Teknologi Bandung"
     ],
-    "description": "Wadah berkarya dalam film dan fotografi, termasuk pemutaran film dan pameran."
+    "description": "Wadah berkarya dalam film dan fotografi, termasuk pemutaran film dan pameran.",
+    "topics": [
+      "film",
+      "fotografi"
+    ]
   },
   {
     "id": "ukm-lss",
     "kind": "ukm",
     "name": "Lingkung Seni Sunda",
     "short_name": "LSS",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "mimitraan",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/lss"
     ],
     "campuses": [],
-    "study_programs": []
+    "study_programs": [],
+    "topics": [
+      "seni Sunda"
+    ],
+    "description": "Unit seni budaya dengan fokus pada seni Sunda."
   },
   {
     "id": "ukm-musi",
     "kind": "ukm",
     "name": "Mahasiswa Bumi Sriwijaya ITB",
     "short_name": "MUSI",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/musi",
@@ -640,27 +794,36 @@
     ],
     "aliases": [
       "Mahasiswa Bumi Sriwijaya Institut Teknologi Bandung"
-    ]
+    ],
+    "topics": [
+      "Sumatera Selatan"
+    ],
+    "description": "Unit seni budaya dengan fokus pada Sumatera Selatan."
   },
   {
     "id": "ukm-majalah-ganesha",
     "kind": "ukm",
     "name": "Majalah Ganesha-Kelompok Studi Sejarah Ekonomi Politik",
     "short_name": "Majalah Ganesha",
-    "category": "kajian",
+    "category": "Kajian",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-kajian/majalah-ganesha"
     ],
     "campuses": [],
-    "study_programs": []
+    "study_programs": [],
+    "topics": [
+      "sejarah",
+      "ekonomi politik"
+    ],
+    "description": "Unit kajian dengan fokus pada sejarah dan ekonomi politik."
   },
   {
     "id": "ukm-mbwg-itb",
     "kind": "ukm",
     "name": "Marching Band Waditra Ganesha ITB",
     "short_name": "MBWG ITB",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/mbwg-itb",
@@ -670,14 +833,18 @@
     "study_programs": [],
     "aliases": [
       "Marching Band Waditra Ganesha"
-    ]
+    ],
+    "topics": [
+      "marching band"
+    ],
+    "description": "Unit seni budaya dengan fokus pada marching band."
   },
   {
     "id": "ukm-psm-itb",
     "kind": "ukm",
     "name": "Paduan Suara Mahasiswa ITB",
     "short_name": "PSM ITB",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/psm-itb",
@@ -687,14 +854,18 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/psmitb"
-    ]
+    ],
+    "topics": [
+      "paduan suara"
+    ],
+    "description": "Unit seni budaya dengan fokus pada paduan suara."
   },
   {
     "id": "ukm-pelita-muda",
     "kind": "ukm",
     "name": "Pelita Muda",
     "short_name": "Pelita Muda",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/pelita-muda",
@@ -707,27 +878,35 @@
     ],
     "aliases": [
       "Pelita Muda ITB"
-    ]
+    ],
+    "topics": [
+      "sosial kemasyarakatan"
+    ],
+    "description": "Unit pendidikan dengan fokus pada sosial kemasyarakatan."
   },
   {
     "id": "ukm-perisai-diri",
     "kind": "ukm",
     "name": "Perisai Diri",
     "short_name": "Perisai Diri",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/perisai-diri"
     ],
     "campuses": [],
-    "study_programs": []
+    "study_programs": [],
+    "topics": [
+      "pencak silat"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada pencak silat."
   },
   {
     "id": "ukm-pstk-itb",
     "kind": "ukm",
     "name": "Perkumpulan Seni Tari dan Karawitan Jawa ITB",
     "short_name": "PSTK ITB",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/pstk-itb",
@@ -740,14 +919,19 @@
     ],
     "aliases": [
       "PERKUMPULAN SENI TARI DAN KARAWITAN JAWA INSTITUT TEKNOLOGI BANDUNG"
-    ]
+    ],
+    "topics": [
+      "tari Jawa",
+      "karawitan"
+    ],
+    "description": "Unit seni budaya dengan fokus pada tari Jawa dan karawitan."
   },
   {
     "id": "ukm-percama",
     "kind": "ukm",
     "name": "Persatuan Catur Mahasiswa",
     "short_name": "Percama",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/percama",
@@ -757,14 +941,18 @@
     "study_programs": [],
     "aliases": [
       "Persatuan Catur Mahasiswa ITB"
-    ]
+    ],
+    "topics": [
+      "catur"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada catur."
   },
   {
     "id": "ukm-persatuan-sepak-bola",
     "kind": "ukm",
     "name": "Persatuan Sepak Bola",
     "short_name": "PS",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/persatuan-sepak-bola",
@@ -777,14 +965,18 @@
     ],
     "aliases": [
       "Persatuan Sepakbola Institut Teknologi Bandung"
-    ]
+    ],
+    "topics": [
+      "sepak bola"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada sepak bola."
   },
   {
     "id": "ukm-psht",
     "kind": "ukm",
     "name": "Persaudaraan Setia Hati Terate",
     "short_name": "PSHT",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/psht",
@@ -797,14 +989,18 @@
     ],
     "aliases": [
       "Persaudaraan Setia Hati Terate Insitut Teknologi Bandung"
-    ]
+    ],
+    "topics": [
+      "pencak silat"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada pencak silat."
   },
   {
     "id": "ukm-pmk-itb",
     "kind": "ukm",
     "name": "Persekutuan Mahasiswa Kristen ITB",
     "short_name": "PMK ITB",
-    "category": "agama",
+    "category": "Agama",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-agama/pmk-itb",
@@ -817,27 +1013,35 @@
     ],
     "aliases": [
       "Persekutuan Mahasiswa Kristen"
-    ]
+    ],
+    "topics": [
+      "agama Kristen"
+    ],
+    "description": "Unit agama dengan fokus pada agama Kristen."
   },
   {
     "id": "ukm-pramuka",
     "kind": "ukm",
     "name": "Pramuka",
     "short_name": "Pramuka",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/pramuka"
     ],
     "campuses": [],
-    "study_programs": []
+    "study_programs": [],
+    "topics": [
+      "kepramukaan"
+    ],
+    "description": "Unit pendidikan dengan fokus pada kepramukaan."
   },
   {
     "id": "ukm-rakata",
     "kind": "ukm",
     "name": "RAKATA ITB",
     "short_name": "RAKATA ITB",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/rakata",
@@ -850,14 +1054,18 @@
     ],
     "aliases": [
       "Unit Otomotif Rakata ITB"
-    ]
+    ],
+    "topics": [
+      "otomotif"
+    ],
+    "description": "Unit pendidikan dengan fokus pada otomotif."
   },
   {
     "id": "ukm-menwa",
     "kind": "ukm",
     "name": "Resimen Mahasiswa Mahawarman Batalyon I",
     "short_name": "Menwa ITB",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/menwa",
@@ -870,54 +1078,71 @@
     ],
     "aliases": [
       "Resimen Mahasiswa Mahawarman Batalyon I/ITB"
-    ]
+    ],
+    "topics": [
+      "bela negara"
+    ],
+    "description": "Unit pendidikan dengan fokus pada bela negara."
   },
   {
     "id": "ukm-share-itb",
     "kind": "ukm",
     "name": "shARE ITB",
     "short_name": "shARE ITB",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/share-itb"
     ],
     "campuses": [],
-    "study_programs": []
+    "study_programs": [],
+    "topics": [
+      "pendidikan"
+    ],
+    "description": "Unit pendidikan dengan fokus pada pendidikan."
   },
   {
     "id": "ukm-sre",
     "kind": "ukm",
     "name": "Society of Renewable Energy ITB",
     "short_name": "SRE ITB",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/sre",
       "https://kemahasiswaan.itb.ac.id/students-organization"
     ],
     "campuses": [],
-    "study_programs": []
+    "study_programs": [],
+    "topics": [
+      "energi terbarukan"
+    ],
+    "description": "Unit pendidikan dengan fokus pada energi terbarukan."
   },
   {
     "id": "ukm-solve-it",
     "kind": "ukm",
     "name": "Solve-It",
     "short_name": "Solve-It",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/solve-it"
     ],
     "campuses": [],
-    "study_programs": []
+    "study_programs": [],
+    "topics": [
+      "inovasi",
+      "teknologi bisnis"
+    ],
+    "description": "Unit pendidikan dengan fokus pada inovasi dan teknologi bisnis."
   },
   {
     "id": "ukm-student-english-forum",
     "kind": "ukm",
     "name": "Student English Forum ITB",
     "short_name": "Student English Forum ITB",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/student-english-forum",
@@ -930,14 +1155,18 @@
     ],
     "aliases": [
       "Student English Forum Institut Teknologi Bandung"
-    ]
+    ],
+    "topics": [
+      "bahasa Inggris"
+    ],
+    "description": "Unit pendidikan dengan fokus pada bahasa Inggris."
   },
   {
     "id": "ukm-stema-itb",
     "kind": "ukm",
     "name": "Studi Teater Mahasiswa ITB",
     "short_name": "STEMA ITB",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/stema-itb",
@@ -947,14 +1176,18 @@
     "study_programs": [],
     "aliases": [
       "STEMA (Studi Teater Mahasiswa)"
-    ]
+    ],
+    "topics": [
+      "teater"
+    ],
+    "description": "Unit seni budaya dengan fokus pada teater."
   },
   {
     "id": "ukm-tec",
     "kind": "ukm",
     "name": "Techno Entrepreneur Club ITB",
     "short_name": "TEC ITB",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/tec",
@@ -964,14 +1197,18 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/tec.itb"
-    ]
+    ],
+    "topics": [
+      "kewirausahaan"
+    ],
+    "description": "Unit pendidikan dengan fokus pada kewirausahaan."
   },
   {
     "id": "ukm-u-green",
     "kind": "ukm",
     "name": "U-Green",
     "short_name": "U-Green",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/u-green",
@@ -984,14 +1221,18 @@
     ],
     "aliases": [
       "U-Green Institut Teknologi Bandung"
-    ]
+    ],
+    "topics": [
+      "lingkungan hidup"
+    ],
+    "description": "Unit pendidikan dengan fokus pada lingkungan hidup."
   },
   {
     "id": "ukm-uab",
     "kind": "ukm",
     "name": "Unit Aktivitas Bridge",
     "short_name": "UAB",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/uab",
@@ -1004,14 +1245,18 @@
     ],
     "aliases": [
       "Unit Aktivitas Bridge ITB"
-    ]
+    ],
+    "topics": [
+      "bridge"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada bridge."
   },
   {
     "id": "ukm-unit-aktivitas-tenis-meja",
     "kind": "ukm",
     "name": "Unit Aktivitas Tenis Meja",
     "short_name": "UATM",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/unit-aktivitas-tenis-meja",
@@ -1024,14 +1269,18 @@
     ],
     "aliases": [
       "Unit Aktivitas Tenis Meja ITB"
-    ]
+    ],
+    "topics": [
+      "tenis meja"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada tenis meja."
   },
   {
     "id": "ukm-ubg",
     "kind": "ukm",
     "name": "Unit Basket Ganesha",
     "short_name": "UBG",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/ubg",
@@ -1044,14 +1293,18 @@
     ],
     "aliases": [
       "Unit Basket Ganesha Institut Teknologi Bandung"
-    ]
+    ],
+    "topics": [
+      "bola basket"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada bola basket."
   },
   {
     "id": "ukm-ubv",
     "kind": "ukm",
     "name": "Unit Bola Voli",
     "short_name": "UBV",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/ubv",
@@ -1061,14 +1314,18 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/unitbolavoliitb"
-    ]
+    ],
+    "topics": [
+      "bola voli"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada bola voli."
   },
   {
     "id": "ukm-ubala-itb",
     "kind": "ukm",
     "name": "Unit Budaya Lampung ITB",
     "short_name": "Ubala ITB",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/ubala-itb",
@@ -1078,14 +1335,18 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/ubalaitb"
-    ]
+    ],
+    "topics": [
+      "budaya Lampung"
+    ],
+    "description": "Unit seni budaya dengan fokus pada budaya Lampung."
   },
   {
     "id": "ukm-ubt",
     "kind": "ukm",
     "name": "Unit Bulu Tangkis",
     "short_name": "UBT",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/ubt",
@@ -1098,14 +1359,18 @@
     ],
     "aliases": [
       "Unit Bulu Tangkis Institut Teknologi Bandung"
-    ]
+    ],
+    "topics": [
+      "bulu tangkis"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada bulu tangkis."
   },
   {
     "id": "ukm-cisco-itb",
     "kind": "ukm",
     "name": "Unit Cirebon Sport Community",
     "short_name": "CISCO ITB",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/cisco-itb",
@@ -1118,14 +1383,19 @@
     ],
     "aliases": [
       "Cirebon Sport Community ITB"
-    ]
+    ],
+    "topics": [
+      "olahraga",
+      "Cirebon"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada olahraga dan Cirebon."
   },
   {
     "id": "ukm-uff-itb-gt",
     "kind": "ukm",
     "name": "Unit Flag Football ITB - Ganesha Touchdown",
     "short_name": "UFF ITB - GT",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/uff-itb-gt",
@@ -1135,27 +1405,35 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/ganeshatouchdown"
-    ]
+    ],
+    "topics": [
+      "flag football"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada flag football."
   },
   {
     "id": "ukm-unit-ganesha-golf",
     "kind": "ukm",
     "name": "Unit Ganesha Golf",
     "short_name": "Unit Ganesha Golf",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/unit-ganesha-golf"
     ],
     "campuses": [],
-    "study_programs": []
+    "study_programs": [],
+    "topics": [
+      "golf"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada golf."
   },
   {
     "id": "ukm-uka-itb",
     "kind": "ukm",
     "name": "Unit Kebudayaan Aceh ITB",
     "short_name": "UKA-ITB",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/uka-itb",
@@ -1165,14 +1443,18 @@
     "study_programs": [],
     "aliases": [
       "Unit Kebudayaan Aceh"
-    ]
+    ],
+    "topics": [
+      "budaya Aceh"
+    ],
+    "description": "Unit seni budaya dengan fokus pada budaya Aceh."
   },
   {
     "id": "ukm-ukj-itb",
     "kind": "ukm",
     "name": "Unit Kebudayaan Jepang ITB",
     "short_name": "UKJ ITB",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/ukj-itb",
@@ -1182,14 +1464,18 @@
     "study_programs": [],
     "aliases": [
       "Unit Kebudayaan Jepang Institut Teknologi Bandung"
-    ]
+    ],
+    "topics": [
+      "budaya Jepang"
+    ],
+    "description": "Unit seni budaya dengan fokus pada budaya Jepang."
   },
   {
     "id": "ukm-ukmr-itb",
     "kind": "ukm",
     "name": "Unit Kebudayaan Melayu Riau",
     "short_name": "UKMR ITB",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/ukmr-itb",
@@ -1199,14 +1485,18 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/UKMR_ITB"
-    ]
+    ],
+    "topics": [
+      "budaya Melayu Riau"
+    ],
+    "description": "Unit seni budaya dengan fokus pada budaya Melayu Riau."
   },
   {
     "id": "ukm-ukt-itb",
     "kind": "ukm",
     "name": "Unit Kebudayaan Tionghoa",
     "short_name": "UKT ITB",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/ukt-itb",
@@ -1216,14 +1506,18 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/ukt_itb"
-    ]
+    ],
+    "topics": [
+      "budaya Tionghoa"
+    ],
+    "description": "Unit seni budaya dengan fokus pada budaya Tionghoa."
   },
   {
     "id": "ukm-unit-kendo",
     "kind": "ukm",
     "name": "Unit Kendo",
     "short_name": "Unit Kendo",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/unit-kendo",
@@ -1236,14 +1530,18 @@
     ],
     "aliases": [
       "Unit Kendo ITB"
-    ]
+    ],
+    "topics": [
+      "kendo"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada kendo."
   },
   {
     "id": "ukm-ukm-itb",
     "kind": "ukm",
     "name": "Unit Kesenian Minangkabau ITB",
     "short_name": "UKM-ITB",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ppab-minangkabau",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/ukm-itb",
@@ -1255,14 +1553,18 @@
     "instagram_urls": [
       "https://instagram.com/UKM.ITB"
     ],
-    "description": "Latihan tari, musik, dan randai Minangkabau. Mahasiswa dari latar budaya lain juga dapat bergabung."
+    "description": "Latihan tari, musik, dan randai Minangkabau. Mahasiswa dari latar budaya lain juga dapat bergabung.",
+    "topics": [
+      "budaya Minangkabau",
+      "randai"
+    ]
   },
   {
     "id": "ukm-uksu-itb",
     "kind": "ukm",
     "name": "Unit Kesenian Sumatera Utara ITB",
     "short_name": "UKSU ITB",
-    "category": "seni budaya",
+    "category": "Seni budaya",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/uksu-itb",
@@ -1275,27 +1577,35 @@
     ],
     "aliases": [
       "Unit Kesenian Sumatera Utara"
-    ]
+    ],
+    "topics": [
+      "budaya Sumatera Utara"
+    ],
+    "description": "Unit seni budaya dengan fokus pada budaya Sumatera Utara."
   },
   {
     "id": "ukm-uob",
     "kind": "ukm",
     "name": "Unit Olahraga Biliar",
     "short_name": "UOB",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/uob"
     ],
     "campuses": [],
-    "study_programs": []
+    "study_programs": [],
+    "topics": [
+      "biliar"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada biliar."
   },
   {
     "id": "ukm-unit-panahan-pasopati",
     "kind": "ukm",
     "name": "Unit Panahan Pasopati",
     "short_name": "Unit Panahan Pasopati",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/unit-panahan-pasopati",
@@ -1308,14 +1618,18 @@
     ],
     "aliases": [
       "Unit Panahan Pasopati ITB"
-    ]
+    ],
+    "topics": [
+      "panahan"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada panahan."
   },
   {
     "id": "ukm-urpa",
     "kind": "ukm",
     "name": "Unit Renang dan Polo Air",
     "short_name": "URPA",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/urpa",
@@ -1325,14 +1639,19 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/urpa_itb"
-    ]
+    ],
+    "topics": [
+      "renang",
+      "polo air"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada renang dan polo air."
   },
   {
     "id": "ukm-uro",
     "kind": "ukm",
     "name": "Unit Robotika",
     "short_name": "URO",
-    "category": "pendidikan",
+    "category": "Pendidikan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/uro",
@@ -1345,14 +1664,18 @@
     ],
     "aliases": [
       "Unit Robotika ITB"
-    ]
+    ],
+    "topics": [
+      "robotika"
+    ],
+    "description": "Unit pendidikan dengan fokus pada robotika."
   },
   {
     "id": "ukm-us",
     "kind": "ukm",
     "name": "Unit Softball",
     "short_name": "US",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/us",
@@ -1365,14 +1688,18 @@
     ],
     "aliases": [
       "Unit Softball ITB"
-    ]
+    ],
+    "topics": [
+      "softball"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada softball."
   },
   {
     "id": "ukm-unit-taekwondo",
     "kind": "ukm",
     "name": "Unit Taekwondo",
     "short_name": "Unit Taekwondo",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/unit-taekwondo",
@@ -1385,14 +1712,18 @@
     ],
     "aliases": [
       "Unit Taekwondo ITB"
-    ]
+    ],
+    "topics": [
+      "taekwondo"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada taekwondo."
   },
   {
     "id": "ukm-unit-tenis",
     "kind": "ukm",
     "name": "Unit Tenis",
     "short_name": "Unit Tenis",
-    "category": "olahraga dan kesehatan",
+    "category": "Olahraga dan kesehatan",
     "guide_id": "ukm",
     "source_urls": [
       "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/unit-tenis",
@@ -1405,7 +1736,11 @@
     ],
     "aliases": [
       "Unit Tenis ITB"
-    ]
+    ],
+    "topics": [
+      "tenis"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada tenis."
   },
   {
     "id": "hmps-komisariat-terikat-cirebon-itb",
@@ -1422,7 +1757,8 @@
     ],
     "study_programs": [
       "Kriya"
-    ]
+    ],
+    "description": "Wadah mahasiswa Kriya di Cirebon."
   },
   {
     "id": "hmps-bso-hima-tg-terra-itb",
@@ -1439,7 +1775,8 @@
     ],
     "study_programs": [
       "Teknik Geofisika"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Geofisika di Cirebon."
   },
   {
     "id": "hmps-himastron-itb",
@@ -1463,7 +1800,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Astronomi Institut Teknologi Bandung"
-    ]
+    ],
+    "description": "Wadah mahasiswa Astronomi di Ganesha."
   },
   {
     "id": "hmps-himabio-nymphaea-itb",
@@ -1487,7 +1825,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Biologi"
-    ]
+    ],
+    "description": "Wadah mahasiswa Biologi di Ganesha."
   },
   {
     "id": "hmps-hmdp-inddes-itb",
@@ -1511,7 +1850,8 @@
     ],
     "aliases": [
       "INDUSTRIAL DESIGN STUDENT SOCIETY"
-    ]
+    ],
+    "description": "Wadah mahasiswa Desain Produk di Ganesha."
   },
   {
     "id": "hmps-hme-itb",
@@ -1534,7 +1874,8 @@
     ],
     "instagram_urls": [
       "https://instagram.com/hmeitb"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Elektro, Teknik Tenaga Listrik, Teknik Biomedis di Ganesha."
   },
   {
     "id": "hmps-hmf-ars-praeparandi-itb",
@@ -1556,7 +1897,8 @@
     ],
     "instagram_urls": [
       "https://instagram.com/arspraeparandi"
-    ]
+    ],
+    "description": "Wadah mahasiswa Sains dan Teknologi Farmasi, Farmasi Klinik dan Komunitas di Ganesha."
   },
   {
     "id": "hmps-himafi-itb",
@@ -1577,7 +1919,8 @@
     ],
     "instagram_urls": [
       "https://instagram.com/himafi.itb"
-    ]
+    ],
+    "description": "Wadah mahasiswa Fisika di Ganesha."
   },
   {
     "id": "hmps-hmft-itb",
@@ -1601,7 +1944,8 @@
     ],
     "aliases": [
       "HIMPUNAN MAHASISWA FISIKA TEKNIK INSTITUT TEKNOLOGI BANDUNG"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Fisika di Ganesha."
   },
   {
     "id": "hmps-hmif-itb",
@@ -1626,7 +1970,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Informatika Institut Teknologi Bandung"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Informatika, Sistem dan Teknologi Informasi di Ganesha."
   },
   {
     "id": "hmps-hmh-selva",
@@ -1650,7 +1995,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Rekayasa Kehutanan 'Selva' ITB"
-    ]
+    ],
+    "description": "Wadah mahasiswa Rekayasa Kehutanan di Jatinangor."
   },
   {
     "id": "hmps-hmk-amisca-itb",
@@ -1671,7 +2017,8 @@
     ],
     "instagram_urls": [
       "https://instagram.com/amiscaitb"
-    ]
+    ],
+    "description": "Wadah mahasiswa Kimia di Ganesha."
   },
   {
     "id": "hmps-terikat",
@@ -1695,7 +2042,8 @@
     ],
     "aliases": [
       "TERIKAT"
-    ]
+    ],
+    "description": "Wadah mahasiswa Kriya di Ganesha."
   },
   {
     "id": "hmps-himatika-itb",
@@ -1720,7 +2068,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Matematika dan Aktuaria Institut Teknologi Bandung"
-    ]
+    ],
+    "description": "Wadah mahasiswa Matematika, Aktuaria di Ganesha."
   },
   {
     "id": "hmps-hmm",
@@ -1741,7 +2090,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Mesin ITB"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Mesin di Ganesha."
   },
   {
     "id": "hmps-hmme-atmosphaira",
@@ -1765,7 +2115,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Meteorologi"
-    ]
+    ],
+    "description": "Wadah mahasiswa Meteorologi di Ganesha."
   },
   {
     "id": "hmps-himamikro-archaea",
@@ -1789,7 +2140,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Mikrobiologi 'Archaea' Institut Teknologi Bandung"
-    ]
+    ],
+    "description": "Wadah mahasiswa Mikrobiologi di Ganesha."
   },
   {
     "id": "hmps-hmo-triton",
@@ -1813,7 +2165,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Oseanografi"
-    ]
+    ],
+    "description": "Wadah mahasiswa Oseanografi di Ganesha."
   },
   {
     "id": "hmps-hmp-pangripta-loka",
@@ -1837,7 +2190,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Teknik Perencanaan Wilayah dan Kota Pangripta Loka ITB"
-    ]
+    ],
+    "description": "Wadah mahasiswa Perencanaan WIlayah dan Kota di Ganesha."
   },
   {
     "id": "hmps-hmp-pl-komisariat",
@@ -1854,7 +2208,8 @@
     ],
     "study_programs": [
       "Perencanaan WIlayah dan Kota"
-    ]
+    ],
+    "description": "Wadah mahasiswa Perencanaan WIlayah dan Kota di Cirebon."
   },
   {
     "id": "hmps-hmrh",
@@ -1878,7 +2233,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Rekayasa Hayati ITB"
-    ]
+    ],
+    "description": "Wadah mahasiswa Rekayasa Hayati di Jatinangor."
   },
   {
     "id": "hmps-himarekta-agrapana",
@@ -1902,7 +2258,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Rekayasa Pertanian ''Agrapana"
-    ]
+    ],
+    "description": "Wadah mahasiswa Rekayasa Pertanian di Jatinangor."
   },
   {
     "id": "hmps-hms",
@@ -1926,7 +2283,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Sipil Institut Teknologi Bandung"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Sipil di Ganesha."
   },
   {
     "id": "hmps-himasda",
@@ -1947,7 +2305,8 @@
     ],
     "instagram_urls": [
       "https://instagram.com/himasda_itb"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik dan Pengelolaan Sumber Daya Air di Jatinangor."
   },
   {
     "id": "hmps-hmt",
@@ -1971,7 +2330,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Tambang Institut Teknologi Bandung"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Pertambangan di Ganesha."
   },
   {
     "id": "hmps-hmtb-rinuva",
@@ -1995,7 +2355,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Teknik Bioenergi dan Kemurgi"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Bioenergi dan Kemurgi di Jatinangor."
   },
   {
     "id": "hmps-himatg-terra",
@@ -2019,7 +2380,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Teknik Geofisika"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Geofisika di Ganesha."
   },
   {
     "id": "hmps-hmtg-gea-itb",
@@ -2043,7 +2405,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Teknik Geologi"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Geologi di Ganesha."
   },
   {
     "id": "hmps-himatek",
@@ -2067,7 +2430,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Teknik Kimia"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Kimia di Ganesha."
   },
   {
     "id": "hmps-hmtl",
@@ -2088,7 +2452,8 @@
     ],
     "instagram_urls": [
       "https://instagram.com/hmtl_itb"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Lingkungan di Ganesha."
   },
   {
     "id": "hmps-mtm",
@@ -2109,7 +2474,8 @@
     ],
     "instagram_urls": [
       "https://instagram.com/mtmitb"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Material di Ganesha."
   },
   {
     "id": "hmps-hmpg",
@@ -2133,7 +2499,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Teknik Pangan"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Pangan di Jatinangor."
   },
   {
     "id": "hmps-hmtm-patra",
@@ -2157,7 +2524,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Teknik Perminyakan PATRA ITB"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Perminyakan di Ganesha."
   },
   {
     "id": "hmps-hmpp-vadra",
@@ -2181,7 +2549,8 @@
     ],
     "aliases": [
       "Himpunan Mahasiswa Teknologi Pascapanen 'VADRA' ITB"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknologi Pasca Panen di Jatinangor."
   },
   {
     "id": "hmps-ima-g",
@@ -2205,7 +2574,8 @@
     ],
     "aliases": [
       "Ikatan Mahasiswa Arsitektur-Gunadharma"
-    ]
+    ],
+    "description": "Wadah mahasiswa Arsitektur di Ganesha."
   },
   {
     "id": "hmps-imdi-itb",
@@ -2228,7 +2598,8 @@
     "aliases": [
       "Ikatan Mahasiswa Desain Interior",
       "IKATAN MAHASISWADESAIN INTERIOR"
-    ]
+    ],
+    "description": "Himpunan mahasiswa bidang desain interior."
   },
   {
     "id": "hmps-img",
@@ -2252,7 +2623,8 @@
     ],
     "aliases": [
       "Ikatan Mahasiswa Geodesi - Institut Teknologi Bandung"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Geodesi dan Geomatika di Ganesha."
   },
   {
     "id": "hmps-imk-artha",
@@ -2270,7 +2642,8 @@
     ],
     "study_programs": [
       "Kewirausahaan"
-    ]
+    ],
+    "description": "Wadah mahasiswa Kewirausahaan di Ganesha, Jatinangor."
   },
   {
     "id": "hmps-immg",
@@ -2294,7 +2667,8 @@
     ],
     "aliases": [
       "Ikatan Mahasiswa Metalurgi"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Metalurgi di Ganesha."
   },
   {
     "id": "hmps-imt-signum-itb",
@@ -2318,7 +2692,8 @@
     ],
     "aliases": [
       "Ikatan Mahasiswa Telekomunikasi \"Signum\" ITB"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Telekomunikasi di Ganesha."
   },
   {
     "id": "hmps-ippdig",
@@ -2339,7 +2714,8 @@
     ],
     "instagram_urls": [
       "https://instagram.com/ippdig"
-    ]
+    ],
+    "description": "Wadah mahasiswa Desain Komunikasi Visual di Ganesha."
   },
   {
     "id": "hmps-kmil",
@@ -2360,7 +2736,8 @@
     ],
     "instagram_urls": [
       "https://instagram.com/kmil_itb"
-    ]
+    ],
+    "description": "Wadah mahasiswa Rekayasa Infrastruktur Lingkungan di Jatinangor."
   },
   {
     "id": "hmps-kmm",
@@ -2381,7 +2758,8 @@
     ],
     "aliases": [
       "Keluarga Mahasiswa Manajemen"
-    ]
+    ],
+    "description": "Wadah mahasiswa Manajemen di Ganesha."
   },
   {
     "id": "hmps-kmsr-itb",
@@ -2404,7 +2782,8 @@
       "Desain Komunikasi Visual",
       "Kriya",
       "Desain Interior"
-    ]
+    ],
+    "description": "Wadah mahasiswa Seni Rupa, Desain Produk, Desain Komunikasi Visual, Kriya, Desain Interior di Ganesha, Jatinangor, Cirebon."
   },
   {
     "id": "hmps-mti",
@@ -2426,7 +2805,8 @@
     ],
     "instagram_urls": [
       "https://instagram.com/mti_itb"
-    ]
+    ],
+    "description": "Wadah mahasiswa Manajemen Rekayasa, Teknik Industri di Ganesha."
   },
   {
     "id": "hmps-kmkl",
@@ -2447,7 +2827,8 @@
     ],
     "instagram_urls": [
       "https://instagram.com/kmkl_itb"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Kelautan di Ganesha."
   },
   {
     "id": "hmps-kmpn",
@@ -2468,7 +2849,8 @@
     ],
     "instagram_urls": [
       "https://instagram.com/kmpn_itb"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Dirgantara di Ganesha."
   },
   {
     "id": "hmps-komisariat-hmo-triton-itb",
@@ -2485,7 +2867,8 @@
     ],
     "study_programs": [
       "Oseanografi"
-    ]
+    ],
+    "description": "Wadah mahasiswa Oseanografi di Cirebon."
   },
   {
     "id": "hmps-komisariat-hmt",
@@ -2502,7 +2885,8 @@
     ],
     "study_programs": [
       "Teknik Pertambangan"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Pertambangan di Cirebon."
   },
   {
     "id": "hmps-komisariat-hmtm-patra-itb",
@@ -2519,7 +2903,8 @@
     ],
     "study_programs": [
       "Teknik Perminyakan"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Perminyakan di Cirebon."
   },
   {
     "id": "hmps-re-mti-cirebon-itb",
@@ -2536,7 +2921,8 @@
     ],
     "study_programs": [
       "Teknik Industri"
-    ]
+    ],
+    "description": "Wadah mahasiswa Teknik Industri di Cirebon."
   },
   {
     "id": "hmps-vasa",
@@ -2560,7 +2946,8 @@
     ],
     "aliases": [
       "Visual Art Student Aggregate Institut Teknologi Bandung"
-    ]
+    ],
+    "description": "Wadah mahasiswa Seni Rupa di Ganesha."
   },
   {
     "id": "bso-skhole-itb-mengajar",
@@ -2587,7 +2974,8 @@
       "https://km.itb.ac.id/lembaga/bso/pmk-cirebon"
     ],
     "campuses": [],
-    "study_programs": []
+    "study_programs": [],
+    "description": "Persekutuan mahasiswa Kristen di kampus ITB Cirebon."
   },
   {
     "id": "ukm-aikido",
@@ -2603,7 +2991,11 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/aikidoitbofficial"
-    ]
+    ],
+    "topics": [
+      "aikido"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada aikido."
   },
   {
     "id": "ukm-cerberus",
@@ -2619,7 +3011,11 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/cerberusracingitb"
-    ]
+    ],
+    "topics": [
+      "otomotif"
+    ],
+    "description": "Unit pendidikan dengan fokus pada otomotif."
   },
   {
     "id": "ukm-ganesha-pintar",
@@ -2635,7 +3031,11 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/fmk_itb"
-    ]
+    ],
+    "topics": [
+      "komunitas mahasiswa KIP-K"
+    ],
+    "description": "Unit pendidikan dengan fokus pada komunitas mahasiswa KIP-K."
   },
   {
     "id": "ukm-uri",
@@ -2651,7 +3051,11 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/unitrebanaitb"
-    ]
+    ],
+    "topics": [
+      "musik rebana"
+    ],
+    "description": "Unit seni budaya dengan fokus pada musik rebana."
   },
   {
     "id": "ukm-nautika",
@@ -2667,7 +3071,11 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/nautika_itb"
-    ]
+    ],
+    "topics": [
+      "selam"
+    ],
+    "description": "Unit olahraga dan kesehatan dengan fokus pada selam."
   },
   {
     "id": "komunitas-kamil",
@@ -2683,7 +3091,8 @@
     "study_programs": [],
     "instagram_urls": [
       "https://instagram.com/kamilpascaitb"
-    ]
+    ],
+    "description": "Komunitas keislaman mahasiswa pascasarjana ITB."
   },
   {
     "id": "pusat-km",
