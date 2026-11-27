@@ -7,11 +7,20 @@ import '../models/json.dart';
 import '../models/session.dart';
 import 'mock/mock_store.dart';
 
+typedef Reflection = ({int? fitClarity, String note, NextStep nextStep});
+
+Reflection _parseReflection(Json data) => (
+  fitClarity: data['fit_clarity'] as int?,
+  note: data['note'] as String,
+  nextStep: fromWire(NextStep.values, data['next_step']),
+);
+
 abstract class BookingRepository {
   Future<void> book(int sessionId);
   Future<void> cancel(int sessionId);
   Future<List<Booking>> mine();
   Future<DateTime> checkIn(int sessionId, String code);
+  Future<Reflection?> reflection(int sessionId);
 
   /// `fitClarity` wajib untuk Sprint (1 sampai 5) dan null untuk Kumpul Rutin.
   Future<void> reflect(
@@ -47,6 +56,12 @@ class HttpBookingRepository implements BookingRepository {
   @override
   Future<List<Booking>> mine() async =>
       _bookings(await _api.get('/api/me/bookings'));
+
+  @override
+  Future<Reflection?> reflection(int sessionId) async {
+    final data = await _api.get('/api/sessions/$sessionId/reflection');
+    return data == null ? null : _parseReflection(data as Json);
+  }
 
   @override
   Future<void> reflect(
@@ -184,6 +199,17 @@ class FakeBookingRepository implements BookingRepository {
     return DateTime.parse(booking['attended_at'] as String).toUtc();
   }
 
+  Iterable<Json> get _reflections =>
+      (_store.json('reflections') as List? ?? const []).cast<Json>();
+
+  @override
+  Future<Reflection?> reflection(int sessionId) async {
+    final saved = _reflections
+        .where((item) => item['session_id'] == sessionId)
+        .lastOrNull;
+    return saved == null ? null : _parseReflection(saved);
+  }
+
   @override
   Future<void> reflect(
     int sessionId, {
@@ -207,7 +233,7 @@ class FakeBookingRepository implements BookingRepository {
     }
     booking['reflection_done'] = true;
     _store.put('reflections', [
-      ...(_store.json('reflections') as List? ?? const []),
+      ..._reflections.where((item) => item['session_id'] != sessionId),
       {'session_id': sessionId, ..._reflectionBody(fitClarity, note, nextStep)},
     ]);
   }

@@ -41,7 +41,7 @@ class _TicketBody extends StatelessWidget {
   const _TicketBody(this.b);
   final Booking b;
 
-  String get _status {
+  String _status(DateTime now) {
     if (b.session.isCancelled) {
       return 'Dibatalkan: ${b.session.cancelReason ?? '-'}';
     }
@@ -49,7 +49,7 @@ class _TicketBody extends StatelessWidget {
       return 'Kamu membatalkan booking ini';
     }
     if (b.attendedAt != null) return 'Hadir · ${formatWib(b.attendedAt!)}';
-    return 'Terdaftar';
+    return b.isNoShow(now) ? 'Tidak hadir' : 'Terdaftar';
   }
 
   Future<void> _cancel(BuildContext context) async {
@@ -90,8 +90,7 @@ class _TicketBody extends StatelessWidget {
     final active = b.status == BookingStatus.booked && !s.isCancelled;
     final canCancel = active && now.isBefore(s.startsAt);
     final canScan = active && b.attendedAt == null && s.isCheckinOpen(now);
-    final canReflect =
-        b.attendedAt != null && now.isAfter(s.endsAt) && !b.reflectionDone;
+    final canReflect = b.attendedAt != null && !now.isBefore(s.endsAt);
     final text = Theme.of(context).textTheme;
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -103,7 +102,7 @@ class _TicketBody extends StatelessWidget {
         Text('${s.location} · ${campusLabels[s.campus]}'),
         Text('Fasilitator: ${s.facilitator}'),
         const SizedBox(height: 12),
-        Text(_status, style: text.titleSmall),
+        Text(_status(now), style: text.titleSmall),
         const SizedBox(height: 24),
         if (canScan)
           FilledButton(
@@ -116,8 +115,12 @@ class _TicketBody extends StatelessWidget {
           ),
         if (canReflect)
           FilledButton(
-            onPressed: () => context.push('/reflect/${s.id}'),
-            child: const Text('Isi refleksi'),
+            onPressed: () async {
+              final loader = context.read<Loader<Booking?>>();
+              await context.push('/reflect/${s.id}');
+              if (context.mounted) loader.load();
+            },
+            child: Text(b.reflectionDone ? 'Revisi refleksi' : 'Isi refleksi'),
           ),
         if (canCancel)
           OutlinedButton(

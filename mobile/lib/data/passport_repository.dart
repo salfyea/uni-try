@@ -7,6 +7,7 @@ import 'mock/mock_store.dart';
 abstract class PassportRepository {
   Future<List<PassportStamp>> stamps();
   Future<List<AppNotification>> notifications();
+  Future<void> markRead(int id);
 }
 
 List<AppNotification> _notifications(Object? json) => [
@@ -16,6 +17,9 @@ List<AppNotification> _notifications(Object? json) => [
 class HttpPassportRepository implements PassportRepository {
   HttpPassportRepository(this._api);
   final ApiClient _api;
+
+  @override
+  Future<void> markRead(int id) => _api.put('/api/me/notifications/$id/read');
 
   @override
   Future<List<PassportStamp>> stamps() async => [
@@ -32,6 +36,14 @@ class HttpPassportRepository implements PassportRepository {
 class FakePassportRepository implements PassportRepository {
   FakePassportRepository(this._store);
   final MockStore _store;
+
+  @override
+  Future<void> markRead(int id) async {
+    final items = (_store.json('notifications') as List).cast<Json>();
+    for (final item in items.where((item) => item['id'] == id)) {
+      item['read'] = true;
+    }
+  }
 
   @override
   Future<List<PassportStamp>> stamps() async {
