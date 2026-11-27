@@ -2,12 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/state/async_state.dart';
 import '../../core/widgets/async_view.dart';
 import '../../models/enums.dart';
 import '../../models/profile.dart';
 import '../../models/tag.dart';
 import 'profile_controller.dart';
 
+const _titles = [
+  'Kamu tertarik dengan apa?',
+  'Apa yang ingin kamu dapatkan?',
+  'Seberapa berpengalaman kamu?',
+  'Kapan dan di mana kamu bisa ikut?',
+  'Kegiatan seperti apa yang cocok?',
+];
 const _weekdays = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
 const _durations = [30, 45, 60, 90, 120];
 const _levelLabels = {
@@ -63,8 +71,9 @@ class _QuizPageState extends State<QuizPage> {
     controller.ensureTags();
   }
 
-  bool get _stepValid => switch (_step) {
-    0 => _interests.isNotEmpty,
+  bool _stepValid(List<Tag> tags) => switch (_step) {
+    0 =>
+      _interests.isNotEmpty || !tags.any((tag) => tag.kind == TagKind.interest),
     3 => _slots.isNotEmpty,
     _ => true,
   };
@@ -137,17 +146,18 @@ class _QuizPageState extends State<QuizPage> {
     String labelOf(String slug) => tags.firstWhere((t) => t.slug == slug).label;
     return switch (_step) {
       0 => [
-        const Text('Kamu tertarik dengan apa?'),
+        Text(
+          slugs(TagKind.interest).isEmpty
+              ? 'Belum ada topik kegiatan. Kamu bisa lanjut dan memilih minat nanti.'
+              : 'Pilih minimal satu minat untuk mencocokkan rekomendasi kegiatanmu.',
+        ),
         _chips(slugs(TagKind.interest), labelOf, _interests),
       ],
       1 => [
-        const Text('Apa yang ingin kamu dapatkan? (boleh dilewati)'),
+        const Text('Boleh pilih beberapa tujuan atau langsung lanjut.'),
         _chips(slugs(TagKind.goal), labelOf, _goals),
       ],
-      2 => [
-        const Text('Seberapa berpengalaman kamu?'),
-        _choice(_levelLabels, _level, (v) => _level = v),
-      ],
+      2 => [_choice(_levelLabels, _level, (v) => _level = v)],
       3 => [
         const Text('Kampus'),
         _choice(_campusLabels, _campus, (v) => _campus = v),
@@ -177,15 +187,53 @@ class _QuizPageState extends State<QuizPage> {
   @override
   Widget build(BuildContext context) {
     final tags = context.watch<ProfileController>().tags;
-    final last = _step == 4;
+    final last = _step == _titles.length - 1;
+    final ready = tags is AsyncData<List<Tag>> && _stepValid(tags.value);
+    final colors = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: Text('Matchmaker ${_step + 1}/5')),
+      appBar: AppBar(title: const Text('Matchmaker')),
       body: AsyncView(
         state: tags,
         onRetry: context.read<ProfileController>().loadTags,
         builder: (List<Tag> t) => ListView(
-          padding: const EdgeInsets.all(24),
+          key: ValueKey(_step),
+          padding: EdgeInsets.symmetric(
+            horizontal: ((MediaQuery.sizeOf(context).width - 640) / 2)
+                .clamp(20.0, double.infinity)
+                .toDouble(),
+            vertical: 20,
+          ),
           children: [
+            Text(
+              'Langkah ${_step + 1} dari ${_titles.length}',
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                for (var index = 0; index < _titles.length; index++)
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 2),
+                      child: ColoredBox(
+                        color: index <= _step
+                            ? colors.primary
+                            : colors.surfaceContainerHighest,
+                        child: const SizedBox(height: 8),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            Semantics(
+              header: true,
+              child: Text(
+                _titles[_step],
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
+            ),
+            const SizedBox(height: 12),
             for (final w in _stepBody(t))
               Padding(padding: const EdgeInsets.only(bottom: 8), child: w),
           ],
@@ -200,7 +248,7 @@ class _QuizPageState extends State<QuizPage> {
                 Expanded(
                   child: OutlinedButton(
                     key: const Key('back'),
-                    onPressed: () => setState(() => _step--),
+                    onPressed: _saving ? null : () => setState(() => _step--),
                     child: const Text('Kembali'),
                   ),
                 ),
@@ -208,12 +256,18 @@ class _QuizPageState extends State<QuizPage> {
               Expanded(
                 child: FilledButton(
                   key: const Key('next'),
-                  onPressed: !_stepValid || _saving
+                  onPressed: !ready || _saving
                       ? null
                       : last
                       ? _finish
                       : () => setState(() => _step++),
-                  child: Text(last ? 'Selesai' : 'Lanjut'),
+                  child: Text(
+                    _saving
+                        ? 'Menyimpan...'
+                        : last
+                        ? 'Lihat rekomendasi'
+                        : 'Lanjut',
+                  ),
                 ),
               ),
             ],
