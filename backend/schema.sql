@@ -38,3 +38,12 @@ create table if not exists activity_preferences(
     goals text not null default '[]',
     formats text not null default '[]'
 );
+
+create table if not exists provider_moderation(
+    org_id integer primary key references orgs,
+    status text not null check(status in ('pending','verified','hidden'))
+);
+create table if not exists activity_report_reviews(
+    activity_id integer primary key references sprints on delete cascade,
+    reviewed_at integer not null
+);

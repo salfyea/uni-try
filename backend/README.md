@@ -95,3 +95,13 @@ dengan env database dan SMTP. Pada Pro, interval cron juga bisa dipersingkat di
 Tes konkurensi Postgres membuat skema sementara. Set `UNITRY_TEST_POSTGRES_URL`
 ke database pengujian yang user-nya boleh membuat skema, lalu jalankan
 `python -m unittest discover -s backend -v` dari root repo.
+
+## Moderasi provider
+
+Jalankan `init-db` setelah upgrade lalu gunakan CLI dari lingkungan admin dengan
+database tujuan yang sama dengan deployment.
+
+- `flask --app app add-org --pending "Nama UKM" email-pengurus` menyiapkan provider yang belum terlihat oleh mahasiswa. Provider yang langsung dibuat admin tetap dianggap terverifikasi secara default.
+- `flask --app app moderate-provider 1 verified` menampilkan provider. Ganti `verified` dengan `hidden` untuk menyembunyikannya dari katalog dan rekomendasi, serta menutup booking baru. Tiket yang sudah ada tetap dapat dibuka.
+- `flask --app app list-activity-reports` menampilkan laporan terbuka tanpa identitas pelapor.
+- `flask --app app review-activity-reports 1` menandai semua laporan kegiatan itu sebagai ditinjau. Laporan baru membuka kembali antrean kegiatan tersebut.
