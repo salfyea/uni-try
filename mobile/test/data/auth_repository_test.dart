@@ -54,6 +54,36 @@ void main() {
     expect(token, 'tok2');
   });
 
+  test('account actions match the backend contract', () async {
+    await repo(202, '').resendOtp('student@example.test');
+    expect((sent.method, sent.url.path), ('POST', '/api/auth/resend-otp'));
+    expect(jsonDecode(sent.body), {'email': 'student@example.test'});
+
+    await repo(204, '').withdrawConsent();
+    expect((sent.method, sent.url.path), ('DELETE', '/api/me/consent'));
+
+    await repo(204, '').deleteAccount('test-password');
+    expect((sent.method, sent.url.path), ('DELETE', '/api/me/account'));
+    expect(jsonDecode(sent.body), {'password': 'test-password'});
+
+    await repo(
+      202,
+      '',
+    ).requestDeletionCode('student@example.test', 'test-password');
+    expect(sent.url.path, '/api/auth/deletion-otp');
+
+    await repo(
+      204,
+      '',
+    ).confirmDeletion('student@example.test', 'test-password', '654321');
+    expect(sent.url.path, '/api/auth/delete-account');
+    expect(jsonDecode(sent.body), {
+      'email': 'student@example.test',
+      'password': 'test-password',
+      'code': '654321',
+    });
+  });
+
   test('server error surfaces as ApiException', () async {
     expect(
       repo(400, '{"error": "email atau kata sandi salah"}').login('a', 'b'),

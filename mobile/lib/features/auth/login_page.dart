@@ -113,6 +113,10 @@ class _LoginPageState extends State<LoginPage> {
             onPressed: () => context.go('/register'),
             child: const Text('Belum punya akun? Daftar'),
           ),
+          TextButton(
+            onPressed: () => context.push('/delete-account'),
+            child: const Text('Hapus akun tanpa masuk'),
+          ),
         ],
       ),
     );

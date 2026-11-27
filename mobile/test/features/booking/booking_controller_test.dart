@@ -21,6 +21,8 @@ class _SlowRepo implements BookingRepository {
   @override
   Future<List<Booking>> mine() async => [];
   @override
+  Future<Reflection?> reflection(int sessionId) async => null;
+  @override
   Future<void> reflect(
     int sessionId, {
     int? fitClarity,

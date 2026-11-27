@@ -57,6 +57,27 @@ void main() {
       expect(sent.url.path, '/api/me/bookings');
     });
 
+    test(
+      'reflection reads saved answers and accepts an empty response',
+      () async {
+        expect(await repo(null).reflection(21), isNull);
+        expect(
+          (sent.method, sent.url.path),
+          ('GET', '/api/sessions/21/reflection'),
+        );
+        final saved = await repo({
+          'fit_clarity': 4,
+          'note': 'seru',
+          'next_step': 'another_session',
+        }).reflection(21);
+        expect(saved, (
+          fitClarity: 4,
+          note: 'seru',
+          nextStep: NextStep.anotherSession,
+        ));
+      },
+    );
+
     test('reflect puts the answers', () async {
       await repo(null, 204).reflect(
         21,
