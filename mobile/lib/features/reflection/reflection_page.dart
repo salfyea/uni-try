@@ -6,6 +6,7 @@ import '../../app.dart';
 import '../../core/api/api_exception.dart';
 import '../../core/state/loader.dart';
 import '../../core/widgets/async_view.dart';
+import '../../data/booking_repository.dart';
 import '../../models/booking.dart';
 import '../../models/enums.dart';
 
@@ -20,6 +21,8 @@ const _meetupSteps = {
   NextStep.undecided: 'Belum tahu',
 };
 
+typedef _ReflectionData = ({Booking booking, Reflection? saved});
+
 /// Refleksi setelah hadir (M12).
 class ReflectionPage extends StatelessWidget {
   const ReflectionPage({super.key, required this.sessionId});
@@ -27,19 +30,25 @@ class ReflectionPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ChangeNotifierProvider(
-    create: (_) => Loader<Booking?>(() async {
-      final mine = await context.read<Repositories>().bookings.mine();
-      return mine.where((b) => b.session.id == sessionId).lastOrNull;
+    create: (_) => Loader<_ReflectionData?>(() async {
+      final repo = context.read<Repositories>().bookings;
+      final mine = await repo.mine();
+      final booking = mine.where((b) => b.session.id == sessionId).lastOrNull;
+      if (booking == null) return null;
+      final saved = booking.reflectionDone
+          ? await repo.reflection(sessionId)
+          : null;
+      return (booking: booking, saved: saved);
     })..load(),
     child: Scaffold(
       appBar: AppBar(title: const Text('Refleksi')),
-      body: Consumer<Loader<Booking?>>(
+      body: Consumer<Loader<_ReflectionData?>>(
         builder: (_, loader, _) => AsyncView(
           state: loader.state,
           onRetry: loader.load,
-          isEmpty: (Booking? b) => b == null,
+          isEmpty: (_ReflectionData? b) => b == null,
           emptyText: 'Tiket tidak ditemukan',
-          builder: (Booking? b) => _ReflectionForm(b!),
+          builder: (_ReflectionData? b) => _ReflectionForm(b!.booking, b.saved),
         ),
       ),
     ),
@@ -47,7 +56,8 @@ class ReflectionPage extends StatelessWidget {
 }
 
 class _ReflectionForm extends StatefulWidget {
-  const _ReflectionForm(this.booking);
+  const _ReflectionForm(this.booking, this.saved);
+  final Reflection? saved;
   final Booking booking;
 
   @override
@@ -65,6 +75,14 @@ class _ReflectionFormState extends State<_ReflectionForm> {
 
   bool get _isSprint => widget.booking.activity.kind == ActivityKind.sprint;
   bool get _valid => _next != null && (!_isSprint || _clarity != null);
+
+  @override
+  void initState() {
+    super.initState();
+    _note.text = widget.saved?.note ?? '';
+    _clarity = widget.saved?.fitClarity;
+    _next = widget.saved?.nextStep;
+  }
 
   @override
   void dispose() {

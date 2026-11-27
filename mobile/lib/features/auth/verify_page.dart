@@ -50,9 +50,28 @@ class _VerifyPageState extends State<VerifyPage> {
           decoration: const InputDecoration(labelText: 'Kode verifikasi'),
         ),
       ],
-      footer: TextButton(
-        onPressed: () => context.go('/register'),
-        child: const Text('Ganti email'),
+      footer: Column(
+        children: [
+          TextButton(
+            onPressed: auth.busy || auth.pendingEmail == null
+                ? null
+                : () async {
+                    final sent = await auth.resendOtp();
+                    if (sent && context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Cek email untuk kode baru.'),
+                        ),
+                      );
+                    }
+                  },
+            child: const Text('Kirim ulang kode'),
+          ),
+          TextButton(
+            onPressed: () => context.go('/register'),
+            child: const Text('Ganti email'),
+          ),
+        ],
       ),
     );
   }

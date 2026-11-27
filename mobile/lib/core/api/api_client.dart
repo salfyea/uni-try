@@ -30,13 +30,18 @@ class ApiClient {
       _send('POST', path, body: body);
   Future<dynamic> put(String path, {Object? body}) =>
       _send('PUT', path, body: body);
-  Future<dynamic> delete(String path) => _send('DELETE', path);
+  Future<dynamic> delete(
+    String path, {
+    Object? body,
+    bool expireSession = true,
+  }) => _send('DELETE', path, body: body, expireSession: expireSession);
 
   Future<dynamic> _send(
     String method,
     String path, {
     Map<String, String>? query,
     Object? body,
+    bool expireSession = true,
   }) async {
     final request =
         http.Request(
@@ -72,7 +77,7 @@ class ApiClient {
         throw ApiException(genericError, status: response.statusCode);
       }
     }
-    if (response.statusCode == 401) onUnauthorized?.call();
+    if (expireSession && response.statusCode == 401) onUnauthorized?.call();
     throw ApiException(_errorMessage(text), status: response.statusCode);
   }
 

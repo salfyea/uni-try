@@ -73,13 +73,13 @@ class _BookingList extends StatelessWidget {
   final String empty;
   final Widget? emptyAction;
 
-  String _note(Booking b) {
+  String _note(Booking b, DateTime now) {
     if (b.session.isCancelled) {
       return 'Dibatalkan: ${b.session.cancelReason ?? '-'}';
     }
     if (b.status == BookingStatus.cancelled) return 'Kamu membatalkan';
     if (b.attendedAt != null) return 'Hadir';
-    return 'Terdaftar';
+    return b.isNoShow(now) ? 'Tidak hadir' : 'Terdaftar';
   }
 
   @override
@@ -108,7 +108,7 @@ class _BookingList extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(formatWibRange(b.session.startsAt, b.session.endsAt)),
-              Text(_note(b)),
+              Text(_note(b, context.read<Clock>()())),
             ],
           ),
           isThreeLine: true,
