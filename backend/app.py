@@ -19,6 +19,7 @@ from pathlib import Path
 import click
 from flask import Flask, abort, g, jsonify, make_response, redirect, render_template, request
 from database import PostgresConnection, init_postgres
+from itb_catalog import catalog_results, https_links
 from sso_itb import (
     build_itb_cas_login_url,
     build_itb_microsoft_auth_url,
@@ -1310,6 +1311,18 @@ def student_app():
     # Prebuilt Flutter web release in public/app/, committed as a snapshot: rebuild
     # with `flutter build web --release --base-href=/app/` after mobile/ changes.
     return app.send_static_file("app/index.html")
+
+
+@app.get("/api/itb-catalog")
+def itb_catalog_api():
+    return catalog_results(request.args.get("q", ""))
+
+
+@app.get("/direktori")
+def itb_catalog_page():
+    query = request.args.get("q", "").strip()
+    return render_template("itb_catalog.html", query=query,
+                           https_links=https_links, **catalog_results(query))
 
 
 @app.get("/dashboard")

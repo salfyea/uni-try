@@ -2,6 +2,12 @@
 
 Snapshot sumber publik per 28 November 2026. Mahasiswa bisa mencari unit menurut minat, menemukan himpunan menurut prodi dan kampus, atau melihat contoh kepanitiaan dan cara menanyakan penerimaan.
 
+Katalog web `/direktori` membaca `dataset_organisasi_itb.min.json` saat aplikasi berjalan. Snapshot ini berisi 162 organisasi, 17 kepanitiaan, dan 15 panduan. Entri tanpa tautan sumber diberi label perlu konfirmasi di halaman web.
+
+`GET /api/itb-catalog` menyediakan `organizations`, `committees`, dan `onboarding_guides`. Parameter opsional `q` mencari nama, bidang, alias, topik, program studi, kampus, dan penyelenggara. Hubungkan `guide_id` pada setiap hasil ke kunci di `onboarding_guides`. Gunakan keberadaan `sources` untuk menampilkan status verifikasi sumber dan `recruitment_status` untuk riwayat rekrutmen kepanitiaan.
+
+## Snapshot awal
+
 | File | Isi | Cara pakai |
 | --- | --- | --- |
 | `organizations.json` | 144 profil, termasuk 85 UKM, 52 entri direktori HMPS, 2 BSO, 1 komunitas pascasarjana, dan 4 entri kelembagaan pusat | Cari pada nama, singkatan, alias, dan topik. Untuk HMPS, filter dengan `study_programs` dan `campuses`. |
