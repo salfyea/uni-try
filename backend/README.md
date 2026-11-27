@@ -105,3 +105,7 @@ database tujuan yang sama dengan deployment.
 - `flask --app app moderate-provider 1 verified` menampilkan provider. Ganti `verified` dengan `hidden` untuk menyembunyikannya dari katalog dan rekomendasi, serta menutup booking baru. Tiket yang sudah ada tetap dapat dibuka.
 - `flask --app app list-activity-reports` menampilkan laporan terbuka tanpa identitas pelapor.
 - `flask --app app review-activity-reports 1` menandai semua laporan kegiatan itu sebagai ditinjau. Laporan baru membuka kembali antrean kegiatan tersebut.
+
+## CI
+
+Workflow `.github/workflows/backend.yml` menjalankan tes backend dengan PostgreSQL saat ada pull request atau push ke `main` yang mengubah `backend/`. Jalankan `python -m unittest discover -s backend -v` dari root repo untuk hasil yang sama secara lokal.
