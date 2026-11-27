@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'auth_controller.dart';
 import 'auth_form.dart';
@@ -49,7 +51,12 @@ class _LoginPageState extends State<LoginPage> {
           onPressed: auth.busy
               ? null
               : () async {
-                  await auth.loginWithSsoItb();
+                  if (kIsWeb) {
+                    final uri = Uri.base.resolve('/api/auth/sso/itb?next=/app');
+                    await launchUrl(uri, webOnlyWindowName: '_self');
+                  } else {
+                    await auth.loginWithSsoItb();
+                  }
                 },
           style: ElevatedButton.styleFrom(
             backgroundColor: const Color(0xFF003B73),
@@ -65,6 +72,22 @@ class _LoginPageState extends State<LoginPage> {
             style: TextStyle(fontWeight: FontWeight.bold),
           ),
         ),
+        if (kIsWeb) ...[
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            key: const Key('sso_itb_demo_button'),
+            onPressed: auth.busy
+                ? null
+                : () async {
+                    final uri = Uri.base.resolve(
+                      '/api/auth/sso/itb/callback?code=DEMO&next=/app',
+                    );
+                    await launchUrl(uri, webOnlyWindowName: '_self');
+                  },
+            icon: const Icon(Icons.bolt, size: 18, color: Color(0xFF215744)),
+            label: const Text('1-Click Coba SSO ITB (Akun Demo)'),
+          ),
+        ],
         const Padding(
           padding: EdgeInsets.symmetric(vertical: 12),
           child: Row(
