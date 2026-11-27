@@ -6,16 +6,18 @@ class AppConfig {
   final bool useMock;
   final Uri apiBaseUrl;
 
-  static AppConfig fromEnvironment() => AppConfig(
-    useMock: const bool.fromEnvironment(
-      'USE_MOCK',
-      defaultValue: !kReleaseMode,
-    ),
-    apiBaseUrl: Uri.parse(
-      const String.fromEnvironment(
-        'API_BASE_URL',
-        defaultValue: 'http://10.0.2.2:8000',
+  static AppConfig fromEnvironment() {
+    const configuredUrl = String.fromEnvironment('API_BASE_URL');
+    return AppConfig(
+      useMock: const bool.fromEnvironment(
+        'USE_MOCK',
+        defaultValue: !kReleaseMode,
       ),
-    ),
-  );
+      apiBaseUrl: Uri.parse(
+        configuredUrl.isNotEmpty
+            ? configuredUrl
+            : (kIsWeb ? Uri.base.origin : 'http://10.0.2.2:8000'),
+      ),
+    );
+  }
 }

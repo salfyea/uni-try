@@ -63,6 +63,8 @@ class AuthController extends ChangeNotifier {
     _pendingEmail = null;
   });
 
+  bool get supportsDemoSso => _repo is FakeAuthRepository;
+
   Future<bool> loginWithSsoItb([
     String email = '13521000@mahasiswa.itb.ac.id',
   ]) => _run(() async {

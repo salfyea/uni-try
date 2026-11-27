@@ -46,64 +46,52 @@ class _LoginPageState extends State<LoginPage> {
         }
       },
       fields: [
-        ElevatedButton.icon(
-          key: const Key('sso_itb_button'),
-          onPressed: auth.busy
-              ? null
-              : () async {
-                  if (kIsWeb) {
-                    final uri = Uri.base.resolve('/api/auth/sso/itb?next=/app');
-                    await launchUrl(uri, webOnlyWindowName: '_self');
-                  } else {
-                    await auth.loginWithSsoItb();
-                  }
-                },
-          style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF003B73),
-            foregroundColor: Colors.white,
-            padding: const EdgeInsets.symmetric(vertical: 14),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
-            ),
-          ),
-          icon: const Icon(Icons.school, size: 20),
-          label: const Text(
-            'Masuk dengan Akun ITB (SSO)',
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
-        ),
-        if (kIsWeb) ...[
-          const SizedBox(height: 8),
-          OutlinedButton.icon(
-            key: const Key('sso_itb_demo_button'),
+        if (kIsWeb || auth.supportsDemoSso)
+          ElevatedButton.icon(
+            key: const Key('sso_itb_button'),
             onPressed: auth.busy
                 ? null
                 : () async {
-                    final uri = Uri.base.resolve(
-                      '/api/auth/sso/itb/callback?code=DEMO&next=/app',
-                    );
-                    await launchUrl(uri, webOnlyWindowName: '_self');
+                    if (kIsWeb && !auth.supportsDemoSso) {
+                      final uri = Uri.base.resolve(
+                        '/api/auth/sso/itb?next=/app',
+                      );
+                      await launchUrl(uri, webOnlyWindowName: '_self');
+                    } else {
+                      await auth.loginWithSsoItb();
+                    }
                   },
-            icon: const Icon(Icons.bolt, size: 18, color: Color(0xFF215744)),
-            label: const Text('1-Click Coba SSO ITB (Akun Demo)'),
-          ),
-        ],
-        const Padding(
-          padding: EdgeInsets.symmetric(vertical: 12),
-          child: Row(
-            children: [
-              Expanded(child: Divider()),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 8),
-                child: Text(
-                  'atau dengan email',
-                  style: TextStyle(fontSize: 12, color: Colors.grey),
-                ),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF003B73),
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
               ),
-              Expanded(child: Divider()),
-            ],
+            ),
+            icon: const Icon(Icons.school, size: 20),
+            label: const Text(
+              'Masuk dengan Akun ITB (SSO)',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
           ),
-        ),
+        if (kIsWeb || auth.supportsDemoSso)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 12),
+            child: Row(
+              children: [
+                Expanded(child: Divider()),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 8),
+                  child: Text(
+                    'atau dengan email',
+                    style: TextStyle(fontSize: 12, color: Colors.grey),
+                  ),
+                ),
+                Expanded(child: Divider()),
+              ],
+            ),
+          ),
         TextField(
           key: const Key('email'),
           controller: _email,
