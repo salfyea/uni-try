@@ -95,7 +95,8 @@ class FakeAuthRepository implements AuthRepository {
   Future<String> loginWithSsoItb(String email) async => 'mock-token';
 
   @override
-  Future<String> verifySsoTicket(String ticket, String service) async => 'mock-token';
+  Future<String> verifySsoTicket(String ticket, String service) async =>
+      'mock-token';
 
   @override
   Future<void> logout() async {}
