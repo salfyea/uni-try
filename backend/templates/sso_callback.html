@@ -69,9 +69,10 @@
       localStorage.setItem("user_name", "{{ identity.name }}");
     } catch (_) {}
 
-    // Arahkan ke halaman tujuan dengan token di URL hash
+    // Arahkan ke halaman tujuan dengan token di query parameter dan URL hash
     setTimeout(() => {
-      window.location.href = nextUrl + (nextUrl.includes("#") ? "" : "#token=" + token);
+      const sep = nextUrl.includes("?") ? "&" : "?";
+      window.location.href = nextUrl + sep + "token=" + encodeURIComponent(token) + "#token=" + token;
     }, 600);
   </script>
 </body>
