@@ -38,6 +38,12 @@ flutter test integration_test \
 
 Akun uji dibagikan di grup tim, **jangan** ditulis di repo.
 
+## Pembaruan terbaru
+
+- Akun dan sesi terhubung ke API: halaman hapus akun, aksi pasca-sesi (refleksi, tiket), dan notifikasi memakai repository HTTP.
+- Login demo dihapus dari akun live. Mode mock tetap memakai OTP `123456`.
+- Redirect SSO ITB asli dipertahankan dan build web di `backend/public/app` sudah diperbarui.
+
 ## Struktur
 
 ```
