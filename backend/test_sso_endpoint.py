@@ -44,7 +44,8 @@ class TestSsoEndpoints(unittest.TestCase):
             self.assertEqual(app.test_cli_runner().invoke(args=["init-db"]).exit_code, 0)
 
             for media_type in ("application/json", "text/html"):
-                start = client.get("/api/auth/sso/itb?next=/dashboard")
+                destination = "/app/" if media_type == "text/html" else "/dashboard"
+                start = client.get("/api/auth/sso/itb", query_string={"next": destination})
                 state = parse_qs(urlsplit(start.location).query)["state"][0]
                 callback = "/api/auth/sso/itb/callback"
                 self.assertEqual(client.get(callback, query_string={"code": "test-code", "state": "wrong"}).status_code, 400)
@@ -58,6 +59,8 @@ class TestSsoEndpoints(unittest.TestCase):
                     self.assertEqual(client.get("/api/me/orgs", headers=auth_header).status_code, 200)
                 else:
                     self.assertIn("Budi Santoso", result.text)
+                    self.assertIn('#/home?token=', result.text)
+                self.assertEqual(client.get(callback, query_string={"code":"test-code","state":state}).status_code, 400)
 
     def test_sso_verify_endpoint(self):
         client = app.test_client()
