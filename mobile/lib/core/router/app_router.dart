@@ -34,11 +34,17 @@ GoRouter buildRouter(
   return GoRouter(
     initialLocation: initialLocation,
     refreshListenable: Listenable.merge([auth, profile]),
+    errorBuilder: (_, state) => const HomePage(),
+    onException: (_, state, router) {
+      router.go('/home');
+    },
     redirect: (_, state) {
-      final onAuthPage = _authRoutes.contains(state.matchedLocation);
+      final loc = state.matchedLocation;
+      if (loc.contains('token=')) return '/home';
+      final onAuthPage = _authRoutes.contains(loc);
       if (!auth.isLoggedIn) return onAuthPage ? null : '/login';
       if (onAuthPage) return '/home';
-      if (profile.needsQuiz && state.matchedLocation != '/quiz') return '/quiz';
+      if (profile.needsQuiz && loc != '/quiz') return '/quiz';
       return null;
     },
     routes: [
