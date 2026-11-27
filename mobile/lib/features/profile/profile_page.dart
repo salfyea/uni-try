@@ -72,10 +72,57 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
             ],
             if (profile != null) ..._summary(profile, tags),
+            TextButton(
+              onPressed: () => _managePrivacy(delete: false),
+              child: const Text('Tarik persetujuan'),
+            ),
+            TextButton(
+              onPressed: () => _managePrivacy(delete: true),
+              child: const Text('Hapus akun'),
+            ),
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _managePrivacy({required bool delete}) async {
+    final auth = context.read<AuthController>();
+    final title = delete ? 'Hapus akun' : 'Tarik persetujuan';
+    var password = '';
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(title),
+        content: delete
+            ? TextField(
+                obscureText: true,
+                onChanged: (value) => password = value,
+                decoration: const InputDecoration(labelText: 'Kata sandi'),
+              )
+            : const Text(
+                'Semua perangkat akan keluar. Kamu masih bisa menghapus akun dari layar masuk.',
+              ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(delete ? 'Hapus permanen' : 'Tarik persetujuan'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || confirmed != true) return;
+    final success = delete
+        ? await auth.deleteAccount(password)
+        : await auth.withdrawConsent();
+    if (!success && mounted && auth.error != null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(auth.error!)));
+    }
   }
 
   List<Widget> _summary(Profile p, List<Tag> tags) {

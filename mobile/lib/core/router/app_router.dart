@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/auth_controller.dart';
+import '../../features/auth/delete_account_page.dart';
 import '../../features/auth/login_page.dart';
 import '../../features/auth/register_page.dart';
 import '../../features/auth/verify_page.dart';
@@ -24,7 +25,7 @@ import '../../features/matchmaker/recommendations_page.dart';
 int _id(GoRouterState s, [String name = 'id']) =>
     int.tryParse(s.pathParameters[name] ?? '') ?? -1;
 
-const _authRoutes = {'/login', '/register', '/verify'};
+const _authRoutes = {'/login', '/register', '/verify', '/delete-account'};
 
 GoRouter buildRouter(
   AuthController auth,
@@ -60,6 +61,10 @@ GoRouter buildRouter(
       GoRoute(path: '/login', builder: (_, _) => const LoginPage()),
       GoRoute(path: '/register', builder: (_, _) => const RegisterPage()),
       GoRoute(path: '/verify', builder: (_, _) => const VerifyPage()),
+      GoRoute(
+        path: '/delete-account',
+        builder: (_, _) => const DeleteAccountPage(),
+      ),
       GoRoute(path: '/quiz', builder: (_, _) => const QuizPage()),
       GoRoute(
         path: '/recommendations',

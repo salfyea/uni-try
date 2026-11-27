@@ -18,6 +18,12 @@ class Booking {
   final bool reflectionDone;
   final DateTime? attendedAt;
 
+  bool isNoShow(DateTime now) =>
+      status == BookingStatus.booked &&
+      !session.isCancelled &&
+      attendedAt == null &&
+      now.isAfter(session.endsAt.add(const Duration(minutes: 30)));
+
   factory Booking.fromJson(Json j) => Booking(
     session: Session.fromJson(j['session'] as Json),
     activity: Activity.fromJson(j['activity'] as Json),

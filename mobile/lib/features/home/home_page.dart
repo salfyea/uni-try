@@ -86,7 +86,7 @@ class _NotificationButton extends StatelessWidget {
       ),
       onPressed: () => showModalBottomSheet<void>(
         context: context,
-        builder: (_) => SafeArea(
+        builder: (sheetContext) => SafeArea(
           child: c.items.isEmpty
               ? const Padding(
                   padding: EdgeInsets.all(24),
@@ -99,7 +99,27 @@ class _NotificationButton extends StatelessWidget {
                       ListTile(
                         title: Text(n.message),
                         subtitle: Text(formatWib(n.createdAt)),
-                        onTap: () => context.push('/tickets/${n.sessionId}'),
+                        onTap: () async {
+                          Navigator.of(sheetContext).pop();
+                          if (!n.read) {
+                            try {
+                              await c.markRead(n.id);
+                            } catch (_) {
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      'Gagal menandai notifikasi sudah dibaca.',
+                                    ),
+                                  ),
+                                );
+                              }
+                            }
+                          }
+                          if (context.mounted) {
+                            context.push('/tickets/${n.sessionId}');
+                          }
+                        },
                       ),
                   ],
                 ),
