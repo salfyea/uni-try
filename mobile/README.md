@@ -11,10 +11,16 @@ flutter pub get
 flutter run
 
 # Ke backend staging
-flutter run --dart-define=USE_MOCK=false --dart-define=API_BASE_URL=https://<staging>.onrender.com
+flutter run --dart-define=USE_MOCK=false --dart-define=API_BASE_URL=https://uni-try.vercel.app
 ```
 
 Di mode mock: kode OTP `123456`, QR check-in `unitry:checkin:20:424242`. Waktu data contoh digeser otomatis supaya selalu ada sesi yang sedang berlangsung.
+
+## Build web untuk Vercel
+
+Dari folder `mobile`, jalankan `flutter build web --release --base-href=/app/ --dart-define=USE_MOCK=false`.
+Salin isi `build/web` ke `backend/public/app`, kecuali `.last_build_id` dan file `*.js.symbols`, lalu sertakan perubahan aset saat mengubah Flutter Web.
+Build ini memanggil API pada origin yang melayani `/app/`. Set `API_BASE_URL` hanya bila API ada di origin lain.
 
 ## Tes
 
@@ -26,7 +32,7 @@ flutter analyze
 # Smoke test ke staging (butuh device/emulator; hanya membaca data)
 flutter test integration_test \
   --dart-define=USE_MOCK=false \
-  --dart-define=API_BASE_URL=https://<staging>.onrender.com \
+  --dart-define=API_BASE_URL=https://uni-try.vercel.app \
   --dart-define=SMOKE_EMAIL=<akun uji> --dart-define=SMOKE_PASSWORD=<sandi>
 ```
 
@@ -48,5 +54,5 @@ test/              mencerminkan lib/; test/support berisi harness
 ## Keamanan
 
 - Token login disimpan di secure storage HP; aplikasi tidak menyimpan kunci API apa pun.
-- Alamat server hanya lewat `--dart-define`, bukan di kode.
+- Android memakai `API_BASE_URL` dari `--dart-define`. Build web memakai origin halaman secara default.
 - Tautan dari penyelenggara hanya dibuka bila `http`/`https`.
