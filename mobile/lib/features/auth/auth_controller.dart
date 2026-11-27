@@ -43,7 +43,11 @@ class AuthController extends ChangeNotifier {
     try {
       await _signIn(await _repo.login(e, password));
     } on ApiException catch (err) {
-      if (err.status == 403) _pendingEmail = e;
+      _pendingEmail =
+          err.status == 403 &&
+              !err.message.toLowerCase().contains('persetujuan')
+          ? e
+          : null;
       rethrow;
     }
   });
@@ -52,6 +56,14 @@ class AuthController extends ChangeNotifier {
     final e = normalizeEmail(email);
     await _repo.register(e, password);
     _pendingEmail = e;
+  });
+
+  Future<bool> resendOtp() => _run(() async {
+    final email = _pendingEmail;
+    if (email == null) {
+      throw const ApiException('Daftar dulu sebelum meminta kode.');
+    }
+    await _repo.resendOtp(email);
   });
 
   Future<bool> verify(String code) => _run(() async {
@@ -73,6 +85,27 @@ class AuthController extends ChangeNotifier {
       _run(() async {
         await _signIn(await _repo.verifySsoTicket(ticket, service));
       });
+
+  Future<bool> withdrawConsent() => _run(() async {
+    await _repo.withdrawConsent();
+    _pendingEmail = null;
+    await _dropSession();
+  });
+
+  Future<bool> deleteAccount(String password) => _run(() async {
+    await _repo.deleteAccount(password);
+    _pendingEmail = null;
+    await _dropSession();
+  });
+
+  Future<bool> requestDeletionCode(String email, String password) =>
+      _run(() => _repo.requestDeletionCode(normalizeEmail(email), password));
+
+  Future<bool> confirmDeletion(String email, String password, String code) =>
+      _run(
+        () =>
+            _repo.confirmDeletion(normalizeEmail(email), password, code.trim()),
+      );
 
   Future<void> logout() async {
     try {

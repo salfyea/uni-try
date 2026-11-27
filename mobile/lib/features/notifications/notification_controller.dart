@@ -8,6 +8,18 @@ class NotificationController extends ChangeNotifier {
 
   final PassportRepository _repo;
   List<AppNotification> _items = const [];
+  bool _disposed = false;
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+
+  Future<void> markRead(int id) async {
+    await _repo.markRead(id);
+    await load();
+  }
 
   List<AppNotification> get items => _items;
   int get unreadCount => _items.where((n) => !n.read).length;
@@ -16,7 +28,7 @@ class NotificationController extends ChangeNotifier {
   Future<void> load() async {
     try {
       _items = await _repo.notifications();
-      notifyListeners();
+      if (!_disposed) notifyListeners();
     } catch (_) {
       return;
     }
