@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
@@ -15,6 +16,16 @@ import 'features/matchmaker/profile_controller.dart';
 /// Merakit aplikasi dari konfigurasi: data mock atau API asli.
 Future<Widget> bootstrap(AppConfig config, {TokenStore? tokens}) async {
   final store = tokens ?? SecureTokenStore();
+
+  if (kIsWeb) {
+    final callback = Uri.tryParse(Uri.base.fragment);
+    final tokenFromUrl = callback?.path == '/home'
+        ? callback?.queryParameters['token']
+        : null;
+    if (tokenFromUrl != null && tokenFromUrl.isNotEmpty) {
+      await store.write(tokenFromUrl);
+    }
+  }
 
   late final AuthController auth;
   final api = ApiClient(
