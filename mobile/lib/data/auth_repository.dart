@@ -7,6 +7,8 @@ abstract class AuthRepository {
   Future<void> register(String email, String password);
   Future<String> verify(String email, String code);
   Future<String> login(String email, String password);
+  Future<String> loginWithSsoItb(String email);
+  Future<String> verifySsoTicket(String ticket, String service);
   Future<void> logout();
 }
 
@@ -37,6 +39,22 @@ class HttpAuthRepository implements AuthRepository {
       (await _api.post(
             '/api/auth/login',
             body: {'email': email, 'password': password},
+          ))['token']
+          as String;
+
+  @override
+  Future<String> loginWithSsoItb(String email) async =>
+      (await _api.post(
+            '/api/auth/sso/itb/mock',
+            body: {'email': email},
+          ))['token']
+          as String;
+
+  @override
+  Future<String> verifySsoTicket(String ticket, String service) async =>
+      (await _api.post(
+            '/api/auth/sso/itb/verify',
+            body: {'ticket': ticket, 'service': service},
           ))['token']
           as String;
 
@@ -72,6 +90,12 @@ class FakeAuthRepository implements AuthRepository {
     }
     return 'mock-token';
   }
+
+  @override
+  Future<String> loginWithSsoItb(String email) async => 'mock-token';
+
+  @override
+  Future<String> verifySsoTicket(String ticket, String service) async => 'mock-token';
 
   @override
   Future<void> logout() async {}

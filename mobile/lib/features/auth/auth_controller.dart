@@ -63,6 +63,16 @@ class AuthController extends ChangeNotifier {
     _pendingEmail = null;
   });
 
+  Future<bool> loginWithSsoItb([String email = '13521000@mahasiswa.itb.ac.id']) =>
+      _run(() async {
+        await _signIn(await _repo.loginWithSsoItb(normalizeEmail(email)));
+      });
+
+  Future<bool> loginWithSsoTicket(String ticket, String service) =>
+      _run(() async {
+        await _signIn(await _repo.verifySsoTicket(ticket, service));
+      });
+
   Future<void> logout() async {
     try {
       // Server yang sedang bangun tidak boleh menahan user keluar.
