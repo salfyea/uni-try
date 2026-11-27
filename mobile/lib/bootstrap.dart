@@ -18,14 +18,10 @@ Future<Widget> bootstrap(AppConfig config, {TokenStore? tokens}) async {
   final store = tokens ?? SecureTokenStore();
 
   if (kIsWeb) {
-    String? tokenFromUrl = Uri.base.queryParameters['token'];
-    if (tokenFromUrl == null || tokenFromUrl.isEmpty) {
-      final fragment = Uri.base.fragment;
-      if (fragment.contains('token=')) {
-        final match = RegExp(r'token=([^&]+)').firstMatch(fragment);
-        tokenFromUrl = match?.group(1);
-      }
-    }
+    final callback = Uri.tryParse(Uri.base.fragment);
+    final tokenFromUrl = callback?.path == '/home'
+        ? callback?.queryParameters['token']
+        : null;
     if (tokenFromUrl != null && tokenFromUrl.isNotEmpty) {
       await store.write(tokenFromUrl);
     }

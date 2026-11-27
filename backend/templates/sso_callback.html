@@ -60,28 +60,13 @@
   </div>
 
   <script>
-    const token = "{{ token }}";
-    const nextUrl = "{{ next_url }}";
-
-    try {
-      localStorage.setItem("token", token);
-      localStorage.setItem("unitry_token", token);
-      localStorage.setItem("user_email", "{{ identity.email }}");
-      localStorage.setItem("user_name", "{{ identity.name }}");
-    } catch (_) {}
-
-    // Arahkan ke halaman tujuan.
-    // Untuk Flutter web, hash harus berupa rute sah seperti #/home, BUKAN #token=...
-    setTimeout(() => {
-      let target = nextUrl;
-      const sep = target.includes("?") ? "&" : "?";
-      if (target.startsWith("/app")) {
-        target = target + sep + "token=" + encodeURIComponent(token) + "#/home";
-      } else {
-        target = target + sep + "token=" + encodeURIComponent(token);
-      }
-      window.location.href = target;
-    }, 600);
+    const token = {{ token | tojson }};
+    const nextUrl = {{ next_url | tojson }};
+    if (nextUrl === "/app/") {
+      window.location.replace(nextUrl + "#/home?token=" + encodeURIComponent(token));
+    } else {
+      window.location.replace(nextUrl + "#token=" + encodeURIComponent(token));
+    }
   </script>
 </body>
 </html>

@@ -44,11 +44,7 @@ class HttpAuthRepository implements AuthRepository {
 
   @override
   Future<String> loginWithSsoItb(String email) async =>
-      (await _api.post(
-            '/api/auth/sso/itb/mock',
-            body: {'email': email},
-          ))['token']
-          as String;
+      throw const ApiException('Masuk dengan email kampus dan kata sandi.');
 
   @override
   Future<String> verifySsoTicket(String ticket, String service) async =>
