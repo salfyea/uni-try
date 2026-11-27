@@ -1,6 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 from unittest.mock import patch
 
 from app import app
@@ -42,30 +43,21 @@ class TestSsoEndpoints(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory, patch.dict(app.config, DATABASE=str(Path(directory) / "test.sqlite")), patch("app.exchange_itb_microsoft_code", return_value=fake_identity):
             self.assertEqual(app.test_cli_runner().invoke(args=["init-db"]).exit_code, 0)
 
-            # Test JSON callback
-            res = client.get(
-                "/api/auth/sso/itb/callback?code=MOCK_CODE&next=/dashboard",
-                headers={"Accept": "application/json"},
-            )
-            self.assertEqual(res.status_code, 200)
-            self.assertIn("token", res.json)
-            self.assertEqual(res.json["user"]["email"], "13521099@mahasiswa.itb.ac.id")
-
-            token = res.json["token"]
-            auth_header = {"Authorization": f"Bearer {token}"}
-
-            # Periksa apakah token dapat mengakses endpoint terproteksi
-            me_res = client.get("/api/me/orgs", headers=auth_header)
-            self.assertEqual(me_res.status_code, 200)
-
-            # Test HTML callback (browser login)
-            html_res = client.get(
-                "/api/auth/sso/itb/callback?code=MOCK_CODE&next=/dashboard",
-                headers={"Accept": "text/html"},
-            )
-            self.assertEqual(html_res.status_code, 200)
-            self.assertIn("SSO ITB", html_res.text)
-            self.assertIn("Budi Santoso", html_res.text)
+            for media_type in ("application/json", "text/html"):
+                start = client.get("/api/auth/sso/itb?next=/dashboard")
+                state = parse_qs(urlsplit(start.location).query)["state"][0]
+                callback = "/api/auth/sso/itb/callback"
+                self.assertEqual(client.get(callback, query_string={"code": "test-code", "state": "wrong"}).status_code, 400)
+                result = client.get(callback, query_string={"code": "test-code", "state": state},
+                                    headers={"Accept": media_type})
+                self.assertEqual(result.status_code, 200)
+                self.assertEqual(result.headers["Cache-Control"], "no-store")
+                if media_type == "application/json":
+                    self.assertEqual(result.json["user"]["email"], fake_identity["email"])
+                    auth_header = {"Authorization": "Bearer " + result.json["token"]}
+                    self.assertEqual(client.get("/api/me/orgs", headers=auth_header).status_code, 200)
+                else:
+                    self.assertIn("Budi Santoso", result.text)
 
     def test_sso_verify_endpoint(self):
         client = app.test_client()
@@ -84,25 +76,17 @@ class TestSsoEndpoints(unittest.TestCase):
 
             res = client.post(
                 "/api/auth/sso/itb/verify",
-                json={"ticket": "ST-99999", "service": "http://localhost:8000/api/auth/sso/itb/callback"},
+                json={"ticket": "ST-99999", "service": "http://localhost/api/auth/sso/itb/callback"},
             )
             self.assertEqual(res.status_code, 200)
             self.assertIn("token", res.json)
             self.assertEqual(res.json["user"]["email"], "18221050@mahasiswa.itb.ac.id")
 
-    def test_sso_mock_endpoint(self):
+    def test_demo_login_is_unavailable(self):
         client = app.test_client()
-        with tempfile.TemporaryDirectory() as directory, patch.dict(app.config, DATABASE=str(Path(directory) / "test.sqlite")):
-            self.assertEqual(app.test_cli_runner().invoke(args=["init-db"]).exit_code, 0)
+        self.assertEqual(client.post("/api/auth/sso/itb/mock",json={}).status_code, 405)
+        self.assertEqual(client.get("/api/auth/sso/itb/callback?code=DEMO").status_code, 400)
 
-            res = client.post(
-                "/api/auth/sso/itb/mock",
-                json={"email": "13521000@mahasiswa.itb.ac.id", "name": "Test Student"},
-            )
-            self.assertEqual(res.status_code, 200)
-            self.assertIn("token", res.json)
-            self.assertEqual(res.json["user"]["email"], "13521000@mahasiswa.itb.ac.id")
-
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_init_rejects_external_redirect(self):
+        client = app.test_client()
+        self.assertEqual(client.get("/api/auth/sso/itb",query_string={"next":"//other.example"}).status_code, 400)
