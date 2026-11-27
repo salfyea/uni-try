@@ -60,13 +60,13 @@
   </div>
 
   <script>
-    const token = "{{ token }}";
-    const nextUrl = "{{ next_url }}";
+    const token = {{ token | tojson }};
+    const nextUrl = {{ next_url | tojson }};
 
     try {
       localStorage.setItem("token", token);
-      localStorage.setItem("user_email", "{{ identity.email }}");
-      localStorage.setItem("user_name", "{{ identity.name }}");
+      localStorage.setItem("user_email", {{ identity.email | tojson }});
+      localStorage.setItem("user_name", {{ identity.name | tojson }});
     } catch (_) {}
 
     // Arahkan ke halaman tujuan dengan token di URL hash

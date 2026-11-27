@@ -23,7 +23,6 @@ from sso_itb import (
     build_itb_cas_login_url,
     build_itb_microsoft_auth_url,
     exchange_itb_microsoft_code,
-    extract_itb_identity,
     generate_pkce,
     is_itb_email,
     validate_itb_cas_ticket,
@@ -270,9 +269,25 @@ def sso_sign_in(email, display_name=""):
         return signed_in(uid, email)
 
 
+SSO_DESTINATIONS = {"/dashboard", "/app/"}
+
+
+def sso_destination(value):
+    destination = "/app/" if value == "/app" else value
+    if destination not in SSO_DESTINATIONS:
+        abort(400, "Tujuan login SSO tidak valid.")
+    return destination
+
+
+def sso_cookie_options():
+    return dict(max_age=900, httponly=True, samesite="Lax",
+                secure=request.is_secure or bool(os.getenv("VERCEL")),
+                path="/api/auth/sso/itb/callback")
+
+
 @app.get("/api/auth/sso/itb")
 def itb_sso_init():
-    next_url = request.args.get("next", "/dashboard")
+    next_url = sso_destination(request.args.get("next", "/dashboard"))
     mode = request.args.get("mode", os.getenv("ITB_SSO_PROVIDER", "microsoft")).lower()
     clean_host = request.host_url.rstrip("/")
     callback_url = f"{clean_host}/api/auth/sso/itb/callback"
@@ -280,15 +295,18 @@ def itb_sso_init():
         callback_url += f"?next={urllib.parse.quote(next_url)}"
 
     if mode == "cas":
-        return redirect(build_itb_cas_login_url(callback_url))
+        resp = redirect(build_itb_cas_login_url(callback_url))
+        resp.set_cookie("sso_cas_service", callback_url, **sso_cookie_options())
+        return resp
 
     # Default: Microsoft Entra ID ITB (login.microsoftonline.com)
     state = secrets.token_urlsafe(16)
     verifier, challenge = generate_pkce()
     auth_url = build_itb_microsoft_auth_url(f"{clean_host}/api/auth/sso/itb/callback", state, challenge)
     resp = redirect(auth_url)
-    resp.set_cookie("sso_pkce", verifier, max_age=900, httponly=True, samesite="Lax")
-    resp.set_cookie("sso_next", next_url, max_age=900, httponly=True, samesite="Lax")
+    resp.set_cookie("sso_pkce", verifier, **sso_cookie_options())
+    resp.set_cookie("sso_state", state, **sso_cookie_options())
+    resp.set_cookie("sso_next", next_url, **sso_cookie_options())
     return resp
 
 
@@ -296,54 +314,44 @@ def itb_sso_init():
 def itb_sso_callback():
     ticket = request.args.get("ticket")
     code = request.args.get("code")
-    next_url = request.args.get("next") or request.cookies.get("sso_next") or "/dashboard"
     clean_host = request.host_url.rstrip("/")
-
-    identity = None
-    if code == "DEMO":
-        identity = {
-            "email": "13521099@mahasiswa.itb.ac.id",
-            "name": "Ahmad Fauzi",
-            "nim": "13521099",
-            "prodi": "Teknik Informatika",
-            "is_student": True,
-            "is_staff": False,
-            "is_itb": True,
-        }
-    elif code:
-        redirect_uri = f"{clean_host}/api/auth/sso/itb/callback"
+    callback_url = f"{clean_host}/api/auth/sso/itb/callback"
+    if code and not ticket:
+        state = request.args.get("state", "")
+        expected = request.cookies.get("sso_state", "")
         verifier = request.cookies.get("sso_pkce", "")
+        if not state or not expected or not verifier or not hmac.compare_digest(state.encode(), expected.encode()):
+            abort(400, "Sesi login Microsoft tidak valid. Mulai ulang login.")
+        next_url = sso_destination(request.cookies.get("sso_next", "/dashboard"))
         try:
-            identity = exchange_itb_microsoft_code(code, redirect_uri, verifier)
-        except Exception as e:
-            abort(400, f"Validasi akun Microsoft ITB gagal: {e}")
-    elif ticket:
-        service_url = f"{clean_host}/api/auth/sso/itb/callback"
-        if request.args.get("next"):
-            service_url += f"?next={urllib.parse.quote(request.args.get('next'))}"
+            identity = exchange_itb_microsoft_code(code, callback_url, verifier)
+        except (ValueError, OSError):
+            abort(400, "Validasi akun Microsoft ITB gagal.")
+    elif ticket and not code:
+        next_url = sso_destination(request.args.get("next", "/dashboard"))
+        service_url = f"{callback_url}?next={urllib.parse.quote(next_url)}"
+        if request.cookies.get("sso_cas_service") != service_url:
+            abort(400, "Sesi login CAS tidak valid. Mulai ulang login.")
         try:
             identity = validate_itb_cas_ticket(service_url, ticket)
-        except Exception as e:
-            abort(400, f"Validasi tiket CAS ITB gagal: {e}")
+        except (ValueError, OSError):
+            abort(400, "Validasi tiket CAS ITB gagal.")
     else:
-        abort(400, "Parameter tiket atau kode otorisasi tidak ditemukan.")
+        abort(400, "Parameter tiket atau kode otorisasi tidak valid.")
 
     session_data = sso_sign_in(identity["email"], identity.get("name", ""))
     token = session_data["token"]
 
     if request.accept_mimetypes.best == "application/json" and not request.accept_mimetypes.accept_html:
-        return jsonify({**session_data, "identity": identity})
+        resp = jsonify({**session_data, "identity": identity})
 
-    resp = make_response(
-        render_template(
-            "sso_callback.html",
-            token=token,
-            next_url=next_url,
-            identity=identity,
-        )
-    )
-    resp.delete_cookie("sso_pkce")
-    resp.delete_cookie("sso_next")
+    else:
+        resp = make_response(render_template(
+            "sso_callback.html", token=token, next_url=next_url, identity=identity,
+        ))
+    for cookie in ("sso_pkce", "sso_state", "sso_next", "sso_cas_service"):
+        resp.delete_cookie(cookie, path="/api/auth/sso/itb/callback")
+    resp.headers["Cache-Control"] = "no-store"
     return resp
 
 
@@ -352,20 +360,14 @@ def itb_sso_verify():
     data = body()
     ticket = string(data, "ticket")
     service = string(data, "service")
+    callback = request.host_url.rstrip("/") + "/api/auth/sso/itb/callback"
+    if service != callback:
+        abort(400, "Layanan CAS tidak valid.")
     try:
         identity = validate_itb_cas_ticket(service, ticket)
-    except Exception as e:
-        abort(400, f"Validasi SSO ITB gagal: {e}")
+    except (ValueError, OSError):
+        abort(400, "Validasi SSO ITB gagal.")
 
-    session_data = sso_sign_in(identity["email"], identity.get("name", ""))
-    return jsonify({**session_data, "identity": identity})
-
-
-@app.post("/api/auth/sso/itb/mock")
-def itb_sso_mock():
-    data = body()
-    email = data.get("email", "13521000@mahasiswa.itb.ac.id")
-    identity = extract_itb_identity(email, data.get("name", "Mahasiswa ITB"))
     session_data = sso_sign_in(identity["email"], identity.get("name", ""))
     return jsonify({**session_data, "identity": identity})
 
