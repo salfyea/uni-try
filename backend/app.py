@@ -474,7 +474,7 @@ def matches():
     if not prefs:
         return jsonify([])
     pref = prefs[0]
-    candidates = rows(f"""select * from ({CATALOG}) s where s.published=1 and s.starts>? and s.starts>=? and s.ends<=?
+    candidates = rows(f"""select * from ({CATALOG} where {VISIBLE_PROVIDER}) s where s.published=1 and s.starts>? and s.starts>=? and s.ends<=?
         and (remaining is null or remaining>0) and not exists(select 1 from bookings where session_id=s.id and user_id=?) order by s.starts,s.id""",
         (time.time(),pref["available_from"],pref["available_until"],g.uid))
     for item in candidates:
@@ -516,13 +516,52 @@ def reflect(sid):
 @app.cli.command("add-org")
 @click.argument("name")
 @click.argument("organizer_email")
-def add_org(name, organizer_email):
+@click.option("--pending", is_flag=True, help="Hide this provider until verified.")
+def add_org(name, organizer_email, pending):
     user = db().execute("select id from users where email=?", (organizer_email.strip().lower(),)).fetchone()
     if not user:
         raise click.ClickException("register this user first")
     with db():
         org = db().execute("insert into orgs(name,owner) values (?,?) returning id", (name, user["id"])).fetchone()["id"]
+        if pending:
+            db().execute("insert into provider_moderation values (?, 'pending')", (org,))
     click.echo(org)
+
+
+@app.cli.command("moderate-provider")
+@click.argument("org", type=int)
+@click.argument("status", type=click.Choice(["pending","verified","hidden"]))
+def moderate_provider(org, status):
+    """Change whether students can discover and book a provider."""
+    with db():
+        db().execute("begin immediate")
+        if not rows("select id from orgs where id=?", (org,)):
+            raise click.ClickException("provider not found")
+        db().execute("""insert into provider_moderation values (?,?)
+                     on conflict(org_id) do update set status=excluded.status""", (org,status))
+
+
+@app.cli.command("list-activity-reports")
+def list_activity_reports():
+    """Print open activity reports without reporter identity."""
+    reports = rows("""select r.activity_id,p.title,r.reason from reports r
+                      join sprints p on p.id=r.activity_id
+                      left join activity_report_reviews v on v.activity_id=r.activity_id
+                      where v.activity_id is null order by r.activity_id""")
+    click.echo(json.dumps(reports, ensure_ascii=False))
+
+
+@app.cli.command("review-activity-reports")
+@click.argument("aid", type=int)
+def review_activity_reports(aid):
+    """Mark the activity's current reports as reviewed."""
+    with db():
+        db().execute("begin immediate")
+        if not rows("select 1 from reports where activity_id=?", (aid,)):
+            raise click.ClickException("no reports for that activity")
+        db().execute("""insert into activity_report_reviews values (?,?)
+                     on conflict(activity_id) do update set reviewed_at=excluded.reviewed_at""",
+                     (aid,int(time.time())))
 
 
 @app.get("/api/me/orgs")
@@ -690,6 +729,13 @@ def publish(sid):
     return "", 204
 
 
+def provider_visible(org):
+    return not rows("select 1 from provider_moderation where org_id=? and status!='verified'", (org,))
+
+
+VISIBLE_PROVIDER = "not exists(select 1 from provider_moderation m where m.org_id=p.org_id and m.status!='verified')"
+
+
 CATALOG = """select s.*, p.title,p.activity,p.topic,p.level,p.org_id,o.name as organization,
 s.capacity-(select count(*) from bookings b where b.session_id=s.id) as remaining
 from sessions s join sprints p on p.id=s.sprint_id join orgs o on o.id=p.org_id"""
@@ -697,7 +743,7 @@ from sessions s join sprints p on p.id=s.sprint_id join orgs o on o.id=p.org_id"
 
 @app.get("/api/sessions")
 def discovery():
-    filters = ["s.published=1", "s.starts>?"]
+    filters = ["s.published=1", "s.starts>?", VISIBLE_PROVIDER]
     args = [time.time()]
     for key in ("topic","level"):
         if request.args.get(key):
@@ -711,7 +757,7 @@ def discovery():
 
 @app.get("/api/sessions/<int:sid>")
 def detail(sid):
-    result = rows(CATALOG + " where s.published=1 and s.id=?", (sid,))
+    result = rows(CATALOG + f" where s.published=1 and s.id=? and {VISIBLE_PROVIDER}", (sid,))
     if not result:
         abort(404)
     return result[0]
@@ -723,7 +769,9 @@ def book(sid):
     with db():
         db().execute("begin immediate")
         session = session_row(sid)
-        if not session["published"]:
+        if not session["published"] or (
+            request.method == "PUT" and not provider_visible(session["org_id"])
+        ):
             abort(404)
         if session["starts"] <= time.time():
             abort(409, "booking ditutup")
@@ -839,14 +887,19 @@ def activity_json(aid):
 @app.get("/api/activities/<int:aid>")
 @authenticated
 def activity_detail(aid):
-    return activity_json(aid)
+    activity = activity_json(aid)
+    if not provider_visible(activity["provider"]["id"]):
+        abort(404,"Kegiatan tidak ditemukan.")
+    return activity
 
 
 @app.get("/api/activities")
 @authenticated
 def activities():
     result = []
-    for row in rows("select distinct sprint_id from sessions where published=1 and starts>? order by sprint_id",(time.time(),)):
+    for row in rows(f"""select distinct s.sprint_id from sessions s join sprints p on p.id=s.sprint_id
+                         where s.published=1 and s.starts>? and {VISIBLE_PROVIDER} order by s.sprint_id""",
+                    (time.time(),)):
         activity = activity_json(row["sprint_id"])
         if any(request.args.get(k) and request.args[k]!=activity[k] for k in ("level","kind")):
             continue
@@ -863,7 +916,7 @@ def activities():
 @authenticated
 def provider_detail(pid):
     org = rows("select id,name from orgs where id=?",(pid,))
-    if not org:
+    if not org or not provider_visible(pid):
         abort(404)
     active = rows("select distinct sprint_id from sessions s join sprints p on p.id=s.sprint_id where p.org_id=? and s.published=1 and s.starts>?",(pid,time.time()))
     profile = provider_fields(pid)
@@ -876,7 +929,7 @@ def provider_detail(pid):
 @app.get("/api/tags")
 @authenticated
 def tags():
-    interests = [dict(slug=r["topic"],label=r["topic"],kind="interest") for r in rows("select distinct topic from sprints order by topic")]
+    interests = [dict(slug=r["topic"],label=r["topic"],kind="interest") for r in rows(f"select distinct topic from sprints p where {VISIBLE_PROVIDER} order by topic")]
     return jsonify(interests + [dict(slug=slug,label=label,kind="goal") for slug,label in GOALS.items()])
 
 
@@ -900,7 +953,9 @@ def report():
     aid = number(data,"activity_id")
     activity_json(aid)
     with db():
+        db().execute("begin immediate")
         db().execute("insert into reports values (?,?,?)",(g.uid,aid,string(data,"reason",2000)))
+        db().execute("delete from activity_report_reviews where activity_id=?",(aid,))
     return {},201
 
 app.config["MATCH_WEIGHTS"] = {"interest":0.35, "goal":0.25, "duration":0.20, "format":0.10, "campus":0.10}
@@ -922,7 +977,7 @@ def matching_slot(starts, ends, slots):
 
 
 def profile_matches(pref):
-    candidates = rows(f"""select s.*,m.goals as match_goals,m.formats as match_formats from ({CATALOG}) s
+    candidates = rows(f"""select s.*,m.goals as match_goals,m.formats as match_formats from ({CATALOG} where {VISIBLE_PROVIDER}) s
         left join activity_preferences m on m.activity_id=s.sprint_id
         where s.published=1 and s.starts>? and (remaining is null or remaining>0)
         and not exists(select 1 from bookings b where b.user_id=? and b.session_id=s.id)
@@ -1002,7 +1057,7 @@ def checkin(sid):
         checkin_window(session,now)
         booking = rows("select attended from bookings where session_id=? and user_id=?",(sid,g.uid))
         unlimited = rows("select 1 from activity_details where activity_id=? and kind='meetup'",(session["sprint_id"],)) and session["capacity"] is None
-        if not booking and not unlimited:
+        if not booking and (not unlimited or not provider_visible(session["org_id"])):
             abort(403,"Daftar ke sesi ini dahulu.")
         key = rows("select secret from qr_keys where session_id=?",(sid,))
         attempts = rows("select attempts from qr_attempts where user_id=? and bucket=?",(g.uid,now//60))
