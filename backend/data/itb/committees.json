@@ -1,0 +1,170 @@
+[
+  {
+    "id": "ami-2026",
+    "name": "Aku Masuk ITB",
+    "edition": 2026,
+    "organizer_name": "Kabinet KM ITB",
+    "organization_id": "pusat-kabinet",
+    "description": "Mengenalkan perkuliahan di ITB kepada siswa sekolah menengah.",
+    "guide_id": "panitia",
+    "recruitment_status": "unverified",
+    "join_url": null,
+    "source_urls": [
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ]
+  },
+  {
+    "id": "ukm-fest-2026",
+    "name": "UKM Fest",
+    "edition": 2026,
+    "organizer_name": "Kabinet KM ITB",
+    "organization_id": "pusat-kabinet",
+    "description": "Panggung bersama bagi unit untuk menampilkan karya dan kegiatan.",
+    "guide_id": "panitia",
+    "recruitment_status": "unverified",
+    "join_url": null,
+    "source_urls": [
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ]
+  },
+  {
+    "id": "oskm-2026",
+    "name": "OSKM ITB",
+    "edition": 2026,
+    "organizer_name": "Kabinet KM ITB",
+    "organization_id": "pusat-kabinet",
+    "description": "Orientasi mahasiswa baru dan pengenalan kehidupan kemahasiswaan.",
+    "guide_id": "panitia",
+    "recruitment_status": "unverified",
+    "join_url": null,
+    "source_urls": [
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ],
+    "historical_roles": [
+      {
+        "edition": 2024,
+        "role": "Mentor",
+        "task": "Mendampingi kelompok mahasiswa baru dalam sesi mentoring.",
+        "source_url": "https://itb.ac.id/berita/dari-kami-untuk-kamu-mengenal-lebih-dekat-dengan-mentoring-oskm-itb-2024/61323"
+      }
+    ]
+  },
+  {
+    "id": "ohu-2026",
+    "name": "Open House Unit ITB",
+    "edition": 2026,
+    "organizer_name": "Kabinet KM ITB",
+    "organization_id": "pusat-kabinet",
+    "description": "Kesempatan bertemu pengurus unit dan mencoba mengenal kegiatan mereka.",
+    "guide_id": "panitia",
+    "recruitment_status": "unverified",
+    "join_url": null,
+    "source_urls": [
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ]
+  },
+  {
+    "id": "parade-april-2026",
+    "name": "Parade Wisuda April",
+    "edition": 2026,
+    "organizer_name": "Kabinet KM ITB",
+    "organization_id": "pusat-kabinet",
+    "description": "Himpunan mengantar dan merayakan kelulusan wisudawan.",
+    "guide_id": "panitia",
+    "recruitment_status": "unverified",
+    "join_url": null,
+    "source_urls": [
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ]
+  },
+  {
+    "id": "parade-oktober-2026",
+    "name": "Parade Wisuda Oktober",
+    "edition": 2026,
+    "organizer_name": "Kabinet KM ITB",
+    "organization_id": "pusat-kabinet",
+    "description": "Perayaan wisuda Oktober bersama himpunan.",
+    "guide_id": "panitia",
+    "recruitment_status": "unverified",
+    "join_url": null,
+    "source_urls": [
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ]
+  },
+  {
+    "id": "olimpiade-2026",
+    "name": "Olimpiade KM ITB",
+    "edition": 2026,
+    "organizer_name": "Kabinet KM ITB",
+    "organization_id": "pusat-kabinet",
+    "description": "Kompetisi olahraga antarelemen kemahasiswaan kampus.",
+    "guide_id": "panitia",
+    "recruitment_status": "unverified",
+    "join_url": null,
+    "source_urls": [
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ]
+  },
+  {
+    "id": "sapa-rektor-2026",
+    "name": "Sapa Rektor",
+    "edition": 2026,
+    "organizer_name": "MWA-WM ITB",
+    "organization_id": "pusat-mwa-wm",
+    "description": "Forum dialog langsung mahasiswa dengan rektor.",
+    "guide_id": "panitia",
+    "recruitment_status": "unverified",
+    "join_url": null,
+    "source_urls": [
+      "https://kemahasiswaan.itb.ac.id/students-organization"
+    ]
+  },
+  {
+    "id": "pasar-seni-2025",
+    "name": "Pasar Seni ITB",
+    "edition": 2025,
+    "organizer_name": "FSRD ITB",
+    "organization_id": null,
+    "description": "Festival seni yang melibatkan mahasiswa dalam kepanitiaan inti.",
+    "guide_id": "panitia",
+    "recruitment_status": "unverified",
+    "join_url": null,
+    "source_urls": [
+      "https://itb.ac.id/rektor/agenda/rektor-itb-wali-kota-bandung-dan-mahasiswa-siapkan-pasar-seni-itb-2025"
+    ]
+  },
+  {
+    "id": "m-fest-2025",
+    "name": "Mechanical Festival",
+    "edition": 2025,
+    "organizer_name": "Himpunan Mahasiswa Mesin ITB",
+    "organization_id": "hmps-hmm",
+    "description": "Festival teknik mesin yang diinisiasi HMM.",
+    "guide_id": "panitia",
+    "recruitment_status": "unverified",
+    "join_url": null,
+    "source_urls": [
+      "https://ftmd.itb.ac.id/m-fest-2025-kolaborasi-inovatif-mahasiswa-teknik-mesin-itb-untuk-masa-depan-berkelanjutan/"
+    ]
+  },
+  {
+    "id": "tpkk-2026",
+    "name": "Tim Pendamping Kegiatan Kemahasiswaan",
+    "edition": 2026,
+    "organizer_name": "Direktorat Kemahasiswaan ITB",
+    "organization_id": null,
+    "description": "Tim untuk mendukung sejumlah kegiatan besar Ditmawa.",
+    "guide_id": "tpkk-2026",
+    "recruitment_status": "closed",
+    "join_url": null,
+    "source_urls": [
+      "https://multikampus.itb.ac.id/perpanjangan-pendaftaranrekrutmen-tpkk-itb-2026/"
+    ],
+    "application_window": {
+      "phase": "perpanjangan",
+      "starts_on": "2026-02-12",
+      "ends_on": "2026-02-15"
+    },
+    "eligibility": "Mahasiswa S1 ITB angkatan 2023 atau 2024."
+  }
+]
