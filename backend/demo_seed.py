@@ -7,12 +7,14 @@ perintahnya menyegarkan sesi yang sudah lewat.
 """
 
 import json
+import os
 from datetime import datetime, timedelta, timezone
 
 from itb_catalog import https_links, load_catalog
 
 WIB = timezone(timedelta(hours=7))
 SEED_OWNER = "pengurus-contoh@unitry.invalid"
+DEMO_ORGANIZER = os.getenv("DEMO_ORGANIZER_EMAIL", "pengurus-demo@mahasiswa.itb.ac.id").strip().lower()
 MIN_UPCOMING = 2
 NOTE = "Kegiatan ini contoh untuk demo UniTRY, bukan jadwal resmi unit."
 
@@ -162,18 +164,31 @@ def _owner(conn):
     return uid
 
 
-def seed_catalog(conn, now=None):
-    """Membuat atau menyegarkan data contoh. Aman diulang; yang dibuat orang lain tidak disentuh."""
+def sample_owner_ids(conn):
+    """Akun yang boleh memiliki unit contoh: pemilik bawaan dan akun pengurus demo (bila ada)."""
+    return [r["id"] for r in conn.execute("select id from users where email in (?,?)", (SEED_OWNER, DEMO_ORGANIZER))]
+
+
+def seed_catalog(conn, now=None, refresh_only=False):
+    """Membuat atau menyegarkan data contoh. Aman diulang; yang dibuat orang lain tidak disentuh.
+
+    Dengan `refresh_only` tidak ada yang dibuat dari nol: bila data contoh belum pernah dibuat
+    (atau pemiliknya sudah dihapus) fungsi ini tidak berbuat apa-apa dan mengembalikan None.
+    """
     now = now or datetime.now(timezone.utc)
+    if refresh_only and not conn.execute("select 1 from users where email=?", (SEED_OWNER,)).fetchone():
+        return None
     catalog = {o["id"]: o for o in load_catalog()["organizations"]}
     owner = _owner(conn)
+    owners = sample_owner_ids(conn)
     created = {"orgs": 0, "activities": 0, "sessions": 0}
     for seed in SEEDS:
         entry = catalog.get(seed["catalog"])
         if not entry:
             continue
         name = f"{entry['name']} (contoh)"
-        org = conn.execute("select id from orgs where name=? and owner=?", (name, owner)).fetchone()
+        # Unit contoh bisa sudah dipindahkan ke akun pengurus demo; tetap dikenali supaya tidak dobel.
+        org = conn.execute(f"select id from orgs where name=? and owner in ({','.join('?' * len(owners))})", (name, *owners)).fetchone()
         if org:
             oid = org["id"]
         else:
