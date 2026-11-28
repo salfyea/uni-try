@@ -17,6 +17,19 @@ const _months = [
 // WIB tidak punya DST, jadi offset tetap lebih andal daripada zona waktu HP.
 DateTime _wib(DateTime t) => t.toUtc().add(const Duration(hours: 7));
 
+/// Jam di WIB sebagai pecahan, misalnya 18.5 untuk 18.30.
+double wibHour(DateTime instant) {
+  final w = _wib(instant);
+  return w.hour + w.minute / 60;
+}
+
+/// Awal minggu (Senin 00.00 WIB) yang memuat [instant], sebagai waktu UTC.
+DateTime wibWeekStart(DateTime instant) {
+  final w = _wib(instant);
+  final midnight = DateTime.utc(w.year, w.month, w.day);
+  return midnight.subtract(Duration(days: w.weekday - 1, hours: 7));
+}
+
 String _two(int n) => n.toString().padLeft(2, '0');
 String _date(DateTime w) =>
     '${_days[w.weekday - 1]}, ${w.day} ${_months[w.month - 1]}';

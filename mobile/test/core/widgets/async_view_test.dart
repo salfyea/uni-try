@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:unitry/core/state/async_state.dart';
 import 'package:unitry/core/widgets/async_view.dart';
+import 'package:unitry/ui/widgets.dart';
 
 Widget host(AsyncState<List<int>> state, {VoidCallback? onRetry}) =>
     MaterialApp(
@@ -15,9 +16,9 @@ Widget host(AsyncState<List<int>> state, {VoidCallback? onRetry}) =>
     );
 
 void main() {
-  testWidgets('shows a spinner while loading', (tester) async {
+  testWidgets('shows the hopping mascot while loading', (tester) async {
     await tester.pumpWidget(host(const AsyncLoading()));
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byType(PixelLoader), findsOneWidget);
   });
 
   testWidgets('shows the message and retries on failure', (tester) async {

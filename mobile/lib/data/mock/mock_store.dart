@@ -11,6 +11,7 @@ class MockStore {
   static const files = [
     'activities',
     'bookings',
+    'itb_catalog',
     'notifications',
     'passport',
     'profile',

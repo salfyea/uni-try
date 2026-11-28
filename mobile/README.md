@@ -2,6 +2,26 @@
 
 Aplikasi Flutter untuk mahasiswa (User): kuis Matchmaker, jelajah kegiatan, booking, check-in QR, refleksi, dan Passport. Spesifikasi: PRD v0.2; kontrak API: [`../docs/api.md`](../docs/api.md).
 
+## Desain pixel art
+
+Tampilan mengikuti gaya "antarmuka tenang, ilustrasi pixel": kartu krem bergaris tipis, label kecil bergaya pixel, dan semua gambar digambar dari kode (tanpa file gambar).
+
+| Lokasi | Isi |
+|---|---|
+| `lib/ui/theme.dart`, `palette.dart` | Tema Siang dan Malam. Warna diambil lewat `context.hue`. |
+| `lib/ui/pixel_art.dart`, `sprites.dart` | Sprite digambar dari teks (satu huruf = satu warna). Ikon 12x12, maskot Tri 16x16. |
+| `lib/ui/avatar.dart` | Karakter pengguna: rambut, warna kulit, baju, aksesori. Disimpan di perangkat. |
+| `lib/ui/scene.dart` | Adegan kampus di Beranda dan layar masuk. Berubah siang, senja, dan malam menurut jam WIB. |
+| `lib/ui/widgets.dart`, `cards.dart` | Komponen bersama: `SoftCard`, `Eyebrow`, `PixelBar`, `ListingCard`, `PixelLoader`. |
+| `lib/features/progress/` | XP, level, lencana, dan tantangan mingguan. Semuanya dihitung dari booking dan kehadiran yang sudah ada, jadi tidak ada data baru di server. |
+| `lib/features/directory/` | Direktori UKM, HMPS, komunitas, dan kepanitiaan ITB dari `GET /api/itb-catalog`. |
+
+Menambah sprite: tulis grid teks di `Sprites`, lalu daftarkan di `Sprites.all`. Tes `test/ui/pixel_test.dart` memeriksa panjang baris dan huruf palet.
+
+Animasi (maskot, awan, api, konfeti) mati otomatis bila pengguna mengaktifkan "kurangi gerakan" di perangkatnya. Tes mematikannya lewat `test/flutter_test_config.dart`.
+
+Font (Geist, Pixelify Sans, Silkscreen) berlisensi SIL OFL; lisensinya ada di `assets/fonts/OFL.txt`.
+
 ## Menjalankan
 
 ```bash

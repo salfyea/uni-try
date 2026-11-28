@@ -1,9 +1,10 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
+import '../../data/auth_repository.dart';
+import '../../ui/palette.dart';
+import '../../ui/widgets.dart';
 import 'auth_controller.dart';
 import 'auth_form.dart';
 
@@ -36,6 +37,7 @@ class _LoginPageState extends State<LoginPage> {
     final auth = context.watch<AuthController>();
     return AuthForm(
       title: 'Masuk',
+      subtitle: 'Coba satu kegiatan baru, kumpulkan stempelnya.',
       busy: auth.busy,
       error: auth.error,
       submitLabel: 'Masuk',
@@ -46,52 +48,41 @@ class _LoginPageState extends State<LoginPage> {
         }
       },
       fields: [
-        if (kIsWeb || auth.supportsDemoSso)
-          ElevatedButton.icon(
-            key: const Key('sso_itb_button'),
-            onPressed: auth.busy
-                ? null
-                : () async {
-                    if (kIsWeb && !auth.supportsDemoSso) {
-                      final uri = Uri.base.resolve(
-                        '/api/auth/sso/itb?next=/app',
-                      );
-                      await launchUrl(uri, webOnlyWindowName: '_self');
-                    } else {
-                      await auth.loginWithSsoItb();
-                    }
-                  },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF003B73),
-              foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-            icon: const Icon(Icons.school, size: 20),
-            label: const Text(
-              'Masuk dengan Akun ITB (SSO)',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-          ),
-        if (kIsWeb || auth.supportsDemoSso)
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 12),
-            child: Row(
+        if (auth.isDemoMode) ...[
+          SoftCard(
+            color: context.hue.forestSoft,
+            borderColor: context.hue.forestSoft,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(child: Divider()),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 8),
-                  child: Text(
-                    'atau dengan email',
-                    style: TextStyle(fontSize: 12, color: Colors.grey),
-                  ),
+                const Eyebrow('Akun demo'),
+                const SizedBox(height: 6),
+                Text(
+                  '${FakeAuthRepository.demoEmail}'
+                  ' • kata sandi: ${FakeAuthRepository.demoPassword}',
+                  key: const Key('demo-credentials'),
+                  style: Theme.of(context).textTheme.bodyMedium,
                 ),
-                Expanded(child: Divider()),
+                const SizedBox(height: 12),
+                FilledButton(
+                  key: const Key('demo-login'),
+                  onPressed: auth.busy
+                      ? null
+                      : () {
+                          _email.text = FakeAuthRepository.demoEmail;
+                          _password.text = FakeAuthRepository.demoPassword;
+                          auth.login(
+                            FakeAuthRepository.demoEmail,
+                            FakeAuthRepository.demoPassword,
+                          );
+                        },
+                  child: const Text('Masuk dengan akun demo'),
+                ),
               ],
             ),
           ),
+          const SizedBox(height: 16),
+        ],
         TextField(
           key: const Key('email'),
           controller: _email,
@@ -111,13 +102,6 @@ class _LoginPageState extends State<LoginPage> {
       footer: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Belum tersambung ke penyedia identitas kampus, jadi tidak bisa ditekan.
-          const OutlinedButton(
-            key: Key('sso'),
-            onPressed: null,
-            child: Text('Masuk dengan SSO kampus (segera hadir)'),
-          ),
-          const SizedBox(height: 12),
           TextButton(
             onPressed: () => context.go('/register'),
             child: const Text('Belum punya akun? Daftar'),

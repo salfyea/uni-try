@@ -8,6 +8,9 @@ import '../../core/state/loader.dart';
 import '../../core/widgets/async_view.dart';
 import '../../models/booking.dart';
 import '../../models/enums.dart';
+import '../../ui/cards.dart';
+import '../../ui/pixel_art.dart';
+import '../../ui/sprites.dart';
 
 /// Jadwal saya (M10): akan datang dan riwayat.
 class SchedulePage extends StatelessWidget {
@@ -89,7 +92,9 @@ class _BookingList extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(empty),
+            PixelSprite(Sprites.triIdle, pixel: 4),
+            const SizedBox(height: 12),
+            Text(empty, style: Theme.of(context).textTheme.bodyLarge),
             if (emptyAction != null) ...[
               const SizedBox(height: 16),
               emptyAction!,
@@ -98,20 +103,20 @@ class _BookingList extends StatelessWidget {
         ),
       );
     }
-    return ListView.builder(
+    return ListView.separated(
+      padding: const EdgeInsets.all(16),
       itemCount: items.length,
+      separatorBuilder: (_, _) => const SizedBox(height: 10),
       itemBuilder: (_, i) {
         final b = items[i];
-        return ListTile(
-          title: Text(b.activity.title),
-          subtitle: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(formatWibRange(b.session.startsAt, b.session.endsAt)),
-              Text(_note(b, context.read<Clock>()())),
-            ],
+        return ListingCard(
+          eyebrow: _note(b, context.read<Clock>()()),
+          title: b.activity.title,
+          lines: [formatWibRange(b.session.startsAt, b.session.endsAt)],
+          leading: PixelSprite(
+            b.attendedAt != null ? Sprites.check : Sprites.ticket,
+            pixel: 3,
           ),
-          isThreeLine: true,
           onTap: () => context.push('/tickets/${b.session.id}'),
         );
       },

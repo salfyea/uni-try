@@ -93,6 +93,10 @@ class HttpAuthRepository implements AuthRepository {
 class FakeAuthRepository implements AuthRepository {
   static const demoCode = '123456';
 
+  /// Akun demo untuk mode data contoh; kata sandi apa pun berpanjang 8 atau lebih diterima.
+  static const demoEmail = 'demo@mahasiswa.itb.ac.id';
+  static const demoPassword = 'demo12345';
+
   @override
   Future<void> resendOtp(String email) async {}
 

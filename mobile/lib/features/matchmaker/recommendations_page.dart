@@ -7,6 +7,9 @@ import '../../core/format/wib.dart';
 import '../../core/state/loader.dart';
 import '../../core/widgets/async_view.dart';
 import '../../models/recommendation.dart';
+import '../../ui/cards.dart';
+import '../../ui/pixel_art.dart';
+import '../../ui/sprites.dart';
 
 class RecommendationsPage extends StatelessWidget {
   const RecommendationsPage({super.key});
@@ -36,8 +39,9 @@ class RecommendationsPage extends StatelessWidget {
             child: const Text('Ubah preferensi'),
           ),
           builder: (List<Recommendation> recs) => ListView.separated(
+            padding: const EdgeInsets.all(16),
             itemCount: recs.length,
-            separatorBuilder: (_, _) => const Divider(height: 1),
+            separatorBuilder: (_, _) => const SizedBox(height: 10),
             itemBuilder: (_, i) => _RecommendationTile(recs[i]),
           ),
         ),
@@ -51,18 +55,18 @@ class _RecommendationTile extends StatelessWidget {
   final Recommendation rec;
 
   @override
-  Widget build(BuildContext context) => ListTile(
+  Widget build(BuildContext context) => ListingCard(
     onTap: () => context.push('/activities/${rec.activity.id}'),
-    title: Text(rec.activity.title),
-    subtitle: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(rec.activity.provider.name),
-        Text(formatWibRange(rec.session.startsAt, rec.session.endsAt)),
-        for (final reason in rec.reasons.take(2))
-          Text(reason, style: Theme.of(context).textTheme.bodySmall),
-      ],
-    ),
-    isThreeLine: true,
+    eyebrow: rec.activity.provider.name,
+    title: rec.activity.title,
+    lines: [formatWibRange(rec.session.startsAt, rec.session.endsAt)],
+    leading: PixelSprite(Sprites.star, pixel: 3),
+    footer: rec.reasons.isEmpty
+        ? null
+        : Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [for (final r in rec.reasons.take(2)) InfoChip(r)],
+          ),
   );
 }

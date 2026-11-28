@@ -1,0 +1,629 @@
+{
+ "organizations": [
+  {
+   "id": "ukm-keluarga-mahasiswa-buddhis-dhamma-ano-itb-kmb-itb",
+   "name": "Keluarga Mahasiswa Buddhis Dhammañano ITB (KMB ITB)",
+   "type": "UKM",
+   "group": "Agama",
+   "scope": "kampus",
+   "summary": "Unit agama dengan fokus pada agama Buddha.",
+   "topics": [
+    "agama Buddha"
+   ],
+   "guide_id": "panduan-ukm",
+   "sources": [
+    "https://km.itb.ac.id/lembaga/ukm/rumpun-agama/kmb-itb",
+    "https://kemahasiswaan.itb.ac.id/students-organization"
+   ],
+   "origin": "unitry_2026-11-28",
+   "aliases": [
+    "Keluarga Mahasiswa Buddhis 'Dhammañano' ITB"
+   ],
+   "ig": "https://instagram.com/kmb_itb"
+  },
+  {
+   "id": "ukm-keluarga-mahasiswa-hindu-vidya-dharma-putra-ganesha-itb-kmh",
+   "name": "Keluarga Mahasiswa Hindu Vidya Dharma Putra Ganesha ITB (KMH)",
+   "type": "UKM",
+   "group": "Agama",
+   "scope": "kampus",
+   "summary": "Unit agama dengan fokus pada agama Hindu.",
+   "topics": [
+    "agama Hindu"
+   ],
+   "guide_id": "panduan-ukm",
+   "sources": [
+    "https://km.itb.ac.id/lembaga/ukm/rumpun-agama/kmh-itb",
+    "https://kemahasiswaan.itb.ac.id/students-organization"
+   ],
+   "origin": "unitry_2026-11-28",
+   "aliases": [
+    "Keluarga Mahasiswa Hindu Vidya Dharma Putra Ganesha ITB"
+   ],
+   "ig": "https://instagram.com/kmh_itb"
+  },
+  {
+   "id": "ukm-keluarga-mahasiswa-islam-itb-gamais",
+   "name": "Keluarga Mahasiswa Islam ITB (GAMAIS)",
+   "type": "UKM",
+   "group": "Agama",
+   "scope": "kampus",
+   "summary": "Unit agama dengan fokus pada agama Islam.",
+   "topics": [
+    "agama Islam"
+   ],
+   "guide_id": "panduan-ukm",
+   "sources": [
+    "https://km.itb.ac.id/lembaga/ukm/rumpun-agama/gamais-itb",
+    "https://kemahasiswaan.itb.ac.id/students-organization"
+   ],
+   "origin": "unitry_2026-11-28",
+   "aliases": [
+    "Keluarga Mahasiswa Islam ITB"
+   ],
+   "ig": "https://instagram.com/gamaisitb"
+  },
+  {
+   "id": "ukm-keluarga-mahasiswa-islam-itb-cirebon-kawai-itb",
+   "name": "Keluarga Mahasiswa Islam ITB Cirebon (KAWAI ITB)",
+   "type": "UKM",
+   "group": "Agama",
+   "scope": "kampus",
+   "summary": "Unit agama dengan fokus pada agama Islam di Kampus Cirebon.",
+   "topics": [
+    "agama Islam",
+    "Cirebon"
+   ],
+   "guide_id": "panduan-ukm",
+   "sources": [
+    "https://km.itb.ac.id/lembaga/ukm/rumpun-agama/kawai-itb",
+    "https://kemahasiswaan.itb.ac.id/students-organization"
+   ],
+   "origin": "unitry_2026-11-28",
+   "aliases": [
+    "Keluarga Mahasiswa Islam ITB Kampus Cirebon"
+   ],
+   "ig": "https://instagram.com/kawai.cirebon",
+   "campuses": [
+    "Cirebon"
+   ]
+  },
+  {
+   "id": "ukm-keluarga-mahasiswa-katolik-itb-kmk-itb",
+   "name": "Keluarga Mahasiswa Katolik ITB (KMK ITB)",
+   "type": "UKM",
+   "group": "Agama",
+   "scope": "kampus",
+   "summary": "Unit agama dengan fokus pada agama Katolik.",
+   "topics": [
+    "agama Katolik"
+   ],
+   "guide_id": "panduan-ukm",
+   "sources": [
+    "https://km.itb.ac.id/lembaga/ukm/rumpun-agama/kmk-itb",
+    "https://kemahasiswaan.itb.ac.id/students-organization"
+   ],
+   "origin": "unitry_2026-11-28",
+   "aliases": [
+    "Keluarga Mahasiswa Katolik Institut Teknologi Bandung"
+   ],
+   "ig": "https://instagram.com/kmk.itb"
+  },
+  {
+   "id": "hmps-himpunan-mahasiswa-meteorologi-atmosphaira-itb-hmme-atmosphaira-itb",
+   "name": "Himpunan Mahasiswa Meteorologi \"Atmosphaira\" ITB (HMME \"Atmosphaira\" ITB)",
+   "type": "HMPS",
+   "group": "FITB",
+   "scope": "kampus",
+   "summary": "Wadah mahasiswa Meteorologi di Ganesha.",
+   "prodi": [
+    "Meteorologi"
+   ],
+   "campuses": [
+    "Ganesha"
+   ],
+   "guide_id": "panduan-hmps",
+   "sources": [
+    "https://km.itb.ac.id/lembaga/hmps/hmme-atmosphaira",
+    "https://kemahasiswaan.itb.ac.id/students-organization"
+   ],
+   "origin": "unitry_2026-11-28",
+   "aliases": [
+    "Himpunan Mahasiswa Meteorologi"
+   ],
+   "ig": "https://instagram.com/atmosphairaitb"
+  },
+  {
+   "id": "hmps-himpunan-mahasiswa-oseanografi-triton-itb-hmo-triton-itb",
+   "name": "Himpunan Mahasiswa Oseanografi \"TRITON\" ITB (HMO \"TRITON\" ITB)",
+   "type": "HMPS",
+   "group": "FITB",
+   "scope": "kampus",
+   "summary": "Wadah mahasiswa Oseanografi di Ganesha.",
+   "prodi": [
+    "Oseanografi"
+   ],
+   "campuses": [
+    "Ganesha"
+   ],
+   "guide_id": "panduan-hmps",
+   "sources": [
+    "https://km.itb.ac.id/lembaga/hmps/hmo-triton",
+    "https://kemahasiswaan.itb.ac.id/students-organization"
+   ],
+   "origin": "unitry_2026-11-28",
+   "aliases": [
+    "Himpunan Mahasiswa Oseanografi"
+   ],
+   "ig": "https://instagram.com/hmotritonitb"
+  },
+  {
+   "id": "hmps-himpunan-mahasiswa-teknik-geologi-gea-itb-hmtg-gea-itb",
+   "name": "Himpunan Mahasiswa Teknik Geologi \"GEA\" ITB (HMTG \"GEA\" ITB)",
+   "type": "HMPS",
+   "group": "FITB",
+   "scope": "kampus",
+   "summary": "Wadah mahasiswa Teknik Geologi di Ganesha.",
+   "prodi": [
+    "Teknik Geologi"
+   ],
+   "campuses": [
+    "Ganesha"
+   ],
+   "guide_id": "panduan-hmps",
+   "sources": [
+    "https://km.itb.ac.id/lembaga/hmps/hmtg-gea-itb",
+    "https://kemahasiswaan.itb.ac.id/students-organization"
+   ],
+   "origin": "unitry_2026-11-28",
+   "aliases": [
+    "Himpunan Mahasiswa Teknik Geologi"
+   ],
+   "ig": "https://instagram.com/suaragea"
+  },
+  {
+   "id": "hmps-ikatan-mahasiswa-geodesi-itb-img-itb",
+   "name": "Ikatan Mahasiswa Geodesi ITB (IMG-ITB)",
+   "type": "HMPS",
+   "group": "FITB",
+   "scope": "kampus",
+   "summary": "Wadah mahasiswa Teknik Geodesi dan Geomatika di Ganesha.",
+   "prodi": [
+    "Teknik Geodesi dan Geomatika"
+   ],
+   "campuses": [
+    "Ganesha"
+   ],
+   "guide_id": "panduan-hmps",
+   "sources": [
+    "https://km.itb.ac.id/lembaga/hmps/img",
+    "https://kemahasiswaan.itb.ac.id/students-organization"
+   ],
+   "origin": "unitry_2026-11-28",
+   "aliases": [
+    "Ikatan Mahasiswa Geodesi - Institut Teknologi Bandung"
+   ],
+   "ig": "https://instagram.com/imgitb"
+  },
+  {
+   "id": "hmps-komisariat-himpunan-mahasiswa-oseanografi-triton-itb-komisariat-hmo-triton-itb",
+   "name": "Komisariat Himpunan Mahasiswa Oseanografi \"TRITON\" ITB (Komisariat HMO \"TRITON\" ITB)",
+   "type": "HMPS",
+   "group": "FITB",
+   "scope": "kampus",
+   "summary": "Wadah mahasiswa Oseanografi di Cirebon.",
+   "prodi": [
+    "Oseanografi"
+   ],
+   "campuses": [
+    "Cirebon"
+   ],
+   "guide_id": "panduan-hmps",
+   "sources": [
+    "https://km.itb.ac.id/lembaga/hmps/komisariat-hmo-triton-itb"
+   ],
+   "origin": "unitry_2026-11-28"
+  },
+  {
+   "id": "bso-pmk-cirebon",
+   "name": "Persekutuan Mahasiswa Kristen ITB Cirebon (PMK Cirebon)",
+   "type": "BSO",
+   "group": "Badan semi otonom",
+   "scope": "kampus",
+   "campuses": [
+    "Cirebon"
+   ],
+   "summary": "Persekutuan mahasiswa Kristen di kampus ITB Cirebon.",
+   "topics": [
+    "agama Kristen",
+    "Cirebon"
+   ],
+   "guide_id": "panduan-bso",
+   "sources": [
+    "https://km.itb.ac.id/lembaga/bso/pmk-cirebon"
+   ],
+   "origin": "unitry_2026-11-28"
+  },
+  {
+   "id": "bso-skhole-itb-mengajar",
+   "name": "Skhole—ITB Mengajar",
+   "type": "BSO",
+   "group": "Badan semi otonom",
+   "scope": "kampus",
+   "summary": "Kegiatan belajar mengajar dan pengabdian pendidikan bersama anak-anak di Rumah Belajar.",
+   "topics": [
+    "pendidikan",
+    "sosial kemasyarakatan",
+    "relawan"
+   ],
+   "guide_id": "panduan-bso",
+   "sources": [
+    "https://km.itb.ac.id/lembaga/bso/skhole-itb-mengajar"
+   ],
+   "origin": "unitry_2026-11-28"
+  },
+  {
+   "id": "komunitas-kamil-pascasarjana-itb",
+   "name": "Keluarga Mahasiswa Islam Pascasarjana ITB (KAMIL Pascasarjana ITB)",
+   "type": "Komunitas Pascasarjana",
+   "group": "Kajian",
+   "scope": "kampus",
+   "summary": "Komunitas keislaman dan kajian mahasiswa pascasarjana ITB.",
+   "topics": [
+    "agama Islam",
+    "pascasarjana",
+    "kajian"
+   ],
+   "ig": "https://instagram.com/kamilpascaitb",
+   "guide_id": "panduan-komunitas",
+   "sources": [
+    "https://kemahasiswaan.itb.ac.id/students-organization"
+   ],
+   "origin": "unitry_2026-11-28"
+  },
+  {
+   "id": "pusat-keluarga-mahasiswa-itb",
+   "name": "Keluarga Mahasiswa ITB (KM ITB)",
+   "type": "Lembaga Pusat",
+   "group": "Kemahasiswaan pusat",
+   "scope": "multikampus",
+   "summary": "Wadah kemahasiswaan tingkat institut yang menaungi seluruh mahasiswa S1 ITB.",
+   "guide_id": "panduan-anggota-km",
+   "sources": [
+    "https://itb.ac.id/keluarga-mahasiswa"
+   ],
+   "origin": "unitry_2026-11-28"
+  },
+  {
+   "id": "pusat-kabinet-km-itb",
+   "name": "Kabinet KM ITB",
+   "type": "Lembaga Pusat",
+   "group": "Kemahasiswaan pusat",
+   "scope": "multikampus",
+   "summary": "Lembaga eksekutif pusat yang menjalankan program kerja kemahasiswaan lintas lembaga dan kementerian.",
+   "guide_id": "panduan-kabinet",
+   "sources": [
+    "https://itb.ac.id/keluarga-mahasiswa"
+   ],
+   "origin": "unitry_2026-11-28"
+  },
+  {
+   "id": "pusat-kongres-km-itb",
+   "name": "Kongres KM ITB",
+   "type": "Lembaga Pusat",
+   "group": "Kemahasiswaan pusat",
+   "scope": "multikampus",
+   "summary": "Lembaga legislatif tertinggi dan forum perwakilan himpunan mahasiswa melalui senator.",
+   "guide_id": "panduan-senator",
+   "sources": [
+    "https://itb.ac.id/keluarga-mahasiswa"
+   ],
+   "origin": "unitry_2026-11-28"
+  },
+  {
+   "id": "pusat-mwa-wm-itb",
+   "name": "MWA Wakil Mahasiswa ITB (MWA-WM ITB)",
+   "type": "Lembaga Pusat",
+   "group": "Kemahasiswaan pusat",
+   "scope": "multikampus",
+   "summary": "Perwakilan mahasiswa di Majelis Wali Amanat ITB untuk advokasi kebijakan tingkat institut.",
+   "guide_id": "panduan-wakil",
+   "sources": [
+    "https://itb.ac.id/keluarga-mahasiswa"
+   ],
+   "origin": "unitry_2026-11-28"
+  },
+  {
+   "id": "chapter-180dc-itb",
+   "name": "180 Degrees Consulting ITB (180DC ITB)",
+   "type": "Chapter Nasional/Internasional",
+   "group": "Consulting dan Bisnis",
+   "scope": "internasional",
+   "summary": "Cabang ITB dari jaringan konsultasi manajemen mahasiswa global yang mendampingi organisasi nirlaba dan wirausaha sosial.",
+   "topics": [
+    "consulting",
+    "strategi bisnis",
+    "social impact"
+   ],
+   "guide_id": "panduan-chapter-nasional",
+   "origin": "curated_itb_ecosystem",
+   "verify_note": "Konfirmasi kanal resmi dan jadwal oprek periode berjalan"
+  },
+  {
+   "id": "chapter-aiesec-bandung",
+   "name": "AIESEC in Bandung (Ekosistem ITB)",
+   "type": "Chapter Nasional/Internasional",
+   "group": "Kepemimpinan dan Global",
+   "scope": "internasional",
+   "summary": "Organisasi kepemimpinan pemuda internasional dengan program pertukaran global, pengembangan kepemimpinan, dan dampak sosial.",
+   "topics": [
+    "kepemimpinan",
+    "pertukaran internasional",
+    "SDGs"
+   ],
+   "guide_id": "panduan-chapter-nasional",
+   "origin": "curated_itb_ecosystem",
+   "verify_note": "Konfirmasi kanal resmi dan jadwal oprek periode berjalan"
+  },
+  {
+   "id": "chapter-hult-prize-itb",
+   "name": "Hult Prize at ITB",
+   "type": "Chapter Nasional/Internasional",
+   "group": "Consulting dan Bisnis",
+   "scope": "internasional",
+   "summary": "Program dan komunitas kompetisi kewirausahaan sosial tingkat kampus ITB bagian dari jaringan global Hult Prize.",
+   "topics": [
+    "social entrepreneurship",
+    "startup",
+    "kompetisi global"
+   ],
+   "guide_id": "panduan-chapter-nasional",
+   "origin": "curated_itb_ecosystem",
+   "verify_note": "Konfirmasi kanal resmi dan jadwal oprek periode berjalan"
+  },
+  {
+   "id": "chapter-gdgoc-itb",
+   "name": "Google Developer Group on Campus ITB (GDGoC ITB)",
+   "aliases": [
+    "GDSC ITB",
+    "Google Developer Student Clubs ITB"
+   ],
+   "type": "Chapter Nasional/Internasional",
+   "group": "Teknologi dan Rekayasa",
+   "scope": "internasional",
+   "summary": "Komunitas pengembang teknologi mahasiswa di ITB di bawah naungan Google untuk pembelajaran software engineering, cloud, dan AI.",
+   "topics": [
+    "software engineering",
+    "AI",
+    "cloud",
+    "komunitas developer"
+   ],
+   "guide_id": "panduan-chapter-nasional",
+   "origin": "curated_itb_ecosystem",
+   "verify_note": "Konfirmasi kanal resmi dan jadwal oprek periode berjalan"
+  },
+  {
+   "id": "chapter-ieee-sb-itb",
+   "name": "IEEE Student Branch ITB (IEEE SB ITB)",
+   "type": "Chapter Nasional/Internasional",
+   "group": "Teknologi dan Rekayasa",
+   "scope": "internasional",
+   "summary": "Cabang mahasiswa internasional IEEE di ITB untuk pengembangan teknologi elektro, komputasi, dan riset rekayasa.",
+   "topics": [
+    "teknik elektro",
+    "komputasi",
+    "riset teknologi"
+   ],
+   "guide_id": "panduan-chapter-nasional",
+   "origin": "curated_itb_ecosystem",
+   "verify_note": "Konfirmasi kanal resmi dan jadwal oprek periode berjalan"
+  }
+ ],
+ "committees": [
+  {
+   "id": "panitia-ami-2026",
+   "name": "Aku Masuk ITB (AMI)",
+   "edition": "2026",
+   "organizer": "Kabinet KM ITB",
+   "category": "Sosialisasi & Pendidikan",
+   "summary": "Mengenalkan perkuliahan dan kehidupan kampus ITB kepada siswa sekolah menengah melalui sosialisasi dan tryout.",
+   "recruitment_status": "belum_terverifikasi",
+   "typical_window": "Okt–Feb",
+   "guide_id": "panduan-panitia",
+   "sources": [
+    "https://kemahasiswaan.itb.ac.id/students-organization"
+   ],
+   "origin": "unitry_2026-11-28"
+  },
+  {
+   "id": "panitia-ukm-fest-2026",
+   "name": "UKM Fest",
+   "edition": "2026",
+   "organizer": "Kabinet KM ITB",
+   "category": "Festival & Pameran",
+   "summary": "Panggung bersama bagi unit kegiatan mahasiswa untuk menampilkan karya dan kegiatan.",
+   "recruitment_status": "belum_terverifikasi",
+   "guide_id": "panduan-panitia",
+   "sources": [
+    "https://kemahasiswaan.itb.ac.id/students-organization"
+   ],
+   "origin": "unitry_2026-11-28"
+  },
+  {
+   "id": "panitia-oskm-itb-2026",
+   "name": "OSKM ITB (KAT ITB)",
+   "edition": "2026",
+   "organizer": "Kabinet KM ITB",
+   "category": "Kaderisasi & Mahasiswa Baru",
+   "summary": "Orientasi mahasiswa baru dan pengenalan kehidupan kemahasiswaan ITB.",
+   "recruitment_status": "belum_terverifikasi",
+   "typical_window": "Apr–Agu",
+   "documented_roles": [
+    {
+     "edition": "2024",
+     "role": "Mentor",
+     "desc": "Mendampingi kelompok mahasiswa baru dalam sesi mentoring.",
+     "source": "https://itb.ac.id/berita/dari-kami-untuk-kamu-mengenal-lebih-dekat-dengan-mentoring-oskm-itb-2024/61323"
+    }
+   ],
+   "guide_id": "panduan-panitia",
+   "sources": [
+    "https://kemahasiswaan.itb.ac.id/students-organization"
+   ],
+   "origin": "unitry_2026-11-28"
+  },
+  {
+   "id": "panitia-ohu-itb-2026",
+   "name": "Open House Unit ITB (OHU)",
+   "edition": "2026",
+   "organizer": "Kabinet KM ITB",
+   "category": "Kaderisasi & Mahasiswa Baru",
+   "summary": "Ajang pameran UKM bagi mahasiswa baru untuk bertemu pengurus unit dan mengenal kegiatan mereka.",
+   "recruitment_status": "belum_terverifikasi",
+   "typical_window": "Mei–Agu",
+   "guide_id": "panduan-panitia",
+   "sources": [
+    "https://kemahasiswaan.itb.ac.id/students-organization"
+   ],
+   "origin": "unitry_2026-11-28"
+  }
+ ],
+ "onboarding_guides": {
+  "panduan-ukm": {
+   "title": "Kenalan dan daftar ke unit (UKM)",
+   "eligibility": "Umumnya terbuka bagi mahasiswa TPB (tahun pertama) maupun tingkat atas lintas jurusan.",
+   "typical_flow": [
+    "Eksplorasi saat OHU / IG unit",
+    "Isi form oprek",
+    "Wawancara / uji minat (opsional)",
+    "Kaderisasi / diklat dasar (PPAB/magang)",
+    "Pelantikan anggota"
+   ],
+   "steps": [
+    "Pilih unit berdasarkan kegiatan yang ingin dicoba; buka kanal unit atau temui pengurus saat Open House Unit (OHU).",
+    "Tanyakan kelayakan angkatan dan kampus, jadwal latihan, serta kebutuhan biaya atau peralatan.",
+    "Jika penerimaan dibuka, isi formulir dan ikuti tahapan seleksi/orientasi sesuai pengumuman periode berjalan."
+   ],
+   "sources": [
+    "https://ohu-kat.itb.ac.id/",
+    "https://kemahasiswaan.itb.ac.id/students-organization"
+   ]
+  },
+  "panduan-hmps": {
+   "title": "Masuk melalui program studi (HMPS)",
+   "eligibility": "Khusus mahasiswa yang telah masuk penjurusan/program studi terkait (umumnya mulai semester 3 setelah lulus TPB).",
+   "typical_flow": [
+    "Penjurusan prodi (akhir TPB)",
+    "Sosialisasi & pendaftaran kaderisasi",
+    "Masa bimbingan / orientasi keprofesian",
+    "Pelantikan anggota biasa HMPS"
+   ],
+   "steps": [
+    "Cocokkan program studi dan kampusmu dengan profil himpunan; periksa apakah kampusmu memiliki komisariat (Jatinangor/Cirebon).",
+    "Hubungi pengurus himpunan atau komisariat untuk informasi pengenalan mahasiswa prodi pada angkatanmu.",
+    "Minta jadwal kaderisasi, syarat keanggotaan, dan prosedur konfirmasi langsung dari pengurus."
+   ],
+   "sources": [
+    "https://itb.ac.id/himpunan-mahasiswa",
+    "https://km.itb.ac.id/lembaga/hmps"
+   ]
+  },
+  "panduan-bso": {
+   "title": "Ikut kegiatan badan semi otonom (BSO)",
+   "steps": [
+    "Baca profil dan hubungi pengelola lewat kanal yang dicantumkan.",
+    "Sebutkan kegiatan yang diminati; tanyakan perbedaan peran peserta, relawan, dan pengurus beserta syaratnya.",
+    "Ikuti petunjuk pengelola untuk periode dan peran yang dipilih."
+   ],
+   "sources": [
+    "https://km.itb.ac.id/lembaga/bso"
+   ]
+  },
+  "panduan-komunitas": {
+   "title": "Ikut kegiatan komunitas pascasarjana",
+   "steps": [
+    "Baca profil dan hubungi pengelola lewat kanal resmi.",
+    "Sebutkan kegiatan yang diminati; tanyakan perbedaan peran peserta, relawan, dan pengurus serta syaratnya.",
+    "Ikuti petunjuk pengelola untuk periode dan peran yang dipilih."
+   ],
+   "sources": [
+    "https://kemahasiswaan.itb.ac.id/students-organization"
+   ]
+  },
+  "panduan-anggota-km": {
+   "title": "Keanggotaan KM ITB",
+   "steps": [
+    "Mahasiswa program sarjana (S1) ITB merupakan anggota Keluarga Mahasiswa (KM) ITB sesuai aturan keanggotaan yang berlaku."
+   ],
+   "sources": [
+    "https://itb.ac.id/keluarga-mahasiswa"
+   ]
+  },
+  "panduan-kabinet": {
+   "title": "Terlibat di Kabinet KM ITB",
+   "eligibility": "Terbuka melalui open recruitment staf kementerian/biro atau kepanitiaan program kerja Kabinet KM ITB.",
+   "steps": [
+    "Kenali struktur kementerian, biro, dan program kerja pada kabinet periode berjalan.",
+    "Pantau kanal Kabinet KM ITB untuk pendaftaran staf kementerian atau kepanitiaan program yang diminati."
+   ],
+   "sources": [
+    "https://itb.ac.id/keluarga-mahasiswa",
+    "https://km.itb.ac.id/"
+   ]
+  },
+  "panduan-senator": {
+   "title": "Perwakilan di Kongres KM ITB",
+   "steps": [
+    "Kongres beranggotakan senator perwakilan dari himpunan mahasiswa.",
+    "Hubungi himpunanmu untuk mengetahui mekanisme pemilihan/penunjukan senator dan masa jabatannya."
+   ],
+   "sources": [
+    "https://itb.ac.id/keluarga-mahasiswa"
+   ]
+  },
+  "panduan-wakil": {
+   "title": "Perwakilan di MWA-WM ITB",
+   "steps": [
+    "Untuk jabatan Wakil Mahasiswa MWA, periksa ketentuan Pemilihan Raya (Pemilu KM ITB) pada periode berjalan.",
+    "Untuk bergabung sebagai staf atau tim pendukung, pantau rekrutmen terbuka dari tim MWA-WM ITB."
+   ],
+   "sources": [
+    "https://itb.ac.id/keluarga-mahasiswa"
+   ]
+  },
+  "panduan-panitia": {
+   "title": "Mencari dan mendaftar posisi panitia",
+   "typical_flow": [
+    "Pengumuman oprek (IG/LINE/kanal lembaga)",
+    "Isi form & pilih divisi",
+    "Wawancara / FGD / studi kasus",
+    "Pengumuman staf",
+    "Onboarding & eksekusi acara"
+   ],
+   "steps": [
+    "Cari pengumuman penerimaan panitia untuk nama acara dan edisi berjalan pada kanal penyelenggara.",
+    "Cek divisi/peran yang dibuka, kampus penugasan, syarat angkatan, dan komitmen waktu dari persiapan hingga hari-H.",
+    "Gunakan formulir resmi panitia dan ikuti seleksi atau pembekalan jika dipersyaratkan."
+   ],
+   "sources": [
+    "https://kemahasiswaan.itb.ac.id/students-organization"
+   ]
+  },
+  "panduan-chapter-nasional": {
+   "title": "Masuk Student Chapter Nasional / Internasional & Consulting Club",
+   "eligibility": "Umumnya terbuka lintas jurusan (terutama untuk consulting, leadership, tech/developer) atau khusus rumpun jurusan terkait (untuk chapter profesi seperti SPE/AIChE/ASME/IAGI).",
+   "typical_flow": [
+    "Pantau oprek tahunan/semesteran (IG/LinkedIn)",
+    "Submit CV & esai motivasi",
+    "Case interview / FGD / technical assessment (khusus consulting & tech)",
+    "Wawancara",
+    "Onboarding & proyek/mentoring"
+   ],
+   "steps": [
+    "Identifikasi apakah chapter bersifat terbuka lintas jurusan (mis. shARE, 180DC, AIESEC, GDGoC, SRE) atau terikat rumpun keilmuan (mis. SPE, AIChE, ASME, SM-IAGI).",
+    "Siapkan CV, portofolio relevan, atau latihan studi kasus bisnis/teknis (terutama untuk ranah consulting dan teknologi).",
+    "Ikuti open recruitment per batch yang diumumkan di Instagram atau LinkedIn resmi chapter terkait."
+   ]
+  }
+ }
+}

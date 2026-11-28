@@ -5,6 +5,10 @@ import '../../support/app_harness.dart';
 
 void main() {
   testWidgets('summarises the saved preferences', (tester) async {
+    // Layar tinggi supaya seluruh ringkasan terbangun tanpa menggulir.
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await pumpApp(tester, auth: await signedIn(), initial: '/profile');
     expect(find.text('Desain'), findsOneWidget);
     expect(find.text('Cari teman proyek'), findsOneWidget);

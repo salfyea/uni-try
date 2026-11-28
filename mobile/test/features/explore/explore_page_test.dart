@@ -15,7 +15,7 @@ void main() {
 
   testWidgets('kind filter narrows the list', (tester) async {
     await pumpApp(tester, auth: await signedIn(), initial: '/explore');
-    await tester.tap(find.text('Kumpul Rutin'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Kumpul Rutin'));
     await tester.pumpAndSettle();
     expect(find.text('Lari Sore Saraga'), findsOneWidget);
     expect(find.text('Gerakkan Robot Pertamamu'), findsNothing);

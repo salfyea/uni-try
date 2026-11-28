@@ -40,6 +40,8 @@ void main() {
     final h = await pumpApp(tester, auth: await signedIn());
     await tester.scrollUntilVisible(find.text('Gerakkan Robot Pertamamu'), 200);
     expect(find.text('Gerakkan Robot Pertamamu'), findsOneWidget);
+    await tester.ensureVisible(find.text('Lihat semua'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Lihat semua'));
     await tester.pumpAndSettle();
     expect(h.location, '/recommendations');
@@ -61,11 +63,22 @@ void main() {
     );
   });
 
-  testWidgets('the map placeholder leads to the list', (tester) async {
+  testWidgets('shortcut tiles lead to the matching tabs', (tester) async {
     final h = await pumpApp(tester, auth: await signedIn());
-    await tester.tap(find.text('Lihat daftar kegiatan'));
+    await tester.ensureVisible(find.text('Cari kegiatan'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cari kegiatan'));
     await tester.pumpAndSettle();
     expect(h.location, '/explore');
+  });
+
+  testWidgets('home shows level, weekly quests and the mascot line', (
+    tester,
+  ) async {
+    await pumpApp(tester, auth: await signedIn());
+    await tester.scrollUntilVisible(find.text('Tantangan'), 200);
+    expect(find.text('Daftar satu kegiatan'), findsOneWidget);
+    expect(find.text('Hadir di satu kegiatan'), findsOneWidget);
   });
 
   testWidgets('empty day says so', (tester) async {

@@ -9,6 +9,10 @@ import '../../core/widgets/async_view.dart';
 import '../../data/booking_repository.dart';
 import '../../models/booking.dart';
 import '../../models/enums.dart';
+import '../../ui/confetti.dart';
+import '../../ui/pixel_art.dart';
+import '../../ui/sprites.dart';
+import '../../ui/widgets.dart';
 
 const _sprintSteps = {
   NextStep.join: 'Ingin bergabung',
@@ -105,6 +109,7 @@ class _ReflectionFormState extends State<_ReflectionForm> {
         nextStep: _next!,
       );
       _done = true;
+      if (mounted) showConfetti(context);
     } catch (e) {
       _error = errorMessage(e);
     }
@@ -147,7 +152,13 @@ class _ReflectionFormState extends State<_ReflectionForm> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              PixelSprite(Sprites.triHappy, pixel: 6),
+              const SizedBox(height: 12),
               const Text('Refleksi tersimpan'),
+              if (widget.saved == null) ...[
+                const SizedBox(height: 6),
+                const Eyebrow('+10 XP untuk refleksimu'),
+              ],
               const SizedBox(height: 16),
               if (_joinUri != null)
                 FilledButton(

@@ -1,4 +1,11 @@
 import 'package:flutter/material.dart';
+
+import '../../ui/cards.dart';
+import '../../ui/palette.dart';
+import '../../ui/pixel_art.dart';
+import '../../ui/sprites.dart';
+import '../../ui/widgets.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -95,15 +102,78 @@ class _TicketBody extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Text(b.activity.title, style: text.headlineSmall),
-        Text(b.activity.provider.name),
-        const SizedBox(height: 12),
-        Text(formatWibRange(s.startsAt, s.endsAt), style: text.titleMedium),
-        Text('${s.location} · ${campusLabels[s.campus]}'),
-        Text('Fasilitator: ${s.facilitator}'),
-        const SizedBox(height: 12),
-        Text(_status(now), style: text.titleSmall),
-        const SizedBox(height: 24),
+        SoftCard(
+          padding: EdgeInsets.zero,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Eyebrow('Tiket'),
+                          const SizedBox(height: 6),
+                          Semantics(
+                            header: true,
+                            child: Text(
+                              b.activity.title,
+                              style: text.headlineSmall,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            b.activity.provider.name,
+                            style: text.bodyMedium,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    PixelSprite(Sprites.ticket, pixel: 4),
+                  ],
+                ),
+              ),
+              const _Perforation(),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      formatWibRange(s.startsAt, s.endsAt),
+                      style: text.titleMedium,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${s.location} · ${campusLabels[s.campus]}',
+                      style: text.bodyMedium,
+                    ),
+                    Text(
+                      'Fasilitator: ${s.facilitator}',
+                      style: text.bodyMedium,
+                    ),
+                    const SizedBox(height: 14),
+                    InfoChip(
+                      _status(now),
+                      color:
+                          s.isCancelled || b.status == BookingStatus.cancelled
+                          ? context.hue.coral.withValues(alpha: 0.3)
+                          : b.attendedAt != null
+                          ? context.hue.mint.withValues(alpha: 0.4)
+                          : context.hue.butter.withValues(alpha: 0.4),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
         if (canScan)
           FilledButton(
             onPressed: () async {
@@ -130,4 +200,50 @@ class _TicketBody extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Garis putus-putus dengan takik di kiri-kanan, seperti sobekan tiket.
+class _Perforation extends StatelessWidget {
+  const _Perforation();
+
+  @override
+  Widget build(BuildContext context) {
+    final h = context.hue;
+    return SizedBox(
+      height: 14,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Row(
+            children: [
+              for (var i = 0; i < 28; i++)
+                Expanded(
+                  child: i.isEven
+                      ? Container(height: 2, color: h.line)
+                      : const SizedBox(),
+                ),
+            ],
+          ),
+          Positioned(left: -8, child: _Notch(h.paper, h.line)),
+          Positioned(right: -8, child: _Notch(h.paper, h.line)),
+        ],
+      ),
+    );
+  }
+}
+
+class _Notch extends StatelessWidget {
+  const _Notch(this.fill, this.line);
+  final Color fill, line;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 16,
+    height: 16,
+    decoration: BoxDecoration(
+      color: fill,
+      shape: BoxShape.circle,
+      border: Border.all(color: line, width: 1.5),
+    ),
+  );
 }
