@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../ui/pixel_art.dart';
+import '../../ui/sprites.dart';
+import '../../ui/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -189,7 +192,6 @@ class _QuizPageState extends State<QuizPage> {
     final tags = context.watch<ProfileController>().tags;
     final last = _step == _titles.length - 1;
     final ready = tags is AsyncData<List<Tag>> && _stepValid(tags.value);
-    final colors = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(title: const Text('Matchmaker')),
       body: AsyncView(
@@ -204,27 +206,15 @@ class _QuizPageState extends State<QuizPage> {
             vertical: 20,
           ),
           children: [
-            Text(
-              'Langkah ${_step + 1} dari ${_titles.length}',
-              style: Theme.of(context).textTheme.labelLarge,
-            ),
-            const SizedBox(height: 8),
             Row(
               children: [
-                for (var index = 0; index < _titles.length; index++)
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 2),
-                      child: ColoredBox(
-                        color: index <= _step
-                            ? colors.primary
-                            : colors.surfaceContainerHighest,
-                        child: const SizedBox(height: 8),
-                      ),
-                    ),
-                  ),
+                PixelSprite(_step == _titles.length - 1 ? Sprites.triHappy : Sprites.triIdle, pixel: 3),
+                const SizedBox(width: 12),
+                Eyebrow('Langkah ${_step + 1} dari ${_titles.length}'),
               ],
             ),
+            const SizedBox(height: 8),
+            PixelBar(value: (_step + 1) / _titles.length, segments: _titles.length * 2, height: 12),
             const SizedBox(height: 24),
             Semantics(
               header: true,

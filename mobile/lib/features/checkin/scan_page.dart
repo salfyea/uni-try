@@ -5,6 +5,9 @@ import 'package:provider/provider.dart';
 import '../../app.dart';
 import '../../core/api/api_exception.dart';
 import 'checkin_code.dart';
+import '../../ui/confetti.dart';
+import '../../ui/pixel_art.dart';
+import '../../ui/sprites.dart';
 
 /// Scan QR check-in dari fasilitator (M11).
 class ScanPage extends StatefulWidget {
@@ -39,6 +42,7 @@ class _ScanPageState extends State<ScanPage> {
       );
       _doneSession = parsed.sessionId;
       _message = 'Check-in berhasil';
+      if (mounted) showConfetti(context);
     } catch (e) {
       _message = errorMessage(e);
     }
@@ -56,6 +60,10 @@ class _ScanPageState extends State<ScanPage> {
           child: Column(
             children: [
               if (_busy) const CircularProgressIndicator(),
+              if (_doneSession != null) ...[
+                PixelSprite(Sprites.triHappy, pixel: 5),
+                const SizedBox(height: 8),
+              ],
               Text(
                 _message ??
                     'Arahkan kamera ke QR yang ditunjukkan fasilitator.',

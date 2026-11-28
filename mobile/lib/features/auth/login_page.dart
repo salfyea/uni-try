@@ -36,6 +36,7 @@ class _LoginPageState extends State<LoginPage> {
     final auth = context.watch<AuthController>();
     return AuthForm(
       title: 'Masuk',
+      subtitle: 'Coba satu kegiatan baru, kumpulkan stempelnya.',
       busy: auth.busy,
       error: auth.error,
       submitLabel: 'Masuk',
@@ -61,14 +62,6 @@ class _LoginPageState extends State<LoginPage> {
                       await auth.loginWithSsoItb();
                     }
                   },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF003B73),
-              foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
             icon: const Icon(Icons.school, size: 20),
             label: const Text(
               'Masuk dengan Akun ITB (SSO)',

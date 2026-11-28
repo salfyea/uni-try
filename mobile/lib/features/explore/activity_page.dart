@@ -11,6 +11,11 @@ import '../../core/widgets/async_view.dart';
 import '../../models/activity.dart';
 import '../../models/enums.dart';
 import '../../models/session.dart';
+import '../../ui/avatar.dart';
+import '../../ui/cards.dart';
+import '../../ui/confetti.dart';
+import '../../ui/palette.dart';
+import '../../ui/widgets.dart';
 import '../booking/booking_controller.dart';
 import 'labels.dart';
 
@@ -81,32 +86,42 @@ class _ActivityBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final h = context.hue;
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Text(a.title, style: text.headlineSmall),
+        Eyebrow(kindLabels[a.kind]!),
+        const SizedBox(height: 6),
+        Semantics(header: true, child: Text(a.title, style: text.headlineSmall)),
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton(
+            style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: Alignment.centerLeft),
             onPressed: () => context.push('/providers/${a.provider.id}'),
             child: Text(a.provider.name),
           ),
         ),
-        Text(a.description),
-        const SizedBox(height: 12),
-        _Info('Jenis', kindLabels[a.kind]!),
-        _Info('Level', levelLabels[a.level]!),
-        _Info('Durasi', '${a.durationMin} menit'),
-        _Info('Biaya', formatCost(a.cost)),
-        if (a.expectations.isNotEmpty)
-          _Info('Yang akan kamu alami', a.expectations),
+        Text(a.description, style: text.bodyLarge),
+        const SizedBox(height: 16),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            InfoChip(levelLabels[a.level]!),
+            InfoChip('${a.durationMin} menit', color: h.sky.withValues(alpha: 0.28)),
+            InfoChip(formatCost(a.cost), color: h.butter.withValues(alpha: 0.35)),
+          ],
+        ),
+        const SizedBox(height: 16),
+        if (a.expectations.isNotEmpty) _Info('Yang akan kamu alami', a.expectations),
         if (a.requirements.isNotEmpty) _Info('Syarat', a.requirements),
         if (a.bringItems.isNotEmpty) _Info('Bawa', a.bringItems),
         if (a.dressCode.isNotEmpty) _Info('Pakaian', a.dressCode),
-        const SizedBox(height: 16),
-        Text('Jadwal', style: text.titleMedium),
+        const SizedBox(height: 12),
+        const SectionHeader(eyebrow: 'Pilih waktumu', title: 'Jadwal'),
+        const SizedBox(height: 12),
         if (a.sessions.isEmpty) const Text('Belum ada jadwal.'),
-        for (final s in a.sessions) _SessionTile(s, a.kind),
+        for (final s in a.sessions) ...[_SessionTile(s, a.kind), const SizedBox(height: 10)],
       ],
     );
   }
@@ -119,16 +134,16 @@ class _Info extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 4),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          width: 120,
-          child: Text(label, style: Theme.of(context).textTheme.labelLarge),
-        ),
-        Expanded(child: Text(value)),
-      ],
+    padding: const EdgeInsets.only(bottom: 12),
+    child: SoftCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Eyebrow(label),
+          const SizedBox(height: 6),
+          Text(value, style: Theme.of(context).textTheme.bodyLarge),
+        ],
+      ),
     ),
   );
 }
@@ -144,6 +159,7 @@ class _SessionTile extends StatelessWidget {
     if (!context.mounted) return;
     switch (outcome) {
       case BookOutcome.ok:
+        showConfetti(context);
         context.push('/tickets/${s.id}');
       case BookOutcome.failed:
         ScaffoldMessenger.of(context)
@@ -158,25 +174,53 @@ class _SessionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final busy = context.watch<BookingController>().busy;
     final open = !s.isCancelled && context.read<Clock>()().isBefore(s.startsAt);
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      title: Text(formatWibRange(s.startsAt, s.endsAt)),
-      subtitle: Column(
+    // Jumlah yang ikut hanya diketahui bila kuota terbatas; gambarnya sekadar penanda jumlah.
+    final joined = (s.capacity != null && s.remaining != null) ? s.capacity! - s.remaining! : 0;
+    final shown = joined.clamp(0, 4);
+    return SoftCard(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('${s.location} · ${campusLabels[s.campus]} · ${s.facilitator}'),
-          Text(seatStatus(s)),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(formatWibRange(s.startsAt, s.endsAt), style: Theme.of(context).textTheme.titleSmall),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${s.location} · ${campusLabels[s.campus]} · ${s.facilitator}',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+              if (!s.isCancelled) ...[
+                const SizedBox(width: 12),
+                FilledButton(
+                  onPressed: open && !s.isFull && !busy ? () => _book(context) : null,
+                  child: Text(kind == ActivityKind.meetup ? 'Aku ikut' : 'Daftar'),
+                ),
+              ],
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              if (shown > 0) ...[
+                AvatarStack(
+                  people: [for (var i = 0; i < shown; i++) AvatarSpec.fromSeed(s.id * 13 + i)],
+                  extra: joined - shown,
+                ),
+                const SizedBox(width: 10),
+              ],
+              Expanded(child: Text(seatStatus(s), style: Theme.of(context).textTheme.bodySmall)),
+            ],
+          ),
         ],
       ),
-      isThreeLine: true,
-      trailing: s.isCancelled
-          ? null
-          : FilledButton(
-              onPressed: open && !s.isFull && !busy
-                  ? () => _book(context)
-                  : null,
-              child: Text(kind == ActivityKind.meetup ? 'Aku ikut' : 'Daftar'),
-            ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/format/money.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -9,6 +10,9 @@ import '../../models/enums.dart';
 import '../matchmaker/profile_controller.dart';
 import 'explore_controller.dart';
 import 'labels.dart';
+import '../../ui/cards.dart';
+import '../../ui/pixel_art.dart';
+import '../../ui/sprites.dart';
 
 class ExplorePage extends StatelessWidget {
   const ExplorePage({super.key});
@@ -53,13 +57,15 @@ class ExplorePage extends StatelessWidget {
                 onRetry: c.retry,
                 isEmpty: (List<Activity> l) => l.isEmpty,
                 emptyText: 'Belum ada kegiatan untuk filter ini.',
-                builder: (List<Activity> list) => ListView.builder(
+                builder: (List<Activity> list) => ListView.separated(
+                  padding: const EdgeInsets.all(16),
                   itemCount: list.length,
-                  itemBuilder: (_, i) => ListTile(
-                    title: Text(list[i].title),
-                    subtitle: Text(
-                      '${list[i].provider.name} · ${kindLabels[list[i].kind]}',
-                    ),
+                  separatorBuilder: (_, _) => const SizedBox(height: 10),
+                  itemBuilder: (_, i) => ListingCard(
+                    eyebrow: kindLabels[list[i].kind],
+                    title: list[i].title,
+                    lines: ['${list[i].provider.name} · ${list[i].durationMin} menit · ${formatCost(list[i].cost)}'],
+                    leading: PixelSprite(list[i].kind == ActivityKind.sprint ? Sprites.bolt : Sprites.heart, pixel: 3),
                     onTap: () => context.push('/activities/${list[i].id}'),
                   ),
                 ),

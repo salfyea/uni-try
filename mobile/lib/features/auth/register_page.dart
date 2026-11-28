@@ -44,6 +44,7 @@ class _RegisterPageState extends State<RegisterPage> {
     final auth = context.watch<AuthController>();
     return AuthForm(
       title: 'Daftar',
+      subtitle: 'Pakai email kampusmu, lalu verifikasi dengan kode.',
       busy: auth.busy,
       error: auth.error,
       submitLabel: 'Daftar',

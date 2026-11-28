@@ -91,11 +91,9 @@ class _PassportPageState extends State<PassportPage> {
         Align(alignment: Alignment.centerLeft, child: FilledButton(onPressed: loader.load, child: const Text('Coba lagi'))),
       ],
       AsyncData(:final value) => [
-        SectionHeader(
-          eyebrow: 'Buku stempel',
-          title: '${value.length} stempel',
-          action: Text('Riwayat kegiatan yang sudah kamu coba', style: Theme.of(context).textTheme.bodySmall),
-        ),
+        SectionHeader(eyebrow: 'Buku stempel', title: '${value.length} stempel'),
+        const SizedBox(height: 4),
+        Text('Riwayat kegiatan yang sudah kamu coba.', style: Theme.of(context).textTheme.bodySmall),
         const SizedBox(height: 14),
         if (value.isEmpty) ...[
           SoftCard(

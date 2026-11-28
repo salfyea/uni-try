@@ -48,6 +48,10 @@ Future<Harness> pumpApp(
   OpenLink? openLink,
   CodeScanner? scanner,
 }) async {
+  // Ukuran HP yang tinggi: layar kini lebih panjang, dan daftar malas hanya membangun yang terlihat.
+  tester.view.physicalSize = const Size(400, 2400);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
   final store = await testStore();
   store.put('profile', profile?.toJson());
   seed?.call(store);

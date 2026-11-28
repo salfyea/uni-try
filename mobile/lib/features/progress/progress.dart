@@ -102,7 +102,7 @@ Progress computeProgress({
   final attended = bookings.where((b) => b.attendedAt != null).toList();
   final reflections = attended.where((b) => b.reflectionDone).length;
   final upcoming = bookings
-      .where((b) => b.status == BookingStatus.booked && !b.session.isCancelled && b.session.endsAt.isAfter(now))
+      .where((b) => b.status == BookingStatus.booked && !b.session.isCancelled && b.attendedAt == null && b.session.endsAt.isAfter(now))
       .length;
   final activeBookings = bookings.where((b) => b.status == BookingStatus.booked && !b.session.isCancelled).length;
   final categories = {for (final s in stamps) s.category};
