@@ -83,6 +83,15 @@ def error_response(error):
     return jsonify(error=error.description), error.code
 
 
+@app.errorhandler(Exception)
+def unexpected_error(error):
+    # Clients always expect a JSON body, never a stack trace or an HTML error page.
+    app.logger.exception("unhandled error")
+    if type(error).__module__.startswith("psycopg") and type(error).__name__ == "OperationalError":
+        return jsonify(error="Database sedang sibuk. Coba lagi sebentar lagi."), 503, {"Retry-After": "5"}
+    return jsonify(error="Terjadi kesalahan di server. Coba lagi nanti."), 500
+
+
 def body():
     data = request.get_json()
     if not isinstance(data, dict):
@@ -120,6 +129,32 @@ def cors(response):
         response.headers["Access-Control-Allow-Origin"] = "*"
         response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS"
         response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+        response.headers["Access-Control-Max-Age"] = "600"
+        # Responses carry personal data and tokens, so shared caches must not keep them.
+        response.headers.setdefault("Cache-Control", "no-store")
+    return response
+
+
+# Pages that handle sign-in tokens get a strict policy. The student web app and the landing
+# page load fonts, CanvasKit and inline bootstrap code, so they only get the basic headers.
+STRICT_PAGES = {"dashboard", "roster_page", "itb_sso_callback"}
+
+
+@app.after_request
+def security_headers(response):
+    headers = response.headers
+    headers.setdefault("X-Content-Type-Options", "nosniff")
+    headers.setdefault("X-Frame-Options", "DENY")
+    headers.setdefault("Referrer-Policy", "no-referrer")
+    headers.setdefault("Permissions-Policy", "camera=(self), microphone=(), geolocation=()")
+    if request.is_secure or os.getenv("VERCEL"):
+        headers.setdefault("Strict-Transport-Security", "max-age=31536000")
+    if request.endpoint in STRICT_PAGES:
+        script = f"'nonce-{g.csp_nonce}'" if "csp_nonce" in g else "'self'"
+        headers.setdefault("Content-Security-Policy",
+                           f"default-src 'self'; script-src 'self' {script}; style-src 'self' 'unsafe-inline'; "
+                           "img-src 'self' data:; connect-src 'self'; base-uri 'none'; "
+                           "form-action 'self'; frame-ancestors 'none'")
     return response
 
 
@@ -138,15 +173,55 @@ def send_otp(email, code):
     send_email(message)
 
 
-def send_email(message):
+def smtp_send(message):
+    message["From"] = os.environ["SMTP_FROM"]
+    with smtplib.SMTP(os.environ["SMTP_HOST"], int(os.getenv("SMTP_PORT", "587")), timeout=8) as smtp:
+        smtp.starttls(context=ssl.create_default_context())
+        smtp.login(os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"])
+        smtp.send_message(message)
+
+
+def send_email(message, drop_refused=False):
     try:
-        message["From"] = os.environ["SMTP_FROM"]
-        with smtplib.SMTP(os.environ["SMTP_HOST"], int(os.getenv("SMTP_PORT", "587")), timeout=8) as smtp:
-            smtp.starttls(context=ssl.create_default_context())
-            smtp.login(os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"])
-            smtp.send_message(message)
+        smtp_send(message)
+    except smtplib.SMTPRecipientsRefused:
+        if not drop_refused:
+            abort(503, "Email belum bisa dikirim. Coba lagi nanti.")
+        # The mailbox will never accept this message. Keeping it queued would block every later
+        # cancellation behind it, and the in-app notification already exists.
+        app.logger.warning("dropping mail to a refused recipient")
     except (KeyError, ValueError, OSError, smtplib.SMTPException):
         abort(503, "Email belum bisa dikirim. Coba lagi nanti.")
+
+
+# Wrong-password guesses are counted per account in the database, because serverless
+# instances share no memory. Eight misses lock that account's password checks for 15 minutes.
+THROTTLE_LIMIT, THROTTLE_WINDOW = 8, 900
+# Checked when an account does not exist so that both cases cost the same time.
+DUMMY_HASH = generate_password_hash("unitry-dummy-password")
+
+
+def check_throttle(key):
+    row = db().execute("select window_start,failures from auth_throttle where key=?", (key,)).fetchone()
+    now = int(time.time())
+    if row and row["failures"] >= THROTTLE_LIMIT and now - row["window_start"] < THROTTLE_WINDOW:
+        response = jsonify(error="Terlalu banyak percobaan. Coba lagi beberapa menit lagi.")
+        response.status_code = 429
+        response.headers["Retry-After"] = str(THROTTLE_WINDOW - (now - row["window_start"]))
+        abort(response)
+
+
+def record_failure(key):
+    with db():
+        db().execute(f"""insert into auth_throttle(key,window_start,failures) values (?,?,1)
+            on conflict(key) do update set
+            failures=case when excluded.window_start-auth_throttle.window_start>={THROTTLE_WINDOW} then 1 else auth_throttle.failures+1 end,
+            window_start=case when excluded.window_start-auth_throttle.window_start>={THROTTLE_WINDOW} then excluded.window_start else auth_throttle.window_start end""",
+                     (key, int(time.time())))
+
+
+def clear_failures(key):
+    db().execute("delete from auth_throttle where key=?", (key,))
 
 
 def issue_code(uid, email):
@@ -179,12 +254,23 @@ def register():
     if not isinstance(password, str) or not 8 <= len(password) <= 256:
         abort(400, "Kata sandi harus 8 sampai 256 karakter.")
     with db():
+        db().execute("begin immediate")
+        hashed = generate_password_hash(password)
         user = db().execute("insert into users(email,password) values (?,?) on conflict(email) do nothing returning id",
-                            (email,generate_password_hash(password))).fetchone()
-        if not user:
-            abort(409, "Email sudah terdaftar.")
-        uid = user["id"]
-        db().execute("insert into consent values (?,?,?,0)", (uid,version,int(time.time())))
+                            (email,hashed)).fetchone()
+        if user:
+            uid = user["id"]
+        else:
+            # An account nobody has verified yet belongs to whoever proves they own the inbox.
+            # Letting a stranger's earlier sign-up block it, or keep its password, would let them
+            # take over the account once the real owner verifies the code.
+            existing = db().execute("select u.id,c.verified from users u left join consent c on c.user_id=u.id where u.email=?", (email,)).fetchone()
+            if not existing or existing["verified"]:
+                abort(409, "Email sudah terdaftar.")
+            uid = existing["id"]
+            db().execute("update users set password=? where id=?", (hashed,uid))
+        db().execute("""insert into consent values (?,?,?,0) on conflict(user_id) do update set
+                        version=excluded.version,accepted=excluded.accepted,verified=0""", (uid,version,int(time.time())))
         issue_code(uid,email)
     return {"id":uid,"email":email}, 201
 
@@ -204,7 +290,9 @@ def signed_in(uid, email):
     if db().execute("select 1 from withdrawals where user_id=?", (uid,)).fetchone():
         abort(403, "Persetujuan akun sudah ditarik.")
     token = secrets.token_urlsafe(32)
-    db().execute("insert into tokens values (?,?,?)", (digest(token),uid,int(time.time())+604800))
+    now = int(time.time())
+    db().execute("delete from tokens where expires<=?", (now,))
+    db().execute("insert into tokens values (?,?,?)", (digest(token),uid,now+604800))
     return {"token":token,"user":{"id":uid,"email":email},"user_id":uid}
 
 
@@ -231,15 +319,28 @@ def verify():
 def login():
     data = body()
     email = student_email(data)
+    key = "login:" + email
+    check_throttle(key)
     user = db().execute("select u.*, c.verified from users u left join consent c on c.user_id=u.id where email=?", (email,)).fetchone()
     password = data.get("password")
-    if not user or not isinstance(password,str) or not check_password_hash(user["password"],password):
+    valid = isinstance(password,str) and len(password) <= 256 and check_password_hash(user["password"] if user else DUMMY_HASH, password)
+    if not user or not valid:
+        record_failure(key)
         abort(400,"Email atau kata sandi salah.")
     if not user["verified"]:
         abort(403,"Akun belum terverifikasi.")
     with db():
         db().execute("begin immediate")
+        clear_failures(key)
         return signed_in(user["id"],email)
+
+
+SSO_CONSENT = "sso-itb-v1"
+
+
+def public_origin():
+    # Set PUBLIC_BASE_URL in production so SSO redirect addresses never depend on the Host header.
+    return os.getenv("PUBLIC_BASE_URL", "").rstrip("/") or request.host_url.rstrip("/")
 
 
 def sso_sign_in(email, display_name=""):
@@ -248,7 +349,7 @@ def sso_sign_in(email, display_name=""):
         abort(400, "Hanya akun resmi ITB (@mahasiswa.itb.ac.id atau @itb.ac.id) yang diizinkan.")
     with db():
         db().execute("begin immediate")
-        user = db().execute("select id from users where email=?", (email,)).fetchone()
+        user = db().execute("select u.id,c.verified from users u left join consent c on c.user_id=u.id where u.email=?", (email,)).fetchone()
         if not user:
             dummy_pass = secrets.token_hex(32)
             user = db().execute(
@@ -258,13 +359,21 @@ def sso_sign_in(email, display_name=""):
             uid = user["id"]
             db().execute(
                 "insert into consent values (?,?,?,1)",
-                (uid, "sso-itb-v1", int(time.time())),
+                (uid, SSO_CONSENT, int(time.time())),
             )
         else:
             uid = user["id"]
+            if not user["verified"]:
+                # Someone may have signed up with this address and a password they chose before the
+                # real owner ever proved the inbox. Marking the account verified would hand that
+                # stranger a working login, so the account becomes SSO-only.
+                db().execute("update users set password=? where id=?", (generate_password_hash(secrets.token_hex(32)), uid))
+                db().execute("delete from verification where user_id=?", (uid,))
+                db().execute("delete from tokens where user_id=?", (uid,))
             db().execute(
-                "insert into consent values (?,?,?,1) on conflict(user_id) do update set verified=1",
-                (uid, "sso-itb-v1", int(time.time())),
+                """insert into consent values (?,?,?,1) on conflict(user_id) do update set verified=1,
+                   version=case when consent.verified=1 then consent.version else excluded.version end""",
+                (uid, SSO_CONSENT, int(time.time())),
             )
         return signed_in(uid, email)
 
@@ -289,7 +398,7 @@ def sso_cookie_options():
 def itb_sso_init():
     next_url = sso_destination(request.args.get("next", "/dashboard"))
     mode = request.args.get("mode", os.getenv("ITB_SSO_PROVIDER", "microsoft")).lower()
-    clean_host = request.host_url.rstrip("/")
+    clean_host = public_origin()
     callback_url = f"{clean_host}/api/auth/sso/itb/callback"
     if next_url:
         callback_url += f"?next={urllib.parse.quote(next_url)}"
@@ -314,7 +423,7 @@ def itb_sso_init():
 def itb_sso_callback():
     ticket = request.args.get("ticket")
     code = request.args.get("code")
-    clean_host = request.host_url.rstrip("/")
+    clean_host = public_origin()
     callback_url = f"{clean_host}/api/auth/sso/itb/callback"
     if code and not ticket:
         state = request.args.get("state", "")
@@ -346,8 +455,9 @@ def itb_sso_callback():
         resp = jsonify({**session_data, "identity": identity})
 
     else:
+        g.csp_nonce = secrets.token_urlsafe(16)
         resp = make_response(render_template(
-            "sso_callback.html", token=token, next_url=next_url, identity=identity,
+            "sso_callback.html", token=token, next_url=next_url, identity=identity, nonce=g.csp_nonce,
         ))
     for cookie in ("sso_pkce", "sso_state", "sso_next", "sso_cas_service"):
         resp.delete_cookie(cookie, path="/api/auth/sso/itb/callback")
@@ -360,7 +470,7 @@ def itb_sso_verify():
     data = body()
     ticket = string(data, "ticket")
     service = string(data, "service")
-    callback = request.host_url.rstrip("/") + "/api/auth/sso/itb/callback"
+    callback = public_origin() + "/api/auth/sso/itb/callback"
     if service != callback:
         abort(400, "Layanan CAS tidak valid.")
     try:
@@ -405,18 +515,37 @@ def erase_account(uid):
                   "reports","notifications","verification","deletion_codes","withdrawals","tokens","consent"):
         conn.execute(f"delete from {table} where user_id=?", (uid,))
     conn.execute("delete from qr_attempts where user_id=?", (uid,))
+    account = conn.execute("select email from users where id=?", (uid,)).fetchone()
+    if account:
+        conn.execute("delete from auth_throttle where key in (?,?,?)",
+                     ("login:"+account["email"], "recover:"+account["email"], f"erase:{uid}"))
     conn.execute("delete from users where id=?", (uid,))
 
 
 @app.delete("/api/me/account")
 @authenticated
 def delete_account():
-    password = body().get("password")
+    data = body()
+    key = f"erase:{g.uid}"
+    check_throttle(key)
+    row = db().execute("""select u.email,u.password,c.version from users u left join consent c on c.user_id=u.id
+                          where u.id=?""", (g.uid,)).fetchone()
+    if row and row["version"] == SSO_CONSENT:
+        # Accounts created through ITB SSO have no password anyone knows, so the owner confirms
+        # by typing the account's email address instead.
+        confirm = data.get("confirm_email")
+        proven = isinstance(confirm,str) and hmac.compare_digest(confirm.strip().lower().encode(), row["email"].encode())
+        message = "Email konfirmasi salah."
+    else:
+        password = data.get("password")
+        proven = bool(row) and isinstance(password,str) and len(password) <= 256 and check_password_hash(row["password"],password)
+        message = "Kata sandi salah."
+    if not proven:
+        record_failure(key)
+        abort(401, message)
     with db():
         db().execute("begin immediate")
-        row = db().execute("select password from users where id=?", (g.uid,)).fetchone()
-        if not row or not isinstance(password,str) or not check_password_hash(row["password"],password):
-            abort(401, "Kata sandi salah.")
+        clear_failures(key)
         erase_account(g.uid)
     return "", 204
 
@@ -427,10 +556,17 @@ def recover_deletion():
     data = body()
     email = student_email(data)
     password = data.get("password")
+    key = "recover:" + email
+    check_throttle(key)
+    user = db().execute("select * from users where email=?", (email,)).fetchone()
+    valid = isinstance(password,str) and len(password) <= 256 and check_password_hash(user["password"] if user else DUMMY_HASH, password)
+    if not user or not valid:
+        record_failure(key)
+        abort(400, "Kredensial salah.")
     with db():
         db().execute("begin immediate")
         user = db().execute("select * from users where email=?", (email,)).fetchone()
-        if not user or not isinstance(password,str) or not check_password_hash(user["password"],password):
+        if not user:
             abort(400, "Kredensial salah.")
         uid, now = user["id"], int(time.time())
         saved = db().execute("select * from deletion_codes where user_id=?", (uid,)).fetchone()
@@ -673,6 +809,10 @@ def save_campus(sid, data):
         db().execute("insert into session_campus values (?,?) on conflict(session_id) do update set campus=excluded.campus",(sid,data["campus"]))
 
 
+MAX_SESSION_SECONDS = 3 * 86400
+LAST_SESSION_START = 4102444800  # 2100-01-01. Later values break ISO formatting in every list.
+
+
 def session_fields(data, sprint):
     starts, ends = number(data, "starts"), number(data, "ends")
     unlimited = "capacity" in data and data["capacity"] is None and rows(
@@ -680,6 +820,10 @@ def session_fields(data, sprint):
     capacity = None if unlimited else number(data, "capacity")
     if not time.time() < starts < ends:
         abort(400, "choose a future start and a later end")
+    if starts > LAST_SESSION_START or ends - starts > MAX_SESSION_SECONDS:
+        abort(400, "Jadwal sesi tidak masuk akal. Maksimal 3 hari dan sebelum tahun 2100.")
+    if capacity is not None and capacity > 100000:
+        abort(400, "Kuota terlalu besar.")
     return starts, ends, string(data, "location"), string(data, "facilitator"), capacity
 
 
@@ -954,10 +1098,13 @@ def report():
     data = body()
     aid = number(data,"activity_id")
     activity_json(aid)
+    reason = string(data,"reason",2000)
     with db():
         db().execute("begin immediate")
-        db().execute("insert into reports values (?,?,?)",(g.uid,aid,string(data,"reason",2000)))
-        db().execute("delete from activity_report_reviews where activity_id=?",(aid,))
+        # An identical repeat only reopens the moderation queue, so it is ignored.
+        if not db().execute("select 1 from reports where user_id=? and activity_id=? and reason=?",(g.uid,aid,reason)).fetchone():
+            db().execute("insert into reports values (?,?,?)",(g.uid,aid,reason))
+            db().execute("delete from activity_report_reviews where activity_id=?",(aid,))
     return {},201
 
 app.config["MATCH_WEIGHTS"] = {"interest":0.35, "goal":0.25, "duration":0.20, "format":0.10, "campus":0.10}
@@ -1128,8 +1275,8 @@ def manage_provider(org):
         abort(400,"Profil tidak valid.")
     try:
         if until:
-            date.fromisoformat(until)
-        if link and (urlsplit(link).scheme != "https" or not urlsplit(link).hostname):
+            until = date.fromisoformat(until).isoformat()
+        if link and (len(link) > 2000 or urlsplit(link).scheme != "https" or not urlsplit(link).hostname):
             raise ValueError
     except (AttributeError,TypeError,ValueError):
         abort(400,"Tanggal atau tautan rekrutmen tidak valid.")
@@ -1207,7 +1354,7 @@ def deliver_cancellation():
         message["To"] = item["email"]
         message["Subject"] = "Pembatalan sesi UniTRY"
         message.set_content(item["message"])
-        send_email(message)
+        send_email(message, drop_refused=True)
         conn.execute("delete from cancellation_mail where notification_id=?", (item["id"],))
         return True
 

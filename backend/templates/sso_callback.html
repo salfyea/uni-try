@@ -59,7 +59,7 @@
     <p style="font-size: 12px; color: #6b8277;">Mengarahkan ke aplikasi UniTRY...</p>
   </div>
 
-  <script>
+  <script nonce="{{ nonce }}">
     const token = {{ token | tojson }};
     const nextUrl = {{ next_url | tojson }};
     if (nextUrl === "/app/") {
