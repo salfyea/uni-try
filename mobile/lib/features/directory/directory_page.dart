@@ -164,28 +164,51 @@ class _Results extends StatelessWidget {
     String? instagram,
     List<String> sources = const [],
     DirectoryCommittee? committee,
-  }) => showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    builder: (_) => DraggableScrollableSheet(
-      expand: false,
-      initialChildSize: 0.85,
-      maxChildSize: 0.95,
-      builder: (context, scroll) => _Detail(
-        scroll: scroll,
-        title: title,
-        eyebrow: eyebrow,
-        summary: summary,
-        guide: data.guides[guideId],
-        topics: topics,
-        instagram: instagram,
-        sources: sources,
-        committee: committee,
-      ),
-    ),
+  }) => showDirectoryDetail(
+    context,
+    title: title,
+    eyebrow: eyebrow,
+    summary: summary,
+    guide: data.guides[guideId],
+    topics: topics,
+    instagram: instagram,
+    sources: sources,
+    committee: committee,
   );
 }
+
+/// Rincian satu unit atau kepanitiaan beserta cara bergabungnya. Dipakai juga oleh pencarian cerita.
+Future<void> showDirectoryDetail(
+  BuildContext context, {
+  required String title,
+  required String eyebrow,
+  required String summary,
+  DirectoryGuide? guide,
+  List<String> topics = const [],
+  String? instagram,
+  List<String> sources = const [],
+  DirectoryCommittee? committee,
+}) => showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  builder: (_) => DraggableScrollableSheet(
+    expand: false,
+    initialChildSize: 0.85,
+    maxChildSize: 0.95,
+    builder: (context, scroll) => _Detail(
+      scroll: scroll,
+      title: title,
+      eyebrow: eyebrow,
+      summary: summary,
+      guide: guide,
+      topics: topics,
+      instagram: instagram,
+      sources: sources,
+      committee: committee,
+    ),
+  ),
+);
 
 class _Detail extends StatelessWidget {
   const _Detail({

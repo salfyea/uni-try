@@ -253,7 +253,8 @@ class _Shortcuts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final h = context.hue;
-    // Direktori bukan tab, jadi dibuka di atas Beranda supaya tombol kembali berfungsi.
+    // Yang bukan tab dibuka di atas Beranda supaya tombol kembali berfungsi.
+    const pushed = {'/directory', '/story', '/map'};
     Widget tile(
       PixelArt art,
       String eyebrow,
@@ -265,7 +266,8 @@ class _Shortcuts extends StatelessWidget {
       eyebrow: eyebrow,
       title: title,
       tint: tint,
-      onTap: () => path == '/directory' ? context.push(path) : context.go(path),
+      onTap: () =>
+          pushed.contains(path) ? context.push(path) : context.go(path),
     );
     return Column(
       children: [
@@ -312,6 +314,30 @@ class _Shortcuts extends StatelessWidget {
                 'UKM & komunitas ITB',
                 '/directory',
                 h.lilac.withValues(alpha: 0.3),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: tile(
+                Sprites.sparkle,
+                'Cari lewat cerita',
+                'Ceritakan maumu',
+                '/story',
+                h.mint.withValues(alpha: 0.3),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: tile(
+                Sprites.star,
+                'Peta Minat',
+                'Lihat yang cocok',
+                '/map',
+                h.butter.withValues(alpha: 0.3),
               ),
             ),
           ],
