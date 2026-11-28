@@ -19,6 +19,7 @@ from pathlib import Path
 import click
 from flask import Flask, abort, g, jsonify, make_response, redirect, render_template, request
 from database import PostgresConnection, init_postgres
+from caption_parser import MAX_CAPTION, parse_caption
 from itb_catalog import catalog_results, https_links
 from topics import choices as topic_list, normalize_topic
 from sso_itb import (
@@ -1408,6 +1409,19 @@ def pending_mail():
     """Deliver queued cancellations using the configured SMTP service."""
     while deliver_cancellation():
         pass
+
+
+@app.post("/api/orgs/<int:org>/caption-draft")
+@authenticated
+def caption_draft(org):
+    """Reads an event caption into form values. Nothing is saved: the organizer reviews the form first."""
+    owned(org, ("owner","staff"))
+    caption = body().get("caption")
+    if not isinstance(caption, str) or not caption.strip():
+        abort(400, "Tempel caption acaranya dulu.")
+    if len(caption) > MAX_CAPTION:
+        abort(400, f"Caption terlalu panjang (maksimal {MAX_CAPTION} karakter).")
+    return jsonify(parse_caption(caption)), 200, {"Cache-Control": "no-store"}
 
 
 @app.get("/api/internal/cancellation-mail")
