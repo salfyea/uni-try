@@ -1,10 +1,36 @@
 <!doctype html>
-<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Roster pengurus UniTRY</title>
-<main><a href="/dashboard">Dashboard pengurus</a><h1>Roster pengurus UniTRY</h1>
-<form id="login"><label>Email <input name="email" type="email" required></label>
-<label>Kata sandi <input name="password" type="password" required></label><button>Masuk</button></form>
-<section id="panel" hidden><label>Sesi <select id="sessions"></select></label>
-<button id="refresh">Muat peserta</button><button id="logout">Keluar</button><button id="showQr">Tampilkan QR</button><img id="qr" alt="QR check-in" hidden><ul id="participants"></ul></section>
-<p id="status" role="status"></p></main>
-<script type="module" src="/assets/roster.js"></script></html>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/tri.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/dashboard.css">
+</head><body>
+<a class="skip" href="#main">Lewati ke konten</a>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="/dashboard"><img src="/assets/tri.svg" alt=""><span><strong>UniTRY</strong><span class="eyebrow">Pengurus</span></span></a>
+  <nav class="nav" aria-label="Utama"><a href="/dashboard">Dashboard</a><a href="/dashboard/roster" aria-current="page">Roster &amp; check-in</a></nav>
+</div></header>
+<main id="main" class="page">
+
+<div class="login-wrap" id="loginWrap"><div class="login card">
+  <div class="hero"><img src="/assets/tri-happy.svg" alt=""><h1>Roster pengurus</h1>
+  <p class="muted">Lihat peserta, tandai kehadiran, dan tampilkan QR check-in saat sesi berlangsung.</p></div>
+  <form id="login"><label>Email<input name="email" type="email" autocomplete="username" required></label>
+  <label>Kata sandi<input name="password" type="password" autocomplete="current-password" required></label>
+  <button>Masuk</button></form>
+</div></div>
+
+<section id="panel" hidden class="content">
+  <div class="card"><header><div><span class="eyebrow">Sesi berlangsung</span><h1>Roster</h1></div>
+    <button id="logout" class="secondary small">Keluar</button></header>
+    <div class="toolbar"><label>Sesi<select id="sessions"></select></label>
+      <button id="refresh" class="secondary">Muat peserta</button><button id="showQr">Tampilkan QR check-in</button></div></div>
+
+  <div id="qrBox" class="qr-box" hidden><img id="qr" alt="QR check-in" hidden><p>Tunjukkan QR ini ke peserta. Kodenya berganti tiap 20 detik.</p></div>
+
+  <div class="card"><header><div><span class="eyebrow">Peserta</span><h2>Daftar kehadiran</h2></div><div class="chips"><span id="summary" class="chip" hidden></span></div></header>
+    <ul id="participants" class="people"></ul></div>
+</section>
+<p id="status" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="/assets/roster.js"></script></body></html>
