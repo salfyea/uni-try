@@ -20,6 +20,7 @@ import click
 from flask import Flask, abort, g, jsonify, make_response, redirect, render_template, request
 from database import PostgresConnection, init_postgres
 from itb_catalog import catalog_results, https_links
+from topics import choices as topic_list, normalize_topic
 from sso_itb import (
     build_itb_cas_login_url,
     build_itb_microsoft_auth_url,
@@ -647,7 +648,7 @@ def matches():
         (time.time(),pref["available_from"],pref["available_until"],g.uid))
     for item in candidates:
         reasons = ["fits your availability"]
-        if pref["interest"].casefold() in item["topic"].casefold():
+        if pref["interest"].casefold() in item["topic"].casefold() or normalize_topic(pref["interest"]).casefold() in item["topic"].casefold():
             reasons.append("matches your interest")
         if pref["goal"].casefold() in (item["title"]+" "+item["activity"]).casefold():
             reasons.append("matches your goal")
@@ -767,7 +768,9 @@ def number(data, key):
 
 
 def sprint_fields(data):
-    return [string(data, k, 2000 if k == "activity" else 200) for k in ("title", "activity", "topic", "level")]
+    title, activity, topic, level = [string(data, k, 2000 if k == "activity" else 200) for k in ("title", "activity", "topic", "level")]
+    # One canonical name per topic, so "Robot" and "robotika" are the same interest for matching.
+    return [title, activity, normalize_topic(topic), level]
 
 
 @app.route("/api/orgs/<int:org>/sprints", methods=["GET", "POST"])
@@ -924,7 +927,7 @@ def discovery():
     for key in ("topic","level"):
         if request.args.get(key):
             filters.append(f"lower(p.{key})=lower(?)")
-            args.append(request.args[key])
+            args.append(normalize_topic(request.args[key]) if key == "topic" else request.args[key])
     if request.args.get("q"):
         filters.append("lower(p.title || ' ' || p.activity) like lower(?) escape '!'")
         args.append("%" + request.args["q"].replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%")
@@ -1107,6 +1110,11 @@ def provider_detail(pid):
     return dict(**org[0],cover_url=None,**profile,activities=[activity_json(x["sprint_id"]) for x in active])
 
 
+@app.get("/api/topics")
+def topic_choices():
+    return jsonify(topic_list())
+
+
 @app.get("/api/tags")
 @authenticated
 def tags():
@@ -1168,7 +1176,8 @@ def profile_matches(pref):
         order by s.starts,s.id""",(time.time(),g.uid))
     result = []
     weights = app.config["MATCH_WEIGHTS"]
-    interests = {item.casefold() for item in pref["interests"]}
+    # Compare canonical names, so a profile written as "design" still matches the topic "desain".
+    interests = {normalize_topic(item).casefold() for item in pref["interests"]}
     goals, formats = set(pref["goals"]), set(pref["format_prefs"])
     for row in candidates:
         schedule = matching_slot(row["starts"],row["ends"],pref["slots"])
@@ -1179,7 +1188,7 @@ def profile_matches(pref):
         session = session_json(row)
         duration = (row["ends"]-row["starts"]+59)//60
         activity["duration_min"] = duration
-        topics = {tag.casefold() for tag in activity["tags"]}
+        topics = {normalize_topic(tag).casefold() for tag in activity["tags"]}
         goal_hits = sorted(goals.intersection(json.loads(row["match_goals"] or "[]")))
         format_hits = sorted(formats.intersection(json.loads(row["match_formats"] or "[]")))
         limit = pref["max_duration_min"]
@@ -1522,7 +1531,7 @@ def itb_catalog_page():
 
 @app.get("/dashboard")
 def dashboard():
-    return render_template("dashboard.html", goals=GOALS, formats=FORMATS)
+    return render_template("dashboard.html", goals=GOALS, formats=FORMATS, topics=topic_list())
 
 
 @app.get("/dashboard/roster")
