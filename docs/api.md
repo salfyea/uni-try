@@ -51,7 +51,7 @@
 | `POST /auth/register` | `{email, password, consent_version}` | 201 `{id, email}` | 400 domain bukan `@mahasiswa.itb.ac.id` atau `@ui.ac.id`, sandi < 8 |
 | `POST /auth/verify` | `{email, code}` | 200 `{token, user: {id, email}}` | 400 kode salah/kedaluwarsa |
 | `POST /auth/resend-otp` | `{email}` | 202 tanpa body, termasuk untuk alamat yang sudah aktif atau tidak terdaftar | 400 format salah, 429 terlalu sering (Retry-After dalam detik) |
-| `POST /auth/login` | `{email, password}` | 200 `{token, user}` | 400 salah, 403 belum verifikasi |
+| `POST /auth/login` | `{email, password}` | 200 `{token, user}` | 400 salah, 403 belum verifikasi, 429 terlalu banyak percobaan salah untuk akun itu (delapan kali dalam 15 menit, lihat Retry-After) |
 | `POST /auth/logout` | | 204 | |
 | `DELETE /me/consent` | | 204, catat penarikan dan cabut semua token | 401 |
 | `DELETE /me/account` | `{password}` dengan token aktif | 204, hapus akun dan data pribadi, anonimkan sisa statistik kehadiran | 401 token atau kredensial salah |
@@ -86,3 +86,5 @@
 - Update refleksi memakai PUT yang sama dan mengganti jawaban sebelumnya untuk satu booking. Membuka kembali formulir memakai GET. Revisi mempertahankan satu stempel dan satu refleksi dalam funnel.
 - Pada jadwal, tampilkan “Tidak hadir” jika booking masih `booked`, sesi tidak dibatalkan, `attended_at` bernilai null, dan waktu sudah melewati `ends_at + 30 menit`. Saat absensi manual tercatat, gunakan nilai `attended_at` terbaru. Nilai status booking tetap kompatibel dengan Flutter.
 - Check-in Sprint dan Kumpul berkuota memerlukan booking aktif. Pada Kumpul tanpa kuota, check-in valid membuat booking serta mencatat hadir dalam satu transaksi. Retry mengembalikan waktu kehadiran pertama. Sesi dibatalkan menolak check-in. Kode terikat sesi, diterima untuk interval sekarang atau satu interval sebelumnya dalam rentang 15 menit sebelum mulai sampai 30 menit setelah selesai.
+
+- `DELETE /me/account` menerima `{password}`. Akun yang dibuat lewat SSO ITB tidak punya kata sandi, jadi mereka mengirim `{confirm_email}` berisi email akunnya. Salah berulang mengembalikan 429.

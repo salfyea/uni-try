@@ -69,7 +69,7 @@ ITB_PRODI_MAP = {
 def is_itb_email(email: str) -> bool:
     """Memeriksa apakah email berasal dari civitas ITB."""
     e = email.strip().lower()
-    return bool(re.search(r"@(mahasiswa\.)?([a-z0-9-]+\.)?itb\.ac\.id$", e))
+    return bool(re.fullmatch(r"[a-z0-9._%+-]+@(mahasiswa\.)?([a-z0-9-]+\.)?itb\.ac\.id", e))
 
 
 def extract_itb_identity(raw_user_or_email: str, display_name: str = "") -> dict:
@@ -194,6 +194,10 @@ def exchange_itb_microsoft_code(code: str, redirect_uri: str, code_verifier: str
     # 1. Ekstrak dari id_token jika tersedia
     if id_token:
         claims = decode_jwt_unverified(id_token)
+        # The token came straight from Microsoft's token endpoint over TLS, so its signature is
+        # not re-checked. Still make sure it was issued by the ITB tenant for this application.
+        if claims.get("tid") not in (None, ITB_TENANT_ID) or claims.get("aud") not in (None, ITB_CLIENT_ID):
+            raise ValueError("Token Microsoft bukan untuk tenant ITB atau aplikasi ini.")
         email = claims.get("email") or claims.get("preferred_username") or claims.get("upn") or ""
         display_name = claims.get("name") or ""
 

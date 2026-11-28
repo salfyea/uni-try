@@ -9,8 +9,9 @@ async function api(path, method="GET", payload) {
   if (token) headers.Authorization = "Bearer " + token;
   const response = await fetch("/api/" + path, {method, headers, body:JSON.stringify(payload)});
   if (response.status === 204) return;
-  const result = await response.json();
-  if (!response.ok) throw Error(result.error);
+  let result;
+  try { result = await response.json(); } catch (_) { throw Error("Server tidak merespons dengan benar. Coba lagi."); }
+  if (!response.ok) throw Error(result.error || "Terjadi kesalahan.");
   return result;
 }
 function bind(id,event,handler) {

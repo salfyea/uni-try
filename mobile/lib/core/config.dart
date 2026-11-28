@@ -8,11 +8,24 @@ class AppConfig {
 
   static AppConfig fromEnvironment() {
     const configuredUrl = String.fromEnvironment('API_BASE_URL');
+    const useMock = bool.fromEnvironment(
+      'USE_MOCK',
+      defaultValue: !kReleaseMode,
+    );
+    // A release build that talks to a real server must be told where it is. Falling back to the
+    // emulator address would ship an app that sends logins over cleartext HTTP to nowhere.
+    if (kReleaseMode && !kIsWeb && !useMock && configuredUrl.isEmpty) {
+      throw StateError(
+        'Set --dart-define=API_BASE_URL=https://... for release builds.',
+      );
+    }
+    if (configuredUrl.isNotEmpty &&
+        Uri.parse(configuredUrl).scheme != 'https' &&
+        kReleaseMode) {
+      throw StateError('API_BASE_URL must use https in release builds.');
+    }
     return AppConfig(
-      useMock: const bool.fromEnvironment(
-        'USE_MOCK',
-        defaultValue: !kReleaseMode,
-      ),
+      useMock: useMock,
       apiBaseUrl: Uri.parse(
         configuredUrl.isNotEmpty
             ? configuredUrl
