@@ -65,7 +65,7 @@ Repositories mockRepositories(MockStore store, {Clock clock = DateTime.now}) =>
     Repositories(
       profile: FakeProfileRepository(store),
       recommendations: FakeRecommendationRepository(store),
-      catalog: FakeCatalogRepository(store),
+      catalog: FakeCatalogRepository(store, clock: clock),
       bookings: FakeBookingRepository(store, clock: clock),
       passport: FakePassportRepository(store),
       directory: FakeDirectoryRepository(store),
