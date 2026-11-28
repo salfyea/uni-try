@@ -203,7 +203,14 @@ DUMMY_HASH = generate_password_hash("unitry-dummy-password")
 
 
 def check_throttle(key):
-    row = db().execute("select window_start,failures from auth_throttle where key=?", (key,)).fetchone()
+    try:
+        row = db().execute("select window_start,failures from auth_throttle where key=?", (key,)).fetchone()
+    except Exception:
+        # Code can go live before `init-db` has created the table. Sign-in must keep working
+        # until then, so the limit is skipped for this request and the problem is logged.
+        app.logger.warning("auth_throttle is unavailable; run init-db", exc_info=True)
+        g.throttle_off = True
+        return
     now = int(time.time())
     if row and row["failures"] >= THROTTLE_LIMIT and now - row["window_start"] < THROTTLE_WINDOW:
         response = jsonify(error="Terlalu banyak percobaan. Coba lagi beberapa menit lagi.")
@@ -213,6 +220,8 @@ def check_throttle(key):
 
 
 def record_failure(key):
+    if g.get("throttle_off"):
+        return
     with db():
         db().execute(f"""insert into auth_throttle(key,window_start,failures) values (?,?,1)
             on conflict(key) do update set
@@ -222,6 +231,8 @@ def record_failure(key):
 
 
 def clear_failures(key):
+    if g.get("throttle_off"):
+        return
     db().execute("delete from auth_throttle where key=?", (key,))
 
 
@@ -517,7 +528,7 @@ def erase_account(uid):
         conn.execute(f"delete from {table} where user_id=?", (uid,))
     conn.execute("delete from qr_attempts where user_id=?", (uid,))
     account = conn.execute("select email from users where id=?", (uid,)).fetchone()
-    if account:
+    if account and not g.get("throttle_off"):
         conn.execute("delete from auth_throttle where key in (?,?,?)",
                      ("login:"+account["email"], "recover:"+account["email"], f"erase:{uid}"))
     conn.execute("delete from users where id=?", (uid,))

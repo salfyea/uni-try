@@ -100,6 +100,19 @@ class Hardening(unittest.TestCase):
         self.assertEqual(self.client.get("/api/sessions").headers["Cache-Control"], "no-store")
         self.assertNotIn(b"password123", page.data)
 
+    def test_sign_in_still_works_before_init_db_creates_the_throttle_table(self):
+        with patch("app.send_otp") as mail:
+            self.register(mail, "early-deploy-pass")
+            self.client.post("/api/auth/verify", json={"email": EMAIL, "code": mail.call_args.args[1]})
+        with app.app_context(), db() as conn:
+            conn.execute("drop table auth_throttle")
+        good = {"email": EMAIL, "password": "early-deploy-pass"}
+        self.assertEqual(self.client.post("/api/auth/login", json=good).status_code, 200)
+        self.assertEqual(self.client.post("/api/auth/login", json={**good, "password": "wrong-password"}).status_code, 400)
+        token = self.client.post("/api/auth/login", json=good).json["token"]
+        headers = {"Authorization": "Bearer " + token}
+        self.assertEqual(self.client.delete("/api/me/account", headers=headers, json={"password": "early-deploy-pass"}).status_code, 204)
+
     def test_itb_email_must_match_exactly(self):
         self.assertTrue(is_itb_email("13521099@mahasiswa.itb.ac.id"))
         self.assertTrue(is_itb_email("dosen@itb.ac.id"))
