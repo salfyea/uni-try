@@ -202,6 +202,7 @@ THROTTLE_LIMIT, THROTTLE_WINDOW = 8, 900
 # A public demo account: its credentials ship inside the app, so it must not be able to hurt anyone else.
 DEMO_EMAIL = os.getenv("DEMO_EMAIL", "demo@mahasiswa.itb.ac.id").strip().lower()
 DEMO_BOOKING_LIMIT = 3
+WAITLIST_LIMIT = 50
 DEMO_ORGANIZER = os.getenv("DEMO_ORGANIZER_EMAIL", "pengurus-demo@mahasiswa.itb.ac.id").strip().lower()
 PROTECTED_DEMO = {DEMO_EMAIL, DEMO_ORGANIZER}
 # Checked when an account does not exist so that both cases cost the same time.
@@ -538,7 +539,8 @@ def erase_account(uid):
         placeholder = conn.execute("insert into users(email,password) values (?, '') returning id",
                                    (secrets.token_hex(24)+"@deleted.invalid",)).fetchone()["id"]
         conn.execute("update orgs set owner=? where owner=?",(placeholder,uid))
-    for table in ("reflections","attendance_times","bookings","preferences","profiles","activity_events",
+    freed = [r["session_id"] for r in conn.execute("select session_id from bookings where user_id=?", (uid,)).fetchall()]
+    for table in ("reflections","attendance_times","bookings","waitlist","preferences","profiles","activity_events",
                   "reports","notifications","verification","deletion_codes","withdrawals","tokens","consent"):
         conn.execute(f"delete from {table} where user_id=?", (uid,))
     conn.execute("delete from qr_attempts where user_id=?", (uid,))
@@ -547,6 +549,9 @@ def erase_account(uid):
         conn.execute("delete from auth_throttle where key in (?,?,?)",
                      ("login:"+account["email"], "recover:"+account["email"], f"erase:{uid}"))
     conn.execute("delete from users where id=?", (uid,))
+    # Seats this account held go to the next people in line.
+    for sid in freed:
+        promote_waitlist(sid)
 
 
 @app.delete("/api/me/account")
@@ -942,6 +947,82 @@ def detail(sid):
     return result[0]
 
 
+def waitlist_position(sid, uid):
+    """1 untuk antrean terdepan; None bila tidak mengantre."""
+    mine = db().execute("select joined from waitlist where session_id=? and user_id=?", (sid, uid)).fetchone()
+    if not mine:
+        return None
+    return db().execute("""select count(*) as n from waitlist where session_id=? and
+                           (joined<? or (joined=? and user_id<=?))""", (sid, mine["joined"], mine["joined"], uid)).fetchone()["n"]
+
+
+def promote_waitlist(sid):
+    """Memindahkan antrean terdepan ke booking selama masih ada kursi. Dipanggil di dalam transaksi
+    yang membebaskan kursi, jadi dua pembatalan bersamaan tidak bisa memberi kursi yang sama dua kali."""
+    session = db().execute("select * from sessions where id=?", (sid,)).fetchone()
+    if not session or not session["published"] or session["starts"] <= time.time():
+        return []
+    title = db().execute("select title from sprints where id=?", (session["sprint_id"],)).fetchone()["title"]
+    promoted = []
+    while True:
+        used = db().execute("select count(*) as used from bookings where session_id=?", (sid,)).fetchone()["used"]
+        if session["capacity"] is not None and used >= session["capacity"]:
+            break
+        head = db().execute("select user_id from waitlist where session_id=? order by joined, user_id limit 1", (sid,)).fetchone()
+        if not head:
+            break
+        uid = head["user_id"]
+        db().execute("delete from waitlist where session_id=? and user_id=?", (sid, uid))
+        if db().execute("select 1 from bookings where session_id=? and user_id=?", (sid, uid)).fetchone():
+            continue
+        if is_demo(uid):
+            active = db().execute("select count(*) as n from bookings b join sessions s on s.id=b.session_id where b.user_id=? and s.starts>?", (uid, int(time.time()))).fetchone()["n"]
+            if active >= DEMO_BOOKING_LIMIT:
+                continue
+        db().execute("insert into bookings(session_id,user_id) values (?,?)", (sid, uid))
+        db().execute("insert into notifications(user_id,kind,session_id,message,created) values (?,?,?,?,?)",
+                     (uid, "promoted", sid, f"Kursi kosong! Kamu naik dari daftar tunggu: {title}. Pendaftaranmu sudah tercatat.", int(time.time())))
+        promoted.append(uid)
+    return promoted
+
+
+@app.route("/api/sessions/<int:sid>/waitlist", methods=["PUT","DELETE"])
+@authenticated
+def waitlist(sid):
+    with db():
+        db().execute("begin immediate")
+        session = session_row(sid)
+        if request.method == "DELETE":
+            db().execute("delete from waitlist where session_id=? and user_id=?", (sid, g.uid))
+            return "", 204
+        if not session["published"] or not provider_visible(session["org_id"]):
+            abort(404)
+        if session["starts"] <= time.time():
+            abort(409, "booking ditutup")
+        if db().execute("select 1 from bookings where session_id=? and user_id=?", (sid, g.uid)).fetchone():
+            abort(409, "Kamu sudah terdaftar di sesi ini.")
+        used = db().execute("select count(*) as used from bookings where session_id=?", (sid,)).fetchone()["used"]
+        if session["capacity"] is None or used < session["capacity"]:
+            abort(409, "Masih ada kursi, langsung daftar saja.")
+        queued = db().execute("select count(*) as n from waitlist where session_id=?", (sid,)).fetchone()["n"]
+        if queued >= WAITLIST_LIMIT and not waitlist_position(sid, g.uid):
+            abort(409, "Daftar tunggu sesi ini sudah penuh.")
+        db().execute("insert into waitlist values (?,?,?) on conflict do nothing", (sid, g.uid, int(time.time())))
+        return {"position": waitlist_position(sid, g.uid)}, 200
+
+
+@app.get("/api/me/waitlist")
+@authenticated
+def my_waitlist():
+    waiting = rows(CATALOG + " join waitlist w on w.session_id=s.id where w.user_id=? and s.published=1 and s.starts>? order by s.starts", (g.uid, time.time()))
+    result = []
+    for item in waiting:
+        activity = activity_json(item["sprint_id"])
+        activity.pop("sessions")
+        result.append(dict(session=session_json(item), activity=activity, position=waitlist_position(item["id"], g.uid)))
+    return jsonify(result)
+
+
 @app.route("/api/sessions/<int:sid>/booking", methods=["PUT","DELETE"])
 @authenticated
 def book(sid):
@@ -959,6 +1040,7 @@ def book(sid):
             if rows("select 1 from bookings where session_id=? and user_id=? and attended=1",args):
                 abort(409,"Kehadiran sudah tercatat.")
             db().execute("delete from bookings where session_id=? and user_id=?", args)
+            promote_waitlist(sid)
         elif not db().execute("select 1 from bookings where session_id=? and user_id=?", args).fetchone():
             used = db().execute("select count(*) as used from bookings where session_id=?", (sid,)).fetchone()["used"]
             if session["capacity"] is not None and used >= session["capacity"]:
@@ -969,6 +1051,7 @@ def book(sid):
                 if active >= DEMO_BOOKING_LIMIT:
                     abort(409, f"Akun demo dibatasi {DEMO_BOOKING_LIMIT} pendaftaran aktif.")
             db().execute("insert into bookings(session_id,user_id) values (?,?)", args)
+            db().execute("delete from waitlist where session_id=? and user_id=?", args)
     return "", 204
 
 
@@ -1051,7 +1134,9 @@ def session_json(item):
     cancelled = rows("select reason from cancellations where session_id=?", (item["id"],))
     return dict(id=item["id"],activity_id=item["sprint_id"],starts_at=iso(item["starts"]),ends_at=iso(item["ends"]),
                 campus=campus[0]["campus"] if campus else "ganesha",location=item["location"],capacity=item["capacity"],
-                remaining=item["remaining"],facilitator=item["facilitator"],status="cancelled" if cancelled else "published",cancel_reason=cancelled[0]["reason"] if cancelled else None)
+                remaining=item["remaining"],facilitator=item["facilitator"],status="cancelled" if cancelled else "published",cancel_reason=cancelled[0]["reason"] if cancelled else None,
+                waitlist_count=db().execute("select count(*) as n from waitlist where session_id=?", (item["id"],)).fetchone()["n"],
+                waitlist_position=waitlist_position(item["id"], g.uid) if g.get("uid") else None)
 
 
 def activity_json(aid):
@@ -1378,6 +1463,9 @@ def cancel_session(sid):
         message = f"{title} dibatalkan. {reason}"
         db().execute("""insert into notifications(user_id,kind,session_id,message,created)
                         select user_id,'cancelled',session_id,?,? from bookings where session_id=?""",(message,int(time.time()),sid))
+        db().execute("""insert into notifications(user_id,kind,session_id,message,created)
+                        select user_id,'cancelled',session_id,?,? from waitlist where session_id=?""",(message,int(time.time()),sid))
+        db().execute("delete from waitlist where session_id=?",(sid,))
         db().execute("insert into cancellation_mail select id from notifications where kind='cancelled' and session_id=?",(sid,))
     return "",204
 
