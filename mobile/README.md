@@ -15,6 +15,8 @@ Tampilan mengikuti gaya "antarmuka tenang, ilustrasi pixel": kartu krem bergaris
 | `lib/ui/widgets.dart`, `cards.dart` | Komponen bersama: `SoftCard`, `Eyebrow`, `PixelBar`, `ListingCard`, `PixelLoader`. |
 | `lib/features/progress/` | XP, level, lencana, dan tantangan mingguan. Semuanya dihitung dari booking dan kehadiran yang sudah ada, jadi tidak ada data baru di server. |
 | `lib/features/directory/` | Direktori UKM, HMPS, komunitas, dan kepanitiaan ITB dari `GET /api/itb-catalog`. |
+| `lib/features/story/` | Cari lewat cerita: pengguna menulis maunya dengan bahasa sendiri, hasilnya kegiatan dan unit beserta alasan yang bisa ditelusuri ke data. Pencocokan sepenuhnya di perangkat (kata dan kelompok maknanya, kata langka lebih berbobot, petunjuk seperti "santai" atau "gratis"), tanpa layanan luar. |
+| `lib/features/interest_map/` | Peta Minat: kamu di tengah, minat dan tujuanmu mengelilingi, kegiatan yang cocok dan sesi berikutnya di sekitarnya. Susunannya fungsi murni (`map_graph.dart`) yang dites; ketuk satu titik untuk menyalakan jalur penjelasnya. |
 
 Menambah sprite: tulis grid teks di `Sprites`, lalu daftarkan di `Sprites.all`. Tes `test/ui/pixel_test.dart` memeriksa panjang baris dan huruf palet.
 

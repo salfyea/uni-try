@@ -52,7 +52,8 @@
         <form id="activityForm"><fieldset>
           <label>Judul<input name="title" required></label>
           <label>Jenis<select name="kind"><option value="sprint">Sprint</option><option value="meetup">Kumpul rutin</option></select></label>
-          <label>Topik<input name="topic" required></label>
+          <label>Topik <small>(pilih dari saran agar mudah ditemukan)</small><input name="topic" list="topicChoices" autocomplete="off" required></label>
+          <datalist id="topicChoices">{% for t in topics %}<option value="{{ t.slug }}">{{ t.label }}</option>{% endfor %}</datalist>
           <label>Level<select name="level"><option value="beginner">Pemula</option><option value="all">Semua</option><option value="intermediate">Menengah</option></select></label>
           <label class="wide">Deskripsi<textarea name="activity" required></textarea></label>
           {% for field, label, choices in [('goals','Tujuan mahasiswa',goals),('formats','Format kegiatan',formats)] %}
