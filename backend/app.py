@@ -201,6 +201,8 @@ THROTTLE_LIMIT, THROTTLE_WINDOW = 8, 900
 # A public demo account: its credentials ship inside the app, so it must not be able to hurt anyone else.
 DEMO_EMAIL = os.getenv("DEMO_EMAIL", "demo@mahasiswa.itb.ac.id").strip().lower()
 DEMO_BOOKING_LIMIT = 3
+DEMO_ORGANIZER = os.getenv("DEMO_ORGANIZER_EMAIL", "pengurus-demo@mahasiswa.itb.ac.id").strip().lower()
+PROTECTED_DEMO = {DEMO_EMAIL, DEMO_ORGANIZER}
 # Checked when an account does not exist so that both cases cost the same time.
 DUMMY_HASH = generate_password_hash("unitry-dummy-password")
 
@@ -303,7 +305,7 @@ def resend():
 
 def is_demo(uid):
     row = db().execute("select email from users where id=?", (uid,)).fetchone()
-    return bool(row) and row["email"] == DEMO_EMAIL
+    return bool(row) and row["email"] in PROTECTED_DEMO
 
 
 def signed_in(uid, email):
@@ -589,7 +591,7 @@ def recover_deletion():
     if not user or not valid:
         record_failure(key)
         abort(400, "Kredensial salah.")
-    if email == DEMO_EMAIL:
+    if email in PROTECTED_DEMO:
         abort(403, "Akun demo tidak bisa dihapus.")
     with db():
         db().execute("begin immediate")
@@ -1413,6 +1415,20 @@ def trigger_cancellation_mail():
     return {"sent": sent}, 200, {"Cache-Control": "no-store"}
 
 
+@app.get("/api/internal/refresh-demo-data")
+def trigger_demo_refresh():
+    secret = os.getenv("CRON_SECRET")
+    if not secret or not hmac.compare_digest(request.headers.get("Authorization", "").encode(),
+                                             f"Bearer {secret}".encode()):
+        abort(401, "Akses penjadwal diperlukan.")
+    from demo_seed import seed_catalog
+    with db():
+        db().execute("begin immediate")
+        created = seed_catalog(db(), refresh_only=True)
+    # Only refreshes sample data that was created on purpose earlier; never creates it from nothing.
+    return {"refreshed": created is not None, **(created or {})}, 200, {"Cache-Control": "no-store"}
+
+
 @app.delete("/api/sessions/<int:sid>")
 @authenticated
 def remove_draft(sid):
@@ -1539,6 +1555,31 @@ def ensure_demo_user(password):
         db().execute("insert into profiles values (?,?) on conflict(user_id) do nothing", (uid,json.dumps(DEMO_PROFILE)))
         db().execute("delete from auth_throttle where key in (?,?)", ("login:"+DEMO_EMAIL,"recover:"+DEMO_EMAIL))
     click.echo(f"Demo account ready: {DEMO_EMAIL}")
+
+
+@app.cli.command("ensure-demo-organizer")
+@click.option("--password", envvar="DEMO_ORGANIZER_PASSWORD", required=True, help="Organizer demo password (or set DEMO_ORGANIZER_PASSWORD).")
+def ensure_demo_organizer(password):
+    """Create or reset the demo organizer and make it the owner of every sample provider."""
+    from demo_seed import SEED_OWNER
+    if not 8 <= len(password) <= 256:
+        raise click.ClickException("Password must be 8 to 256 characters.")
+    with db():
+        db().execute("begin immediate")
+        seed_owner = db().execute("select id from users where email=?", (SEED_OWNER,)).fetchone()
+        if not seed_owner:
+            raise click.ClickException("Run seed-itb-demo first: there are no sample providers yet.")
+        uid = db().execute("""insert into users(email,password) values (?,?)
+                              on conflict(email) do update set password=excluded.password returning id""",
+                           (DEMO_ORGANIZER, generate_password_hash(password))).fetchone()["id"]
+        db().execute("""insert into consent values (?,?,?,1) on conflict(user_id) do update set
+                        version=excluded.version,verified=1""", (uid,"v1",int(time.time())))
+        for table in ("withdrawals","verification"):
+            db().execute(f"delete from {table} where user_id=?", (uid,))
+        db().execute("update orgs set owner=? where owner=?", (uid, seed_owner["id"]))
+        db().execute("delete from auth_throttle where key in (?,?)", ("login:"+DEMO_ORGANIZER,"recover:"+DEMO_ORGANIZER))
+        owned = db().execute("select count(*) as n from orgs where owner=?", (uid,)).fetchone()["n"]
+    click.echo(f"Demo organizer ready: {DEMO_ORGANIZER} owns {owned} providers")
 
 
 @app.cli.command("seed-itb-demo")
