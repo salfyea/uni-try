@@ -113,7 +113,10 @@ class _BookingList extends StatelessWidget {
           eyebrow: _note(b, context.read<Clock>()()),
           title: b.activity.title,
           lines: [formatWibRange(b.session.startsAt, b.session.endsAt)],
-          leading: PixelSprite(b.attendedAt != null ? Sprites.check : Sprites.ticket, pixel: 3),
+          leading: PixelSprite(
+            b.attendedAt != null ? Sprites.check : Sprites.ticket,
+            pixel: 3,
+          ),
           onTap: () => context.push('/tickets/${b.session.id}'),
         );
       },

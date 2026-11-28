@@ -92,11 +92,17 @@ class _ActivityBody extends StatelessWidget {
       children: [
         Eyebrow(kindLabels[a.kind]!),
         const SizedBox(height: 6),
-        Semantics(header: true, child: Text(a.title, style: text.headlineSmall)),
+        Semantics(
+          header: true,
+          child: Text(a.title, style: text.headlineSmall),
+        ),
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton(
-            style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: Alignment.centerLeft),
+            style: TextButton.styleFrom(
+              padding: EdgeInsets.zero,
+              alignment: Alignment.centerLeft,
+            ),
             onPressed: () => context.push('/providers/${a.provider.id}'),
             child: Text(a.provider.name),
           ),
@@ -108,12 +114,19 @@ class _ActivityBody extends StatelessWidget {
           runSpacing: 8,
           children: [
             InfoChip(levelLabels[a.level]!),
-            InfoChip('${a.durationMin} menit', color: h.sky.withValues(alpha: 0.28)),
-            InfoChip(formatCost(a.cost), color: h.butter.withValues(alpha: 0.35)),
+            InfoChip(
+              '${a.durationMin} menit',
+              color: h.sky.withValues(alpha: 0.28),
+            ),
+            InfoChip(
+              formatCost(a.cost),
+              color: h.butter.withValues(alpha: 0.35),
+            ),
           ],
         ),
         const SizedBox(height: 16),
-        if (a.expectations.isNotEmpty) _Info('Yang akan kamu alami', a.expectations),
+        if (a.expectations.isNotEmpty)
+          _Info('Yang akan kamu alami', a.expectations),
         if (a.requirements.isNotEmpty) _Info('Syarat', a.requirements),
         if (a.bringItems.isNotEmpty) _Info('Bawa', a.bringItems),
         if (a.dressCode.isNotEmpty) _Info('Pakaian', a.dressCode),
@@ -121,7 +134,10 @@ class _ActivityBody extends StatelessWidget {
         const SectionHeader(eyebrow: 'Pilih waktumu', title: 'Jadwal'),
         const SizedBox(height: 12),
         if (a.sessions.isEmpty) const Text('Belum ada jadwal.'),
-        for (final s in a.sessions) ...[_SessionTile(s, a.kind), const SizedBox(height: 10)],
+        for (final s in a.sessions) ...[
+          _SessionTile(s, a.kind),
+          const SizedBox(height: 10),
+        ],
       ],
     );
   }
@@ -175,7 +191,9 @@ class _SessionTile extends StatelessWidget {
     final busy = context.watch<BookingController>().busy;
     final open = !s.isCancelled && context.read<Clock>()().isBefore(s.startsAt);
     // Jumlah yang ikut hanya diketahui bila kuota terbatas; gambarnya sekadar penanda jumlah.
-    final joined = (s.capacity != null && s.remaining != null) ? s.capacity! - s.remaining! : 0;
+    final joined = (s.capacity != null && s.remaining != null)
+        ? s.capacity! - s.remaining!
+        : 0;
     final shown = joined.clamp(0, 4);
     return SoftCard(
       child: Column(
@@ -188,7 +206,10 @@ class _SessionTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(formatWibRange(s.startsAt, s.endsAt), style: Theme.of(context).textTheme.titleSmall),
+                    Text(
+                      formatWibRange(s.startsAt, s.endsAt),
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
                     const SizedBox(height: 4),
                     Text(
                       '${s.location} · ${campusLabels[s.campus]} · ${s.facilitator}',
@@ -200,8 +221,12 @@ class _SessionTile extends StatelessWidget {
               if (!s.isCancelled) ...[
                 const SizedBox(width: 12),
                 FilledButton(
-                  onPressed: open && !s.isFull && !busy ? () => _book(context) : null,
-                  child: Text(kind == ActivityKind.meetup ? 'Aku ikut' : 'Daftar'),
+                  onPressed: open && !s.isFull && !busy
+                      ? () => _book(context)
+                      : null,
+                  child: Text(
+                    kind == ActivityKind.meetup ? 'Aku ikut' : 'Daftar',
+                  ),
                 ),
               ],
             ],
@@ -211,12 +236,21 @@ class _SessionTile extends StatelessWidget {
             children: [
               if (shown > 0) ...[
                 AvatarStack(
-                  people: [for (var i = 0; i < shown; i++) AvatarSpec.fromSeed(s.id * 13 + i)],
+                  people: [
+                    for (var i = 0; i < shown; i++)
+                      AvatarSpec.fromSeed(s.id * 13 + i),
+                  ],
                   extra: joined - shown,
+                  pixel: 3,
                 ),
                 const SizedBox(width: 10),
               ],
-              Expanded(child: Text(seatStatus(s), style: Theme.of(context).textTheme.bodySmall)),
+              Expanded(
+                child: Text(
+                  seatStatus(s),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
             ],
           ),
         ],

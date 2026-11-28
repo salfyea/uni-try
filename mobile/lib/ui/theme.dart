@@ -30,7 +30,13 @@ ThemeData buildTheme(Brightness brightness) {
     shadow: Colors.black,
   );
 
-  TextStyle body(double size, {int weight = 400, double? height, double? spacing, Color? color}) => TextStyle(
+  TextStyle body(
+    double size, {
+    int weight = 400,
+    double? height,
+    double? spacing,
+    Color? color,
+  }) => TextStyle(
     fontFamily: Type.body,
     fontSize: size,
     height: height,
@@ -130,7 +136,10 @@ ThemeData buildTheme(Brightness brightness) {
       ),
     ),
     iconButtonTheme: IconButtonThemeData(
-      style: IconButton.styleFrom(foregroundColor: h.ink, minimumSize: const Size(48, 48)),
+      style: IconButton.styleFrom(
+        foregroundColor: h.ink,
+        minimumSize: const Size(48, 48),
+      ),
     ),
     chipTheme: ChipThemeData(
       backgroundColor: h.card,
@@ -196,9 +205,15 @@ ThemeData buildTheme(Brightness brightness) {
       elevation: 0,
       height: 72,
       indicatorColor: h.forestSoft,
-      indicatorShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      indicatorShape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+      ),
       labelTextStyle: WidgetStateProperty.resolveWith(
-        (s) => body(11.5, weight: s.contains(WidgetState.selected) ? 700 : 500, color: s.contains(WidgetState.selected) ? h.forest : h.muted),
+        (s) => body(
+          11.5,
+          weight: s.contains(WidgetState.selected) ? 700 : 500,
+          color: s.contains(WidgetState.selected) ? h.forest : h.muted,
+        ),
       ),
     ),
     tabBarTheme: TabBarThemeData(
@@ -227,7 +242,10 @@ ThemeData buildTheme(Brightness brightness) {
       textStyle: body(11, weight: 700),
     ),
     tooltipTheme: TooltipThemeData(
-      decoration: BoxDecoration(color: h.ink, borderRadius: BorderRadius.circular(8)),
+      decoration: BoxDecoration(
+        color: h.ink,
+        borderRadius: BorderRadius.circular(8),
+      ),
       textStyle: body(12.5, color: h.paper),
     ),
   );

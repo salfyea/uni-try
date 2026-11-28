@@ -81,19 +81,34 @@ class _PassportPageState extends State<PassportPage> {
     ),
   );
 
-  List<Widget> _stampBook(BuildContext context, Loader<List<PassportStamp>> loader) {
+  List<Widget> _stampBook(
+    BuildContext context,
+    Loader<List<PassportStamp>> loader,
+  ) {
     return switch (loader.state) {
       AsyncLoading() => const [SizedBox(height: 180, child: PixelLoader())],
       AsyncFailure(:final message) => [
         const SectionHeader(eyebrow: 'Buku stempel'),
         const SizedBox(height: 12),
         Text(message),
-        Align(alignment: Alignment.centerLeft, child: FilledButton(onPressed: loader.load, child: const Text('Coba lagi'))),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: FilledButton(
+            onPressed: loader.load,
+            child: const Text('Coba lagi'),
+          ),
+        ),
       ],
       AsyncData(:final value) => [
-        SectionHeader(eyebrow: 'Buku stempel', title: '${value.length} stempel'),
+        SectionHeader(
+          eyebrow: 'Buku stempel',
+          title: '${value.length} stempel',
+        ),
         const SizedBox(height: 4),
-        Text('Riwayat kegiatan yang sudah kamu coba.', style: Theme.of(context).textTheme.bodySmall),
+        Text(
+          'Riwayat kegiatan yang sudah kamu coba.',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
         const SizedBox(height: 14),
         if (value.isEmpty) ...[
           SoftCard(
@@ -107,7 +122,10 @@ class _PassportPageState extends State<PassportPage> {
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
                 const SizedBox(height: 14),
-                FilledButton(onPressed: () => context.go('/explore'), child: const Text('Jelajah')),
+                FilledButton(
+                  onPressed: () => context.go('/explore'),
+                  child: const Text('Jelajah'),
+                ),
               ],
             ),
           ),
@@ -125,8 +143,8 @@ class _StampGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Halaman buku selalu penuh: sisa tempat ditandai "?" supaya terlihat ada yang bisa dikejar.
-    final slots = ((stamps.length + 3) ~/ 3) * 3 < 6 ? 6 : ((stamps.length + 3) ~/ 3) * 3;
+    // Baris terakhir diisi tempat kosong bertanda "?" supaya terlihat ada yang bisa dikejar.
+    final slots = ((stamps.length + 3) ~/ 3) * 3;
     return LayoutBuilder(
       builder: (context, box) {
         const gap = 12.0;
@@ -139,7 +157,9 @@ class _StampGrid extends StatelessWidget {
               SizedBox(
                 width: w,
                 height: w * 1.15,
-                child: i < stamps.length ? _StampTile(stamps[i], i) : const _EmptySlot(),
+                child: i < stamps.length
+                    ? _StampTile(stamps[i], i)
+                    : const _EmptySlot(),
               ),
           ],
         );
@@ -161,12 +181,16 @@ class _StampTile extends StatelessWidget {
     final tilt = ((stamp.sessionId * 7 + index) % 5 - 2) * 0.018;
     return Semantics(
       button: true,
-      label: '${stamp.activityTitle}, ${stamp.providerName} · ${stamp.category}, ${formatWibDate(stamp.attendedAt)}',
+      label:
+          '${stamp.activityTitle}, ${stamp.providerName} · ${stamp.category}, ${formatWibDate(stamp.attendedAt)}',
       child: Transform.rotate(
         angle: tilt,
         child: Material(
           color: style.color.withValues(alpha: 0.22),
-          shape: PixelBorder(step: 5, side: BorderSide(color: style.color, width: 3)),
+          shape: PixelBorder(
+            step: 5,
+            side: BorderSide(color: style.color, width: 3),
+          ),
           clipBehavior: Clip.hardEdge,
           child: InkWell(
             onTap: () => _detail(context, style),
@@ -174,17 +198,25 @@ class _StampTile extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(8, 10, 8, 8),
               child: Column(
                 children: [
-                  PixelSprite(style.art, pixel: 3),
-                  const Spacer(),
+                  Expanded(
+                    child: Center(child: PixelSprite(style.art, pixel: 5)),
+                  ),
                   Text(
                     stamp.activityTitle,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: h.ink, fontWeight: FontWeight.w600, height: 1.2),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: h.ink,
+                      fontWeight: FontWeight.w600,
+                      height: 1.2,
+                    ),
                   ),
                   const SizedBox(height: 4),
-                  Text(formatWibDate(stamp.attendedAt).toUpperCase(), style: Type.eyebrow(h.muted).copyWith(fontSize: 9)),
+                  Text(
+                    formatWibDate(stamp.attendedAt).toUpperCase(),
+                    style: Type.eyebrow(h.muted).copyWith(fontSize: 9),
+                  ),
                 ],
               ),
             ),
@@ -194,22 +226,31 @@ class _StampTile extends StatelessWidget {
     );
   }
 
-  void _detail(BuildContext context, ({PixelArt art, Color color}) style) => showDialog<void>(
-    context: context,
-    builder: (dialog) => AlertDialog(
-      icon: PixelSprite(style.art, pixel: 5),
-      title: Text(stamp.activityTitle, textAlign: TextAlign.center),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text('${stamp.providerName} · ${stamp.category}', textAlign: TextAlign.center),
-          const SizedBox(height: 4),
-          Text(formatWib(stamp.attendedAt), textAlign: TextAlign.center),
-        ],
-      ),
-      actions: [TextButton(onPressed: () => Navigator.pop(dialog), child: const Text('Tutup'))],
-    ),
-  );
+  void _detail(BuildContext context, ({PixelArt art, Color color}) style) =>
+      showDialog<void>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+          icon: PixelSprite(style.art, pixel: 5),
+          title: Text(stamp.activityTitle, textAlign: TextAlign.center),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '${stamp.providerName} · ${stamp.category}',
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 4),
+              Text(formatWib(stamp.attendedAt), textAlign: TextAlign.center),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialog),
+              child: const Text('Tutup'),
+            ),
+          ],
+        ),
+      );
 }
 
 class _EmptySlot extends StatelessWidget {
@@ -241,7 +282,10 @@ class _Badges extends StatelessWidget {
         SectionHeader(
           eyebrow: 'Koleksi',
           title: 'Lencana',
-          action: Text('${p.unlockedCount}/${p.achievements.length}', style: Type.eyebrow(h.forest)),
+          action: Text(
+            '${p.unlockedCount}/${p.achievements.length}',
+            style: Type.eyebrow(h.forest),
+          ),
         ),
         const SizedBox(height: 14),
         LayoutBuilder(
@@ -251,7 +295,10 @@ class _Badges extends StatelessWidget {
             return Wrap(
               spacing: gap,
               runSpacing: gap,
-              children: [for (final a in p.achievements) SizedBox(width: w, child: _BadgeTile(a))],
+              children: [
+                for (final a in p.achievements)
+                  SizedBox(width: w, child: _BadgeTile(a)),
+              ],
             );
           },
         ),
@@ -269,20 +316,32 @@ class _BadgeTile extends StatelessWidget {
     final h = context.hue;
     return Semantics(
       button: true,
-      label: '${a.title}, ${a.unlocked ? 'terbuka' : 'terkunci, ${a.current} dari ${a.target}'}',
+      label:
+          '${a.title}, ${a.unlocked ? 'terbuka' : 'terkunci, ${a.current} dari ${a.target}'}',
       child: SoftCard(
         padding: const EdgeInsets.fromLTRB(8, 12, 8, 10),
         color: a.unlocked ? h.card : h.sunken,
         onTap: () => showDialog<void>(
           context: context,
           builder: (dialog) => AlertDialog(
-            icon: PixelSprite(achievementArt(a.id), pixel: 5, silhouette: a.unlocked ? null : h.line),
+            icon: PixelSprite(
+              achievementArt(a.id),
+              pixel: 5,
+              silhouette: a.unlocked ? null : h.line,
+            ),
             title: Text(a.title, textAlign: TextAlign.center),
             content: Text(
-              a.unlocked ? 'Terbuka! ${a.hint}.' : '${a.hint}. Progres ${a.current}/${a.target}.',
+              a.unlocked
+                  ? 'Terbuka! ${a.hint}.'
+                  : '${a.hint}. Progres ${a.current}/${a.target}.',
               textAlign: TextAlign.center,
             ),
-            actions: [TextButton(onPressed: () => Navigator.pop(dialog), child: const Text('Tutup'))],
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialog),
+                child: const Text('Tutup'),
+              ),
+            ],
           ),
         ),
         child: Column(
@@ -292,8 +351,17 @@ class _BadgeTile extends StatelessWidget {
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  PixelSprite(achievementArt(a.id), pixel: 3, silhouette: a.unlocked ? null : h.line),
-                  if (!a.unlocked) Positioned(right: 0, bottom: 0, child: PixelSprite(Sprites.lock, pixel: 1.5)),
+                  PixelSprite(
+                    achievementArt(a.id),
+                    pixel: 3,
+                    silhouette: a.unlocked ? null : h.line,
+                  ),
+                  if (!a.unlocked)
+                    Positioned(
+                      right: 0,
+                      bottom: 0,
+                      child: PixelSprite(Sprites.lock, pixel: 1.5),
+                    ),
                 ],
               ),
             ),
@@ -303,7 +371,11 @@ class _BadgeTile extends StatelessWidget {
               maxLines: 2,
               textAlign: TextAlign.center,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: a.unlocked ? h.ink : h.muted, fontWeight: FontWeight.w600, height: 1.2),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: a.unlocked ? h.ink : h.muted,
+                fontWeight: FontWeight.w600,
+                height: 1.2,
+              ),
             ),
           ],
         ),

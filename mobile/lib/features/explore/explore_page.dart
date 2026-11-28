@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../../core/format/money.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -28,6 +30,7 @@ class ExplorePage extends StatelessWidget {
       appBar: AppBar(title: const Text('Jelajah')),
       body: Consumer<ExploreController>(
         builder: (context, c, _) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
@@ -64,8 +67,15 @@ class ExplorePage extends StatelessWidget {
                   itemBuilder: (_, i) => ListingCard(
                     eyebrow: kindLabels[list[i].kind],
                     title: list[i].title,
-                    lines: ['${list[i].provider.name} · ${list[i].durationMin} menit · ${formatCost(list[i].cost)}'],
-                    leading: PixelSprite(list[i].kind == ActivityKind.sprint ? Sprites.bolt : Sprites.heart, pixel: 3),
+                    lines: [
+                      '${list[i].provider.name} · ${list[i].durationMin} menit · ${formatCost(list[i].cost)}',
+                    ],
+                    leading: PixelSprite(
+                      list[i].kind == ActivityKind.sprint
+                          ? Sprites.bolt
+                          : Sprites.heart,
+                      pixel: 3,
+                    ),
                     onTap: () => context.push('/activities/${list[i].id}'),
                   ),
                 ),

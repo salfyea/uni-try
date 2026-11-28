@@ -53,7 +53,11 @@ class _Message extends StatelessWidget {
         children: [
           PixelSprite(Sprites.triIdle, pixel: 4),
           const SizedBox(height: 12),
-          Text(text, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyLarge),
+          Text(
+            text,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
           if (action != null) ...[const SizedBox(height: 16), action!],
         ],
       ),

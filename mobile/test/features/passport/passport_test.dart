@@ -57,7 +57,9 @@ void main() {
     expect(c.unreadCount, 0);
   });
 
-  testWidgets('passport shows every stamp as a tile with details', (tester) async {
+  testWidgets('passport shows every stamp as a tile with details', (
+    tester,
+  ) async {
     await pumpApp(
       tester,
       auth: await signedIn(),
@@ -66,10 +68,7 @@ void main() {
           '2026-12-01T08:50:00Z',
     );
     expect(find.text('2 stempel'), findsOneWidget);
-    expect(
-      find.text('Redesain Satu Layar Aplikasi Kampus'),
-      findsNWidgets(2),
-    );
+    expect(find.text('Redesain Satu Layar Aplikasi Kampus'), findsNWidgets(2));
     // Stempel dibuka lewat ketukan dan menampilkan penyelenggara serta kategorinya.
     await tester.tap(find.text('Redesain Satu Layar Aplikasi Kampus').first);
     await tester.pumpAndSettle();

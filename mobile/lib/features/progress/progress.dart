@@ -75,7 +75,8 @@ class Progress {
 
   String get title => levelTitles[level - 1];
   bool get isMaxLevel => xpForLevel == 0;
-  double get levelFraction => isMaxLevel ? 1 : (xpIntoLevel / xpForLevel).clamp(0, 1).toDouble();
+  double get levelFraction =>
+      isMaxLevel ? 1 : (xpIntoLevel / xpForLevel).clamp(0, 1).toDouble();
   int get unlockedCount => achievements.where((a) => a.unlocked).length;
   int get questsDone => quests.where((q) => q.done).length;
 
@@ -102,9 +103,17 @@ Progress computeProgress({
   final attended = bookings.where((b) => b.attendedAt != null).toList();
   final reflections = attended.where((b) => b.reflectionDone).length;
   final upcoming = bookings
-      .where((b) => b.status == BookingStatus.booked && !b.session.isCancelled && b.attendedAt == null && b.session.endsAt.isAfter(now))
+      .where(
+        (b) =>
+            b.status == BookingStatus.booked &&
+            !b.session.isCancelled &&
+            b.attendedAt == null &&
+            b.session.endsAt.isAfter(now),
+      )
       .length;
-  final activeBookings = bookings.where((b) => b.status == BookingStatus.booked && !b.session.isCancelled).length;
+  final activeBookings = bookings
+      .where((b) => b.status == BookingStatus.booked && !b.session.isCancelled)
+      .length;
   final categories = {for (final s in stamps) s.category};
   final campuses = {for (final b in attended) b.session.campus};
 
@@ -127,11 +136,19 @@ Progress computeProgress({
   bool inWeek(DateTime t) => !t.isBefore(weekStart) && t.isBefore(weekEnd);
 
   final bookedThisWeek = bookings.any(
-    (b) => b.status == BookingStatus.booked && !b.session.isCancelled && inWeek(b.session.startsAt),
+    (b) =>
+        b.status == BookingStatus.booked &&
+        !b.session.isCancelled &&
+        inWeek(b.session.startsAt),
   );
   final attendedThisWeek = stamps.any((s) => inWeek(s.attendedAt));
-  final before = {for (final s in stamps) if (s.attendedAt.isBefore(weekStart)) s.category};
-  final newCategory = stamps.any((s) => inWeek(s.attendedAt) && !before.contains(s.category));
+  final before = {
+    for (final s in stamps)
+      if (s.attendedAt.isBefore(weekStart)) s.category,
+  };
+  final newCategory = stamps.any(
+    (s) => inWeek(s.attendedAt) && !before.contains(s.category),
+  );
 
   int cap(int v, int t) => v > t ? t : v;
   return Progress(
@@ -143,16 +160,56 @@ Progress computeProgress({
     categories: categories,
     quests: [
       Quest(id: 'book', title: 'Daftar satu kegiatan', done: bookedThisWeek),
-      Quest(id: 'attend', title: 'Hadir di satu kegiatan', done: attendedThisWeek),
+      Quest(
+        id: 'attend',
+        title: 'Hadir di satu kegiatan',
+        done: attendedThisWeek,
+      ),
       Quest(id: 'new-category', title: 'Coba kategori baru', done: newCategory),
     ],
     achievements: [
-      Achievement(id: 'first', title: 'Langkah Pertama', hint: 'Hadir di kegiatan pertamamu', current: cap(stamps.length, 1), target: 1),
-      Achievement(id: 'colors', title: 'Tiga Warna', hint: 'Coba 3 kategori berbeda', current: cap(categories.length, 3), target: 3),
-      Achievement(id: 'regular', title: 'Rajin Datang', hint: 'Kumpulkan 5 stempel', current: cap(stamps.length, 5), target: 5),
-      Achievement(id: 'reflect', title: 'Si Reflektif', hint: 'Isi satu refleksi setelah sesi', current: cap(reflections, 1), target: 1),
-      Achievement(id: 'planner', title: 'Perencana', hint: 'Daftar ke 3 kegiatan', current: cap(activeBookings, 3), target: 3),
-      Achievement(id: 'campus', title: 'Keliling Kampus', hint: 'Hadir di 2 kampus berbeda', current: cap(campuses.length, 2), target: 2),
+      Achievement(
+        id: 'first',
+        title: 'Langkah Pertama',
+        hint: 'Hadir di kegiatan pertamamu',
+        current: cap(stamps.length, 1),
+        target: 1,
+      ),
+      Achievement(
+        id: 'colors',
+        title: 'Tiga Warna',
+        hint: 'Coba 3 kategori berbeda',
+        current: cap(categories.length, 3),
+        target: 3,
+      ),
+      Achievement(
+        id: 'regular',
+        title: 'Rajin Datang',
+        hint: 'Kumpulkan 5 stempel',
+        current: cap(stamps.length, 5),
+        target: 5,
+      ),
+      Achievement(
+        id: 'reflect',
+        title: 'Si Reflektif',
+        hint: 'Isi satu refleksi setelah sesi',
+        current: cap(reflections, 1),
+        target: 1,
+      ),
+      Achievement(
+        id: 'planner',
+        title: 'Perencana',
+        hint: 'Daftar ke 3 kegiatan',
+        current: cap(activeBookings, 3),
+        target: 3,
+      ),
+      Achievement(
+        id: 'campus',
+        title: 'Keliling Kampus',
+        hint: 'Hadir di 2 kampus berbeda',
+        current: cap(campuses.length, 2),
+        target: 2,
+      ),
     ],
   );
 }

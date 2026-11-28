@@ -63,7 +63,9 @@ class PixelArt {
       for (var x = 0; x < row.length; x++) {
         final color = colorOf(row[x]);
         if (color == null) continue;
-        out.putIfAbsent(color, Path.new).addRect(Rect.fromLTWH(x.toDouble(), y.toDouble(), 1, 1));
+        out
+            .putIfAbsent(color, Path.new)
+            .addRect(Rect.fromLTWH(x.toDouble(), y.toDouble(), 1, 1));
       }
     }
     return out;
@@ -72,15 +74,23 @@ class PixelArt {
   /// Baris yang tidak sama panjang, atau huruf yang tidak ada di palet.
   List<String> problems() => [
     for (var y = 0; y < rows.length; y++) ...[
-      if (rows[y].length != width) 'baris $y: panjang ${rows[y].length}, seharusnya $width',
+      if (rows[y].length != width)
+        'baris $y: panjang ${rows[y].length}, seharusnya $width',
       for (final ch in rows[y].split(''))
-        if (ch != '.' && colorOf(ch) == null) 'baris $y: huruf "$ch" tidak dikenal',
+        if (ch != '.' && colorOf(ch) == null)
+          'baris $y: huruf "$ch" tidak dikenal',
     ],
   ];
 }
 
 class _SpritePainter extends CustomPainter {
-  _SpritePainter(this.layers, this.pixel, this.silhouette, this.flip, this.outline);
+  _SpritePainter(
+    this.layers,
+    this.pixel,
+    this.silhouette,
+    this.flip,
+    this.outline,
+  );
 
   final List<PixelArt> layers;
   final double pixel;
@@ -103,7 +113,13 @@ class _SpritePainter extends CustomPainter {
         canvas.drawPath(
           e.value,
           Paint()
-            ..color = silhouette ?? (!art.keepOutline && outline != null && e.key == pixelPalette['k'] ? outline! : e.key)
+            ..color =
+                silhouette ??
+                (!art.keepOutline &&
+                        outline != null &&
+                        e.key == pixelPalette['k']
+                    ? outline!
+                    : e.key)
             ..isAntiAlias = false,
         );
       }
@@ -159,12 +175,18 @@ class PixelSprite extends StatelessWidget {
           pixel,
           silhouette,
           flip,
-          Theme.of(context).brightness == Brightness.dark ? const Color(0xFFD9E0FF) : null,
+          Theme.of(context).brightness == Brightness.dark
+              ? const Color(0xFFD9E0FF)
+              : null,
         ),
       ),
     );
     if (semanticLabel == null) return ExcludeSemantics(child: sprite);
-    return Semantics(label: semanticLabel, image: true, child: ExcludeSemantics(child: sprite));
+    return Semantics(
+      label: semanticLabel,
+      image: true,
+      child: ExcludeSemantics(child: sprite),
+    );
   }
 }
 
@@ -173,11 +195,19 @@ abstract final class PixelMotion {
   /// Tes mematikan ini agar `pumpAndSettle` tidak menunggu animasi tanpa akhir.
   static bool enabled = true;
 
-  static bool of(BuildContext context) => enabled && !MediaQuery.disableAnimationsOf(context);
+  static bool of(BuildContext context) =>
+      enabled && !MediaQuery.disableAnimationsOf(context);
 }
 
 /// Dipakai painter latar yang menggambar ke kanvas piksel rendah.
-void pixelRect(Canvas canvas, Color color, double x, double y, double w, double h) {
+void pixelRect(
+  Canvas canvas,
+  Color color,
+  double x,
+  double y,
+  double w,
+  double h,
+) {
   canvas.drawRect(
     Rect.fromLTWH(x, y, w, h),
     Paint()

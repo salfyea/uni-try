@@ -303,13 +303,13 @@ kkkkk.......
   static final ticket = PixelArt('''
 ............
 ............
-.kkkkkkkkkk.
-kyyyyykyyyyk
-kyyyyykyyyyk
-kyyyyykyyyyk
-kyyyyykyyyyk
-kyyyyykyyyyk
-.kkkkkkkkkk.
+kkkkkkkkkkkk
+kyyyyyykyyyk
+kyyyYyykyyyk
+kyyYYYykyyyk
+kyyyYyykyyyk
+kyyyyyykyyyk
+kkkkkkkkkkkk
 ............
 ............
 ............

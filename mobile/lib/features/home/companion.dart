@@ -15,10 +15,16 @@ String formatCountdown(Duration d) {
 
 /// Sesi terdekat yang sudah didaftar dan belum mulai.
 Booking? nextBooking(List<Booking> bookings, DateTime now) {
-  final upcoming = bookings
-      .where((b) => b.status == BookingStatus.booked && !b.session.isCancelled && b.session.startsAt.isAfter(now))
-      .toList()
-    ..sort((a, b) => a.session.startsAt.compareTo(b.session.startsAt));
+  final upcoming =
+      bookings
+          .where(
+            (b) =>
+                b.status == BookingStatus.booked &&
+                !b.session.isCancelled &&
+                b.session.startsAt.isAfter(now),
+          )
+          .toList()
+        ..sort((a, b) => a.session.startsAt.compareTo(b.session.startsAt));
   return upcoming.firstOrNull;
 }
 
@@ -39,6 +45,8 @@ String companionLine({
     return 'Halo! Coba satu kegiatan dulu, nanti kamu dapat stempel pertama.';
   }
   final open = progress.quests.where((q) => !q.done).firstOrNull;
-  if (open != null) return 'Tantangan minggu ini: ${open.title.toLowerCase()}. Yuk!';
+  if (open != null) {
+    return 'Tantangan minggu ini: ${open.title.toLowerCase()}. Yuk!';
+  }
   return 'Mantap! Semua tantangan minggu ini sudah beres.';
 }

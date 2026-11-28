@@ -26,14 +26,19 @@ class HomeShell extends StatelessWidget {
     return Scaffold(
       body: child,
       bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(border: Border(top: BorderSide(color: context.hue.line, width: 1.5))),
+        decoration: BoxDecoration(
+          border: Border(top: BorderSide(color: context.hue.line, width: 1.5)),
+        ),
         child: NavigationBar(
           selectedIndex: index < 0 ? 0 : index,
           onDestinationSelected: (i) => context.go(_tabs[i].path),
           destinations: [
             for (final t in _tabs)
               NavigationDestination(
-                icon: Opacity(opacity: 0.55, child: PixelSprite(t.art, pixel: 2)),
+                icon: Opacity(
+                  opacity: 0.55,
+                  child: PixelSprite(t.art, pixel: 2),
+                ),
                 selectedIcon: PixelSprite(t.art, pixel: 2),
                 label: t.label,
               ),

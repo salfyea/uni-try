@@ -54,7 +54,14 @@ class _Look {
   final Color leafDark, leafMid, leafLight, path, wire;
 
   static const day = _Look(
-    sky: [Color(0xFF55AEF0), Color(0xFF6EBBF4), Color(0xFF88C8F7), Color(0xFFA1D5F9), Color(0xFFBDE2FA), Color(0xFFD8EFFB)],
+    sky: [
+      Color(0xFF55AEF0),
+      Color(0xFF6EBBF4),
+      Color(0xFF88C8F7),
+      Color(0xFFA1D5F9),
+      Color(0xFFBDE2FA),
+      Color(0xFFD8EFFB),
+    ],
     hill: Color(0xFF8DBF9A),
     building: Color(0xFFE9DCC4),
     roof: Color(0xFFB8644F),
@@ -71,7 +78,14 @@ class _Look {
   );
 
   static const dusk = _Look(
-    sky: [Color(0xFF2E2A6E), Color(0xFF5A3B86), Color(0xFF8F4A92), Color(0xFFC75C8E), Color(0xFFF0805F), Color(0xFFFFB26B)],
+    sky: [
+      Color(0xFF2E2A6E),
+      Color(0xFF5A3B86),
+      Color(0xFF8F4A92),
+      Color(0xFFC75C8E),
+      Color(0xFFF0805F),
+      Color(0xFFFFB26B),
+    ],
     hill: Color(0xFF4A4C86),
     building: Color(0xFF7A5C86),
     roof: Color(0xFF3C2C5C),
@@ -88,7 +102,14 @@ class _Look {
   );
 
   static const night = _Look(
-    sky: [Color(0xFF090E2C), Color(0xFF0E1846), Color(0xFF142459), Color(0xFF1A306B), Color(0xFF233F80), Color(0xFF2C4D92)],
+    sky: [
+      Color(0xFF090E2C),
+      Color(0xFF0E1846),
+      Color(0xFF142459),
+      Color(0xFF1A306B),
+      Color(0xFF233F80),
+      Color(0xFF2C4D92),
+    ],
     hill: Color(0xFF14224F),
     building: Color(0xFF1B2A5E),
     roof: Color(0xFF0E1740),
@@ -146,7 +167,13 @@ const _glyphs = {
 };
 
 // Posisi tetap supaya tampilan stabil dan mudah ditandai.
-const _seats = <(double, double)>[(108, 73), (94, 74), (122, 74), (80, 85), (128, 85)];
+const _seats = <(double, double)>[
+  (108, 73),
+  (94, 74),
+  (122, 74),
+  (80, 85),
+  (128, 85),
+];
 
 class _StaticPainter extends CustomPainter {
   _StaticPainter(this.mood, this.paper, this.people);
@@ -187,7 +214,14 @@ class _StaticPainter extends CustomPainter {
         _blob(canvas, look.sky[0], 143, 17, 6);
         for (var i = 0; i < 38; i++) {
           final x = rng.nextInt(_w), y = rng.nextInt(46);
-          _r(canvas, i % 7 == 0 ? const Color(0xFFFFF4B0) : const Color(0xFFC9D6FF), x, y, 1, 1);
+          _r(
+            canvas,
+            i % 7 == 0 ? const Color(0xFFFFF4B0) : const Color(0xFFC9D6FF),
+            x,
+            y,
+            1,
+            1,
+          );
           if (i % 9 == 0) {
             _r(canvas, const Color(0xFFFFFFFF), x - 1, y, 3, 1);
             _r(canvas, const Color(0xFFFFFFFF), x, y - 1, 1, 3);
@@ -197,7 +231,8 @@ class _StaticPainter extends CustomPainter {
 
     // Bukit jauh dan kota kecil.
     for (var x = 0; x < _w; x++) {
-      final top = 60 + (math.sin(x * 0.045) * 5 + math.sin(x * 0.12) * 2).round();
+      final top =
+          60 + (math.sin(x * 0.045) * 5 + math.sin(x * 0.12) * 2).round();
       _r(canvas, look.hill, x, top, 1, 76 - top);
     }
     var bx = 74;
@@ -206,7 +241,9 @@ class _StaticPainter extends CustomPainter {
       _r(canvas, look.building, bx, 72 - bh, bw, bh);
       for (var wy = 72 - bh + 2; wy < 70; wy += 4) {
         for (var wx = bx + 1; wx < bx + bw - 1; wx += 3) {
-          if (mood != SceneMood.day && rng.nextInt(10) < 6) _r(canvas, look.lit, wx, wy, 1, 2);
+          if (mood != SceneMood.day && rng.nextInt(10) < 6) {
+            _r(canvas, look.lit, wx, wy, 1, 2);
+          }
         }
       }
       bx += bw + 2;
@@ -220,7 +257,9 @@ class _StaticPainter extends CustomPainter {
       final g = _glyphs[ch]!;
       for (var yy = 0; yy < 5; yy++) {
         for (var xx = 0; xx < 3; xx++) {
-          if (g[yy][xx] == 'x') _r(canvas, const Color(0xFFFFF4D0), 5 + xx, gy + yy, 1, 1);
+          if (g[yy][xx] == 'x') {
+            _r(canvas, const Color(0xFFFFF4D0), 5 + xx, gy + yy, 1, 1);
+          }
         }
       }
       gy += 6;
@@ -237,7 +276,14 @@ class _StaticPainter extends CustomPainter {
       _r(canvas, look.column, hx + 3 + i * 7, hy + 2, 3, 20);
     }
     _r(canvas, look.roof, 31, 62, 12, 12);
-    _r(canvas, mood == SceneMood.day ? const Color(0xFF47524A) : look.lit, 33, 64, 8, 10);
+    _r(
+      canvas,
+      mood == SceneMood.day ? const Color(0xFF47524A) : look.lit,
+      33,
+      64,
+      8,
+      10,
+    );
     _r(canvas, look.building, hx + 46, 30, 10, 44);
     _r(canvas, look.roof, hx + 45, 28, 12, 3);
     _r(canvas, look.roof, hx + 47, 24, 8, 4);
@@ -246,7 +292,14 @@ class _StaticPainter extends CustomPainter {
     _r(canvas, const Color(0xFF1C211D), hx + 50, 35, 1, 3);
     _r(canvas, const Color(0xFF1C211D), hx + 50, 37, 2, 1);
     for (var wy = 44; wy < 70; wy += 6) {
-      _r(canvas, mood == SceneMood.day ? look.lit : look.lit, hx + 49, wy, 2, 3);
+      _r(
+        canvas,
+        mood == SceneMood.day ? look.lit : look.lit,
+        hx + 49,
+        wy,
+        2,
+        3,
+      );
     }
 
     // Tanah, bintik rumput, dan jalan setapak.
@@ -265,7 +318,13 @@ class _StaticPainter extends CustomPainter {
     }
 
     // Semak.
-    for (final b in const [(2, 82, 6), (30, 80, 5), (68, 80, 6), (160, 90, 7), (172, 84, 6)]) {
+    for (final b in const [
+      (2, 82, 6),
+      (30, 80, 5),
+      (68, 80, 6),
+      (160, 90, 7),
+      (172, 84, 6),
+    ]) {
       _blob(canvas, look.leafDark, b.$1, b.$2, b.$3);
       _blob(canvas, look.leafMid, b.$1 - 1, b.$2 - 1, b.$3 - 2);
       _r(canvas, look.leafLight, b.$1 - 2, b.$2 - 3, 2, 1);
@@ -276,18 +335,38 @@ class _StaticPainter extends CustomPainter {
     _r(canvas, const Color(0xFF8A5A3C), 146, 52, 3, 42);
     _r(canvas, const Color(0xFF4F2F1A), 153, 52, 2, 42);
     _r(canvas, const Color(0xFF4F2F1A), 141, 92, 19, 3);
-    for (final c in const [(150, 40, 22), (132, 50, 15), (170, 46, 15), (152, 22, 15), (138, 30, 11), (166, 28, 11)]) {
+    for (final c in const [
+      (150, 40, 22),
+      (132, 50, 15),
+      (170, 46, 15),
+      (152, 22, 15),
+      (138, 30, 11),
+      (166, 28, 11),
+    ]) {
       _blob(canvas, look.leafDark, c.$1, c.$2, c.$3);
     }
-    for (final c in const [(148, 37, 19), (130, 47, 12), (167, 43, 12), (150, 19, 12), (136, 28, 8), (164, 26, 8)]) {
+    for (final c in const [
+      (148, 37, 19),
+      (130, 47, 12),
+      (167, 43, 12),
+      (150, 19, 12),
+      (136, 28, 8),
+      (164, 26, 8),
+    ]) {
       _blob(canvas, look.leafMid, c.$1, c.$2, c.$3);
     }
-    for (final c in const [(141, 29, 8), (152, 15, 6), (128, 43, 5), (160, 32, 5)]) {
+    for (final c in const [
+      (141, 29, 8),
+      (152, 15, 6),
+      (128, 43, 5),
+      (160, 32, 5),
+    ]) {
       _blob(canvas, look.leafLight, c.$1, c.$2, c.$3);
     }
     for (var i = 0; i < 90; i++) {
       final a = rng.nextDouble() * 6.283, d = rng.nextDouble() * 26;
-      final x = (150 + math.cos(a) * d).round(), y = (34 + math.sin(a) * d * 0.9).round();
+      final x = (150 + math.cos(a) * d).round(),
+          y = (34 + math.sin(a) * d * 0.9).round();
       _r(canvas, i.isEven ? look.leafLight : look.leafDark, x, y, 2, 1);
     }
 
@@ -301,20 +380,32 @@ class _StaticPainter extends CustomPainter {
 
     // Kayu duduk dan orang-orangnya.
     final seats = [
-      for (var i = 0; i < _seats.length; i++) (_seats[i], i < people.length ? people[i] : AvatarSpec.fromSeed(i + 3)),
+      for (var i = 0; i < _seats.length; i++)
+        (_seats[i], i < people.length ? people[i] : AvatarSpec.fromSeed(i + 3)),
     ];
     for (final s in seats) {
       _art(canvas, avatarArt(s.$2), s.$1.$1, s.$1.$2);
     }
     const wood = Color(0xFF8A5A3C), woodDark = Color(0xFF6B4226);
-    for (final log in const [(88.0, 85.0, 48.0), (74.0, 96.0, 24.0), (124.0, 96.0, 24.0)]) {
+    for (final log in const [
+      (88.0, 85.0, 48.0),
+      (74.0, 96.0, 24.0),
+      (124.0, 96.0, 24.0),
+    ]) {
       _r(canvas, wood, log.$1, log.$2, log.$3, 4);
       _r(canvas, woodDark, log.$1, log.$2 + 3, log.$3, 1);
       _r(canvas, const Color(0xFFC08A5E), log.$1, log.$2, 2, 4);
     }
     for (var i = 0; i < 9; i++) {
       final a = i / 9 * 6.283;
-      _r(canvas, const Color(0xFF8A879E), 112 + math.cos(a) * 9, 95 + math.sin(a) * 3.5, 2, 2);
+      _r(
+        canvas,
+        const Color(0xFF8A879E),
+        112 + math.cos(a) * 9,
+        95 + math.sin(a) * 3.5,
+        2,
+        2,
+      );
     }
     _r(canvas, const Color(0xFF47524A), 110, 93, 6, 2);
 
@@ -330,7 +421,9 @@ class _StaticPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_StaticPainter old) =>
-      old.mood != mood || old.paper != paper || !_samePeople(old.people, people);
+      old.mood != mood ||
+      old.paper != paper ||
+      !_samePeople(old.people, people);
 
   static bool _samePeople(List<AvatarSpec> a, List<AvatarSpec> b) {
     if (a.length != b.length) return false;
@@ -355,9 +448,17 @@ class _LivePainter extends CustomPainter {
     canvas.scale(size.width / _w, size.height / _h);
 
     if (mood != SceneMood.night) {
-      final cloud = mood == SceneMood.day ? const Color(0xFFFFFFFF) : const Color(0xFFFFD9C2);
-      final shade = mood == SceneMood.day ? const Color(0xFFDCEBF7) : const Color(0xFFE9A9B0);
-      for (final c in const [(10.0, 14.0, 0.35), (70.0, 28.0, 0.22), (118.0, 8.0, 0.3)]) {
+      final cloud = mood == SceneMood.day
+          ? const Color(0xFFFFFFFF)
+          : const Color(0xFFFFD9C2);
+      final shade = mood == SceneMood.day
+          ? const Color(0xFFDCEBF7)
+          : const Color(0xFFE9A9B0);
+      for (final c in const [
+        (10.0, 14.0, 0.35),
+        (70.0, 28.0, 0.22),
+        (118.0, 8.0, 0.3),
+      ]) {
         final x = (c.$1 + tick * c.$3) % (_w + 40) - 20;
         _r(canvas, shade, x + 2, c.$2 + 5, 20, 1);
         _r(canvas, cloud, x, c.$2 + 3, 24, 3);
@@ -368,37 +469,76 @@ class _LivePainter extends CustomPainter {
       final rng = math.Random(11);
       for (var i = 0; i < 6; i++) {
         final x = rng.nextInt(_w), y = rng.nextInt(44);
-        if ((tick + i * 3) % 12 < 6) _r(canvas, const Color(0xFFFFFFFF), x, y, 1, 1);
+        if ((tick + i * 3) % 12 < 6) {
+          _r(canvas, const Color(0xFFFFFFFF), x, y, 1, 1);
+        }
       }
       for (var i = 0; i < 9; i++) {
         final bx = 60 + i * 10 + math.sin((tick + i * 5) * 0.2) * 5;
         final by = 76 + math.cos((tick + i * 7) * 0.17) * 8 + (i % 3) * 6;
-        _r(canvas, (tick + i) % 6 < 4 ? const Color(0xFFF4FF8A) : const Color(0xFF7A9A4A), bx, by, 1, 1);
+        _r(
+          canvas,
+          (tick + i) % 6 < 4
+              ? const Color(0xFFF4FF8A)
+              : const Color(0xFF7A9A4A),
+          bx,
+          by,
+          1,
+          1,
+        );
       }
     }
 
     // Lampu hias berkedip bergantian.
-    const colors = [Color(0xFFF9D56E), Color(0xFFFF9EBD), Color(0xFF7FD6A8), Color(0xFF8FD0FF)];
+    const colors = [
+      Color(0xFFF9D56E),
+      Color(0xFFFF9EBD),
+      Color(0xFF7FD6A8),
+      Color(0xFF8FD0FF),
+    ];
     for (var i = 0; i < 10; i++) {
       final x = 80 + i * 7.0;
       final t = (x - 77) / 69;
       final on = mood != SceneMood.day || i.isEven;
       final bright = (tick + i) % 4 < 3;
-      _r(canvas, bright && on ? colors[i % 4] : colors[i % 4].withValues(alpha: 0.55), x, 59 + math.sin(t * math.pi) * 7, 2, 2);
+      _r(
+        canvas,
+        bright && on ? colors[i % 4] : colors[i % 4].withValues(alpha: 0.55),
+        x,
+        59 + math.sin(t * math.pi) * 7,
+        2,
+        2,
+      );
     }
 
     // Api unggun.
     final f = tick % 3;
     if (mood != SceneMood.day) {
       for (var i = 0; i < 4; i++) {
-        _r(canvas, const Color(0xFFFFB347).withValues(alpha: 0.12), 100 + i, 88 + i, 28 - i * 2, 14 - i * 2);
+        _r(
+          canvas,
+          const Color(0xFFFFB347).withValues(alpha: 0.12),
+          100 + i,
+          88 + i,
+          28 - i * 2,
+          14 - i * 2,
+        );
       }
     }
     _r(canvas, const Color(0xFFE8705F), 110, 89 + (f == 1 ? 1 : 0), 8, 5);
     _r(canvas, const Color(0xFFF29A4A), 111, 87 + (f == 2 ? 1 : 0), 6, 7);
     _r(canvas, const Color(0xFFF9D56E), 112, 85 + f % 2, 4, 8);
     _r(canvas, const Color(0xFFFFF4B0), 113, 89 - f % 2, 2, 4);
-    if (tick % 4 < 2) _r(canvas, const Color(0xFFFFF4B0), 109 + (tick % 5), 83 - (tick % 3), 1, 1);
+    if (tick % 4 < 2) {
+      _r(
+        canvas,
+        const Color(0xFFFFF4B0),
+        109 + (tick % 5),
+        83 - (tick % 3),
+        1,
+        1,
+      );
+    }
 
     // Penanda di atas karakter pengguna.
     final bob = tick % 6 < 3 ? 0 : 1;
@@ -474,14 +614,26 @@ class _CampusSceneState extends State<CampusScene> {
             children: [
               ExcludeSemantics(
                 child: RepaintBoundary(
-                  child: CustomPaint(painter: _StaticPainter(widget.mood, widget.paper, widget.people)),
+                  child: CustomPaint(
+                    painter: _StaticPainter(
+                      widget.mood,
+                      widget.paper,
+                      widget.people,
+                    ),
+                  ),
                 ),
               ),
-              ExcludeSemantics(child: CustomPaint(painter: _LivePainter(widget.mood, _tick))),
+              ExcludeSemantics(
+                child: CustomPaint(painter: _LivePainter(widget.mood, _tick)),
+              ),
               Positioned(
                 left: 40 * scale,
                 top: (78 + (_tick % 8 < 4 ? 0 : 1)) * scale,
-                child: PixelSprite(mascot, pixel: scale * 1.5, overlays: widget.mascotOverlays),
+                child: PixelSprite(
+                  mascot,
+                  pixel: scale * 1.5,
+                  overlays: widget.mascotOverlays,
+                ),
               ),
               ?widget.overlay,
             ],

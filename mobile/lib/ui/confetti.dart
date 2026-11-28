@@ -5,7 +5,14 @@ import 'package:flutter/material.dart';
 
 import 'pixel_art.dart';
 
-const _colors = [Color(0xFFE8638F), Color(0xFFF6CB57), Color(0xFF7FD6A8), Color(0xFF5FA8E8), Color(0xFFA98BE8), Color(0xFFFFFFFF)];
+const _colors = [
+  Color(0xFFE8638F),
+  Color(0xFFF6CB57),
+  Color(0xFF7FD6A8),
+  Color(0xFF5FA8E8),
+  Color(0xFFA98BE8),
+  Color(0xFFFFFFFF),
+];
 
 /// Hujan konfeti kotak-kotak selama sekitar satu setengah detik.
 /// Tidak berbuat apa-apa bila animasi dimatikan.

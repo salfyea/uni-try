@@ -37,11 +37,17 @@ class ListingCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (eyebrow != null) ...[Eyebrow(eyebrow!), const SizedBox(height: 4)],
+                if (eyebrow != null) ...[
+                  Eyebrow(eyebrow!),
+                  const SizedBox(height: 4),
+                ],
                 Text(title, style: text.titleMedium),
                 for (final l in lines) ...[
                   const SizedBox(height: 3),
-                  Text(l, style: text.bodySmall?.copyWith(color: context.hue.muted)),
+                  Text(
+                    l,
+                    style: text.bodySmall?.copyWith(color: context.hue.muted),
+                  ),
                 ],
                 if (footer != null) ...[const SizedBox(height: 10), footer!],
               ],
@@ -65,8 +71,15 @@ class InfoChip extends StatelessWidget {
     final h = context.hue;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(color: color ?? h.forestSoft, borderRadius: BorderRadius.circular(8)),
-      child: Text(text, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: h.ink, fontWeight: FontWeight.w600)),
+      decoration: BoxDecoration(
+        color: color ?? h.forestSoft,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Text(
+        text,
+        style: Theme.of(context).textTheme.bodySmall
+            ?.copyWith(color: h.ink, fontWeight: FontWeight.w600),
+      ),
     );
   }
 }

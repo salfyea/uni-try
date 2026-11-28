@@ -52,14 +52,25 @@ class DirectoryController extends ChangeNotifier {
   /// Unit yang lolos penyaring jenis.
   List<DirectoryOrg> orgsOf(Directory d) => switch (_filter) {
     DirectoryFilter.all => d.orgs,
-    DirectoryFilter.ukm => [for (final o in d.orgs) if (o.type == 'UKM') o],
-    DirectoryFilter.hmps => [for (final o in d.orgs) if (o.type == 'HMPS') o],
-    DirectoryFilter.other => [for (final o in d.orgs) if (o.type != 'UKM' && o.type != 'HMPS') o],
+    DirectoryFilter.ukm => [
+      for (final o in d.orgs)
+        if (o.type == 'UKM') o,
+    ],
+    DirectoryFilter.hmps => [
+      for (final o in d.orgs)
+        if (o.type == 'HMPS') o,
+    ],
+    DirectoryFilter.other => [
+      for (final o in d.orgs)
+        if (o.type != 'UKM' && o.type != 'HMPS') o,
+    ],
     DirectoryFilter.committee => const [],
   };
 
   List<DirectoryCommittee> committeesOf(Directory d) =>
-      _filter == DirectoryFilter.all || _filter == DirectoryFilter.committee ? d.committees : const [];
+      _filter == DirectoryFilter.all || _filter == DirectoryFilter.committee
+      ? d.committees
+      : const [];
 
   Future<void> _load() async {
     final request = ++_request;

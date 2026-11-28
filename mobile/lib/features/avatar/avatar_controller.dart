@@ -10,7 +10,8 @@ abstract class AvatarStore {
 }
 
 class SecureAvatarStore implements AvatarStore {
-  SecureAvatarStore([FlutterSecureStorage? storage]) : _storage = storage ?? const FlutterSecureStorage();
+  SecureAvatarStore([FlutterSecureStorage? storage])
+    : _storage = storage ?? const FlutterSecureStorage();
 
   static const _key = 'unitry_avatar';
   final FlutterSecureStorage _storage;

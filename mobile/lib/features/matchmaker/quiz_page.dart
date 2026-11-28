@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+
 import '../../ui/pixel_art.dart';
 import '../../ui/sprites.dart';
 import '../../ui/widgets.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -208,13 +210,22 @@ class _QuizPageState extends State<QuizPage> {
           children: [
             Row(
               children: [
-                PixelSprite(_step == _titles.length - 1 ? Sprites.triHappy : Sprites.triIdle, pixel: 3),
+                PixelSprite(
+                  _step == _titles.length - 1
+                      ? Sprites.triHappy
+                      : Sprites.triIdle,
+                  pixel: 3,
+                ),
                 const SizedBox(width: 12),
                 Eyebrow('Langkah ${_step + 1} dari ${_titles.length}'),
               ],
             ),
             const SizedBox(height: 8),
-            PixelBar(value: (_step + 1) / _titles.length, segments: _titles.length * 2, height: 12),
+            PixelBar(
+              value: (_step + 1) / _titles.length,
+              segments: _titles.length * 2,
+              height: 12,
+            ),
             const SizedBox(height: 24),
             Semantics(
               header: true,

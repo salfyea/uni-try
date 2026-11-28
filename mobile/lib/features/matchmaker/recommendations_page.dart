@@ -63,6 +63,10 @@ class _RecommendationTile extends StatelessWidget {
     leading: PixelSprite(Sprites.star, pixel: 3),
     footer: rec.reasons.isEmpty
         ? null
-        : Wrap(spacing: 6, runSpacing: 6, children: [for (final r in rec.reasons.take(2)) InfoChip(r)]),
+        : Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [for (final r in rec.reasons.take(2)) InfoChip(r)],
+          ),
   );
 }

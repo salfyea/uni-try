@@ -15,7 +15,12 @@ class Eyebrow extends StatelessWidget {
 
   @override
   // Silkscreen hanya punya huruf kapital, jadi teks asli tidak perlu diubah.
-  Widget build(BuildContext context) => Text(text, style: Type.eyebrow(color ?? context.hue.muted));
+  // Tanda "&" di Silkscreen terbaca seperti "$", jadi ditulis "dan"; pembaca layar tetap membaca teks asli.
+  Widget build(BuildContext context) => Text(
+    text.replaceAll(' & ', ' dan '),
+    semanticsLabel: text,
+    style: Type.eyebrow(color ?? context.hue.muted),
+  );
 }
 
 /// Kartu tenang dengan garis tipis. Dapat ditekan bila [onTap] diisi.
@@ -47,14 +52,22 @@ class SoftCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: onTap == null
           ? Padding(padding: padding, child: child)
-          : InkWell(onTap: onTap, child: Padding(padding: padding, child: child)),
+          : InkWell(
+              onTap: onTap,
+              child: Padding(padding: padding, child: child),
+            ),
     );
   }
 }
 
 /// Judul bagian: label kecil di atas, judul besar, dan aksi opsional di kanan.
 class SectionHeader extends StatelessWidget {
-  const SectionHeader({super.key, required this.eyebrow, this.title, this.action});
+  const SectionHeader({
+    super.key,
+    required this.eyebrow,
+    this.title,
+    this.action,
+  });
   final String eyebrow;
   final String? title;
   final Widget? action;
@@ -70,7 +83,13 @@ class SectionHeader extends StatelessWidget {
             Eyebrow(eyebrow),
             if (title != null) ...[
               const SizedBox(height: 4),
-              Semantics(header: true, child: Text(title!, style: Theme.of(context).textTheme.titleLarge)),
+              Semantics(
+                header: true,
+                child: Text(
+                  title!,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ),
             ],
           ],
         ),
@@ -82,7 +101,13 @@ class SectionHeader extends StatelessWidget {
 
 /// Bilah kemajuan berpetak, seperti bilah nyawa di game.
 class PixelBar extends StatelessWidget {
-  const PixelBar({super.key, required this.value, this.color, this.segments = 12, this.height = 14});
+  const PixelBar({
+    super.key,
+    required this.value,
+    this.color,
+    this.segments = 12,
+    this.height = 14,
+  });
 
   /// 0 sampai 1.
   final double value;
@@ -98,7 +123,13 @@ class PixelBar extends StatelessWidget {
       child: ExcludeSemantics(
         child: CustomPaint(
           size: Size.fromHeight(height),
-          painter: _BarPainter(value.clamp(0, 1).toDouble(), color ?? h.forest, h.sunken, h.line, segments),
+          painter: _BarPainter(
+            value.clamp(0, 1).toDouble(),
+            color ?? h.forest,
+            h.sunken,
+            h.line,
+            segments,
+          ),
         ),
       ),
     );
@@ -127,7 +158,10 @@ class _BarPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_BarPainter old) =>
-      old.value != value || old.fill != fill || old.empty != empty || old.line != line;
+      old.value != value ||
+      old.fill != fill ||
+      old.empty != empty ||
+      old.line != line;
 }
 
 /// Gelembung ucapan dengan ekor kecil di kiri bawah.
@@ -143,10 +177,16 @@ class SpeechBubble extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        SoftCard(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10), child: child),
+        SoftCard(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          child: child,
+        ),
         Padding(
           padding: EdgeInsets.only(left: tailLeft),
-          child: CustomPaint(size: const Size(14, 7), painter: _TailPainter(h.card, h.line)),
+          child: CustomPaint(
+            size: const Size(14, 7),
+            painter: _TailPainter(h.card, h.line),
+          ),
         ),
       ],
     );
@@ -176,7 +216,13 @@ class _TailPainter extends CustomPainter {
 
 /// Pil kecil berisi ikon pixel dan teks, misalnya status "Sesi mulai 2 jam lagi".
 class StatusPill extends StatelessWidget {
-  const StatusPill({super.key, required this.label, this.art, this.dot, this.onTap});
+  const StatusPill({
+    super.key,
+    required this.label,
+    this.art,
+    this.dot,
+    this.onTap,
+  });
   final String label;
   final PixelArt? art;
 
@@ -202,13 +248,21 @@ class StatusPill extends StatelessWidget {
                 Container(width: 8, height: 8, color: dot),
                 const SizedBox(width: 8),
               ],
-              if (art != null) ...[PixelSprite(art!, pixel: 2), const SizedBox(width: 8)],
+              if (art != null) ...[
+                PixelSprite(art!, pixel: 2),
+                const SizedBox(width: 8),
+              ],
               Flexible(
                 child: Text(
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontFamily: Type.body, fontSize: 13.5, fontWeight: FontWeight.w600, color: h.ink),
+                  style: TextStyle(
+                    fontFamily: Type.body,
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w600,
+                    color: h.ink,
+                  ),
                 ),
               ),
             ],
@@ -221,7 +275,14 @@ class StatusPill extends StatelessWidget {
 
 /// Kotak besar di Beranda: ikon pixel, label kecil, dan judul.
 class BentoTile extends StatelessWidget {
-  const BentoTile({super.key, required this.art, required this.eyebrow, required this.title, required this.onTap, this.tint});
+  const BentoTile({
+    super.key,
+    required this.art,
+    required this.eyebrow,
+    required this.title,
+    required this.onTap,
+    this.tint,
+  });
   final PixelArt art;
   final String eyebrow;
   final String title;
@@ -239,7 +300,10 @@ class BentoTile extends StatelessWidget {
           Container(
             width: 52,
             height: 52,
-            decoration: BoxDecoration(color: (tint ?? h.forestSoft), borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(
+              color: (tint ?? h.forestSoft),
+              borderRadius: BorderRadius.circular(12),
+            ),
             alignment: Alignment.center,
             child: PixelSprite(art, pixel: 3),
           ),
@@ -250,7 +314,12 @@ class BentoTile extends StatelessWidget {
               children: [
                 Eyebrow(eyebrow),
                 const SizedBox(height: 3),
-                Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleSmall),
+                Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
               ],
             ),
           ),
@@ -305,7 +374,10 @@ class _PixelLoaderState extends State<PixelLoader> {
                 height: 64,
                 child: Align(
                   alignment: up ? Alignment.topCenter : Alignment.bottomCenter,
-                  child: PixelSprite(_tick % 9 == 8 ? Sprites.triBlink : Sprites.triIdle, pixel: 3),
+                  child: PixelSprite(
+                    _tick % 9 == 8 ? Sprites.triBlink : Sprites.triIdle,
+                    pixel: 3,
+                  ),
                 ),
               ),
               const SizedBox(height: 8),
@@ -320,7 +392,12 @@ class _PixelLoaderState extends State<PixelLoader> {
 
 /// Deretan avatar kecil yang saling tumpang, misalnya "6 orang ikut".
 class AvatarStack extends StatelessWidget {
-  const AvatarStack({super.key, required this.people, this.extra = 0, this.pixel = 2});
+  const AvatarStack({
+    super.key,
+    required this.people,
+    this.extra = 0,
+    this.pixel = 2,
+  });
   final List<AvatarSpec> people;
 
   /// Jumlah orang di luar yang tergambar.
@@ -333,18 +410,28 @@ class AvatarStack extends StatelessWidget {
     final size = 12 * pixel;
     return SizedBox(
       height: 14 * pixel,
-      width: people.isEmpty ? 0 : size + (people.length - 1) * size * 0.6 + (extra > 0 ? size * 0.9 : 0),
+      width: people.isEmpty
+          ? 0
+          : size +
+                (people.length - 1) * size * 0.6 +
+                (extra > 0 ? size * 0.9 : 0),
       child: Stack(
         children: [
           for (var i = 0; i < people.length; i++)
-            Positioned(left: i * size * 0.6, child: PixelAvatar(people[i], pixel: pixel)),
+            Positioned(
+              left: i * size * 0.6,
+              child: PixelAvatar(people[i], pixel: pixel),
+            ),
           if (extra > 0)
             Positioned(
               left: people.length * size * 0.6,
               top: 3 * pixel,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                decoration: BoxDecoration(color: h.forestSoft, borderRadius: BorderRadius.circular(8)),
+                decoration: BoxDecoration(
+                  color: h.forestSoft,
+                  borderRadius: BorderRadius.circular(8),
+                ),
                 child: Text('+$extra', style: Type.eyebrow(h.forest)),
               ),
             ),

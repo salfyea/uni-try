@@ -8,7 +8,8 @@ abstract class ThemeStore {
 }
 
 class SecureThemeStore implements ThemeStore {
-  SecureThemeStore([FlutterSecureStorage? storage]) : _storage = storage ?? const FlutterSecureStorage();
+  SecureThemeStore([FlutterSecureStorage? storage])
+    : _storage = storage ?? const FlutterSecureStorage();
 
   static const _key = 'unitry_theme';
   final FlutterSecureStorage _storage;

@@ -16,7 +16,10 @@ class HttpDirectoryRepository implements DirectoryRepository {
   Future<Directory> search(String q) async {
     final text = q.trim();
     return Directory.fromJson(
-      await _api.get('/api/itb-catalog', query: text.isEmpty ? null : {'q': text}) as Json,
+      await _api.get(
+        '/api/itb-catalog',
+        query: text.isEmpty ? null : {'q': text},
+      ) as Json,
     );
   }
 }
@@ -28,15 +31,26 @@ class FakeDirectoryRepository implements DirectoryRepository {
   @override
   Future<Directory> search(String q) async {
     final all = Directory.fromJson(_store.json('itb_catalog') as Json);
-    final terms = q.toLowerCase().split(RegExp(r'\s+')).where((t) => t.isNotEmpty);
+    final terms = q
+        .toLowerCase()
+        .split(RegExp(r'\s+'))
+        .where((t) => t.isNotEmpty);
     bool match(String text) => terms.every(text.contains);
     final orgs = all.orgs.where((o) => match(o.searchText)).toList();
-    final committees = all.committees.where((c) => match(c.searchText)).toList();
-    final ids = {for (final o in orgs) o.guideId, for (final c in committees) c.guideId};
+    final committees = all.committees
+        .where((c) => match(c.searchText))
+        .toList();
+    final ids = {
+      for (final o in orgs) o.guideId,
+      for (final c in committees) c.guideId,
+    };
     return Directory(
       orgs: orgs,
       committees: committees,
-      guides: {for (final e in all.guides.entries) if (ids.contains(e.key)) e.key: e.value},
+      guides: {
+        for (final e in all.guides.entries)
+          if (ids.contains(e.key)) e.key: e.value,
+      },
     );
   }
 }

@@ -28,7 +28,15 @@ void main() {
     test('semua kombinasi avatar menghasilkan gambar 12x14 yang valid', () {
       for (final hair in HairStyle.values) {
         for (final acc in Accessory.values) {
-          final art = avatarArt(AvatarSpec(hair: hair, accessory: acc, skin: 2, hairColor: 3, shirt: 4));
+          final art = avatarArt(
+            AvatarSpec(
+              hair: hair,
+              accessory: acc,
+              skin: 2,
+              hairColor: 3,
+              shirt: 4,
+            ),
+          );
           expect(art.problems(), isEmpty, reason: '$hair $acc');
           expect((art.width, art.height), (12, 14));
         }
@@ -38,12 +46,28 @@ void main() {
 
   group('avatar', () {
     test('disimpan dan dibaca kembali apa adanya', () {
-      const spec = AvatarSpec(skin: 3, hair: HairStyle.curly, hairColor: 5, shirt: 2, accessory: Accessory.beanie);
+      const spec = AvatarSpec(
+        skin: 3,
+        hair: HairStyle.curly,
+        hairColor: 5,
+        shirt: 2,
+        accessory: Accessory.beanie,
+      );
       expect(AvatarSpec.decode(spec.encode()), spec);
     });
 
     test('teks rusak atau di luar jangkauan jatuh ke karakter bawaan', () {
-      for (final bad in [null, '', 'abc', '1.2.3', '9.0.0.0.0', '0.9.0.0.0', '0.0.0.0.9', '-1.0.0.0.0', '0.0.0.0.0.0']) {
+      for (final bad in [
+        null,
+        '',
+        'abc',
+        '1.2.3',
+        '9.0.0.0.0',
+        '0.9.0.0.0',
+        '0.0.0.0.9',
+        '-1.0.0.0.0',
+        '0.0.0.0.0.0',
+      ]) {
         expect(AvatarSpec.decode(bad), const AvatarSpec(), reason: '$bad');
       }
     });
@@ -56,19 +80,25 @@ void main() {
       }
     });
 
-    test('controller memuat, menyimpan, dan tidak gagal bila penyimpanan rusak', () async {
-      final store = MemoryAvatarStore();
-      final c = AvatarController(store);
-      await c.load();
-      expect(c.spec, const AvatarSpec());
-      await c.save(const AvatarSpec(skin: 1, hair: HairStyle.bun));
-      expect(AvatarSpec.decode(await store.read()), const AvatarSpec(skin: 1, hair: HairStyle.bun));
+    test(
+      'controller memuat, menyimpan, dan tidak gagal bila penyimpanan rusak',
+      () async {
+        final store = MemoryAvatarStore();
+        final c = AvatarController(store);
+        await c.load();
+        expect(c.spec, const AvatarSpec());
+        await c.save(const AvatarSpec(skin: 1, hair: HairStyle.bun));
+        expect(
+          AvatarSpec.decode(await store.read()),
+          const AvatarSpec(skin: 1, hair: HairStyle.bun),
+        );
 
-      final broken = AvatarController(_BrokenStore());
-      await broken.load();
-      await broken.save(const AvatarSpec(skin: 2));
-      expect(broken.spec.skin, 2);
-    });
+        final broken = AvatarController(_BrokenStore());
+        await broken.load();
+        await broken.save(const AvatarSpec(skin: 2));
+        expect(broken.spec.skin, 2);
+      },
+    );
   });
 
   group('tampilan', () {
@@ -89,30 +119,45 @@ void main() {
       expect(SceneMood.fromHour(23.9), SceneMood.night);
     });
 
-    testWidgets('adegan, bilah, dan avatar tergambar di tema terang dan gelap', (tester) async {
-      for (final brightness in Brightness.values) {
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: buildTheme(brightness),
-            home: Scaffold(
-              body: ListView(
-                children: [
-                  CampusScene(mood: SceneMood.night, paper: Colors.white, people: [const AvatarSpec()], mascotOverlays: triOutfit(6)),
-                  const PixelBar(value: 0.5),
-                  const PixelBar(value: 7),
-                  const PixelBar(value: -3),
-                  const PixelLoader(),
-                  AvatarStack(people: [for (var i = 0; i < 3; i++) AvatarSpec.fromSeed(i)], extra: 4),
-                ],
+    testWidgets(
+      'adegan, bilah, dan avatar tergambar di tema terang dan gelap',
+      (tester) async {
+        for (final brightness in Brightness.values) {
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: buildTheme(brightness),
+              home: Scaffold(
+                body: ListView(
+                  children: [
+                    CampusScene(
+                      mood: SceneMood.night,
+                      paper: Colors.white,
+                      people: [const AvatarSpec()],
+                      mascotOverlays: triOutfit(6),
+                    ),
+                    const PixelBar(value: 0.5),
+                    const PixelBar(value: 7),
+                    const PixelBar(value: -3),
+                    const PixelLoader(),
+                    AvatarStack(
+                      people: [
+                        for (var i = 0; i < 3; i++) AvatarSpec.fromSeed(i),
+                      ],
+                      extra: 4,
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-        );
-        expect(tester.takeException(), isNull, reason: '$brightness');
-      }
-    });
+          );
+          expect(tester.takeException(), isNull, reason: '$brightness');
+        }
+      },
+    );
 
-    testWidgets('animasi dimatikan oleh pengaturan aksesibilitas', (tester) async {
+    testWidgets('animasi dimatikan oleh pengaturan aksesibilitas', (
+      tester,
+    ) async {
       PixelMotion.enabled = true;
       addTearDown(() => PixelMotion.enabled = false);
       await tester.pumpWidget(

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+
 import '../../ui/cards.dart';
 import '../../ui/palette.dart';
 import '../../ui/pixel_art.dart';
 import '../../ui/sprites.dart';
 import '../../ui/widgets.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -116,9 +118,18 @@ class _TicketBody extends StatelessWidget {
                         children: [
                           Eyebrow('Tiket'),
                           const SizedBox(height: 6),
-                          Semantics(header: true, child: Text(b.activity.title, style: text.headlineSmall)),
+                          Semantics(
+                            header: true,
+                            child: Text(
+                              b.activity.title,
+                              style: text.headlineSmall,
+                            ),
+                          ),
                           const SizedBox(height: 4),
-                          Text(b.activity.provider.name, style: text.bodyMedium),
+                          Text(
+                            b.activity.provider.name,
+                            style: text.bodyMedium,
+                          ),
                         ],
                       ),
                     ),
@@ -133,14 +144,24 @@ class _TicketBody extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(formatWibRange(s.startsAt, s.endsAt), style: text.titleMedium),
+                    Text(
+                      formatWibRange(s.startsAt, s.endsAt),
+                      style: text.titleMedium,
+                    ),
                     const SizedBox(height: 4),
-                    Text('${s.location} · ${campusLabels[s.campus]}', style: text.bodyMedium),
-                    Text('Fasilitator: ${s.facilitator}', style: text.bodyMedium),
+                    Text(
+                      '${s.location} · ${campusLabels[s.campus]}',
+                      style: text.bodyMedium,
+                    ),
+                    Text(
+                      'Fasilitator: ${s.facilitator}',
+                      style: text.bodyMedium,
+                    ),
                     const SizedBox(height: 14),
                     InfoChip(
                       _status(now),
-                      color: s.isCancelled || b.status == BookingStatus.cancelled
+                      color:
+                          s.isCancelled || b.status == BookingStatus.cancelled
                           ? context.hue.coral.withValues(alpha: 0.3)
                           : b.attendedAt != null
                           ? context.hue.mint.withValues(alpha: 0.4)
@@ -196,7 +217,11 @@ class _Perforation extends StatelessWidget {
           Row(
             children: [
               for (var i = 0; i < 28; i++)
-                Expanded(child: i.isEven ? Container(height: 2, color: h.line) : const SizedBox()),
+                Expanded(
+                  child: i.isEven
+                      ? Container(height: 2, color: h.line)
+                      : const SizedBox(),
+                ),
             ],
           ),
           Positioned(left: -8, child: _Notch(h.paper, h.line)),
@@ -215,6 +240,10 @@ class _Notch extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     width: 16,
     height: 16,
-    decoration: BoxDecoration(color: fill, shape: BoxShape.circle, border: Border.all(color: line, width: 1.5)),
+    decoration: BoxDecoration(
+      color: fill,
+      shape: BoxShape.circle,
+      border: Border.all(color: line, width: 1.5),
+    ),
   );
 }

@@ -24,7 +24,10 @@ class LevelCard extends StatelessWidget {
           Container(
             width: 64,
             height: 64,
-            decoration: BoxDecoration(color: h.forestSoft, borderRadius: BorderRadius.circular(14)),
+            decoration: BoxDecoration(
+              color: h.forestSoft,
+              borderRadius: BorderRadius.circular(14),
+            ),
             alignment: Alignment.bottomCenter,
             child: PixelAvatar(avatar, pixel: 4, semanticLabel: 'Karaktermu'),
           ),
@@ -40,7 +43,9 @@ class LevelCard extends StatelessWidget {
                 PixelBar(value: p.levelFraction, color: h.berry),
                 const SizedBox(height: 6),
                 Text(
-                  p.isMaxLevel ? '${p.xp} XP · level tertinggi' : '${p.xpIntoLevel} / ${p.xpForLevel} XP ke level berikutnya',
+                  p.isMaxLevel
+                      ? '${p.xp} XP · level tertinggi'
+                      : '${p.xpIntoLevel} / ${p.xpForLevel} XP ke level berikutnya',
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ],

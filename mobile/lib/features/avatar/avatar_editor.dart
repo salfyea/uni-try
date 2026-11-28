@@ -57,9 +57,16 @@ class _EditorState extends State<_Editor> {
               child: Container(
                 width: 120,
                 height: 120,
-                decoration: BoxDecoration(color: h.forestSoft, borderRadius: BorderRadius.circular(20)),
+                decoration: BoxDecoration(
+                  color: h.forestSoft,
+                  borderRadius: BorderRadius.circular(20),
+                ),
                 alignment: Alignment.bottomCenter,
-                child: PixelAvatar(_spec, pixel: 8, semanticLabel: 'Pratinjau karakter'),
+                child: PixelAvatar(
+                  _spec,
+                  pixel: 8,
+                  semanticLabel: 'Pratinjau karakter',
+                ),
               ),
             ),
             const SizedBox(height: 16),
@@ -80,7 +87,8 @@ class _EditorState extends State<_Editor> {
               color: AvatarChoices.hair,
               selected: _spec.hairColor,
               label: 'warna rambut',
-              onPick: (v) => setState(() => _spec = _spec.copyWith(hairColor: v)),
+              onPick: (v) =>
+                  setState(() => _spec = _spec.copyWith(hairColor: v)),
             ),
             const SizedBox(height: 14),
             const Eyebrow('Warna kulit'),
@@ -108,14 +116,19 @@ class _EditorState extends State<_Editor> {
             _Choices<Accessory>(
               labels: _accessoryLabels,
               selected: _spec.accessory,
-              onPick: (v) => setState(() => _spec = _spec.copyWith(accessory: v)),
+              onPick: (v) =>
+                  setState(() => _spec = _spec.copyWith(accessory: v)),
             ),
             const SizedBox(height: 20),
             Row(
               children: [
                 Expanded(
                   child: OutlinedButton(
-                    onPressed: () => setState(() => _spec = AvatarSpec.fromSeed(DateTime.now().millisecondsSinceEpoch + _shuffles++)),
+                    onPressed: () => setState(
+                      () => _spec = AvatarSpec.fromSeed(
+                        DateTime.now().millisecondsSinceEpoch + _shuffles++,
+                      ),
+                    ),
                     child: const Text('Acak'),
                   ),
                 ),
@@ -140,7 +153,11 @@ class _EditorState extends State<_Editor> {
 }
 
 class _Choices<T> extends StatelessWidget {
-  const _Choices({required this.labels, required this.selected, required this.onPick});
+  const _Choices({
+    required this.labels,
+    required this.selected,
+    required this.onPick,
+  });
   final Map<T, String> labels;
   final T selected;
   final ValueChanged<T> onPick;
@@ -151,13 +168,24 @@ class _Choices<T> extends StatelessWidget {
     runSpacing: 8,
     children: [
       for (final e in labels.entries)
-        ChoiceChip(label: Text(e.value), selected: e.key == selected, showCheckmark: false, onSelected: (_) => onPick(e.key)),
+        ChoiceChip(
+          label: Text(e.value),
+          selected: e.key == selected,
+          showCheckmark: false,
+          onSelected: (_) => onPick(e.key),
+        ),
     ],
   );
 }
 
 class _Swatches extends StatelessWidget {
-  const _Swatches({required this.count, required this.color, required this.selected, required this.onPick, required this.label});
+  const _Swatches({
+    required this.count,
+    required this.color,
+    required this.selected,
+    required this.onPick,
+    required this.label,
+  });
   final int count;
   final Color Function(int) color;
   final int selected;
@@ -184,7 +212,10 @@ class _Swatches extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: color(i),
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: i == selected ? h.ink : h.line, width: i == selected ? 3 : 1.5),
+                  border: Border.all(
+                    color: i == selected ? h.ink : h.line,
+                    width: i == selected ? 3 : 1.5,
+                  ),
                 ),
               ),
             ),

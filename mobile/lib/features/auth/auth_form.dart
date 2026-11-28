@@ -39,17 +39,16 @@ class AuthForm extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.zero,
         children: [
-          // Hanya bagian atas adegan yang dipakai; tepi bawahnya menyatu dengan halaman.
-          ClipRect(
-            child: Align(
-              alignment: Alignment.topCenter,
-              heightFactor: 0.82,
-              child: CampusScene(
-                mood: mood,
-                paper: h.paper,
-                people: [AvatarSpec.fromSeed(4), AvatarSpec.fromSeed(1), AvatarSpec.fromSeed(2), AvatarSpec.fromSeed(5), AvatarSpec.fromSeed(8)],
-              ),
-            ),
+          CampusScene(
+            mood: mood,
+            paper: h.paper,
+            people: [
+              AvatarSpec.fromSeed(4),
+              AvatarSpec.fromSeed(1),
+              AvatarSpec.fromSeed(2),
+              AvatarSpec.fromSeed(5),
+              AvatarSpec.fromSeed(8),
+            ],
           ),
           SafeArea(
             top: false,
@@ -61,10 +60,16 @@ class AuthForm extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Semantics(header: true, child: Text(title, style: text.headlineMedium)),
+                      Semantics(
+                        header: true,
+                        child: Text(title, style: text.headlineMedium),
+                      ),
                       if (subtitle != null) ...[
                         const SizedBox(height: 6),
-                        Text(subtitle!, style: text.bodyLarge?.copyWith(color: h.muted)),
+                        Text(
+                          subtitle!,
+                          style: text.bodyLarge?.copyWith(color: h.muted),
+                        ),
                       ],
                       const SizedBox(height: 20),
                       ...fields,
@@ -85,10 +90,18 @@ class AuthForm extends StatelessWidget {
                         key: const Key('submit'),
                         onPressed: busy ? null : onSubmit,
                         child: busy
-                            ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                            ? const SizedBox.square(
+                                dimension: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
                             : Text(submitLabel),
                       ),
-                      if (footer != null) ...[const SizedBox(height: 12), footer!],
+                      if (footer != null) ...[
+                        const SizedBox(height: 12),
+                        footer!,
+                      ],
                     ],
                   ),
                 ),

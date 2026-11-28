@@ -32,9 +32,12 @@ void main() {
     expect(c.mode, ThemeMode.light);
   });
 
-  testWidgets('memilih Malam di Profil langsung mengganti tema aplikasi', (tester) async {
+  testWidgets('memilih Malam di Profil langsung mengganti tema aplikasi', (
+    tester,
+  ) async {
     await pumpApp(tester, auth: await signedIn(), initial: '/profile');
-    Brightness brightness() => Theme.of(tester.element(find.byType(Scaffold).first)).brightness;
+    Brightness brightness() =>
+        Theme.of(tester.element(find.byType(Scaffold).first)).brightness;
     final chip = find.widgetWithText(ChoiceChip, 'Malam');
     await tester.ensureVisible(chip);
     await tester.pumpAndSettle();

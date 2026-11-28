@@ -78,7 +78,8 @@ class Hue extends ThemeExtension<Hue> {
   Hue copyWith() => this;
 
   @override
-  Hue lerp(ThemeExtension<Hue>? other, double t) => t < 0.5 ? this : (other as Hue? ?? this);
+  Hue lerp(ThemeExtension<Hue>? other, double t) =>
+      t < 0.5 ? this : (other as Hue? ?? this);
 }
 
 extension HueContext on BuildContext {

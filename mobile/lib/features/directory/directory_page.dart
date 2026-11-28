@@ -22,6 +22,7 @@ class DirectoryPage extends StatelessWidget {
       appBar: AppBar(title: const Text('Direktori ITB')),
       body: Consumer<DirectoryController>(
         builder: (context, c, _) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
@@ -29,7 +30,10 @@ class DirectoryPage extends StatelessWidget {
                 key: const Key('directory-search'),
                 onChanged: c.search,
                 textInputAction: TextInputAction.search,
-                decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Cari UKM, himpunan, atau panitia'),
+                decoration: const InputDecoration(
+                  prefixIcon: Icon(Icons.search),
+                  hintText: 'Cari UKM, himpunan, atau panitia',
+                ),
               ),
             ),
             SingleChildScrollView(
@@ -40,7 +44,11 @@ class DirectoryPage extends StatelessWidget {
                   for (final f in DirectoryFilter.values)
                     Padding(
                       padding: const EdgeInsets.only(right: 8),
-                      child: ChoiceChip(label: Text(f.label), selected: f == c.filter, onSelected: (_) => c.setFilter(f)),
+                      child: ChoiceChip(
+                        label: Text(f.label),
+                        selected: f == c.filter,
+                        onSelected: (_) => c.setFilter(f),
+                      ),
                     ),
                 ],
               ),
@@ -49,8 +57,10 @@ class DirectoryPage extends StatelessWidget {
               child: AsyncView(
                 state: c.state,
                 onRetry: c.retry,
-                isEmpty: (Directory d) => c.orgsOf(d).isEmpty && c.committeesOf(d).isEmpty,
-                emptyText: 'Tidak ada yang cocok. Coba kata kunci atau jenis lain.',
+                isEmpty: (Directory d) =>
+                    c.orgsOf(d).isEmpty && c.committeesOf(d).isEmpty,
+                emptyText:
+                    'Tidak ada yang cocok. Coba kata kunci atau jenis lain.',
                 builder: (Directory d) => _Results(d, c),
               ),
             ),
@@ -81,7 +91,11 @@ class _Results extends StatelessWidget {
           ),
         ),
         if (committees.isNotEmpty) ...[
-          SectionHeader(eyebrow: 'Tahunan', title: 'Kepanitiaan', action: Eyebrow('${committees.length}')),
+          SectionHeader(
+            eyebrow: 'Tahunan',
+            title: 'Kepanitiaan',
+            action: Eyebrow('${committees.length}'),
+          ),
           const SizedBox(height: 12),
           for (final c in committees) ...[
             ListingCard(
@@ -89,14 +103,26 @@ class _Results extends StatelessWidget {
               title: c.name,
               lines: [c.organizer, c.summary],
               leading: PixelSprite(Sprites.flag, pixel: 3),
-              onTap: () => _open(context, title: c.name, eyebrow: '${c.category} · ${c.organizer}', summary: c.summary, guideId: c.guideId, committee: c, sources: c.sources),
+              onTap: () => _open(
+                context,
+                title: c.name,
+                eyebrow: '${c.category} · ${c.organizer}',
+                summary: c.summary,
+                guideId: c.guideId,
+                committee: c,
+                sources: c.sources,
+              ),
             ),
             const SizedBox(height: 10),
           ],
           const SizedBox(height: 14),
         ],
         if (orgs.isNotEmpty) ...[
-          SectionHeader(eyebrow: 'Unit & komunitas', title: 'Organisasi', action: Eyebrow('${orgs.length}')),
+          SectionHeader(
+            eyebrow: 'Unit & komunitas',
+            title: 'Organisasi',
+            action: Eyebrow('${orgs.length}'),
+          ),
           const SizedBox(height: 12),
           for (final o in orgs) ...[
             ListingCard(
@@ -192,14 +218,21 @@ class _Detail extends StatelessWidget {
     } catch (_) {
       ok = false;
     }
-    if (!ok) messenger.showSnackBar(const SnackBar(content: Text('Tautan tidak bisa dibuka.')));
+    if (!ok) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Tautan tidak bisa dibuka.')),
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final h = context.hue;
     final text = Theme.of(context).textTheme;
-    final links = [...sources, ...?guide?.sources.where((s) => !sources.contains(s))];
+    final links = [
+      ...sources,
+      ...?guide?.sources.where((s) => !sources.contains(s)),
+    ];
     return ListView(
       controller: scroll,
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
@@ -216,16 +249,28 @@ class _Detail extends StatelessWidget {
             runSpacing: 8,
             children: [
               InfoChip(
-                committee!.isClosed ? 'Oprec ditutup' : 'Info oprec belum terverifikasi',
-                color: committee!.isClosed ? h.coral.withValues(alpha: 0.3) : h.butter.withValues(alpha: 0.4),
+                committee!.isClosed
+                    ? 'Oprec ditutup'
+                    : 'Info oprec belum terverifikasi',
+                color: committee!.isClosed
+                    ? h.coral.withValues(alpha: 0.3)
+                    : h.butter.withValues(alpha: 0.4),
               ),
-              if (committee!.window.isNotEmpty) InfoChip('Biasanya buka: ${committee!.window}', color: h.sky.withValues(alpha: 0.28)),
+              if (committee!.window.isNotEmpty)
+                InfoChip(
+                  'Biasanya buka: ${committee!.window}',
+                  color: h.sky.withValues(alpha: 0.28),
+                ),
             ],
           ),
         ],
         if (topics.isNotEmpty) ...[
           const SizedBox(height: 14),
-          Wrap(spacing: 8, runSpacing: 8, children: [for (final t in topics) InfoChip(t)]),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [for (final t in topics) InfoChip(t)],
+          ),
         ],
         if (guide != null) ...[
           const SizedBox(height: 24),
@@ -248,12 +293,23 @@ class _Detail extends StatelessWidget {
                   Container(
                     width: 28,
                     height: 28,
-                    decoration: BoxDecoration(color: h.butter.withValues(alpha: 0.5), borderRadius: BorderRadius.circular(8)),
+                    decoration: BoxDecoration(
+                      color: h.butter.withValues(alpha: 0.5),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                     alignment: Alignment.center,
-                    child: Text('${i + 1}', style: Type.pixelTitle(h.ink, size: 16)),
+                    child: Text(
+                      '${i + 1}',
+                      style: Type.pixelTitle(h.ink, size: 16),
+                    ),
                   ),
                   const SizedBox(width: 12),
-                  Expanded(child: Padding(padding: const EdgeInsets.only(top: 3), child: Text(guide!.steps[i], style: text.bodyMedium))),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 3),
+                      child: Text(guide!.steps[i], style: text.bodyMedium),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -267,7 +323,8 @@ class _Detail extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 for (var i = 0; i < guide!.flow.length; i++) ...[
-                  if (i > 0) Text('›', style: Type.pixelTitle(h.muted, size: 18)),
+                  if (i > 0)
+                    Text('›', style: Type.pixelTitle(h.muted, size: 18)),
                   InfoChip(guide!.flow[i]),
                 ],
               ],
@@ -280,12 +337,17 @@ class _Detail extends StatelessWidget {
           runSpacing: 8,
           children: [
             if (instagram != null)
-              FilledButton.tonal(onPressed: () => _link(context, instagram!), child: const Text('Buka Instagram')),
+              FilledButton.tonal(
+                onPressed: () => _link(context, instagram!),
+                child: const Text('Buka Instagram'),
+              ),
             for (var i = 0; i < links.length; i++)
               OutlinedButton(
                 style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
                 onPressed: () => _link(context, links[i]),
-                child: Text(links.length == 1 ? 'Sumber resmi' : 'Sumber ${i + 1}'),
+                child: Text(
+                  links.length == 1 ? 'Sumber resmi' : 'Sumber ${i + 1}',
+                ),
               ),
           ],
         ),

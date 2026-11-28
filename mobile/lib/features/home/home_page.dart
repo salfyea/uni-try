@@ -47,9 +47,15 @@ class _HomePageState extends State<HomePage> {
     final repos = context.read<Repositories>();
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => Loader(repos.bookings.mine)..load()),
-        ChangeNotifierProvider(create: (_) => Loader(repos.recommendations.fetch)..load()),
-        ChangeNotifierProvider(create: (_) => NotificationController(repos.passport)..load()),
+        ChangeNotifierProvider(
+          create: (_) => Loader(repos.bookings.mine)..load(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => Loader(repos.recommendations.fetch)..load(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => NotificationController(repos.passport)..load(),
+        ),
       ],
       child: Scaffold(
         body: ListView(
@@ -95,14 +101,24 @@ class _Hero extends StatelessWidget {
       AsyncData(:final value) => value,
       _ => const <Booking>[],
     };
-    final line = companionLine(progress: progress, bookings: bookings, now: now);
+    final line = companionLine(
+      progress: progress,
+      bookings: bookings,
+      now: now,
+    );
     final top = MediaQuery.paddingOf(context).top;
 
     return CampusScene(
       mood: mood,
       paper: h.paper,
       mascotOverlays: triOutfit(progress.level),
-      people: [avatar, AvatarSpec.fromSeed(1), AvatarSpec.fromSeed(2), AvatarSpec.fromSeed(5), AvatarSpec.fromSeed(8)],
+      people: [
+        avatar,
+        AvatarSpec.fromSeed(1),
+        AvatarSpec.fromSeed(2),
+        AvatarSpec.fromSeed(5),
+        AvatarSpec.fromSeed(8),
+      ],
       overlay: LayoutBuilder(
         builder: (context, box) {
           final scale = box.maxWidth / 180;
@@ -114,11 +130,16 @@ class _Hero extends StatelessWidget {
                 right: 12,
                 child: Row(
                   children: [
-                    Flexible(child: StatusPill(label: mood.label, dot: h.butter)),
+                    Flexible(
+                      child: StatusPill(label: mood.label, dot: h.butter),
+                    ),
                     const Spacer(),
                     IconButton(
                       tooltip: 'Scan check-in',
-                      style: IconButton.styleFrom(backgroundColor: h.card.withValues(alpha: 0.94), side: BorderSide(color: h.line, width: 1.5)),
+                      style: IconButton.styleFrom(
+                        backgroundColor: h.card.withValues(alpha: 0.94),
+                        side: BorderSide(color: h.line, width: 1.5),
+                      ),
                       icon: PixelSprite(Sprites.scan, pixel: 2),
                       onPressed: () => context.push('/scan'),
                     ),
@@ -133,7 +154,13 @@ class _Hero extends StatelessWidget {
                 width: box.maxWidth * 0.62,
                 child: SpeechBubble(
                   tailLeft: 28 * scale,
-                  child: Text(line, maxLines: 3, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.3)),
+                  child: Text(
+                    line,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(height: 1.3),
+                  ),
                 ),
               ),
             ],
@@ -153,7 +180,10 @@ class _NotificationButton extends StatelessWidget {
     final h = context.hue;
     return IconButton(
       tooltip: 'Notifikasi',
-      style: IconButton.styleFrom(backgroundColor: h.card.withValues(alpha: 0.94), side: BorderSide(color: h.line, width: 1.5)),
+      style: IconButton.styleFrom(
+        backgroundColor: h.card.withValues(alpha: 0.94),
+        side: BorderSide(color: h.line, width: 1.5),
+      ),
       icon: Badge(
         isLabelVisible: c.unreadCount > 0,
         label: Text('${c.unreadCount}'),
@@ -181,7 +211,10 @@ class _NotificationButton extends StatelessWidget {
                   children: [
                     for (final n in c.items)
                       ListTile(
-                        leading: PixelSprite(n.read ? Sprites.check : Sprites.bell, pixel: 2),
+                        leading: PixelSprite(
+                          n.read ? Sprites.check : Sprites.bell,
+                          pixel: 2,
+                        ),
                         title: Text(n.message),
                         subtitle: Text(formatWib(n.createdAt)),
                         onTap: () async {
@@ -192,12 +225,18 @@ class _NotificationButton extends StatelessWidget {
                             } catch (_) {
                               if (context.mounted) {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text('Gagal menandai notifikasi sudah dibaca.')),
+                                  const SnackBar(
+                                    content: Text(
+                                      'Gagal menandai notifikasi sudah dibaca.',
+                                    ),
+                                  ),
                                 );
                               }
                             }
                           }
-                          if (context.mounted) context.push('/tickets/${n.sessionId}');
+                          if (context.mounted) {
+                            context.push('/tickets/${n.sessionId}');
+                          }
                         },
                       ),
                   ],
@@ -215,7 +254,13 @@ class _Shortcuts extends StatelessWidget {
   Widget build(BuildContext context) {
     final h = context.hue;
     // Direktori bukan tab, jadi dibuka di atas Beranda supaya tombol kembali berfungsi.
-    Widget tile(PixelArt art, String eyebrow, String title, String path, Color tint) => BentoTile(
+    Widget tile(
+      PixelArt art,
+      String eyebrow,
+      String title,
+      String path,
+      Color tint,
+    ) => BentoTile(
       art: art,
       eyebrow: eyebrow,
       title: title,
@@ -226,17 +271,49 @@ class _Shortcuts extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(child: tile(Sprites.compass, 'Jelajah', 'Cari kegiatan', '/explore', h.sky.withValues(alpha: 0.28))),
+            Expanded(
+              child: tile(
+                Sprites.compass,
+                'Jelajah',
+                'Cari kegiatan',
+                '/explore',
+                h.sky.withValues(alpha: 0.28),
+              ),
+            ),
             const SizedBox(width: 12),
-            Expanded(child: tile(Sprites.calendar, 'Jadwal', 'Sesi yang kamu ikuti', '/schedule', h.butter.withValues(alpha: 0.3))),
+            Expanded(
+              child: tile(
+                Sprites.calendar,
+                'Jadwal',
+                'Sesi yang kamu ikuti',
+                '/schedule',
+                h.butter.withValues(alpha: 0.3),
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 12),
         Row(
           children: [
-            Expanded(child: tile(Sprites.stamp, 'Passport', 'Stempel & lencana', '/passport', h.berry.withValues(alpha: 0.22))),
+            Expanded(
+              child: tile(
+                Sprites.stamp,
+                'Passport',
+                'Stempel & lencana',
+                '/passport',
+                h.berry.withValues(alpha: 0.22),
+              ),
+            ),
             const SizedBox(width: 12),
-            Expanded(child: tile(Sprites.book, 'Direktori', 'UKM & komunitas ITB', '/directory', h.lilac.withValues(alpha: 0.3))),
+            Expanded(
+              child: tile(
+                Sprites.book,
+                'Direktori',
+                'UKM & komunitas ITB',
+                '/directory',
+                h.lilac.withValues(alpha: 0.3),
+              ),
+            ),
           ],
         ),
       ],
@@ -245,8 +322,15 @@ class _Shortcuts extends StatelessWidget {
 }
 
 /// Bagian kecil di Beranda: gagal memuat cukup ditampilkan sebaris dengan tombol ulang.
-Widget _compact<T>(AsyncState<T> state, VoidCallback retry, Widget Function(T) builder) => switch (state) {
-  AsyncLoading() => const Padding(padding: EdgeInsets.symmetric(vertical: 12), child: LinearProgressIndicator()),
+Widget _compact<T>(
+  AsyncState<T> state,
+  VoidCallback retry,
+  Widget Function(T) builder,
+) => switch (state) {
+  AsyncLoading() => const Padding(
+    padding: EdgeInsets.symmetric(vertical: 12),
+    child: LinearProgressIndicator(),
+  ),
   AsyncFailure(:final message) => Row(
     children: [
       Expanded(child: Text(message)),
@@ -269,22 +353,30 @@ class _Today extends StatelessWidget {
         const SectionHeader(eyebrow: 'Jadwalmu', title: 'Hari ini'),
         const SizedBox(height: 12),
         _compact(loader.state, loader.load, (List<Booking> all) {
-          final today = all
-              .where(
-                (b) =>
-                    b.status == BookingStatus.booked &&
-                    b.session.endsAt.isAfter(now) &&
-                    isSameWibDay(b.session.startsAt, now),
-              )
-              .toList()
-            ..sort((a, b) => a.session.startsAt.compareTo(b.session.startsAt));
+          final today =
+              all
+                  .where(
+                    (b) =>
+                        b.status == BookingStatus.booked &&
+                        b.session.endsAt.isAfter(now) &&
+                        isSameWibDay(b.session.startsAt, now),
+                  )
+                  .toList()
+                ..sort(
+                  (a, b) => a.session.startsAt.compareTo(b.session.startsAt),
+                );
           if (today.isEmpty) {
             return SoftCard(
               child: Row(
                 children: [
                   PixelSprite(Sprites.sparkle, pixel: 3),
                   const SizedBox(width: 12),
-                  Expanded(child: Text('Tidak ada kegiatan hari ini.', style: Theme.of(context).textTheme.bodyLarge)),
+                  Expanded(
+                    child: Text(
+                      'Tidak ada kegiatan hari ini.',
+                      style: Theme.of(context).textTheme.bodyLarge,
+                    ),
+                  ),
                 ],
               ),
             );
@@ -304,7 +396,10 @@ class _Today extends StatelessWidget {
                         ? 'Dibatalkan: ${b.session.cancelReason ?? '-'}'
                         : formatWibRange(b.session.startsAt, b.session.endsAt),
                   ],
-                  leading: PixelSprite(b.session.isCancelled ? Sprites.flag : Sprites.ticket, pixel: 3),
+                  leading: PixelSprite(
+                    b.session.isCancelled ? Sprites.flag : Sprites.ticket,
+                    pixel: 3,
+                  ),
                   onTap: () => context.push('/tickets/${b.session.id}'),
                 ),
                 const SizedBox(height: 10),
@@ -329,7 +424,14 @@ class _Quests extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionHeader(eyebrow: 'Minggu ini', title: 'Tantangan', action: Text('${p.questsDone}/${p.quests.length}', style: Type.eyebrow(h.forest))),
+        SectionHeader(
+          eyebrow: 'Minggu ini',
+          title: 'Tantangan',
+          action: Text(
+            '${p.questsDone}/${p.quests.length}',
+            style: Type.eyebrow(h.forest),
+          ),
+        ),
         const SizedBox(height: 12),
         SoftCard(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -346,17 +448,23 @@ class _Quests extends StatelessWidget {
                         child: q.done
                             ? PixelSprite(Sprites.check, pixel: 2)
                             : DecoratedBox(
-                                decoration: BoxDecoration(border: Border.all(color: h.line, width: 2), borderRadius: BorderRadius.circular(4)),
+                                decoration: BoxDecoration(
+                                  border: Border.all(color: h.line, width: 2),
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
                               ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
                           q.title,
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            color: q.done ? h.muted : h.ink,
-                            decoration: q.done ? TextDecoration.lineThrough : null,
-                          ),
+                          style: Theme.of(context).textTheme.bodyLarge
+                              ?.copyWith(
+                                color: q.done ? h.muted : h.ink,
+                                decoration: q.done
+                                    ? TextDecoration.lineThrough
+                                    : null,
+                              ),
                         ),
                       ),
                     ],
@@ -382,7 +490,10 @@ class _TopRecommendations extends StatelessWidget {
         SectionHeader(
           eyebrow: 'Cocok buatmu',
           title: 'Rekomendasi untukmu',
-          action: TextButton(onPressed: () => context.push('/recommendations'), child: const Text('Lihat semua')),
+          action: TextButton(
+            onPressed: () => context.push('/recommendations'),
+            child: const Text('Lihat semua'),
+          ),
         ),
         const SizedBox(height: 12),
         _compact(loader.state, loader.load, (List<Recommendation> recs) {

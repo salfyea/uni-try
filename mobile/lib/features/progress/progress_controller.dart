@@ -39,9 +39,17 @@ class ProgressController extends ChangeNotifier {
     if (_loading) return;
     _loading = true;
     try {
-      final (stamps, bookings) = await (_repos.passport.stamps(), _repos.bookings.mine()).wait;
+      final (stamps, bookings) = await (
+        _repos.passport.stamps(),
+        _repos.bookings.mine(),
+      ).wait;
       _state = AsyncData(
-        computeProgress(stamps: stamps, bookings: bookings, now: _clock(), hasProfile: hasProfile()),
+        computeProgress(
+          stamps: stamps,
+          bookings: bookings,
+          now: _clock(),
+          hasProfile: hasProfile(),
+        ),
       );
     } catch (e) {
       // Gagal memuat tidak boleh menghapus angka yang sudah ada.

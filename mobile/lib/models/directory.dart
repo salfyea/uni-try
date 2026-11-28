@@ -19,7 +19,14 @@ List<String> _strings(Object? raw) => [
 ];
 
 String _searchable(Json j) => [
-  for (final key in const ['name', 'summary', 'type', 'group', 'organizer', 'category'])
+  for (final key in const [
+    'name',
+    'summary',
+    'type',
+    'group',
+    'organizer',
+    'category',
+  ])
     _text(j[key]),
   ..._strings(j['aliases']),
   ..._strings(j['topics']),
@@ -142,15 +149,25 @@ class DirectoryGuide {
 }
 
 class Directory {
-  const Directory({required this.orgs, required this.committees, required this.guides});
+  const Directory({
+    required this.orgs,
+    required this.committees,
+    required this.guides,
+  });
 
   final List<DirectoryOrg> orgs;
   final List<DirectoryCommittee> committees;
   final Map<String, DirectoryGuide> guides;
 
   factory Directory.fromJson(Json j) => Directory(
-    orgs: [for (final o in j['organizations'] as List? ?? const []) DirectoryOrg.fromJson(o as Json)],
-    committees: [for (final c in j['committees'] as List? ?? const []) DirectoryCommittee.fromJson(c as Json)],
+    orgs: [
+      for (final o in j['organizations'] as List? ?? const [])
+        DirectoryOrg.fromJson(o as Json),
+    ],
+    committees: [
+      for (final c in j['committees'] as List? ?? const [])
+        DirectoryCommittee.fromJson(c as Json),
+    ],
     guides: {
       for (final e in (j['onboarding_guides'] as Map? ?? const {}).entries)
         e.key as String: DirectoryGuide.fromJson(e.value as Json),

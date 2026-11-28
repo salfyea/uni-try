@@ -58,7 +58,8 @@ class AvatarSpec {
 
   /// Karakter acak yang selalu sama untuk [seed] yang sama.
   factory AvatarSpec.fromSeed(int seed) {
-    int pick(int n, int salt) => ((seed * 2654435761 + salt * 40503) >> 3).abs() % n;
+    int pick(int n, int salt) =>
+        ((seed * 2654435761 + salt * 40503) >> 3).abs() % n;
     return AvatarSpec(
       skin: pick(_skins.length, 1),
       hair: HairStyle.values[pick(HairStyle.values.length, 2)],
@@ -68,7 +69,13 @@ class AvatarSpec {
     );
   }
 
-  AvatarSpec copyWith({int? skin, HairStyle? hair, int? hairColor, int? shirt, Accessory? accessory}) => AvatarSpec(
+  AvatarSpec copyWith({
+    int? skin,
+    HairStyle? hair,
+    int? hairColor,
+    int? shirt,
+    Accessory? accessory,
+  }) => AvatarSpec(
     skin: skin ?? this.skin,
     hair: hair ?? this.hair,
     hairColor: hairColor ?? this.hairColor,
@@ -77,12 +84,15 @@ class AvatarSpec {
   );
 
   /// Bentuk "1.0.3.2.0" (kulit.rambut.warnaRambut.baju.aksesori).
-  String encode() => [skin, hair.index, hairColor, shirt, accessory.index].join('.');
+  String encode() =>
+      [skin, hair.index, hairColor, shirt, accessory.index].join('.');
 
   /// Teks yang rusak atau di luar jangkauan menghasilkan karakter bawaan.
   static AvatarSpec decode(String? raw) {
     final p = raw?.split('.').map(int.tryParse).toList();
-    if (p == null || p.length != 5 || p.contains(null)) return const AvatarSpec();
+    if (p == null || p.length != 5 || p.contains(null)) {
+      return const AvatarSpec();
+    }
     bool ok(int v, int n) => v >= 0 && v < n;
     if (!ok(p[0]!, _skins.length) ||
         !ok(p[1]!, HairStyle.values.length) ||
@@ -101,7 +111,8 @@ class AvatarSpec {
   }
 
   @override
-  bool operator ==(Object other) => other is AvatarSpec && other.encode() == encode();
+  bool operator ==(Object other) =>
+      other is AvatarSpec && other.encode() == encode();
 
   @override
   int get hashCode => encode().hashCode;
@@ -263,7 +274,11 @@ const _accessory = {
 String _compose(List<String?> layers) {
   final grids = [
     for (final l in layers)
-      if (l != null) [for (final r in l.split('\n')) if (r.trim().isNotEmpty) r.trim()],
+      if (l != null)
+        [
+          for (final r in l.split('\n'))
+            if (r.trim().isNotEmpty) r.trim(),
+        ],
   ];
   final out = <String>[];
   for (var y = 0; y < grids.first.length; y++) {
@@ -297,7 +312,15 @@ PixelArt avatarArt(AvatarSpec spec) => _cache.putIfAbsent(spec, () {
   return PixelArt(
     _compose([_base, _hair[spec.hair], _accessory[spec.accessory]]),
     keepOutline: true,
-    palette: {'a': s.$1, 'A': s.$2, 'j': h.$1, 'J': h.$2, 'u': t.$1, 'U': t.$2, 'x': accessoryColor},
+    palette: {
+      'a': s.$1,
+      'A': s.$2,
+      'j': h.$1,
+      'J': h.$2,
+      'u': t.$1,
+      'U': t.$2,
+      'x': accessoryColor,
+    },
   );
 });
 
@@ -310,5 +333,6 @@ class PixelAvatar extends StatelessWidget {
   final String? semanticLabel;
 
   @override
-  Widget build(BuildContext context) => PixelSprite(avatarArt(spec), pixel: pixel, semanticLabel: semanticLabel);
+  Widget build(BuildContext context) =>
+      PixelSprite(avatarArt(spec), pixel: pixel, semanticLabel: semanticLabel);
 }

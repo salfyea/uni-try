@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../ui/avatar.dart';
 import '../../ui/palette.dart';
 import '../../ui/widgets.dart';
@@ -6,6 +7,7 @@ import '../avatar/avatar_controller.dart';
 import '../avatar/avatar_editor.dart';
 import '../progress/progress_controller.dart';
 import '../settings/theme_controller.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -183,7 +185,10 @@ class _CharacterCard extends StatelessWidget {
           Container(
             width: 88,
             height: 88,
-            decoration: BoxDecoration(color: h.forestSoft, borderRadius: BorderRadius.circular(18)),
+            decoration: BoxDecoration(
+              color: h.forestSoft,
+              borderRadius: BorderRadius.circular(18),
+            ),
             alignment: Alignment.bottomCenter,
             child: PixelAvatar(avatar, pixel: 6, semanticLabel: 'Karaktermu'),
           ),
@@ -197,7 +202,9 @@ class _CharacterCard extends StatelessWidget {
                 Text(p.title, style: Type.pixelTitle(h.ink, size: 22)),
                 const SizedBox(height: 10),
                 OutlinedButton(
-                  style: OutlinedButton.styleFrom(minimumSize: const Size(0, 40)),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(0, 40),
+                  ),
                   onPressed: () => showAvatarEditor(context),
                   child: const Text('Ubah karakter'),
                 ),
@@ -217,7 +224,11 @@ class _ThemePicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = context.watch<ThemeController>();
-    const labels = {ThemeMode.system: 'Ikuti perangkat', ThemeMode.light: 'Siang', ThemeMode.dark: 'Malam'};
+    const labels = {
+      ThemeMode.system: 'Ikuti perangkat',
+      ThemeMode.light: 'Siang',
+      ThemeMode.dark: 'Malam',
+    };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

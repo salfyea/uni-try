@@ -20,7 +20,10 @@ class PixelBorder extends OutlinedBorder {
   final Color shadowColor;
 
   Path _shape(Rect rect) {
-    final s = math.max(0.0, math.min(step, math.min(rect.width, rect.height) / 3));
+    final s = math.max(
+      0.0,
+      math.min(step, math.min(rect.width, rect.height) / 3),
+    );
     final l = rect.left, t = rect.top, r = rect.right, b = rect.bottom;
     return Path()..addPolygon([
       Offset(l + s, t),
@@ -73,13 +76,17 @@ class PixelBorder extends OutlinedBorder {
   }
 
   @override
-  PixelBorder copyWith({BorderSide? side, double? step, double? shadow, Color? shadowColor}) =>
-      PixelBorder(
-        step: step ?? this.step,
-        side: side ?? this.side,
-        shadow: shadow ?? this.shadow,
-        shadowColor: shadowColor ?? this.shadowColor,
-      );
+  PixelBorder copyWith({
+    BorderSide? side,
+    double? step,
+    double? shadow,
+    Color? shadowColor,
+  }) => PixelBorder(
+    step: step ?? this.step,
+    side: side ?? this.side,
+    shadow: shadow ?? this.shadow,
+    shadowColor: shadowColor ?? this.shadowColor,
+  );
 
   @override
   ShapeBorder scale(double t) => PixelBorder(
