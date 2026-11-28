@@ -71,6 +71,15 @@ class _PassportPageState extends State<PassportPage> {
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
           children: [
             const LevelCard(),
+            const SizedBox(height: 12),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: OutlinedButton(
+                key: const Key('open-recap'),
+                onPressed: () => context.push('/recap'),
+                child: const Text('Rekap semester'),
+              ),
+            ),
             const SizedBox(height: 28),
             ..._stampBook(context, loader),
             const SizedBox(height: 28),
