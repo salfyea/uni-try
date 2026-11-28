@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Direktori ITB | UniTRY</title>
+  <style>
+    body { margin: 0; background: #f3ede0; color: #1b2a4a; font: 1rem/1.55 system-ui, sans-serif; }
+    main { max-width: 54rem; margin: auto; padding: 1.5rem; }
+    a { color: #234981; }
+    form { display: flex; flex-wrap: wrap; gap: .5rem; }
+    form label { flex-basis: 100%; }
+    input, button { font: inherit; padding: .45rem .7rem; border: 1px solid #1b2a4a; border-radius: .3rem; }
+    input { flex: 1 1 14rem; min-width: 0; }
+    button { background: #1b2a4a; color: white; cursor: pointer; }
+    details { border-bottom: 1px solid #a8acb5; padding: .75rem 0; }
+    summary { cursor: pointer; }
+    small { display: block; }
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="UniTRY"><a href="/app/">Aplikasi mahasiswa</a></nav>
+  <h1>Direktori organisasi dan kepanitiaan ITB</h1>
+  <form method="get">
+    <label for="q">Cari nama, minat, prodi, atau kampus</label>
+    <input type="search" name="q" id="q" value="{{ query }}">
+    <button type="submit">Cari</button>
+  </form>
+  {% for heading, entries in [('Organisasi', organizations), ('Kepanitiaan', committees)] %}
+    <h2>{{ heading }} ({{ entries|length }})</h2>
+    {% for entry in entries %}
+      {% set guide = onboarding_guides[entry.guide_id] %}
+      <details>
+        <summary>
+          <strong>{{ entry.name }}</strong>{% if entry.edition %} · {{ entry.edition }}{% endif %}
+          <small>{{ entry.type or entry.category }}{% if entry.group %} · {{ entry.group }}{% endif %}</small>
+        </summary>
+        <p>{{ entry.summary }}</p>
+        {% if entry.organizer %}<p>Penyelenggara · {{ entry.organizer }}</p>{% endif %}
+        {% if entry.campuses %}<p>Kampus · {{ entry.campuses | join(', ') }}</p>{% endif %}
+        {% if entry.prodi %}<p>Program studi · {{ entry.prodi | join(', ') }}</p>{% endif %}
+        {% if not entry.sources %}<p>Sumber profil perlu dikonfirmasi.</p>{% endif %}
+        {% if entry.recruitment_status == 'ditutup' %}
+          <p>Rekrutmen edisi ini sudah ditutup. {{ entry.documented_window }}.</p>
+          {% if entry.requirements %}<p>Syarat pada edisi ini · {{ entry.requirements }}</p>{% endif %}
+        {% else %}
+          <p>Status rekrutmen perlu dikonfirmasi ke pengurus.</p>
+        {% endif %}
+        <h3>{{ guide.title }}</h3>
+        <ol>
+          {% for step in guide.steps %}<li>{{ step }}</li>{% endfor %}
+        </ol>
+        {% for url in https_links(entry.sources | default([])) %}
+          <a href="{{ url }}">Sumber profil {{ loop.index }}</a>
+        {% endfor %}
+        {% for url in https_links(guide.sources | default([])) %}
+          <a href="{{ url }}">Sumber panduan {{ loop.index }}</a>
+        {% endfor %}
+        {% for url in https_links([entry.ig] if entry.ig else []) %}
+          <a href="{{ url }}">Instagram</a>
+        {% endfor %}
+      </details>
+    {% else %}
+      <p>Tidak ada hasil.</p>
+    {% endfor %}
+  {% endfor %}
+</main>
+</body>
+</html>
