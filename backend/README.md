@@ -119,4 +119,5 @@ Workflow `.github/workflows/backend.yml` menjalankan tes backend dengan PostgreS
 - Halaman `/dashboard`, `/dashboard/roster`, dan callback SSO memakai Content-Security-Policy ketat. Semua respons membawa `nosniff`, `X-Frame-Options: DENY`, dan `Referrer-Policy: no-referrer`. Respons `/api/` tidak boleh disimpan cache bersama.
 - Sesi lebih dari 3 hari, mulai setelah tahun 2100, atau berkuota di atas 100000 ditolak. Error tak terduga selalu berbentuk JSON `{"error": ...}`.
 - Build rilis mobile wajib diberi `--dart-define=API_BASE_URL=https://...`.
+- Akun demo publik (`demo@mahasiswa.itb.ac.id`, bisa diganti lewat `DEMO_EMAIL`): `python -m flask --app app ensure-demo-user --password <sandi>` membuat atau mereset akun terverifikasi lengkap dengan profil. Kredensialnya ditampilkan di layar masuk app, jadi akun ini tidak bisa dihapus atau ditarik persetujuannya (403), dan pendaftaran aktifnya dibatasi 3 supaya tidak menghabiskan kuota mahasiswa lain. Jalankan ulang perintah itu untuk mereset sandi atau membuka kunci login.
 

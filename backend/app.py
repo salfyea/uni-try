@@ -198,6 +198,9 @@ def send_email(message, drop_refused=False):
 # Wrong-password guesses are counted per account in the database, because serverless
 # instances share no memory. Eight misses lock that account's password checks for 15 minutes.
 THROTTLE_LIMIT, THROTTLE_WINDOW = 8, 900
+# A public demo account: its credentials ship inside the app, so it must not be able to hurt anyone else.
+DEMO_EMAIL = os.getenv("DEMO_EMAIL", "demo@mahasiswa.itb.ac.id").strip().lower()
+DEMO_BOOKING_LIMIT = 3
 # Checked when an account does not exist so that both cases cost the same time.
 DUMMY_HASH = generate_password_hash("unitry-dummy-password")
 
@@ -296,6 +299,11 @@ def resend():
         if row:
             issue_code(row["id"],email)
     return "", 202
+
+
+def is_demo(uid):
+    row = db().execute("select email from users where id=?", (uid,)).fetchone()
+    return bool(row) and row["email"] == DEMO_EMAIL
 
 
 def signed_in(uid, email):
@@ -506,6 +514,8 @@ def logout():
 @app.delete("/api/me/consent")
 @authenticated
 def withdraw():
+    if is_demo(g.uid):
+        abort(403, "Akun demo tidak bisa ditarik persetujuannya.")
     with db():
         db().execute("begin immediate")
         db().execute("insert into withdrawals values (?,?) on conflict(user_id) do update set withdrawn_at=excluded.withdrawn_at",(g.uid,int(time.time())))
@@ -514,6 +524,8 @@ def withdraw():
 
 
 def erase_account(uid):
+    if is_demo(uid):
+        abort(403, "Akun demo tidak bisa dihapus.")
     conn = db()
     conn.execute("""insert into anonymous_attendance(session_id,total)
         select session_id,1 from bookings where user_id=? and attended=1
@@ -537,6 +549,8 @@ def erase_account(uid):
 @app.delete("/api/me/account")
 @authenticated
 def delete_account():
+    if is_demo(g.uid):
+        abort(403, "Akun demo tidak bisa dihapus.")
     data = body()
     key = f"erase:{g.uid}"
     check_throttle(key)
@@ -575,6 +589,8 @@ def recover_deletion():
     if not user or not valid:
         record_failure(key)
         abort(400, "Kredensial salah.")
+    if email == DEMO_EMAIL:
+        abort(403, "Akun demo tidak bisa dihapus.")
     with db():
         db().execute("begin immediate")
         user = db().execute("select * from users where email=?", (email,)).fetchone()
@@ -942,6 +958,11 @@ def book(sid):
             used = db().execute("select count(*) as used from bookings where session_id=?", (sid,)).fetchone()["used"]
             if session["capacity"] is not None and used >= session["capacity"]:
                 abort(409, "sesi penuh")
+            if is_demo(g.uid):
+                # Anyone can sign in as the demo account, so it must not be able to hog seats.
+                active = db().execute("select count(*) as n from bookings b join sessions s on s.id=b.session_id where b.user_id=? and s.starts>?", (g.uid,int(time.time()))).fetchone()["n"]
+                if active >= DEMO_BOOKING_LIMIT:
+                    abort(409, f"Akun demo dibatasi {DEMO_BOOKING_LIMIT} pendaftaran aktif.")
             db().execute("insert into bookings(session_id,user_id) values (?,?)", args)
     return "", 204
 
@@ -1491,6 +1512,33 @@ def dashboard():
 @app.get("/dashboard/roster")
 def roster_page():
     return render_template("roster.html")
+
+
+DEMO_PROFILE = {
+    "goals": ["coba-skill"], "interests": ["desain"], "format_prefs": ["offline", "small_group"],
+    "campus": "ganesha", "experience_level": "beginner", "max_duration_min": 90,
+    "slots": [{"weekday": day, "part": part} for day in range(7) for part in ("siang", "sore", "malam")],
+}
+
+
+@app.cli.command("ensure-demo-user")
+@click.option("--password", envvar="DEMO_PASSWORD", required=True, help="Demo account password (or set DEMO_PASSWORD).")
+def ensure_demo_user(password):
+    """Create or reset the public demo account: verified, with a profile, safe to share."""
+    if not 8 <= len(password) <= 256:
+        raise click.ClickException("Password must be 8 to 256 characters.")
+    with db():
+        db().execute("begin immediate")
+        uid = db().execute("""insert into users(email,password) values (?,?)
+                              on conflict(email) do update set password=excluded.password returning id""",
+                           (DEMO_EMAIL, generate_password_hash(password))).fetchone()["id"]
+        db().execute("""insert into consent values (?,?,?,1) on conflict(user_id) do update set
+                        version=excluded.version,verified=1""", (uid,"v1",int(time.time())))
+        for table in ("withdrawals","verification"):
+            db().execute(f"delete from {table} where user_id=?", (uid,))
+        db().execute("insert into profiles values (?,?) on conflict(user_id) do nothing", (uid,json.dumps(DEMO_PROFILE)))
+        db().execute("delete from auth_throttle where key in (?,?)", ("login:"+DEMO_EMAIL,"recover:"+DEMO_EMAIL))
+    click.echo(f"Demo account ready: {DEMO_EMAIL}")
 
 
 @app.cli.command("seed-demo")
