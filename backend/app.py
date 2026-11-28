@@ -1541,6 +1541,16 @@ def ensure_demo_user(password):
     click.echo(f"Demo account ready: {DEMO_EMAIL}")
 
 
+@app.cli.command("seed-itb-demo")
+def seed_itb_demo():
+    """Create or refresh sample organizers, activities and sessions based on the ITB catalog."""
+    from demo_seed import seed_catalog
+    with db():
+        db().execute("begin immediate")
+        created = seed_catalog(db())
+    click.echo(f"Sample data ready: {created['orgs']} organizers, {created['activities']} activities, {created['sessions']} sessions added.")
+
+
 @app.cli.command("seed-demo")
 @click.argument("owner_email")
 def seed_demo(owner_email):

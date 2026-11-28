@@ -51,6 +51,8 @@ python -m flask --app app init-db && waitress-serve --listen=0.0.0.0:${PORT} app
 
 Mount disk pada `/var/data` dan isi `CLUBSPRINT_DB=/var/data/club.sqlite`. Isi SMTP_HOST, SMTP_PORT (587), SMTP_USER, SMTP_PASSWORD, dan SMTP_FROM lewat secret settings. Pengirim harus mendukung STARTTLS.
 
+Data contoh dari katalog ITB: `python -m flask --app app seed-itb-demo` membuat 13 unit contoh (Aksantara, URO, LFM ITB, KPA, STEMA, PSM, Pasopati, UBG, Percama, TEC, KSR PMI, Himastron, GDGoC) lengkap dengan kegiatan dan sesi mendatang di tiga kampus. Nama dan ringkasan unit diambil dari `data/itb`; kegiatan, jadwal, dan fasilitatornya karangan dan semuanya diberi tanda "(contoh)". Perintahnya aman diulang: sesi yang sudah lewat diganti sesi baru dan data buatan orang lain tidak disentuh. Pemiliknya akun pengurus contoh yang tidak bisa masuk (`pengurus-contoh@unitry.invalid`), jadi `seed-demo pengurus-contoh@unitry.invalid` bisa dijalankan sesudahnya untuk menambah UKM Desain.
+
 Daftarkan dan verifikasi satu akun pengurus lewat aplikasi. Pada shell service jalankan `python -m flask --app app seed-demo alamat-pengurus`. Perintah bisa diulang dan mempertahankan booking yang sudah ada. Jalankan Flutter dengan USE_MOCK=false dan API_BASE_URL berisi origin HTTPS service. Setelah mahasiswa booking, buka `/dashboard/roster` dengan akun pengurus dan muat peserta.
 
 Endpoint mobile menggunakan kontrak di docs/api.md. Endpoint pengurus lama menggunakan Unix seconds. Untuk akun legacy yang belum memiliki rekaman consent dan verifikasi, login ditolak.
