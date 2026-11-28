@@ -214,8 +214,14 @@ class _Shortcuts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final h = context.hue;
-    Widget tile(PixelArt art, String eyebrow, String title, String path, Color tint) =>
-        BentoTile(art: art, eyebrow: eyebrow, title: title, tint: tint, onTap: () => context.go(path));
+    // Direktori bukan tab, jadi dibuka di atas Beranda supaya tombol kembali berfungsi.
+    Widget tile(PixelArt art, String eyebrow, String title, String path, Color tint) => BentoTile(
+      art: art,
+      eyebrow: eyebrow,
+      title: title,
+      tint: tint,
+      onTap: () => path == '/directory' ? context.push(path) : context.go(path),
+    );
     return Column(
       children: [
         Row(

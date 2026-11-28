@@ -12,6 +12,7 @@ import 'data/auth_repository.dart';
 import 'data/mock/mock_store.dart';
 import 'features/auth/auth_controller.dart';
 import 'features/avatar/avatar_controller.dart';
+import 'features/settings/theme_controller.dart';
 import 'features/matchmaker/profile_controller.dart';
 
 /// Merakit aplikasi dari konfigurasi: data mock atau API asli.
@@ -53,5 +54,6 @@ Future<Widget> bootstrap(AppConfig config, {TokenStore? tokens}) async {
     openLink: (uri) => launchUrl(uri, mode: LaunchMode.externalApplication),
     scanner: cameraScanner,
     avatarStore: SecureAvatarStore(),
+    themeStore: SecureThemeStore(),
   );
 }

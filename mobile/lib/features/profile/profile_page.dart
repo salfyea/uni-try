@@ -5,6 +5,7 @@ import '../../ui/widgets.dart';
 import '../avatar/avatar_controller.dart';
 import '../avatar/avatar_editor.dart';
 import '../progress/progress_controller.dart';
+import '../settings/theme_controller.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -80,6 +81,9 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
             ],
             if (profile != null) ..._summary(profile, tags),
+            const SizedBox(height: 8),
+            const _ThemePicker(),
+            const SizedBox(height: 8),
             TextButton(
               onPressed: () => _managePrivacy(delete: false),
               child: const Text('Tarik persetujuan'),
@@ -202,6 +206,37 @@ class _CharacterCard extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Pilihan tampilan: mengikuti perangkat, siang, atau malam.
+class _ThemePicker extends StatelessWidget {
+  const _ThemePicker();
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = context.watch<ThemeController>();
+    const labels = {ThemeMode.system: 'Ikuti perangkat', ThemeMode.light: 'Siang', ThemeMode.dark: 'Malam'};
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Eyebrow('Tampilan'),
+        const SizedBox(height: 4),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            for (final e in labels.entries)
+              ChoiceChip(
+                label: Text(e.value),
+                selected: controller.mode == e.key,
+                showCheckmark: false,
+                onSelected: (_) => controller.set(e.key),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }

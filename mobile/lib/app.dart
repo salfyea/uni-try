@@ -8,6 +8,7 @@ import 'core/scanner.dart';
 import 'core/router/app_router.dart';
 import 'data/booking_repository.dart';
 import 'data/catalog_repository.dart';
+import 'data/directory_repository.dart';
 import 'data/mock/mock_store.dart';
 import 'data/passport_repository.dart';
 import 'data/profile_repository.dart';
@@ -15,6 +16,7 @@ import 'data/recommendation_repository.dart';
 import 'features/auth/auth_controller.dart';
 import 'features/avatar/avatar_controller.dart';
 import 'features/progress/progress_controller.dart';
+import 'features/settings/theme_controller.dart';
 import 'ui/theme.dart';
 import 'features/matchmaker/profile_controller.dart';
 
@@ -32,6 +34,7 @@ class Repositories {
     required this.catalog,
     required this.bookings,
     required this.passport,
+    required this.directory,
   });
 
   final ProfileRepository profile;
@@ -39,6 +42,7 @@ class Repositories {
   final CatalogRepository catalog;
   final BookingRepository bookings;
   final PassportRepository passport;
+  final DirectoryRepository directory;
 
   Repositories copyWith({
     ProfileRepository? profile,
@@ -46,12 +50,14 @@ class Repositories {
     CatalogRepository? catalog,
     BookingRepository? bookings,
     PassportRepository? passport,
+    DirectoryRepository? directory,
   }) => Repositories(
     profile: profile ?? this.profile,
     recommendations: recommendations ?? this.recommendations,
     catalog: catalog ?? this.catalog,
     bookings: bookings ?? this.bookings,
     passport: passport ?? this.passport,
+    directory: directory ?? this.directory,
   );
 }
 
@@ -62,6 +68,7 @@ Repositories mockRepositories(MockStore store, {Clock clock = DateTime.now}) =>
       catalog: FakeCatalogRepository(store),
       bookings: FakeBookingRepository(store, clock: clock),
       passport: FakePassportRepository(store),
+      directory: FakeDirectoryRepository(store),
     );
 
 Repositories httpRepositories(ApiClient api) => Repositories(
@@ -70,6 +77,7 @@ Repositories httpRepositories(ApiClient api) => Repositories(
   catalog: HttpCatalogRepository(api),
   bookings: HttpBookingRepository(api),
   passport: HttpPassportRepository(api),
+  directory: HttpDirectoryRepository(api),
 );
 
 class UniTryApp extends StatefulWidget {
@@ -83,6 +91,7 @@ class UniTryApp extends StatefulWidget {
     required this.scanner,
     this.initialLocation = '/home',
     this.avatarStore,
+    this.themeStore,
   });
 
   final Repositories repos;
@@ -95,6 +104,9 @@ class UniTryApp extends StatefulWidget {
 
   /// Tempat menyimpan karakter pengguna; bawaannya hanya di memori.
   final AvatarStore? avatarStore;
+
+  /// Tempat menyimpan pilihan tema; bawaannya hanya di memori.
+  final ThemeStore? themeStore;
 
   @override
   State<UniTryApp> createState() => _UniTryAppState();
@@ -109,6 +121,9 @@ class _UniTryAppState extends State<UniTryApp> {
   late final AvatarController _avatar = AvatarController(
     widget.avatarStore ?? MemoryAvatarStore(),
   )..load();
+  late final ThemeController _theme = ThemeController(
+    widget.themeStore ?? MemoryThemeStore(),
+  )..load();
   late final ProgressController _progress = ProgressController(
     widget.repos,
     widget.clock,
@@ -117,6 +132,7 @@ class _UniTryAppState extends State<UniTryApp> {
 
   @override
   void dispose() {
+    _theme.dispose();
     _avatar.dispose();
     _progress.dispose();
     _router.dispose();
@@ -134,12 +150,16 @@ class _UniTryAppState extends State<UniTryApp> {
       ChangeNotifierProvider.value(value: widget.profile),
       ChangeNotifierProvider.value(value: _avatar),
       ChangeNotifierProvider.value(value: _progress),
+      ChangeNotifierProvider.value(value: _theme),
     ],
-    child: MaterialApp.router(
-      title: 'UniTRY',
-      theme: buildTheme(Brightness.light),
-      darkTheme: buildTheme(Brightness.dark),
-      routerConfig: _router,
+    child: Consumer<ThemeController>(
+      builder: (_, theme, _) => MaterialApp.router(
+        title: 'UniTRY',
+        theme: buildTheme(Brightness.light),
+        darkTheme: buildTheme(Brightness.dark),
+        themeMode: theme.mode,
+        routerConfig: _router,
+      ),
     ),
   );
 }
