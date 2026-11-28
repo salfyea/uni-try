@@ -107,7 +107,8 @@ enum BookingStatus implements Wire {
 enum NotificationKind implements Wire {
   cancelled('cancelled'),
   changed('changed'),
-  reminder('reminder');
+  reminder('reminder'),
+  promoted('promoted');
 
   const NotificationKind(this.wire);
   @override
