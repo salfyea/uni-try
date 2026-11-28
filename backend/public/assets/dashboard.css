@@ -139,6 +139,13 @@ button.small { min-height: 38px; padding: .3rem .8rem; font-size: .9rem; }
 .toolbar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; }
 .toolbar label { flex: 1 1 16rem; }
 
+/* ---------- Isi dari caption ---------- */
+#captionResult { margin-top: 1rem; display: grid; gap: .6rem; }
+#captionResult:empty { display: none; }
+#captionResult .warnings { margin: 0; padding-left: 1.2rem; color: var(--ink); }
+#captionResult .warnings li { margin: .2rem 0; }
+.autofilled { background: color-mix(in srgb, var(--butter) 28%, var(--card)) !important; border-color: var(--butter) !important; }
+
 /* ---------- Umpan balik ---------- */
 #notice, #status { position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%); z-index: 40; max-width: min(92vw, 34rem); padding: .75rem 1.1rem; border-radius: var(--radius-sm); background: var(--ink); color: var(--paper); font-weight: 600; box-shadow: 0 8px 24px rgb(0 0 0 / .25); }
 #notice:empty, #status:empty { display: none; }

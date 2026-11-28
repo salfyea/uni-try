@@ -118,6 +118,7 @@ Workflow `.github/workflows/backend.yml` menjalankan tes backend dengan PostgreS
 
 ## Keamanan
 
+- `POST /api/orgs/{id}/caption-draft` (`{caption}`) membaca caption acara (mis. dari Instagram) menjadi isian formulir: judul, tanggal, jam mulai dan selesai, lokasi, kampus, kuota, biaya, dan tautan https. Hanya aturan (`caption_parser.py`), tanpa AI dan tanpa layanan luar, dan tidak menyimpan apa pun: dashboard mengisi formulir lalu pengurus yang memeriksa dan menyimpan. Prinsipnya tanggal yang salah lebih buruk daripada tanggal kosong, jadi bila ada beberapa tanggal atau jam berbeda tanpa label yang jelas, atau hari tidak cocok dengan tanggalnya, bidang itu dikosongkan dan kandidatnya dikembalikan bersama peringatan. Jam WITA dan WIT diubah ke WIB. Hanya `owner` dan `staff`.
 - Salah kata sandi delapan kali dalam 15 menit mengunci pengecekan sandi akun itu (login, penghapusan akun, pemulihan penghapusan) dan mengembalikan 429 dengan `Retry-After`. Hitungan disimpan di tabel `auth_throttle`, jadi jalankan `init-db` setelah upgrade.
 - Pendaftaran yang belum terverifikasi tidak memblokir pemilik email yang sebenarnya. Mendaftar ulang mengganti kata sandi dan mengirim OTP baru. Login SSO ITB ke akun yang belum terverifikasi mengubah akun itu menjadi hanya-SSO, sehingga kata sandi yang dipasang orang lain tidak berlaku.
 - Akun yang dibuat lewat SSO tidak punya kata sandi. `DELETE /api/me/account` untuk akun itu meminta `{"confirm_email": "<email akun>"}`.
