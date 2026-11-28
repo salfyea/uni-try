@@ -47,3 +47,9 @@ create table if not exists activity_report_reviews(
     activity_id integer primary key references sprints on delete cascade,
     reviewed_at integer not null
 );
+
+create table if not exists auth_throttle(
+    key text primary key,
+    window_start integer not null,
+    failures integer not null
+);

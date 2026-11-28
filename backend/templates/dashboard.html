@@ -18,7 +18,7 @@ summary{cursor:pointer;font-weight:bold;padding:.5rem}h1,h2,h3{line-height:1.2}#
   </a>
   <div style="margin: 0.4rem 0 0.2rem; font-size: 13px; color: #555; text-align: center;">— atau masuk dengan email &amp; kata sandi —</div>
 </div>
-<form id="login"><fieldset><label>Email<input type="email" name="email" value="13521099@mahasiswa.itb.ac.id" required></label><label>Kata sandi<input type="password" name="password" value="password123" required></label></fieldset><button>Masuk</button></form>
+<form id="login"><fieldset><label>Email<input type="email" name="email" autocomplete="username" required></label><label>Kata sandi<input type="password" name="password" autocomplete="current-password" required></label></fieldset><button>Masuk</button></form>
 <div id="workspace" hidden><button id="logout">Keluar</button><label>Provider<select id="org"></select></label>
 <section><h2>Ringkasan</h2><p id="overview"></p></section>
 <details id="owner"><summary>Profil dan tim</summary><form id="profile"><fieldset>

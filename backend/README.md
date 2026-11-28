@@ -109,3 +109,14 @@ database tujuan yang sama dengan deployment.
 ## CI
 
 Workflow `.github/workflows/backend.yml` menjalankan tes backend dengan PostgreSQL saat ada pull request atau push ke `main` yang mengubah `backend/`. Jalankan `python -m unittest discover -s backend -v` dari root repo untuk hasil yang sama secara lokal.
+
+## Keamanan
+
+- Salah kata sandi delapan kali dalam 15 menit mengunci pengecekan sandi akun itu (login, penghapusan akun, pemulihan penghapusan) dan mengembalikan 429 dengan `Retry-After`. Hitungan disimpan di tabel `auth_throttle`, jadi jalankan `init-db` setelah upgrade.
+- Pendaftaran yang belum terverifikasi tidak memblokir pemilik email yang sebenarnya. Mendaftar ulang mengganti kata sandi dan mengirim OTP baru. Login SSO ITB ke akun yang belum terverifikasi mengubah akun itu menjadi hanya-SSO, sehingga kata sandi yang dipasang orang lain tidak berlaku.
+- Akun yang dibuat lewat SSO tidak punya kata sandi. `DELETE /api/me/account` untuk akun itu meminta `{"confirm_email": "<email akun>"}`.
+- Isi `PUBLIC_BASE_URL` (misalnya `https://unitry.vercel.app`) di production supaya alamat callback SSO tidak bergantung pada header Host.
+- Halaman `/dashboard`, `/dashboard/roster`, dan callback SSO memakai Content-Security-Policy ketat. Semua respons membawa `nosniff`, `X-Frame-Options: DENY`, dan `Referrer-Policy: no-referrer`. Respons `/api/` tidak boleh disimpan cache bersama.
+- Sesi lebih dari 3 hari, mulai setelah tahun 2100, atau berkuota di atas 100000 ditolak. Error tak terduga selalu berbentuk JSON `{"error": ...}`.
+- Build rilis mobile wajib diberi `--dart-define=API_BASE_URL=https://...`.
+
