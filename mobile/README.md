@@ -38,7 +38,13 @@ Di mode mock: kode OTP `123456`, QR check-in `unitry:checkin:20:424242`. Waktu d
 
 ## Build web untuk Vercel
 
-Dari folder `mobile`, jalankan `flutter build web --release --base-href=/app/ --dart-define=USE_MOCK=false`.
+Dari folder `mobile`, jalankan:
+
+```bash
+flutter build web --release --base-href=/app/ --dart-define=USE_MOCK=false   --dart-define=DEMO_EMAIL=demo@mahasiswa.itb.ac.id --dart-define=DEMO_PASSWORD=<sandi demo>
+```
+
+`DEMO_EMAIL` dan `DEMO_PASSWORD` membuat layar masuk menampilkan kartu "Akun demo" dengan tombol masuk satu ketukan. Kredensialnya ikut terkirim ke semua pengguna, jadi hanya isi dengan akun demo. Akunnya dibuat dan di-reset dengan `flask --app app ensure-demo-user --password <sandi demo>` (lihat `backend/README.md`).
 Salin isi `build/web` ke `backend/public/app`, kecuali `.last_build_id` dan file `*.js.symbols`, lalu sertakan perubahan aset saat mengubah Flutter Web.
 Build ini memanggil API pada origin yang melayani `/app/`. Set `API_BASE_URL` hanya bila API ada di origin lain.
 

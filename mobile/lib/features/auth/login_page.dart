@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
-import '../../data/auth_repository.dart';
 import '../../ui/palette.dart';
 import '../../ui/widgets.dart';
 import 'auth_controller.dart';
@@ -48,7 +47,7 @@ class _LoginPageState extends State<LoginPage> {
         }
       },
       fields: [
-        if (auth.isDemoMode) ...[
+        if (auth.demo case final demo?) ...[
           SoftCard(
             color: context.hue.forestSoft,
             borderColor: context.hue.forestSoft,
@@ -58,8 +57,7 @@ class _LoginPageState extends State<LoginPage> {
                 const Eyebrow('Akun demo'),
                 const SizedBox(height: 6),
                 Text(
-                  '${FakeAuthRepository.demoEmail}'
-                  ' • kata sandi: ${FakeAuthRepository.demoPassword}',
+                  '${demo.email}\nkata sandi: ${demo.password}',
                   key: const Key('demo-credentials'),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
@@ -69,12 +67,9 @@ class _LoginPageState extends State<LoginPage> {
                   onPressed: auth.busy
                       ? null
                       : () {
-                          _email.text = FakeAuthRepository.demoEmail;
-                          _password.text = FakeAuthRepository.demoPassword;
-                          auth.login(
-                            FakeAuthRepository.demoEmail,
-                            FakeAuthRepository.demoPassword,
-                          );
+                          _email.text = demo.email;
+                          _password.text = demo.password;
+                          auth.login(demo.email, demo.password);
                         },
                   child: const Text('Masuk dengan akun demo'),
                 ),

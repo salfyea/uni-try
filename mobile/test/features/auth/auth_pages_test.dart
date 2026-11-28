@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:unitry/core/api/api_client.dart';
+import 'package:unitry/core/auth/demo_account.dart';
+import 'package:unitry/core/auth/token_store.dart';
 import 'package:unitry/data/auth_repository.dart';
+import 'package:unitry/features/auth/auth_controller.dart';
 
 import '../../support/app_harness.dart';
 
@@ -111,4 +117,36 @@ void main() {
     // Akun demo baru belum punya profil, jadi diarahkan ke kuis seperti pengguna baru.
     expect(h.location, '/quiz');
   });
+
+  testWidgets('a demo account from the build config shows up with a real repo', (
+    tester,
+  ) async {
+    // Repo bukan Fake: kartu demo hanya muncul bila build diberi kredensialnya.
+    final auth = AuthController(
+      _realRepo(),
+      MemoryTokenStore(),
+      demo: const DemoAccount('demo@mahasiswa.itb.ac.id', 'demo-unitry-2026'),
+    );
+    await pumpApp(tester, auth: auth, initial: '/login');
+    expect(find.textContaining('demo-unitry-2026'), findsOneWidget);
+    expect(find.byKey(const Key('demo-login')), findsOneWidget);
+  });
+
+  testWidgets('without demo config a real repo shows no demo card', (
+    tester,
+  ) async {
+    final auth = AuthController(_realRepo(), MemoryTokenStore());
+    await pumpApp(tester, auth: auth, initial: '/login');
+    expect(find.byKey(const Key('demo-login')), findsNothing);
+    expect(find.text('Akun demo'), findsNothing);
+  });
 }
+
+/// Repo bukan Fake: tidak pernah dipanggil di tes ini.
+AuthRepository _realRepo() => HttpAuthRepository(
+  ApiClient(
+    baseUrl: Uri.parse('https://api.test'),
+    client: MockClient((_) async => http.Response('{}', 200)),
+    readToken: () async => null,
+  ),
+);

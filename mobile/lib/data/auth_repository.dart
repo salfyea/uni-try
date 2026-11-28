@@ -94,6 +94,7 @@ class FakeAuthRepository implements AuthRepository {
   static const demoCode = '123456';
 
   /// Akun demo untuk mode data contoh; kata sandi apa pun berpanjang 8 atau lebih diterima.
+  /// Emailnya sama dengan akun demo di server.
   static const demoEmail = 'demo@mahasiswa.itb.ac.id';
   static const demoPassword = 'demo12345';
 

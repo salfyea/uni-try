@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../core/api/api_exception.dart';
+import '../../core/auth/demo_account.dart';
 import '../../core/auth/token_store.dart';
 import '../../data/auth_repository.dart';
 
@@ -17,10 +18,11 @@ String? validateCampusEmail(String email) {
 }
 
 class AuthController extends ChangeNotifier {
-  AuthController(this._repo, this._tokens);
+  AuthController(this._repo, this._tokens, {this._demo});
 
   final AuthRepository _repo;
   final TokenStore _tokens;
+  final DemoAccount? _demo;
 
   bool _loggedIn = false;
   bool _busy = false;
@@ -75,8 +77,15 @@ class AuthController extends ChangeNotifier {
     _pendingEmail = null;
   });
 
-  /// Mode data contoh: ada akun demo yang bisa dipakai tanpa server.
-  bool get isDemoMode => _repo is FakeAuthRepository;
+  /// Akun demo untuk layar masuk: dari konfigurasi build, atau bawaan di mode data contoh.
+  DemoAccount? get demo =>
+      _demo ??
+      (_repo is FakeAuthRepository
+          ? const DemoAccount(
+              FakeAuthRepository.demoEmail,
+              FakeAuthRepository.demoPassword,
+            )
+          : null);
 
   Future<bool> loginWithSsoItb([
     String email = '13521000@mahasiswa.itb.ac.id',
