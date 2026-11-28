@@ -19,6 +19,20 @@ Future<void> next(WidgetTester t) async {
 }
 
 void main() {
+  testWidgets('an empty interest catalog still lets students continue', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      auth: await signedIn(),
+      profile: null,
+      seed: (store) => store.put('tags', []),
+    );
+    expect(find.textContaining('Belum ada topik'), findsOneWidget);
+    await next(tester);
+    expect(find.text('Langkah 2 dari 5'), findsOneWidget);
+  });
+
   testWidgets('a signed-in user without a profile is sent to the quiz', (
     tester,
   ) async {
