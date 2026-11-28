@@ -57,7 +57,7 @@ void main() {
     expect(c.unreadCount, 0);
   });
 
-  testWidgets('passport lists stamps newest first', (tester) async {
+  testWidgets('passport shows every stamp as a tile with details', (tester) async {
     await pumpApp(
       tester,
       auth: await signedIn(),
@@ -65,16 +65,15 @@ void main() {
       seed: (s) => (s.json('bookings') as List)[0]['attended_at'] =
           '2026-12-01T08:50:00Z',
     );
-    final titles = tester
-        .widgetList<ListTile>(find.byType(ListTile))
-        .map((t) => (t.title as Text).data)
-        .toList();
-    expect(titles, [
-      'Redesain Satu Layar Aplikasi Kampus',
-      'Redesain Satu Layar Aplikasi Kampus',
-    ]);
     expect(find.text('2 stempel'), findsOneWidget);
-    expect(find.text('UKM Desain (contoh) · Desain'), findsNWidgets(2));
+    expect(
+      find.text('Redesain Satu Layar Aplikasi Kampus'),
+      findsNWidgets(2),
+    );
+    // Stempel dibuka lewat ketukan dan menampilkan penyelenggara serta kategorinya.
+    await tester.tap(find.text('Redesain Satu Layar Aplikasi Kampus').first);
+    await tester.pumpAndSettle();
+    expect(find.text('UKM Desain (contoh) · Desain'), findsOneWidget);
   });
 
   testWidgets('empty passport invites a first try', (tester) async {

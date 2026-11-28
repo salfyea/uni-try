@@ -13,6 +13,9 @@ import 'data/passport_repository.dart';
 import 'data/profile_repository.dart';
 import 'data/recommendation_repository.dart';
 import 'features/auth/auth_controller.dart';
+import 'features/avatar/avatar_controller.dart';
+import 'features/progress/progress_controller.dart';
+import 'ui/theme.dart';
 import 'features/matchmaker/profile_controller.dart';
 
 export 'core/clock.dart';
@@ -79,6 +82,7 @@ class UniTryApp extends StatefulWidget {
     required this.openLink,
     required this.scanner,
     this.initialLocation = '/home',
+    this.avatarStore,
   });
 
   final Repositories repos;
@@ -88,6 +92,9 @@ class UniTryApp extends StatefulWidget {
   final OpenLink openLink;
   final CodeScanner scanner;
   final String initialLocation;
+
+  /// Tempat menyimpan karakter pengguna; bawaannya hanya di memori.
+  final AvatarStore? avatarStore;
 
   @override
   State<UniTryApp> createState() => _UniTryAppState();
@@ -99,9 +106,19 @@ class _UniTryAppState extends State<UniTryApp> {
     widget.profile,
     initialLocation: widget.initialLocation,
   );
+  late final AvatarController _avatar = AvatarController(
+    widget.avatarStore ?? MemoryAvatarStore(),
+  )..load();
+  late final ProgressController _progress = ProgressController(
+    widget.repos,
+    widget.clock,
+    hasProfile: () => widget.profile.hasProfile,
+  )..follow(widget.auth);
 
   @override
   void dispose() {
+    _avatar.dispose();
+    _progress.dispose();
     _router.dispose();
     super.dispose();
   }
@@ -115,10 +132,13 @@ class _UniTryAppState extends State<UniTryApp> {
       Provider<CodeScanner>.value(value: widget.scanner),
       ChangeNotifierProvider.value(value: widget.auth),
       ChangeNotifierProvider.value(value: widget.profile),
+      ChangeNotifierProvider.value(value: _avatar),
+      ChangeNotifierProvider.value(value: _progress),
     ],
     child: MaterialApp.router(
       title: 'UniTRY',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF1B4B9B)),
+      theme: buildTheme(Brightness.light),
+      darkTheme: buildTheme(Brightness.dark),
       routerConfig: _router,
     ),
   );

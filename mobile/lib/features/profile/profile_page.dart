@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import '../../ui/avatar.dart';
+import '../../ui/palette.dart';
+import '../../ui/widgets.dart';
+import '../avatar/avatar_controller.dart';
+import '../avatar/avatar_editor.dart';
+import '../progress/progress_controller.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -53,6 +59,8 @@ class _ProfilePageState extends State<ProfilePage> {
         builder: (List<Tag> tags) => ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            const _CharacterCard(),
+            const SizedBox(height: 20),
             Align(
               alignment: Alignment.centerLeft,
               child: FilledButton.tonal(
@@ -133,7 +141,7 @@ class _ProfilePageState extends State<ProfilePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: Theme.of(context).textTheme.labelLarge),
+          Eyebrow(title),
           const SizedBox(height: 4),
           Wrap(
             spacing: 8,
@@ -153,5 +161,47 @@ class _ProfilePageState extends State<ProfilePage> {
         for (final s in p.slots) '${_weekdays[s.weekday]} · ${s.part.wire}',
       ]),
     ];
+  }
+}
+
+/// Kartu karakter di Profil: avatar, level, dan tombol untuk mengubah tampilan.
+class _CharacterCard extends StatelessWidget {
+  const _CharacterCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final h = context.hue;
+    final p = context.watch<ProgressController>().progress;
+    final avatar = context.watch<AvatarController>().spec;
+    return SoftCard(
+      child: Row(
+        children: [
+          Container(
+            width: 88,
+            height: 88,
+            decoration: BoxDecoration(color: h.forestSoft, borderRadius: BorderRadius.circular(18)),
+            alignment: Alignment.bottomCenter,
+            child: PixelAvatar(avatar, pixel: 6, semanticLabel: 'Karaktermu'),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Eyebrow('Level ${p.level}'),
+                const SizedBox(height: 2),
+                Text(p.title, style: Type.pixelTitle(h.ink, size: 22)),
+                const SizedBox(height: 10),
+                OutlinedButton(
+                  style: OutlinedButton.styleFrom(minimumSize: const Size(0, 40)),
+                  onPressed: () => showAvatarEditor(context),
+                  child: const Text('Ubah karakter'),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

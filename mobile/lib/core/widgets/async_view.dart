@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../ui/pixel_art.dart';
+import '../../ui/sprites.dart';
+import '../../ui/widgets.dart';
 import '../state/async_state.dart';
 
 class AsyncView<T> extends StatelessWidget {
@@ -22,7 +25,7 @@ class AsyncView<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => switch (state) {
-    AsyncLoading() => const Center(child: CircularProgressIndicator()),
+    AsyncLoading() => const PixelLoader(),
     AsyncFailure(:final message) => _Message(
       text: message,
       action: FilledButton(onPressed: onRetry, child: const Text('Coba lagi')),
@@ -48,7 +51,9 @@ class _Message extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(text, textAlign: TextAlign.center),
+          PixelSprite(Sprites.triIdle, pixel: 4),
+          const SizedBox(height: 12),
+          Text(text, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyLarge),
           if (action != null) ...[const SizedBox(height: 16), action!],
         ],
       ),
