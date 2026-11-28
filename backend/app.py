@@ -151,9 +151,9 @@ def security_headers(response):
     if request.is_secure or os.getenv("VERCEL"):
         headers.setdefault("Strict-Transport-Security", "max-age=31536000")
     if request.endpoint in STRICT_PAGES:
-        script = f"'nonce-{g.csp_nonce}'" if "csp_nonce" in g else "'self'"
+        script = f"'self' 'nonce-{g.csp_nonce}'" if "csp_nonce" in g else "'self'"
         headers.setdefault("Content-Security-Policy",
-                           f"default-src 'self'; script-src 'self' {script}; style-src 'self' 'unsafe-inline'; "
+                           f"default-src 'self'; script-src {script}; style-src 'self' 'unsafe-inline'; "
                            "img-src 'self' data:; connect-src 'self'; base-uri 'none'; "
                            "form-action 'self'; frame-ancestors 'none'")
     return response

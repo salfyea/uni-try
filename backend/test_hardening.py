@@ -97,6 +97,7 @@ class Hardening(unittest.TestCase):
         self.assertEqual(page.headers["X-Content-Type-Options"], "nosniff")
         self.assertEqual(page.headers["X-Frame-Options"], "DENY")
         self.assertIn("frame-ancestors 'none'", page.headers["Content-Security-Policy"])
+        self.assertIn("script-src 'self';", page.headers["Content-Security-Policy"])
         self.assertEqual(self.client.get("/api/sessions").headers["Cache-Control"], "no-store")
         self.assertNotIn(b"password123", page.data)
 
