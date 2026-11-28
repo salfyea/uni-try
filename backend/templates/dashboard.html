@@ -1,44 +1,99 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard pengurus | UniTRY</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5ee;color:#1c3028;font:16px/1.5 "Segoe UI",sans-serif}
-header{background:#163d32;color:white;padding:1rem max(5vw,1rem);display:flex;justify-content:space-between;align-items:center}
-header strong{font: bold 22px monospace}header a{color:white}main{max-width:68rem;margin:auto;padding:1rem}
-section,details{background:white;border:1px solid #b3c7bb;padding:1rem;margin:.8rem 0}
-label{display:grid;gap:.2rem;margin:.4rem 0}input,select,textarea,button{font:inherit;padding:.55rem;min-height:44px;max-width:100%}
-button{cursor:pointer;color:white;background:#215744;border:0;margin:.3rem .25rem .3rem 0}button:disabled{opacity:.6}
-fieldset{border:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.6rem}
-summary{cursor:pointer;font-weight:bold;padding:.5rem}h1,h2,h3{line-height:1.2}#notice{position:sticky;bottom:0;background:#173a30;color:white;padding:.6rem}#notice:empty{display:none}
-</style></head><body><header><strong>UniTRY</strong><a href="/dashboard/roster">Roster &amp; check-in</a></header><main>
-<h1>Dashboard pengurus</h1>
-<div id="ssoContainer" style="margin-bottom: 1.2rem; display: flex; flex-direction: column; gap: 8px; max-width: 360px;">
-  <a href="/api/auth/sso/itb?next=/dashboard" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#003B73;color:white;padding:0.75rem 1.2rem;border-radius:6px;text-decoration:none;font-weight:bold;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,0.1);">
-    <span>🎓</span> Masuk dengan Akun ITB (SSO)
-  </a>
-  <div style="margin: 0.4rem 0 0.2rem; font-size: 13px; color: #555; text-align: center;">— atau masuk dengan email &amp; kata sandi —</div>
-</div>
-<form id="login"><fieldset><label>Email<input type="email" name="email" autocomplete="username" required></label><label>Kata sandi<input type="password" name="password" autocomplete="current-password" required></label></fieldset><button>Masuk</button></form>
-<div id="workspace" hidden><button id="logout">Keluar</button><label>Provider<select id="org"></select></label>
-<section><h2>Ringkasan</h2><p id="overview"></p></section>
-<details id="owner"><summary>Profil dan tim</summary><form id="profile"><fieldset>
-<label>Nama provider<input name="name" required></label><label>Jenis provider<select name="type"><option value="ukm">UKM</option><option value="community">Komunitas</option></select></label><label>Kategori<input name="category"></label><label>Deskripsi<textarea name="description"></textarea></label>
-<label>Link rekrutmen<input type="url" name="join_url"></label><label>Oprec sampai<input type="date" name="oprec_until"></label></fieldset><button>Simpan profil</button></form>
-<h3>Pengurus</h3><ul id="members"></ul><form id="team"><fieldset><label>Email terverifikasi<input type="email" name="email" required></label><label>Peran<select name="role"><option value="staff">Staf</option><option value="facilitator">Fasilitator</option></select></label></fieldset><button>Simpan pengurus</button></form></details>
-<div id="management"><section><h2>Kegiatan</h2><label>Pilih kegiatan<select id="activity"></select></label><form id="activityForm"><fieldset>
-<label>Judul<input name="title" required></label><label>Jenis<select name="kind"><option value="sprint">Sprint</option><option value="meetup">Kumpul rutin</option></select></label>
-<label>Topik<input name="topic" required></label><label>Level<select name="level"><option value="beginner">Pemula</option><option value="all">Semua</option><option value="intermediate">Menengah</option></select></label>
-<label>Deskripsi<textarea name="activity" required></textarea></label>{% for field, label, choices in [('goals','Tujuan mahasiswa',goals),('formats','Format kegiatan',formats)] %}
-<fieldset><legend>{{ label }}</legend>{% for value, text in choices.items() %}
-<label><input type="checkbox" name="{{ field }}" value="{{ value }}">{{ text }}</label>{% endfor %}</fieldset>
-{% endfor %}<label>Ekspektasi<textarea name="expectations"></textarea></label><label>Syarat<input name="requirements"></label>
-<label>Biaya (Rp)<input type="number" name="cost" min="0" value="0"></label><label>Barang bawaan<input name="bring_items"></label><label>Pakaian<input name="dress_code"></label>
-</fieldset><button>Simpan kegiatan</button><button id="deleteActivity" type="button">Hapus kegiatan</button></form></section>
-<div id="activityPanel"><section><h2>Sesi</h2><label>Pilih sesi<select id="session"></select></label><form id="sessionForm"><fieldset>
-<label>Mulai (waktu perangkat)<input type="datetime-local" name="starts" required></label><label>Selesai (waktu perangkat)<input type="datetime-local" name="ends" required></label>
-<label>Kampus<select name="campus"><option>ganesha</option><option>jatinangor</option><option>cirebon</option></select></label><label>Lokasi<input name="location" required></label>
-<label>Fasilitator<input name="facilitator" required></label><label>Kuota (opsional untuk Kumpul)<input type="number" min="1" name="capacity"></label></fieldset>
-<button>Simpan draf</button></form><button id="publish">Terbitkan</button><button id="deleteSession">Hapus draf</button>
-<form id="cancel"><label>Alasan pembatalan<input name="reason" required maxlength="500"></label><button>Batalkan sesi</button></form><p id="cancelled"></p></section>
-<section><h2>Hasil kegiatan</h2><p id="results"></p><ul id="steps"></ul></section></div></div></div><p id="notice" role="status"></p></main>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/tri.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/dashboard.css">
+</head><body>
+<a class="skip" href="#main">Lewati ke konten</a>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="/dashboard"><img src="/assets/tri.svg" alt=""><span><strong>UniTRY</strong><span class="eyebrow">Pengurus</span></span></a>
+  <nav class="nav" aria-label="Utama"><a href="/dashboard" aria-current="page">Dashboard</a><a href="/dashboard/roster">Roster &amp; check-in</a></nav>
+</div></header>
+<main id="main" class="page">
+
+<div class="login-wrap" id="loginWrap"><div class="login card">
+  <div class="hero"><img src="/assets/tri-happy.svg" alt=""><h1>Dashboard pengurus</h1>
+  <p class="muted">Kelola kegiatan, sesi, dan lihat hasilnya. Masuk dengan akun pengurus yang sudah diverifikasi.</p></div>
+  <form id="login"><label>Email<input type="email" name="email" autocomplete="username" placeholder="nama@mahasiswa.itb.ac.id" required></label>
+  <label>Kata sandi<input type="password" name="password" autocomplete="current-password" required></label>
+  <button>Masuk</button>
+  <p class="muted" style="text-align:center;margin:0"><small>Belum punya akses pengurus? Minta tim UniTRY menghubungkan akunmu ke provider.</small></p></form>
+</div></div>
+
+<div id="workspace" hidden><div class="layout">
+  <aside class="side" aria-label="Ringkasan">
+    <div class="card"><label>Provider<select id="org"></select></label>
+    <div class="actions"><button id="logout" class="secondary small">Keluar</button></div></div>
+    <div><div class="eyebrow" style="margin-bottom:.5rem">Ringkasan</div><div id="overview" class="stats"></div></div>
+  </aside>
+
+  <div class="content">
+    <details id="owner" class="card"><summary><span><span class="eyebrow">Pengaturan</span><br><h2>Profil dan tim</h2></span></summary>
+      <form id="profile"><fieldset>
+        <label>Nama provider<input name="name" required></label>
+        <label>Jenis provider<select name="type"><option value="ukm">UKM</option><option value="community">Komunitas</option></select></label>
+        <label>Kategori<input name="category"></label>
+        <label>Link rekrutmen<input type="url" name="join_url" placeholder="https://"></label>
+        <label>Oprec sampai<input type="date" name="oprec_until"></label>
+        <label class="wide">Deskripsi<textarea name="description"></textarea></label></fieldset>
+        <div class="actions"><button>Simpan profil</button></div></form>
+      <div class="dither" aria-hidden="true"></div>
+      <h3>Pengurus</h3><ul id="members" class="people" style="margin:.75rem 0 1rem"></ul>
+      <form id="team"><fieldset>
+        <label>Email terverifikasi<input type="email" name="email" required></label>
+        <label>Peran<select name="role"><option value="staff">Staf</option><option value="facilitator">Fasilitator</option></select></label></fieldset>
+        <div class="actions"><button>Tambah atau ubah pengurus</button></div></form>
+    </details>
+
+    <div id="management" class="content">
+      <section class="card" id="kegiatan"><header><div><span class="eyebrow">Langkah 1</span><h2>Kegiatan</h2></div>
+        <label style="min-width:min(100%,18rem)">Pilih kegiatan<select id="activity"></select></label></header>
+        <form id="activityForm"><fieldset>
+          <label>Judul<input name="title" required></label>
+          <label>Jenis<select name="kind"><option value="sprint">Sprint</option><option value="meetup">Kumpul rutin</option></select></label>
+          <label>Topik<input name="topic" required></label>
+          <label>Level<select name="level"><option value="beginner">Pemula</option><option value="all">Semua</option><option value="intermediate">Menengah</option></select></label>
+          <label class="wide">Deskripsi<textarea name="activity" required></textarea></label>
+          {% for field, label, choices in [('goals','Tujuan mahasiswa',goals),('formats','Format kegiatan',formats)] %}
+          <fieldset><legend>{{ label }}</legend>{% for value, text in choices.items() %}
+            <label><input type="checkbox" name="{{ field }}" value="{{ value }}">{{ text }}</label>{% endfor %}</fieldset>
+          {% endfor %}
+          <label class="wide">Ekspektasi<textarea name="expectations"></textarea></label>
+          <label>Syarat<input name="requirements"></label>
+          <label>Biaya (Rp)<input type="number" name="cost" min="0" value="0"></label>
+          <label>Barang bawaan<input name="bring_items"></label>
+          <label>Pakaian<input name="dress_code"></label>
+        </fieldset>
+        <div class="actions"><button>Simpan kegiatan</button><button id="deleteActivity" type="button" class="danger">Hapus kegiatan</button></div></form>
+      </section>
+
+      <div id="activityPanel" class="content">
+        <section class="card" id="sesi"><header><div><span class="eyebrow">Langkah 2</span><h2>Sesi</h2></div>
+          <label style="min-width:min(100%,18rem)">Pilih sesi<select id="session"></select></label></header>
+          <p><span id="sessionState" class="chip" hidden></span></p>
+          <form id="sessionForm"><fieldset>
+            <label>Mulai <small>(waktu perangkat)</small><input type="datetime-local" name="starts" required></label>
+            <label>Selesai <small>(waktu perangkat)</small><input type="datetime-local" name="ends" required></label>
+            <label>Kampus<select name="campus"><option value="ganesha">Ganesha</option><option value="jatinangor">Jatinangor</option><option value="cirebon">Cirebon</option></select></label>
+            <label>Lokasi<input name="location" required></label>
+            <label>Fasilitator<input name="facilitator" required></label>
+            <label>Kuota <small>(kosongkan untuk Kumpul rutin)</small><input type="number" min="1" name="capacity"></label></fieldset>
+            <div class="actions"><button>Simpan draf</button><button id="publish" type="button" class="secondary">Terbitkan</button><button id="deleteSession" type="button" class="danger">Hapus draf</button></div></form>
+          <form id="cancel" class="card" style="margin-top:1rem"><label>Alasan pembatalan<input name="reason" required maxlength="500" placeholder="Contoh: hujan deras, lokasi tidak bisa dipakai"></label>
+            <div class="actions"><button class="danger">Batalkan sesi</button></div></form>
+          <p id="cancelled" class="muted" style="margin-top:.75rem"></p>
+        </section>
+
+        <section class="card" id="hasil"><header><div><span class="eyebrow">Langkah 3</span><h2>Hasil kegiatan</h2></div></header>
+          <div id="results"></div>
+          <div class="eyebrow" style="margin:1rem 0 .5rem">Rencana lanjutan peserta</div>
+          <ul id="steps" class="chips"></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</div></div>
+<p id="notice" role="status" aria-live="polite"></p>
+</main>
 <script type="module" src="/assets/dashboard.js"></script></body></html>

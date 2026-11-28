@@ -10,13 +10,20 @@ async function api(path, options = {}) {
   if (!res.ok) throw new Error(data.error || "Terjadi kesalahan.");
   return data;
 }
-function report(error) { el("status").textContent = error.message; }
+// Pesan singkat di bawah layar; hilang sendiri.
+let noticeTimer;
+function report(error) {
+  clearTimeout(noticeTimer);
+  el("status").textContent = error.message;
+  noticeTimer = setTimeout(() => { el("status").textContent = ""; }, 7000);
+}
 let timer;
 let revision = 0;
 function stopQr() {
   revision++;
   clearTimeout(timer);
   el("qr").hidden = true;
+  el("qrBox").hidden = true;
 }
 el("showQr").onclick = async () => {
   stopQr();
@@ -27,6 +34,7 @@ el("showQr").onclick = async () => {
       if (revision !== version) return;
       el("qr").src = data.image;
       el("qr").hidden = false;
+      el("qrBox").hidden = false;
       timer = setTimeout(update, 20000);
     } catch (error) { if (revision === version) { stopQr(); report(error); } }
   }
@@ -35,25 +43,40 @@ el("showQr").onclick = async () => {
 async function roster() {
   stopQr();
   el("participants").replaceChildren();
+  el("summary").hidden = true;
   if (!el("sessions").value) return;
   const people = await api("sessions/" + el("sessions").value + "/participants");
   for (const person of people) {
-    const li = document.createElement("li");
-    li.textContent = person.email + (person.attended ? " - Hadir" : " - Terdaftar");
+    const li = document.createElement("li"), who = document.createElement("span"), state = document.createElement("span");
+    li.className = "person";
+    who.className = "who"; who.textContent = person.email;
+    state.className = "chip " + (person.attended ? "live" : "draft");
+    state.textContent = person.attended ? "Hadir" : "Terdaftar";
+    li.append(who, state);
     if (!person.attended) {
       const button = document.createElement("button");
       button.textContent = "Tandai hadir";
+      button.className = "secondary small";
       button.onclick = async () => {
+        button.disabled = true;
         try {
           await api("sessions/" + el("sessions").value + "/participants/" + person.user_id + "/attendance", {method:"PUT"});
           await roster();
-        } catch (error) { report(error); }
+        } catch (error) { button.disabled = false; report(error); }
       };
-      li.append(" ",button);
+      li.append(button);
     }
     el("participants").append(li);
   }
-  el("status").textContent = people.length + " peserta";
+  if (!people.length) {
+    const li = document.createElement("li");
+    li.className = "empty muted";
+    li.textContent = "Belum ada peserta terdaftar untuk sesi ini.";
+    el("participants").append(li);
+  }
+  const present = people.filter(person => person.attended).length;
+  el("summary").textContent = present + " hadir dari " + people.length;
+  el("summary").hidden = false;
 }
 async function openPanel() {
   el("sessions").replaceChildren();
@@ -64,9 +87,9 @@ async function openPanel() {
       }
     }
   }
-  el("login").hidden = true;
+  el("loginWrap").hidden = true;
   el("panel").hidden = false;
-  el("status").textContent = "Belum ada sesi untuk akun ini.";
+  if (!el("sessions").value) report(new Error("Belum ada sesi untuk akun ini."));
   await roster();
 }
 el("login").onsubmit = async event => {
@@ -83,7 +106,7 @@ try {
   const saved = localStorage.getItem("token");
   if (saved) {
     token = saved;
-    openPanel().catch(() => { token = undefined; localStorage.removeItem("token"); el("login").hidden = false; el("panel").hidden = true; el("status").textContent = ""; });
+    openPanel().catch(() => { token = undefined; localStorage.removeItem("token"); el("loginWrap").hidden = false; el("panel").hidden = true; el("status").textContent = ""; });
   }
 } catch (_) {}
 el("refresh").onclick = el("sessions").onchange = () => roster().catch(report);
