@@ -1111,6 +1111,22 @@ def provider_detail(pid):
     return dict(**org[0],cover_url=None,**profile,activities=[activity_json(x["sprint_id"]) for x in active])
 
 
+@app.get("/api/oprec")
+def open_recruitments():
+    """Providers whose recruitment is still open, soonest deadline first. Public: it is the same
+    information the provider already publishes on its profile."""
+    today = datetime.now(timezone(timedelta(hours=7))).date().isoformat()
+    found = rows(f"""select o.id, o.name, p.category, p.join_url, p.oprec_until from orgs o
+                     join provider_profile p on p.org_id=o.id
+                     where p.oprec_until is not null and p.oprec_until>=?
+                     and not exists(select 1 from provider_moderation m where m.org_id=o.id and m.status!='verified')
+                     order by p.oprec_until, o.name""", (today,))
+    return jsonify([dict(provider=dict(id=r["id"], name=r["name"], type=provider_type(r["id"])), category=r["category"],
+                         join_url=(https_links([r["join_url"]]) or [None])[0] if r["join_url"] else None,
+                         # The provider chooses the last open day in WIB, so it closes at 23.59 WIB.
+                         oprec_until=r["oprec_until"] + "T16:59:59Z") for r in found])
+
+
 @app.get("/api/topics")
 def topic_choices():
     return jsonify(topic_list())

@@ -64,6 +64,7 @@
 | `GET /activities/{id}` | | `Activity` | 404 |
 | `PUT /sessions/{id}/booking` | | 204 (idempoten) | 409 `sesi penuh` / `booking ditutup` |
 | `DELETE /sessions/{id}/booking` | | 204 | 409 `booking ditutup` |
+| `GET /oprec` | | `[{provider: {id, name, type}, category, join_url, oprec_until}]`, tenggat terdekat dulu; publik | |
 | `GET /me/bookings` | | `[{session, activity, status, attended_at, reflection_done}]` | |
 | `POST /sessions/{id}/checkin` | `{code}` | 200 `{attended_at}` (idempoten) | 400 kode tidak valid, 403 belum booking |
 | `PUT /sessions/{id}/reflection` | `{fit_clarity, note, next_step}` | 204 | 400, 403 belum hadir / sesi belum selesai |

@@ -7,6 +7,7 @@ import 'package:unitry/data/catalog_repository.dart';
 import 'package:unitry/features/explore/explore_controller.dart';
 import 'package:unitry/models/activity.dart';
 import 'package:unitry/models/enums.dart';
+import 'package:unitry/models/oprec.dart';
 import 'package:unitry/models/organizer.dart';
 
 class _CountingCatalog implements CatalogRepository {
@@ -32,6 +33,8 @@ class _CountingCatalog implements CatalogRepository {
   Future<void> logView(int activityId) async {}
   @override
   Future<void> report(int activityId, String reason) async {}
+  @override
+  Future<List<OprecItem>> openRecruitments() async => [];
 }
 
 void main() {
