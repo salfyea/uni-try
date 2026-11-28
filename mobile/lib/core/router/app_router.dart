@@ -12,6 +12,7 @@ import '../../features/checkin/scan_page.dart';
 import '../../features/directory/directory_page.dart';
 import '../../features/interest_map/interest_map_page.dart';
 import '../../features/oprec/oprec_page.dart';
+import '../../features/recap/recap_page.dart';
 import '../../features/story/story_page.dart';
 import '../../features/passport/passport_page.dart';
 import '../../features/profile/profile_page.dart';
@@ -90,6 +91,7 @@ GoRouter buildRouter(
       GoRoute(path: '/directory', builder: (_, _) => const DirectoryPage()),
       GoRoute(path: '/story', builder: (_, _) => const StoryPage()),
       GoRoute(path: '/oprec', builder: (_, _) => const OprecPage()),
+      GoRoute(path: '/recap', builder: (_, _) => const RecapPage()),
       GoRoute(path: '/map', builder: (_, _) => const InterestMapPage()),
       GoRoute(
         path: '/reflect/:sessionId',
