@@ -39,7 +39,11 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   void initState() {
     super.initState();
-    context.read<ProfileController>().ensureTags();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context.read<ProfileController>().ensureTags();
+      context.read<ProgressController>().load();
+    });
   }
 
   @override
@@ -56,45 +60,83 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
         ],
       ),
-      body: AsyncView(
-        state: controller.tags,
-        onRetry: controller.loadTags,
-        builder: (List<Tag> tags) => ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            const _CharacterCard(),
-            const SizedBox(height: 20),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: FilledButton.tonal(
-                onPressed: () => context.push('/quiz'),
-                child: const Text('Ubah preferensi'),
-              ),
-            ),
-            const SizedBox(height: 16),
-            if (controller.state case AsyncFailure(:final message)) ...[
-              Text(message),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton(
-                  onPressed: controller.load,
-                  child: const Text('Coba lagi'),
+      body: SafeArea(
+        top: false,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 680),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+              children: [
+                const _CharacterCard(),
+                const SizedBox(height: 20),
+                SoftCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        'Preferensi kegiatan',
+                        style: Type.pixelTitle(context.hue.ink),
+                      ),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          icon: const Icon(Icons.tune, size: 18),
+                          onPressed: () => context.push('/quiz'),
+                          label: const Text('Ubah preferensi'),
+                        ),
+                      ),
+                      const Divider(),
+                      if (controller.state case AsyncFailure(
+                        :final message,
+                      )) ...[
+                        Text(message),
+                        TextButton(
+                          onPressed: controller.load,
+                          child: const Text('Coba lagi'),
+                        ),
+                      ] else if (profile != null)
+                        AsyncView(
+                          state: controller.tags,
+                          onRetry: controller.loadTags,
+                          builder: (List<Tag> tags) => Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: _summary(profile, tags),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
-            if (profile != null) ..._summary(profile, tags),
-            const SizedBox(height: 8),
-            const _ThemePicker(),
-            const SizedBox(height: 8),
-            TextButton(
-              onPressed: () => _managePrivacy(delete: false),
-              child: const Text('Tarik persetujuan'),
+                const SizedBox(height: 16),
+                const SoftCard(child: _ThemePicker()),
+                const SizedBox(height: 16),
+                SoftCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Eyebrow('Privasi dan akun'),
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.privacy_tip_outlined),
+                        title: const Text('Tarik persetujuan'),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => _managePrivacy(delete: false),
+                      ),
+                      const Divider(height: 1),
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.delete_outline),
+                        title: const Text('Hapus akun'),
+                        textColor: Theme.of(context).colorScheme.error,
+                        iconColor: Theme.of(context).colorScheme.error,
+                        onTap: () => _managePrivacy(delete: true),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            TextButton(
-              onPressed: () => _managePrivacy(delete: true),
-              child: const Text('Hapus akun'),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -158,14 +200,35 @@ class _ProfilePageState extends State<ProfilePage> {
       ),
     );
     return [
-      section('Minat', p.interests.map(label).toList()),
+      if (p.interests.isNotEmpty)
+        section('Minat', p.interests.map(label).toList()),
       if (p.goals.isNotEmpty) section('Tujuan', p.goals.map(label).toList()),
-      section('Kampus', [campusLabels[p.campus]!]),
-      section('Pengalaman', [_levelLabels[p.experienceLevel]!]),
-      section('Durasi maksimal', ['${p.maxDurationMin} menit']),
-      section('Waktu kosong', [
-        for (final s in p.slots) '${_weekdays[s.weekday]} · ${s.part.wire}',
-      ]),
+      for (final (icon, title, value) in [
+        (Icons.location_on_outlined, 'Kampus', campusLabels[p.campus]!),
+        (Icons.school_outlined, 'Pengalaman', _levelLabels[p.experienceLevel]!),
+        (Icons.schedule, 'Durasi maksimal', '${p.maxDurationMin} menit'),
+      ])
+        ListTile(
+          dense: true,
+          contentPadding: EdgeInsets.zero,
+          leading: Icon(icon, color: context.hue.forest),
+          title: Text(title),
+          subtitle: Text(value),
+        ),
+      if (p.formatPrefs.isNotEmpty)
+        section('Format kegiatan', [
+          for (final f in p.formatPrefs)
+            switch (f) {
+              FormatPref.smallGroup => 'Kelompok kecil',
+              FormatPref.largeGroup => 'Kelompok besar',
+              FormatPref.offline => 'Tatap muka',
+              FormatPref.online => 'Online',
+            },
+        ]),
+      if (p.slots.isNotEmpty)
+        section('Waktu kosong', [
+          for (final s in p.slots) '${_weekdays[s.weekday]} · ${s.part.wire}',
+        ]),
     ];
   }
 }
@@ -180,13 +243,14 @@ class _CharacterCard extends StatelessWidget {
     final p = context.watch<ProgressController>().progress;
     final avatar = context.watch<AvatarController>().spec;
     return SoftCard(
+      color: h.forestSoft,
       child: Row(
         children: [
           Container(
             width: 88,
             height: 88,
             decoration: BoxDecoration(
-              color: h.forestSoft,
+              color: h.card,
               borderRadius: BorderRadius.circular(18),
             ),
             alignment: Alignment.bottomCenter,
@@ -201,6 +265,14 @@ class _CharacterCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(p.title, style: Type.pixelTitle(h.ink, size: 22)),
                 const SizedBox(height: 10),
+                PixelBar(value: p.levelFraction, color: h.forest),
+                const SizedBox(height: 4),
+                Text(
+                  p.isMaxLevel
+                      ? 'Level tertinggi'
+                      : '${p.xpForLevel - p.xpIntoLevel} XP ke level ${p.level + 1}',
+                ),
+                const SizedBox(height: 8),
                 OutlinedButton(
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(0, 40),
