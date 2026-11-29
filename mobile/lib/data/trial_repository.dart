@@ -2,9 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import '../core/api/api_client.dart';
 import '../core/api/api_exception.dart';
 import '../core/storage/local_store.dart';
 import '../models/json.dart';
+import '../models/path_plan.dart';
 import '../models/trial_lesson.dart';
 
 abstract class TrialRepository {
@@ -14,11 +16,75 @@ abstract class TrialRepository {
   /// Satu percobaan terakhir per kelas (idempoten seperti PUT di kontrak).
   Future<void> saveAttempt(TrialAttempt attempt);
   Future<List<TrialAttempt>> attempts();
+
+  Future<List<TrialSummary>> pathInputs() async {
+    final (completed, catalog) = await (attempts(), lessons()).wait;
+    final tags = {for (final l in catalog) l.id: l.tags};
+    return [
+      for (final a in completed)
+        TrialSummary(
+          lessonId: a.lessonId,
+          tags: tags[a.lessonId] ?? const [],
+          rating: a.rating,
+        ),
+    ];
+  }
+
+  Future<List<String>> stampTitles() async {
+    final (completed, catalog) = await (attempts(), lessons()).wait;
+    final titles = {for (final lesson in catalog) lesson.id: lesson.title};
+    return [for (final a in completed) ?titles[a.lessonId]];
+  }
 }
 
-/// shortcut: kelas dibaca dari aset dan percobaan disimpan di perangkat karena
-/// endpoint trial server belum ada; ganti ke Http setelah D3 (Danar).
-class LocalTrialRepository implements TrialRepository {
+class HttpTrialRepository extends TrialRepository {
+  HttpTrialRepository(this._api);
+  final ApiClient _api;
+
+  // The live path endpoint reads trial history for the authenticated account.
+  @override
+  Future<List<TrialSummary>> pathInputs() async => const [];
+
+  @override
+  Future<List<TrialLesson>> lessons() async => [
+    for (final summary in await _api.get('/api/trial-lessons') as List)
+      TrialLesson.fromJson({...summary as Json, 'steps': const []}),
+  ];
+
+  @override
+  Future<TrialLesson> lesson(int id) async =>
+      TrialLesson.fromJson(await _api.get('/api/trial-lessons/$id') as Json);
+
+  @override
+  Future<void> saveAttempt(TrialAttempt attempt) async {
+    final counts = <String, int>{};
+    for (final signal in attempt.signals) {
+      counts.update(signal, (value) => value + 1, ifAbsent: () => 1);
+    }
+    await _api.put(
+      '/api/trial-lessons/${attempt.lessonId}/attempt',
+      body: {'rating': attempt.rating, 'signals': counts, 'note': attempt.note},
+    );
+  }
+
+  @override
+  Future<List<TrialAttempt>> attempts() async => [
+    for (final item in await _api.get('/api/me/trial-attempts') as List)
+      TrialAttempt.fromJson(item as Json),
+  ];
+
+  @override
+  Future<List<String>> stampTitles() async => [
+    for (final item in await _api.get(
+      '/api/me/passport',
+      query: {'include': 'trial'},
+    ) as List)
+      if (item['kind'] == 'trial') item['activity_title'] as String,
+  ];
+}
+
+/// Versi offline untuk mode mock.
+class LocalTrialRepository extends TrialRepository {
   LocalTrialRepository(this._bundle, this._store);
 
   static const _key = 'trial_attempts';

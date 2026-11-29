@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../app.dart';
+import '../../core/api/api_exception.dart';
 import '../../core/state/async_state.dart';
 import '../../core/state/loader.dart';
 import '../../core/widgets/async_view.dart';
@@ -10,6 +11,7 @@ import '../../models/trial_lesson.dart';
 import '../../ui/pixel_art.dart';
 import '../../ui/sprites.dart';
 import '../../ui/widgets.dart';
+import '../path/path_page.dart';
 import 'tri_code_board.dart';
 import 'ui_mock.dart';
 
@@ -107,6 +109,9 @@ class _LessonRunState extends State<_LessonRun> {
   bool _done = false; // langkah sekarang sudah dijawab
   final _signals = <String>[];
   int? _rating;
+  bool _saving = false;
+  String? _error;
+  String _note = '';
 
   TrialLesson get _l => widget.lesson;
   bool get _finished => _index >= _l.steps.length;
@@ -123,15 +128,31 @@ class _LessonRunState extends State<_LessonRun> {
   });
 
   Future<void> _rate(int value) async {
-    setState(() => _rating = value);
-    await context.read<Repositories>().trials.saveAttempt(
-      TrialAttempt(
-        lessonId: _l.id,
-        finishedAt: context.read<Clock>()(),
-        rating: value,
-        signals: List.of(_signals),
-      ),
-    );
+    if (_saving) return;
+    setState(() {
+      _saving = true;
+      _error = null;
+    });
+    final repos = context.read<Repositories>();
+    try {
+      await repos.trials.saveAttempt(
+        TrialAttempt(
+          lessonId: _l.id,
+          finishedAt: context.read<Clock>()(),
+          rating: value,
+          signals: List.of(_signals),
+          note: _note,
+        ),
+      );
+      if (mounted) {
+        setState(() => _rating = value);
+        refreshPathInBackground(repos);
+      }
+    } catch (error) {
+      if (mounted) setState(() => _error = errorMessage(error));
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
   }
 
   @override
@@ -188,17 +209,15 @@ class _LessonRunState extends State<_LessonRun> {
     InfoStep(:final text) => _TriSays(text),
     ChoiceStep() => _Choice(step, onAnswer: _complete),
     ScenarioStep() => _Scenario(step, onAnswer: _complete),
-    BlocksStep() => TriCodeBoard(
-      step: step,
-      onWin: () => _complete('selesai-tricode'),
-    ),
+    BlocksStep() => TriCodeBoard(step: step, onWin: () => _complete()),
     FixCodeStep() => _FixCode(step, onFixed: _complete),
     PredictStep() => _Predict(step, onAnswer: _complete),
     ReflectStep(:final prompt) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _TriSays(prompt),
-        const TextField(
+        TextField(
+          onChanged: (value) => _note = value,
           maxLength: 280,
           decoration: InputDecoration(
             labelText: 'Catatan untukmu sendiri (opsional)',
@@ -229,11 +248,13 @@ class _LessonRunState extends State<_LessonRun> {
                       ? Icons.star
                       : Icons.star_border,
                 ),
-                onPressed: () => _rate(i),
+                onPressed: _saving ? null : () => _rate(i),
               ),
           ],
         ),
-        if (_rating != null) ...[
+        if (_saving) const Text('Menyimpan ke Passport...'),
+        if (_error != null) Text('$_error Pilih rating untuk mencoba lagi.'),
+        if (_rating != null && !_saving && _error == null) ...[
           const Text('Tersimpan di Passport'),
           const SizedBox(height: 16),
           if (widget.fromQuest)

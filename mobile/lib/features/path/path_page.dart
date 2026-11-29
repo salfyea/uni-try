@@ -12,33 +12,16 @@ import '../../ui/palette.dart';
 import '../../ui/widgets.dart';
 import '../oprec/oprec_logic.dart';
 
-/// Ringkasan percobaan Trial Class untuk server (sementara sampai endpoint trial, D3).
-Future<List<TrialSummary>> trialSummaries(Repositories repos) async {
-  final (attempts, lessons) = await (
-    repos.trials.attempts(),
-    repos.trials.lessons(),
-  ).wait;
-  final tags = {for (final l in lessons) l.id: l.tags};
-  return [
-    for (final a in attempts)
-      TrialSummary(
-        lessonId: a.lessonId,
-        tags: tags[a.lessonId] ?? const [],
-        rating: a.rating,
-      ),
-  ];
-}
-
 /// Stempel atau refleksi baru memperbarui jalur diam-diam; gagal (mis. kuota) tidak mengganggu.
-void refreshPathInBackground(Repositories repos) =>
-    trialSummaries(repos)
-        .then(repos.paths.refresh)
-        .then((_) {}, onError: (_) {});
+void refreshPathInBackground(Repositories repos) => repos.trials
+    .pathInputs()
+    .then(repos.paths.refresh)
+    .then((_) {}, onError: (_) {});
 
 /// Jalur tersimpan, atau dibuat sekali bila belum ada.
 Future<PathPlan> loadPath(Repositories repos) async =>
     await repos.paths.current() ??
-    await repos.paths.refresh(await trialSummaries(repos));
+    await repos.paths.refresh(await repos.trials.pathInputs());
 
 class PathPage extends StatelessWidget {
   const PathPage({super.key});
@@ -59,7 +42,7 @@ class PathPage extends StatelessWidget {
                 onPressed: () async {
                   final messenger = ScaffoldMessenger.of(context);
                   try {
-                    await repos.paths.refresh(await trialSummaries(repos));
+                    await repos.paths.refresh(await repos.trials.pathInputs());
                   } catch (e) {
                     messenger.showSnackBar(
                       SnackBar(content: Text(errorMessage(e))),

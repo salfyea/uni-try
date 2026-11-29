@@ -75,6 +75,7 @@ void main() {
     await next(tester);
     await tapText(tester, 'Minta tiga orang lain mencobanya');
     await next(tester);
+    await tester.enterText(find.byType(TextField), 'Mau coba lagi');
     await next(tester); // refleksi opsional
 
     expect(find.text('Seberapa seru kelas ini?'), findsOneWidget);
@@ -85,6 +86,7 @@ void main() {
     final attempt = (await h.repos.trials.attempts()).single;
     expect((attempt.lessonId, attempt.rating), (1, 4));
     expect(attempt.signals, ['eksperimen']);
+    expect(attempt.note, 'Mau coba lagi');
 
     await tapText(tester, 'Pesan sesi offline');
     expect(h.location, '/activities/2');
