@@ -99,12 +99,12 @@ def build_plan(*, stamp_topics, reflections, trials, interests, persona, session
 
 
 def apply_ai(plan, ai_steps):
-    """AI hanya boleh mengurutkan dan menulis alasan untuk kunci yang ada; kunci lain dibuang."""
+    """AI hanya boleh mengurutkan dan menambah satu alasan; alasan dari data tetap ada."""
     order = {s["key"]: i for i, s in enumerate(ai_steps)}
     why = {s["key"]: s["why"] for s in ai_steps}
     for stage in plan["stages"]:
         stage["steps"].sort(key=lambda s: order.get(s["key"], len(order)))
         for s in stage["steps"]:
             if s["key"] in why:
-                s["why"] = [why[s["key"]]]
+                s["why"] = [*s["why"], why[s["key"]]]
     return {**plan, "source": "ai"}

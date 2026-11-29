@@ -102,7 +102,7 @@ class PathApi(unittest.TestCase):
         self.assertEqual(plan["source"], "ai")
         refs = [s["key"] for st in plan["stages"] for s in st["steps"]]
         self.assertNotIn("c-palsu", refs)
-        ai_step = next(s for st in plan["stages"] for s in st["steps"] if s["why"] == ["Ini cocok untukmu"])
+        ai_step = next(s for st in plan["stages"] for s in st["steps"] if "Ini cocok untukmu" in s["why"])
         self.assertNotEqual(ai_step["when"], "2030-01-01")
 
     def test_ai_failure_falls_back(self):

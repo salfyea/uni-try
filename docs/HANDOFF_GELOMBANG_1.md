@@ -10,7 +10,7 @@ Ringkas, satu halaman. Detail kontrak: `docs/api.md` bagian "Lapisan AI v3". Ala
 | Hal | Sekarang | Seharusnya (tugas brief) |
 |---|---|---|
 | Kelas Trial | aset app `mobile/assets/trial/lessons.json` | tabel `trial_lessons` + seed + validasi (D3) |
-| Percobaan Trial | `LocalStore` di perangkat; ringkasan dikirim di body `POST /me/persona` dan `POST /me/path/refresh` | `PUT /trial-lessons/{id}/attempt`, `GET /me/trial-attempts`, `kind: "trial"` di Passport (D3, D4) |
+| Percobaan Trial | `LocalStore` di perangkat (dihapus saat keluar akun); ringkasan dikirim di body `POST /me/path/refresh` | `PUT /trial-lessons/{id}/attempt`, `GET /me/trial-attempts`, `kind: "trial"` di Passport (D3, D4) |
 | Tabel AI | `ai_schema.sql`, dibuat oleh `before_request` blueprint | pindah ke `schema.sql`/`init-db`, hapus pengecualian di DECISIONS (D1, D2) |
 | Cache Persona | tabel `ai_cache` berdasarkan hash jawaban + kandidat | tinjau masa simpan dan ukuran (D6) |
 
