@@ -16,7 +16,7 @@ void main() {
     tester.view.physicalSize = const Size(320, 640);
     await tester.pumpAndSettle();
     expect(find.text('Coba lagi'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Malam'), 160);
+    await tester.scrollUntilVisible(find.text('Malam').hitTestable(), 120);
     await tester.tap(find.text('Malam'));
     await tester.pumpAndSettle();
     expect(
@@ -25,7 +25,7 @@ void main() {
           .selected,
       isTrue,
     );
-    await tester.scrollUntilVisible(find.text('Hapus akun'), 160);
+    await tester.scrollUntilVisible(find.text('Hapus akun').hitTestable(), 120);
     await tester.tap(find.text('Hapus akun'));
     await tester.pumpAndSettle();
     expect(find.text('Hapus permanen'), findsOneWidget);
