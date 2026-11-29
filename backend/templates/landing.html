@@ -3,18 +3,19 @@
 <title>UniTRY: coba dulu, gabung belakangan</title>
 <meta name="description" content="UniTRY mempertemukan mahasiswa ITB dengan unit lewat sesi coba 20 sampai 60 menit. Bukan seleksi, tanpa komitmen di awal.">
 <meta name="theme-color" content="#6ec6f5">
-<link rel="icon" href="/assets/tri.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/unitry-mascot.svg?v=1" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/PixelifySans.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/landing.css?v=2">
+<link rel="stylesheet" href="/assets/landing.css?v=3">
 </head>
 <body data-time="day">
 <a class="skip" href="#isi">Lewati ke konten</a>
 
 <header class="nav" id="nav">
-  <a class="brand" href="/" aria-label="UniTRY, beranda"><img src="/assets/tri-happy.svg" alt=""><span>Uni<b>TRY</b></span></a>
+  <a class="brand" href="/" aria-label="UniTRY, beranda"><img src="/assets/unitry-mascot.svg?v=1" alt=""><span>Uni<b>TRY</b></span></a>
   <nav class="nav-right" aria-label="Utama">
-    <a class="nav-link" href="#sehari">Sehari di kampus</a>
+    <a class="nav-link" href="#cara-kerja">Cara kerja</a>
     <a class="nav-link" href="#untuk-unit">Untuk unit</a>
+    <a class="nav-link" href="#tanya">Tanya jawab</a>
     <a class="nav-cta" href="/app/">Coba UniTRY</a>
   </nav>
 </header>
@@ -30,29 +31,73 @@
       <a class="btn" href="/app/">Aku mahasiswa</a>
       <a class="btn ghost" href="#untuk-unit">Aku pengurus unit</a>
     </div>
+    <p class="hero-note">Masuk dengan email mahasiswa ITB.</p>
   </div>
-  <img class="tri" src="/assets/tri-happy.svg" alt="" aria-hidden="true">
+  <img class="mascot-prop" src="/assets/unitry-mascot.svg?v=1" alt="" aria-hidden="true">
   <button class="time-toggle" id="timeToggle" type="button" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="timeLabel">Siang di kampus</span></button>
 </div>
 
 <div class="wrap">
-  <div class="chips reveal" aria-label="Isi aplikasi">
-    <div class="chip"><span class="icon"><canvas width="8" height="8" data-icon="map"></canvas></span><div><span class="label">Peta Minat</span><strong>Lihat unit yang cocok denganmu</strong></div></div>
-    <div class="chip"><span class="icon"><canvas width="8" height="8" data-icon="story"></canvas></span><div><span class="label">Cari lewat cerita</span><strong>Tulis apa yang kamu suka</strong></div></div>
-    <div class="chip"><span class="icon"><canvas width="8" height="8" data-icon="stamp"></canvas></span><div><span class="label">Passport</span><strong>Kumpulkan stempel tiap mencoba</strong></div></div>
-    <div class="chip"><span class="icon"><canvas width="8" height="8" data-icon="flag"></canvas></span><div><span class="label">Kalender oprec</span><strong>Jangan sampai ketinggalan</strong></div></div>
-    <div class="chip"><span class="icon"><canvas width="8" height="8" data-icon="booth"></canvas></span><div><span class="label">Open House Unit</span><strong>Pindai booth, dapat stempel</strong></div></div>
-    <div class="chip"><span class="icon"><canvas width="8" height="8" data-icon="buddy"></canvas></span><div><span class="label">Teman kegiatan</span><strong>Datang bareng, kalau kamu mau</strong></div></div>
-  </div>
-  <p class="chips-note reveal"><span aria-hidden="true">📍</span> Ganesha, Jatinangor, dan Cirebon <b>·</b> unit dan kepanitiaan dari direktori ITB</p>
+  <dl class="glance reveal" aria-label="Sekilas UniTRY">
+    <div><dt class="label">Sesi coba</dt><dd>20 sampai 60 menit</dd></div>
+    <div><dt class="label">Kampus</dt><dd>Ganesha, Jatinangor, Cirebon</dd></div>
+    <div><dt class="label">Seleksi</dt><dd>Tidak ada</dd></div>
+    <div><dt class="label">Tersedia di</dt><dd>HP dan web</dd></div>
+  </dl>
 
   <section id="kenapa">
     <p class="label kicker reveal">Kenapa UniTRY</p>
     <h2 class="big reveal">Poster dan stand cuma bisa cerita. <span class="soft">Rasanya baru ketahuan kalau dicoba.</span></h2>
     <p class="sub reveal">Banyak mahasiswa tertarik tapi ragu: takut tidak cocok, takut tidak diterima, takut terikat. Jadi di sini kamu cukup datang sebentar.</p>
-    <div class="compare reveal">
-      <div class="row before"><span class="label">Biasanya</span><strong>Daftar dulu, baru tahu cocok atau tidak.</strong></div>
-      <div class="row after"><span class="label">Di UniTRY</span><strong>Ikut satu sesi singkat, ngobrol dengan anggotanya, lalu putuskan sendiri.</strong></div>
+    <div class="pairs reveal">
+      <article class="pair">
+        <span class="label">Informasi</span>
+        <p class="was"><span class="label">Biasanya</span>Info unit tersebar di poster, story, dan grup chat.</p>
+        <p class="now"><span class="label">Di UniTRY</span>Unit, sesi, jadwal, dan oprec ada di satu tempat, lengkap dengan sumber yang bisa dicek.</p>
+      </article>
+      <article class="pair">
+        <span class="label">Komitmen</span>
+        <p class="was"><span class="label">Biasanya</span>Daftar dulu, baru tahu cocok atau tidak.</p>
+        <p class="now"><span class="label">Di UniTRY</span>Ikut satu sesi singkat, ngobrol dengan anggotanya, lalu putuskan sendiri.</p>
+      </article>
+      <article class="pair">
+        <span class="label">Datang sendiri</span>
+        <p class="was"><span class="label">Biasanya</span>Berdiri sendirian di depan stand dan bingung mulai ngobrol dari mana.</p>
+        <p class="now"><span class="label">Di UniTRY</span>Sesi dipandu anggota unit, dan kalau mau, kamu bisa cari teman untuk datang bareng.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="lihat" class="look">
+    <div class="look-copy">
+      <p class="label kicker reveal">Sekali lihat</p>
+      <h2 class="big reveal">Tahu kenapa cocok, <span class="soft">sebelum kamu datang.</span></h2>
+      <ul class="ticks reveal">
+        <li><b>Alasannya tertulis.</b> Setiap rekomendasi menyebut apa yang cocok: minatmu, tujuanmu, atau jadwalmu.</li>
+        <li><b>Tidak ada kejutan.</b> Level, durasi, biaya, dan apa yang perlu dibawa terlihat sebelum kamu memesan.</li>
+        <li><b>Penuh bukan akhir.</b> Masuk daftar tunggu, dan kalau ada kursi kosong kamu naik otomatis.</li>
+      </ul>
+    </div>
+    <div class="mock reveal" aria-hidden="true">
+      <span class="label mock-tag">Contoh tampilan</span>
+      <div class="phone">
+        <div class="phone-bar"><img src="/assets/unitry-mascot.svg?v=1" alt=""><b>Untukmu</b><span class="label">Rekomendasi</span></div>
+        <div class="rec main">
+          <b>Build Your First AI Mini-Project (contoh)</b>
+          <div class="pills"><span>Pemula</span><span>45 menit</span><span>Ganesha</span></div>
+          <ul>
+            <li>Sesuai minatmu: AI &amp; Data</li>
+            <li>Pas untuk tujuanmu: coba skill baru</li>
+            <li>Masuk jadwal kosongmu</li>
+          </ul>
+          <span class="fake-btn">Pesan slot</span>
+        </div>
+        <div class="rec">
+          <b>Redesign a Campus App Screen (contoh)</b>
+          <div class="pills"><span>Pemula</span><span>60 menit</span></div>
+        </div>
+      </div>
+      <div class="toast"><img src="/assets/unitry-mascot.svg?v=1" alt=""><span><b>Kursi kosong!</b> Kamu naik dari daftar tunggu dan sudah terdaftar.</span></div>
     </div>
   </section>
 
@@ -66,6 +111,21 @@
       <div class="stop" role="listitem"><time>16.10</time><div class="box"><b>Refleksi empat pertanyaan</b><span>Cocok atau belum? Jawabanmu juga membantu unit memperbaiki sesinya.</span></div></div>
       <div class="stop" role="listitem"><time>Malam</time><div class="box"><b>Putuskan</b><span>Gabung, coba unit lain, atau berhenti dulu. Ketiganya sah.</span></div></div>
     </div>
+    <div class="hero-actions mid reveal"><a class="btn" href="/app/">Mulai dari satu sesi</a></div>
+  </section>
+
+  <section id="isi-app">
+    <p class="label kicker reveal">Isi aplikasi</p>
+    <h2 class="big reveal">Semua yang kamu butuhkan <span class="soft">untuk mulai.</span></h2>
+    <div class="chips reveal" aria-label="Isi aplikasi">
+      <div class="chip"><span class="icon"><canvas width="8" height="8" data-icon="map"></canvas></span><div><span class="label">Peta Minat</span><strong>Lihat unit yang cocok denganmu</strong></div></div>
+      <div class="chip"><span class="icon"><canvas width="8" height="8" data-icon="story"></canvas></span><div><span class="label">Cari lewat cerita</span><strong>Tulis apa yang kamu suka</strong></div></div>
+      <div class="chip"><span class="icon"><canvas width="8" height="8" data-icon="stamp"></canvas></span><div><span class="label">Passport</span><strong>Kumpulkan stempel tiap mencoba</strong></div></div>
+      <div class="chip"><span class="icon"><canvas width="8" height="8" data-icon="flag"></canvas></span><div><span class="label">Kalender oprec</span><strong>Jangan sampai ketinggalan</strong></div></div>
+      <div class="chip"><span class="icon"><canvas width="8" height="8" data-icon="booth"></canvas></span><div><span class="label">Open House Unit</span><strong>Pindai booth, dapat stempel</strong></div></div>
+      <div class="chip"><span class="icon"><canvas width="8" height="8" data-icon="buddy"></canvas></span><div><span class="label">Teman kegiatan</span><strong>Datang bareng, kalau kamu mau</strong></div></div>
+    </div>
+    <p class="chips-note reveal"><span aria-hidden="true">📍</span> Ganesha, Jatinangor, dan Cirebon <b>·</b> unit dan kepanitiaan dari direktori ITB</p>
   </section>
 
   <section id="cara-kerja">
@@ -77,6 +137,18 @@
       <div class="step"><h3>Refleksi</h3><p>Empat pertanyaan singkat setelah hadir, untuk memahami kecocokanmu.</p></div>
       <div class="step"><h3>Putuskan</h3><p>Gabung, coba unit lain, atau berhenti dulu. Yang penting kamu tahu rasanya.</p></div>
     </div>
+  </section>
+
+  <section id="segera">
+    <p class="label kicker reveal">Sedang dibuat</p>
+    <h2 class="big reveal">Berikutnya: kenali gayamu, <span class="soft">rencanakan jalurmu.</span></h2>
+    <div class="soon reveal">
+      <article class="soon-card"><span class="icon"><canvas width="8" height="8" data-icon="quest"></canvas></span><span class="tag">Segera</span><h3>Tri Quest</h3><p>Kenalan dengan Tri lewat gelembung minat dan kartu skenario, bukan formulir panjang.</p></article>
+      <article class="soon-card"><span class="icon"><canvas width="8" height="8" data-icon="trial"></canvas></span><span class="tag">Segera</span><h3>Trial Class</h3><p>Mini-kelas 5 sampai 10 menit di aplikasi, termasuk fun coding bareng Tri, sebelum kamu memesan sesi sungguhan.</p></article>
+      <article class="soon-card"><span class="icon"><canvas width="8" height="8" data-icon="persona"></canvas></span><span class="tag">Segera</span><h3>Persona Kampus</h3><p>Profil gaya dan peran dari jawabanmu, diolah AI. Bahan refleksi, bukan diagnosis, dan hanya jalan setelah kamu setuju.</p></article>
+      <article class="soon-card"><span class="icon"><canvas width="8" height="8" data-icon="path"></canvas></span><span class="tag">Segera</span><h3>Peta Jalur</h3><p>Rencana bertahap dari pengalamanmu: apa yang dicoba sekarang, ke mana mendaftar semester ini, dan peran apa setelahnya.</p></article>
+    </div>
+    <p class="soon-note reveal">Belum tersedia. Urutan dan isinya bisa berubah.</p>
   </section>
 </div>
 
@@ -103,13 +175,27 @@
 </section>
 
 <div class="wrap">
+  <section id="data">
+    <p class="label kicker reveal">Soal datamu</p>
+    <h2 class="big reveal">Jawaban jujur, <span class="soft">tanpa huruf kecil.</span></h2>
+    <div class="trust reveal">
+      <article><h3>Emailmu tertutup</h3><p>Unit hanya melihat emailmu kalau kamu sendiri menekan "Tertarik" di booth, atau saat kamu terdaftar di sesi mereka.</p></article>
+      <article><h3>Teman kegiatan pakai alias</h3><p>Tidak ada pesan bebas. Kontak baru terbuka kalau kalian sama-sama setuju.</p></article>
+      <article><h3>Kamu yang pegang kendali</h3><p>Akun dan datamu bisa dihapus dari aplikasi kapan saja.</p></article>
+      <article><h3>Bukan layanan resmi ITB</h3><p>UniTRY proyek mahasiswa. Data unit dari direktori publik, dan unit contoh diberi tanda "(contoh)".</p></article>
+    </div>
+  </section>
+
   <section id="tanya">
     <p class="label kicker reveal">Pertanyaan umum</p>
     <h2 class="big reveal">Masih ragu? <span class="soft">Wajar.</span></h2>
     <div class="faq reveal">
       <details><summary>Apakah ini seleksi?</summary><p>Bukan. Sesi coba bukan penilaian dan tidak ada yang dipilih atau dicoret. Tujuannya supaya kamu tahu rasanya sebelum memutuskan.</p></details>
       <details><summary>Apakah gratis?</summary><p>Biaya kegiatan ditentukan tiap unit dan selalu tertulis jelas sebelum kamu mendaftar. Banyak sesi gratis.</p></details>
+      <details><summary>Siapa yang bisa masuk?</summary><p>Mahasiswa dengan email kampus. Unit ada di Ganesha, Jatinangor, dan Cirebon, dan kamu bisa memfilter menurut kampus.</p></details>
+      <details><summary>Bagaimana kalau sesinya penuh?</summary><p>Masuk daftar tunggu. Kalau ada yang membatalkan, orang terdepan di antrean otomatis mendapat kursi dan diberi tahu lewat notifikasi.</p></details>
       <details><summary>Data apa yang dibagikan ke unit?</summary><p>Emailmu hanya terlihat oleh unit kalau kamu sendiri menekan "Tertarik" di booth, atau saat kamu terdaftar di sesi mereka. Di fitur Teman kegiatan, hanya nama panggilan yang tampil, dan kontak baru terbuka kalau kalian sama-sama setuju.</p></details>
+      <details><summary>Bisakah aku menghapus akunku?</summary><p>Bisa, dari dalam aplikasi. Datamu ikut terhapus, dan kamu juga bisa menarik persetujuanmu kapan saja.</p></details>
       <details><summary>Apakah ini layanan resmi ITB?</summary><p>Bukan. UniTRY adalah proyek mahasiswa. Data unit dan kepanitiaan diambil dari direktori publik, dan unit contoh diberi tanda "(contoh)".</p></details>
     </div>
   </section>
@@ -120,11 +206,16 @@
   </section>
 
   <footer>
-    <span>UniTRY adalah proyek tim Negara Kita Darurat! untuk STACK 2026 by GDGoC ITB, bukan layanan resmi ITB.</span>
-    <a href="#atas">Kembali ke atas</a>
+    <div class="foot-grid">
+      <div class="foot-brand"><a class="brand" href="/" aria-label="UniTRY, beranda"><img src="/assets/unitry-mascot.svg?v=1" alt=""><span>Uni<b>TRY</b></span></a><p>Coba dulu, gabung belakangan.</p></div>
+      <nav aria-label="Mahasiswa"><span class="label">Mahasiswa</span><a href="/app/">Coba UniTRY</a><a href="/direktori">Direktori ITB</a><a href="#cara-kerja">Cara kerja</a></nav>
+      <nav aria-label="Pengurus unit"><span class="label">Pengurus unit</span><a href="/dashboard">Dashboard unit</a><a href="#untuk-unit">Untuk unit</a></nav>
+      <nav aria-label="Info"><span class="label">Info</span><a href="#data">Soal datamu</a><a href="#tanya">Pertanyaan umum</a><a href="#atas">Kembali ke atas</a></nav>
+    </div>
+    <p class="foot-credit">UniTRY adalah proyek tim Negara Kita Darurat! untuk STACK 2026 by GDGoC ITB, bukan layanan resmi ITB.</p>
   </footer>
 </div>
 </main>
 
-<script type="module" src="/assets/landing.js?v=2"></script>
+<script type="module" src="/assets/landing.js?v=3"></script>
 </body></html>
