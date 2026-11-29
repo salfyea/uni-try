@@ -116,6 +116,12 @@ database tujuan yang sama dengan deployment.
 - `flask --app app list-activity-reports` menampilkan laporan terbuka tanpa identitas pelapor.
 - `flask --app app review-activity-reports 1` menandai semua laporan kegiatan itu sebagai ditinjau. Laporan baru membuka kembali antrean kegiatan tersebut.
 
+## Lapisan AI (Persona dan Peta Jalur)
+
+File: `llm.py` (satu pintu ke penyedia, kompatibel OpenAI), `ai_routes.py` (Blueprint), `persona_rules.py` dan `path_rules.py` (cadangan berbasis aturan), `ai_schema.sql` (tabel dibuat otomatis saat route AI pertama dipanggil, `ON DELETE CASCADE` ke `users`), data di `data/persona/` dan `data/itb/pathways.json`. Kontrak di `docs/api.md` bagian "Lapisan AI v3".
+
+Isi env sesuai `backend/.env.example`: `LLM_API_KEY`, `LLM_MODEL`, `LLM_BASE_URL` (bawaan endpoint OpenAI-compatible Gemini), `LLM_TIMEOUT_SECONDS`, `LLM_DAILY_BUDGET_CALLS`. Tanpa kunci, semuanya tetap jalan dengan versi berbasis aturan (`source: "fallback"`). Batas: Persona 3/hari, refresh Jalur 5/hari per pengguna, ditambah plafon panggilan AI global per hari. Log hanya mencatat metadata, tidak pernah isi prompt atau jawaban.
+
 ## CI
 
 Workflow `.github/workflows/backend.yml` menjalankan tes backend dengan PostgreSQL saat ada pull request atau push ke `main` yang mengubah `backend/`. Jalankan `python -m unittest discover -s backend -v` dari root repo untuk hasil yang sama secara lokal.

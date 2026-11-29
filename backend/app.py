@@ -2076,3 +2076,8 @@ def seed_demo(owner_email):
         existing = db().execute("select id from sessions where sprint_id=? and published=1 and starts>? limit 1",(aid,now)).fetchone()
         sid = existing["id"] if existing else db().execute("insert into sessions(sprint_id,starts,ends,location,facilitator,capacity,published) values (?,?,?,'Ganesha','Tim demo',5,1) returning id",(aid,now+86400,now+89100)).fetchone()["id"]
     click.echo(f"Demo session {sid}")
+
+
+# Lapisan AI Gelombang 1 di file terpisah (pengecualian wilayah, lihat docs/DECISIONS.md).
+from ai_routes import ai  # noqa: E402
+app.register_blueprint(ai)

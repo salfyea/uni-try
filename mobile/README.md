@@ -72,6 +72,13 @@ Akun uji dibagikan di grup tim, **jangan** ditulis di repo.
 - Login demo dihapus dari akun live. Mode mock tetap memakai OTP `123456`.
 - Redirect SSO ITB asli dipertahankan dan build web di `backend/public/app` sudah diperbarui.
 
+## Fitur v3 (Gelombang 1)
+
+- **Tri Quest** (`/quest`): pintu masuk pengguna baru, bisa dilewati ("Lewati dulu" ke `/quiz`) dan dilanjutkan (kemajuan di `LocalStore`). Profil disimpan sebelum AI dipanggil.
+- **Trial Class** (`/trial`, `/trial/:id`): 4 kelas di `assets/trial/lessons.json`, termasuk Tri Code (`features/trial/tri_code_engine.dart`, fungsi murni). Percobaan disimpan di perangkat sampai endpoint trial server ada (D3).
+- **Persona** (`/persona`, `/quest/deep`) dan **Peta Jalur** (`/path`): lewat `PersonaRepository` dan `PathRepository`. Di mode mock hasilnya contoh dari `assets/mock/`; label "berbasis aturan" tampil bila server tidak memakai AI.
+- Kunci AI tidak pernah ada di app; aplikasi hanya bicara ke backend lewat `API_BASE_URL`.
+
 ## Struktur
 
 ```

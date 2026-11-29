@@ -6,14 +6,14 @@ import 'package:unitry/models/enums.dart';
 import 'package:unitry/models/profile.dart';
 
 /// Membaca aset langsung dari disk agar bisa dipakai di dalam testWidgets (fake async).
-class _DiskBundle extends CachingAssetBundle {
+class DiskBundle extends CachingAssetBundle {
   @override
   Future<ByteData> load(String key) async =>
       ByteData.sublistView(File(key).readAsBytesSync());
 }
 
 Future<MockStore> testStore({DateTime? now}) =>
-    MockStore.load(_DiskBundle(), now: now ?? MockStore.anchor);
+    MockStore.load(DiskBundle(), now: now ?? MockStore.anchor);
 
 const sampleProfile = Profile(
   interests: ['desain'],

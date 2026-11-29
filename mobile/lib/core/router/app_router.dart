@@ -1,6 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/path/path_page.dart';
+import '../../features/persona/persona_page.dart';
+import '../../features/quest/quest_page.dart';
+import '../../models/persona.dart';
+import '../../features/trial/trial_page.dart';
 import '../../features/auth/auth_controller.dart';
 import '../../features/auth/login_page.dart';
 import '../../features/auth/register_page.dart';
@@ -49,7 +54,12 @@ GoRouter buildRouter(
       final onAuthPage = _authRoutes.contains(loc);
       if (!auth.isLoggedIn) return onAuthPage ? null : '/login';
       if (onAuthPage) return '/home';
-      if (profile.needsQuiz && loc != '/quiz') return '/quiz';
+      // Pengguna baru masuk lewat Tri Quest; kuis lama dan Trial Class tetap bisa dibuka dari sana.
+      if (profile.needsQuiz &&
+          !{'/quest', '/quiz'}.contains(loc) &&
+          !loc.startsWith('/trial')) {
+        return '/quest';
+      }
       return null;
     },
     routes: [
@@ -68,6 +78,13 @@ GoRouter buildRouter(
       GoRoute(path: '/register', builder: (_, _) => const RegisterPage()),
       GoRoute(path: '/verify', builder: (_, _) => const VerifyPage()),
       GoRoute(path: '/quiz', builder: (_, _) => const QuizPage()),
+      GoRoute(path: '/quest', builder: (_, _) => const QuestPage()),
+      GoRoute(
+        path: '/quest/deep',
+        builder: (_, _) => const QuestPage(depth: PersonaDepth.deep),
+      ),
+      GoRoute(path: '/persona', builder: (_, _) => const PersonaPage()),
+      GoRoute(path: '/path', builder: (_, _) => const PathPage()),
       GoRoute(
         path: '/recommendations',
         builder: (_, _) => const RecommendationsPage(),
@@ -91,6 +108,14 @@ GoRouter buildRouter(
       GoRoute(path: '/recap', builder: (_, _) => const RecapPage()),
       GoRoute(path: '/open-house', builder: (_, _) => const OpenHousePage()),
       GoRoute(path: '/map', builder: (_, _) => const InterestMapPage()),
+      GoRoute(
+        path: '/trial',
+        builder: (_, s) => TrialListPage(tag: s.uri.queryParameters['tag']),
+      ),
+      GoRoute(
+        path: '/trial/:id',
+        builder: (_, s) => TrialPage(id: _id(s)),
+      ),
       GoRoute(
         path: '/buddy/:sessionId',
         builder: (_, s) => BuddyPage(sessionId: _id(s, 'sessionId')),

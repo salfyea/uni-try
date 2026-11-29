@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -14,6 +15,10 @@ import 'data/mock/mock_store.dart';
 import 'data/open_house_repository.dart';
 import 'data/passport_repository.dart';
 import 'data/profile_repository.dart';
+import 'data/trial_repository.dart';
+import 'data/persona_repository.dart';
+import 'data/path_repository.dart';
+import 'core/storage/local_store.dart';
 import 'data/recommendation_repository.dart';
 import 'features/auth/auth_controller.dart';
 import 'features/avatar/avatar_controller.dart';
@@ -39,6 +44,9 @@ class Repositories {
     required this.directory,
     required this.openHouses,
     required this.buddies,
+    required this.trials,
+    required this.persona,
+    required this.paths,
   });
 
   final ProfileRepository profile;
@@ -49,6 +57,9 @@ class Repositories {
   final DirectoryRepository directory;
   final OpenHouseRepository openHouses;
   final BuddyRepository buddies;
+  final TrialRepository trials;
+  final PersonaRepository persona;
+  final PathRepository paths;
 
   Repositories copyWith({
     ProfileRepository? profile,
@@ -59,6 +70,9 @@ class Repositories {
     DirectoryRepository? directory,
     OpenHouseRepository? openHouses,
     BuddyRepository? buddies,
+    TrialRepository? trials,
+    PersonaRepository? persona,
+    PathRepository? paths,
   }) => Repositories(
     profile: profile ?? this.profile,
     recommendations: recommendations ?? this.recommendations,
@@ -68,31 +82,48 @@ class Repositories {
     directory: directory ?? this.directory,
     openHouses: openHouses ?? this.openHouses,
     buddies: buddies ?? this.buddies,
+    trials: trials ?? this.trials,
+    persona: persona ?? this.persona,
+    paths: paths ?? this.paths,
   );
 }
 
-Repositories mockRepositories(MockStore store, {Clock clock = DateTime.now}) =>
-    Repositories(
-      profile: FakeProfileRepository(store),
-      recommendations: FakeRecommendationRepository(store),
-      catalog: FakeCatalogRepository(store, clock: clock),
-      bookings: FakeBookingRepository(store, clock: clock),
-      passport: FakePassportRepository(store),
-      directory: FakeDirectoryRepository(store),
-      openHouses: FakeOpenHouseRepository(clock: clock),
-      buddies: FakeBuddyRepository(),
-    );
-
-Repositories httpRepositories(ApiClient api) => Repositories(
-  profile: HttpProfileRepository(api),
-  recommendations: HttpRecommendationRepository(api),
-  catalog: HttpCatalogRepository(api),
-  bookings: HttpBookingRepository(api),
-  passport: HttpPassportRepository(api),
-  directory: HttpDirectoryRepository(api),
-  openHouses: HttpOpenHouseRepository(api),
-  buddies: HttpBuddyRepository(api),
+Repositories mockRepositories(
+  MockStore store, {
+  Clock clock = DateTime.now,
+  LocalStore? local,
+  AssetBundle? bundle,
+}) => Repositories(
+  profile: FakeProfileRepository(store),
+  recommendations: FakeRecommendationRepository(store),
+  catalog: FakeCatalogRepository(store, clock: clock),
+  bookings: FakeBookingRepository(store, clock: clock),
+  passport: FakePassportRepository(store),
+  directory: FakeDirectoryRepository(store),
+  openHouses: FakeOpenHouseRepository(clock: clock),
+  buddies: FakeBuddyRepository(),
+  trials: LocalTrialRepository(
+    bundle ?? rootBundle,
+    local ?? MemoryLocalStore(),
+  ),
+  persona: FakePersonaRepository(bundle ?? rootBundle),
+  paths: FakePathRepository(bundle ?? rootBundle),
 );
+
+Repositories httpRepositories(ApiClient api, {LocalStore? local}) =>
+    Repositories(
+      profile: HttpProfileRepository(api),
+      recommendations: HttpRecommendationRepository(api),
+      catalog: HttpCatalogRepository(api),
+      bookings: HttpBookingRepository(api),
+      passport: HttpPassportRepository(api),
+      directory: HttpDirectoryRepository(api),
+      openHouses: HttpOpenHouseRepository(api),
+      buddies: HttpBuddyRepository(api),
+      trials: LocalTrialRepository(rootBundle, local ?? MemoryLocalStore()),
+      persona: HttpPersonaRepository(api),
+      paths: HttpPathRepository(api, local ?? MemoryLocalStore()),
+    );
 
 class UniTryApp extends StatefulWidget {
   const UniTryApp({
@@ -106,6 +137,7 @@ class UniTryApp extends StatefulWidget {
     this.initialLocation = '/home',
     this.avatarStore,
     this.themeStore,
+    this.localStore,
   });
 
   final Repositories repos;
@@ -122,6 +154,9 @@ class UniTryApp extends StatefulWidget {
   /// Tempat menyimpan pilihan tema; bawaannya hanya di memori.
   final ThemeStore? themeStore;
 
+  /// Data pengguna di perangkat (Tri Quest, cache jalur); bawaannya hanya di memori.
+  final LocalStore? localStore;
+
   @override
   State<UniTryApp> createState() => _UniTryAppState();
 }
@@ -135,6 +170,7 @@ class _UniTryAppState extends State<UniTryApp> {
   late final AvatarController _avatar = AvatarController(
     widget.avatarStore ?? MemoryAvatarStore(),
   )..load();
+  late final LocalStore _local = widget.localStore ?? MemoryLocalStore();
   late final ThemeController _theme = ThemeController(
     widget.themeStore ?? MemoryThemeStore(),
   )..load();
@@ -157,6 +193,7 @@ class _UniTryAppState extends State<UniTryApp> {
   Widget build(BuildContext context) => MultiProvider(
     providers: [
       Provider.value(value: widget.repos),
+      Provider<LocalStore>.value(value: _local),
       Provider<Clock>.value(value: widget.clock),
       Provider<OpenLink>.value(value: widget.openLink),
       Provider<CodeScanner>.value(value: widget.scanner),

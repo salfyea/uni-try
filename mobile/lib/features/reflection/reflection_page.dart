@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../path/path_page.dart';
 import '../../app.dart';
 import '../../core/api/api_exception.dart';
 import '../../core/state/loader.dart';
@@ -113,6 +114,7 @@ class _ReflectionFormState extends State<_ReflectionForm> {
     } catch (e) {
       _error = errorMessage(e);
     }
+    if (_done) refreshPathInBackground(repos);
     if (_done && _next == NextStep.join) {
       try {
         final o = await repos.catalog.organizer(
@@ -164,6 +166,11 @@ class _ReflectionFormState extends State<_ReflectionForm> {
                 FilledButton(
                   onPressed: () => context.read<OpenLink>()(_joinUri!),
                   child: const Text('Buka formulir resmi'),
+                ),
+              if (_next == NextStep.join)
+                TextButton(
+                  onPressed: () => context.push('/path'),
+                  child: const Text('Lihat jalurmu'),
                 ),
               TextButton(
                 onPressed: () => context.go('/passport'),

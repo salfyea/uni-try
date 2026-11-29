@@ -8,6 +8,7 @@ import 'app.dart';
 import 'core/api/api_client.dart';
 import 'core/auth/token_store.dart';
 import 'core/config.dart';
+import 'core/storage/local_store.dart';
 import 'data/auth_repository.dart';
 import 'data/mock/mock_store.dart';
 import 'features/auth/auth_controller.dart';
@@ -36,9 +37,10 @@ Future<Widget> bootstrap(AppConfig config, {TokenStore? tokens}) async {
     readToken: store.read,
     onUnauthorized: () => auth.handleUnauthorized(),
   );
+  final local = SecureLocalStore();
   final repos = config.useMock
-      ? mockRepositories(await MockStore.load(rootBundle))
-      : httpRepositories(api);
+      ? mockRepositories(await MockStore.load(rootBundle), local: local)
+      : httpRepositories(api, local: local);
   auth = AuthController(
     config.useMock ? FakeAuthRepository() : HttpAuthRepository(api),
     store,
@@ -56,5 +58,6 @@ Future<Widget> bootstrap(AppConfig config, {TokenStore? tokens}) async {
     scanner: cameraScanner,
     avatarStore: SecureAvatarStore(),
     themeStore: SecureThemeStore(),
+    localStore: local,
   );
 }

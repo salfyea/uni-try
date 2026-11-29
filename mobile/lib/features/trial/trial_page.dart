@@ -1,0 +1,474 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+import '../../app.dart';
+import '../../core/state/async_state.dart';
+import '../../core/state/loader.dart';
+import '../../core/widgets/async_view.dart';
+import '../../models/trial_lesson.dart';
+import '../../ui/pixel_art.dart';
+import '../../ui/sprites.dart';
+import '../../ui/widgets.dart';
+import 'tri_code_board.dart';
+import 'ui_mock.dart';
+
+/// Daftar Trial Class; `tag` menyaring sesuai minat.
+class TrialListPage extends StatelessWidget {
+  const TrialListPage({super.key, this.tag});
+  final String? tag;
+
+  @override
+  Widget build(BuildContext context) => ChangeNotifierProvider(
+    create: (_) => Loader(context.read<Repositories>().trials.lessons)..load(),
+    child: Scaffold(
+      appBar: AppBar(title: const Text('Coba dulu')),
+      body: Consumer<Loader<List<TrialLesson>>>(
+        builder: (context, loader, _) => AsyncView(
+          state: loader.state,
+          onRetry: loader.load,
+          isEmpty: (List<TrialLesson> l) => _filter(l).isEmpty,
+          emptyText: 'Belum ada kelas untuk minat ini.',
+          builder: (List<TrialLesson> all) => ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              const Text(
+                'Mini-kelas 5 sampai 10 menit. Tidak ada nilai, cukup dicoba.',
+              ),
+              const SizedBox(height: 12),
+              for (final l in _filter(all))
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: SoftCard(
+                    onTap: () => context.push('/trial/${l.id}'),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l.title,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        Text(
+                          '${l.estMinutes} menit · ${l.providerName ?? 'Tim UniTRY'}',
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+
+  List<TrialLesson> _filter(List<TrialLesson> all) =>
+      tag == null ? all : all.where((l) => l.tags.contains(tag)).toList();
+}
+
+class TrialPage extends StatelessWidget {
+  const TrialPage({super.key, required this.id});
+  final int id;
+
+  @override
+  Widget build(BuildContext context) => ChangeNotifierProvider(
+    create: (_) =>
+        Loader(() => context.read<Repositories>().trials.lesson(id))..load(),
+    child: Consumer<Loader<TrialLesson>>(
+      builder: (_, loader, _) => switch (loader.state) {
+        AsyncData(:final value) => _LessonRun(value),
+        _ => Scaffold(
+          appBar: AppBar(title: const Text('Coba dulu')),
+          body: AsyncView(
+            state: loader.state,
+            onRetry: loader.load,
+            builder: (_) => const SizedBox(),
+          ),
+        ),
+      },
+    ),
+  );
+}
+
+class _LessonRun extends StatefulWidget {
+  const _LessonRun(this.lesson);
+  final TrialLesson lesson;
+
+  @override
+  State<_LessonRun> createState() => _LessonRunState();
+}
+
+class _LessonRunState extends State<_LessonRun> {
+  int _index = 0;
+  bool _done = false; // langkah sekarang sudah dijawab
+  final _signals = <String>[];
+  int? _rating;
+
+  TrialLesson get _l => widget.lesson;
+  bool get _finished => _index >= _l.steps.length;
+
+  void _complete([String? signal]) => setState(() {
+    _done = true;
+    if (signal != null) _signals.add(signal);
+  });
+
+  void _next() => setState(() {
+    _index++;
+    final s = _finished ? null : _l.steps[_index];
+    _done = s is InfoStep || s is ReflectStep;
+  });
+
+  Future<void> _rate(int value) async {
+    setState(() => _rating = value);
+    await context.read<Repositories>().trials.saveAttempt(
+      TrialAttempt(
+        lessonId: _l.id,
+        finishedAt: context.read<Clock>()(),
+        rating: value,
+        signals: List.of(_signals),
+      ),
+    );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    final first = _l.steps.first;
+    _done = first is InfoStep || first is ReflectStep;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final step = _finished ? null : _l.steps[_index];
+    final skippable = step is BlocksStep || step is FixCodeStep;
+    return Scaffold(
+      appBar: AppBar(title: Text(_l.title)),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          PixelBar(value: _finished ? 1 : _index / _l.steps.length),
+          const SizedBox(height: 16),
+          if (step == null)
+            _result()
+          else
+            KeyedSubtree(key: ValueKey(_index), child: _stepView(step)),
+        ],
+      ),
+      bottomNavigationBar: step == null
+          ? null
+          : SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    if (skippable)
+                      TextButton(
+                        key: const Key('trial-skip'),
+                        onPressed: _next,
+                        child: const Text('Lewati'),
+                      ),
+                    const Spacer(),
+                    FilledButton(
+                      key: const Key('trial-next'),
+                      onPressed: _done ? _next : null,
+                      child: const Text('Lanjut'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+    );
+  }
+
+  Widget _stepView(TrialStep step) => switch (step) {
+    InfoStep(:final text) => _TriSays(text),
+    ChoiceStep() => _Choice(step, onAnswer: _complete),
+    ScenarioStep() => _Scenario(step, onAnswer: _complete),
+    BlocksStep() => TriCodeBoard(
+      step: step,
+      onWin: () => _complete('selesai-tricode'),
+    ),
+    FixCodeStep() => _FixCode(step, onFixed: _complete),
+    PredictStep() => _Predict(step, onAnswer: _complete),
+    ReflectStep(:final prompt) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _TriSays(prompt),
+        const TextField(
+          maxLength: 280,
+          decoration: InputDecoration(
+            labelText: 'Catatan untukmu sendiri (opsional)',
+          ),
+        ),
+      ],
+    ),
+  };
+
+  Widget _result() {
+    final text = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const _TriSays(
+          'Kelas selesai! Tidak ada nilai, yang penting kamu sudah mencoba.',
+        ),
+        const SizedBox(height: 16),
+        Text('Seberapa seru kelas ini?', style: text.titleMedium),
+        Row(
+          children: [
+            for (var i = 1; i <= 5; i++)
+              IconButton(
+                key: Key('rating-$i'),
+                tooltip: '$i dari 5',
+                icon: Icon(
+                  _rating != null && i <= _rating!
+                      ? Icons.star
+                      : Icons.star_border,
+                ),
+                onPressed: () => _rate(i),
+              ),
+          ],
+        ),
+        if (_rating != null) ...[
+          const Text('Tersimpan di Passport'),
+          const SizedBox(height: 16),
+          if (_l.linkedActivityId != null)
+            FilledButton(
+              onPressed: () =>
+                  context.push('/activities/${_l.linkedActivityId}'),
+              child: const Text('Pesan sesi offline'),
+            )
+          else
+            FilledButton(
+              onPressed: () => context.go('/explore'),
+              child: const Text('Jelajah kegiatan'),
+            ),
+          const SizedBox(height: 8),
+          OutlinedButton(
+            onPressed: () => context.go('/trial'),
+            child: const Text('Coba kelas lain'),
+          ),
+          TextButton(
+            onPressed: () => context.push('/persona'),
+            child: const Text('Kenali persona kampusmu'),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _TriSays extends StatelessWidget {
+  const _TriSays(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.end,
+    children: [
+      PixelSprite(Sprites.triIdle, pixel: 3),
+      const SizedBox(width: 8),
+      Expanded(child: SpeechBubble(child: Text(text))),
+    ],
+  );
+}
+
+class _Choice extends StatefulWidget {
+  const _Choice(this.step, {required this.onAnswer});
+  final ChoiceStep step;
+  final ValueChanged<String?> onAnswer;
+
+  @override
+  State<_Choice> createState() => _ChoiceState();
+}
+
+class _ChoiceState extends State<_Choice> {
+  String? _picked;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.step;
+    final popular = s.options.where((o) => o.id == s.answer).firstOrNull;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(s.prompt, style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          children: [
+            for (final o in s.options)
+              SoftCard(
+                onTap: () {
+                  setState(() => _picked = o.id);
+                  widget.onAnswer(null);
+                },
+                borderColor: _picked == o.id
+                    ? Theme.of(context).colorScheme.primary
+                    : null,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (o.mock != null) ...[
+                      UiMock(o.mock!),
+                      const SizedBox(height: 6),
+                    ],
+                    Text(o.label),
+                  ],
+                ),
+              ),
+          ],
+        ),
+        if (_picked != null) ...[
+          const SizedBox(height: 12),
+          if (popular != null) Text('Banyak orang memilih ${popular.label}.'),
+          Text(s.explain),
+        ],
+      ],
+    );
+  }
+}
+
+class _Scenario extends StatefulWidget {
+  const _Scenario(this.step, {required this.onAnswer});
+  final ScenarioStep step;
+  final ValueChanged<String?> onAnswer;
+
+  @override
+  State<_Scenario> createState() => _ScenarioState();
+}
+
+class _ScenarioState extends State<_Scenario> {
+  String? _picked;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(widget.step.text, style: Theme.of(context).textTheme.titleMedium),
+      const SizedBox(height: 12),
+      for (final o in widget.step.options)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: ChoiceChip(
+            label: Text(o.label),
+            selected: _picked == o.id,
+            // Hanya pilihan pertama yang dicatat sebagai sinyal agar tidak dobel.
+            onSelected: _picked != null
+                ? null
+                : (_) {
+                    setState(() => _picked = o.id);
+                    widget.onAnswer(o.signal);
+                  },
+          ),
+        ),
+      if (_picked != null)
+        const Text('Dicatat! Tidak ada jawaban benar atau salah di sini.'),
+    ],
+  );
+}
+
+class _FixCode extends StatefulWidget {
+  const _FixCode(this.step, {required this.onFixed});
+  final FixCodeStep step;
+  final ValueChanged<String?> onFixed;
+
+  @override
+  State<_FixCode> createState() => _FixCodeState();
+}
+
+class _FixCodeState extends State<_FixCode> {
+  int? _tapped;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.step;
+    final found = _tapped == s.bugLine;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(s.prompt, style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 12),
+        for (var i = 0; i < s.lines.length; i++)
+          ListTile(
+            dense: true,
+            leading: Text('${i + 1}'),
+            title: Text(
+              s.lines[i],
+              style: const TextStyle(fontFamily: 'monospace'),
+            ),
+            selected: _tapped == i,
+            onTap: found
+                ? null
+                : () {
+                    setState(() => _tapped = i);
+                    if (i == s.bugLine) widget.onFixed(null);
+                  },
+          ),
+        if (_tapped != null)
+          Text(found ? s.explain : 'Belum, coba baris lain.'),
+      ],
+    );
+  }
+}
+
+class _Predict extends StatefulWidget {
+  const _Predict(this.step, {required this.onAnswer});
+  final PredictStep step;
+  final ValueChanged<String?> onAnswer;
+
+  @override
+  State<_Predict> createState() => _PredictState();
+}
+
+class _PredictState extends State<_Predict> {
+  int? _picked;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.step;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(s.prompt, style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 8),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(12),
+          color: Theme.of(context).colorScheme.surfaceContainerHighest,
+          child: Text(
+            s.code.join('\n'),
+            style: const TextStyle(fontFamily: 'monospace'),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (var i = 0; i < s.options.length; i++)
+              ChoiceChip(
+                label: Text(s.options[i]),
+                selected: _picked == i,
+                onSelected: _picked != null
+                    ? null
+                    : (_) {
+                        setState(() => _picked = i);
+                        widget.onAnswer(null);
+                      },
+              ),
+          ],
+        ),
+        if (_picked != null) ...[
+          const SizedBox(height: 12),
+          Text(
+            _picked == s.answer
+                ? 'Tepat!'
+                : 'Hampir! Jawabannya ${s.options[s.answer]}.',
+          ),
+          Text(s.explain),
+        ],
+      ],
+    );
+  }
+}

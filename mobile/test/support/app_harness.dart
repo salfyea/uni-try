@@ -55,7 +55,11 @@ Future<Harness> pumpApp(
   final store = await testStore();
   store.put('profile', profile?.toJson());
   seed?.call(store);
-  final base = mockRepositories(store, clock: () => MockStore.anchor);
+  final base = mockRepositories(
+    store,
+    clock: () => MockStore.anchor,
+    bundle: DiskBundle(),
+  );
   final repos = override?.call(base, store) ?? base;
   final a = auth ?? fakeAuth();
   final profileController = ProfileController(repos.profile)..follow(a);

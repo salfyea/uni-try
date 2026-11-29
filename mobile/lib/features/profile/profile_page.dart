@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/storage/local_store.dart';
+import '../quest/quest_controller.dart';
 import '../../core/state/async_state.dart';
 import '../../core/widgets/async_view.dart';
 import '../../models/enums.dart';
@@ -103,6 +105,35 @@ class _ProfilePageState extends State<ProfilePage> {
                             children: _summary(profile, tags),
                           ),
                         ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                SoftCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SectionHeader(
+                        eyebrow: 'Tri Quest',
+                        title: 'Kenali dirimu',
+                      ),
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.auto_stories_outlined),
+                        title: const Text('Persona kampus'),
+                        onTap: () => context.push('/persona'),
+                      ),
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.replay),
+                        title: const Text('Ulangi Tri Quest'),
+                        onTap: () async {
+                          await QuestController.clearProgress(
+                            context.read<LocalStore>(),
+                          );
+                          if (context.mounted) context.push('/quest');
+                        },
+                      ),
                     ],
                   ),
                 ),

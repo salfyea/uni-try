@@ -66,6 +66,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/mock/
+    - assets/trial/
     - assets/fonts/OFL.txt
 
   fonts:

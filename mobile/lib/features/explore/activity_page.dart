@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../trial/trial_shortcut.dart';
 import '../../app.dart';
 import '../../core/api/api_exception.dart';
 import '../../core/format/money.dart';
@@ -131,6 +132,7 @@ class _ActivityBody extends StatelessWidget {
         if (a.bringItems.isNotEmpty) _Info('Bawa', a.bringItems),
         if (a.dressCode.isNotEmpty) _Info('Pakaian', a.dressCode),
         const SizedBox(height: 12),
+        TrialShortcut(tags: a.tags),
         const SectionHeader(eyebrow: 'Pilih waktumu', title: 'Jadwal'),
         const SizedBox(height: 12),
         if (a.sessions.isEmpty) const Text('Belum ada jadwal.'),
