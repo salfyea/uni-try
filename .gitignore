@@ -17,3 +17,7 @@ GoogleService-Info.plist
 
 # Dokumen PRD dan desain yang disimpan di root repo, jangan di-commit
 /*.pdf
+
+# Catatan kerja internal: tetap ada di lokal, tidak di-commit
+/brief.md
+/docs/superpowers/
