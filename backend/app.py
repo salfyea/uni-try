@@ -540,7 +540,7 @@ def erase_account(uid):
                                    (secrets.token_hex(24)+"@deleted.invalid",)).fetchone()["id"]
         conn.execute("update orgs set owner=? where owner=?",(placeholder,uid))
     for table in ("reflections","attendance_times","bookings","preferences","profiles","activity_events",
-                  "reports","notifications","verification","deletion_codes","withdrawals","tokens","consent"):
+                  "reports","notifications","booth_visits","verification","deletion_codes","withdrawals","tokens","consent"):
         conn.execute(f"delete from {table} where user_id=?", (uid,))
     conn.execute("delete from qr_attempts where user_id=?", (uid,))
     account = conn.execute("select email from users where id=?", (uid,)).fetchone()
@@ -748,7 +748,7 @@ def rows(query, args=()):
 def owned(org, roles=("owner","staff")):
     access = rows("""select case when owner=? then 'owner' else m.role end as role
         from orgs left join provider_members m on m.org_id=orgs.id and m.user_id=? where orgs.id=?""",(g.uid,g.uid,org))
-    if request.endpoint == "session_qr":
+    if request.endpoint in ("session_qr", "booth_qr"):
         roles = TEAM
     if not access or access[0]["role"] not in roles:
         abort(403, "Akses pengurus diperlukan.")
@@ -1283,6 +1283,146 @@ def checkin(sid):
     abort(400,"Kode QR tidak valid.")
 
 
+def booth_row(bid):
+    row = db().execute("""select b.id,b.open_house_id,b.org_id,b.secret,o.name as org_name,h.title,h.starts,h.ends,h.published
+                          from booths b join open_houses h on h.id=b.open_house_id join orgs o on o.id=b.org_id where b.id=?""", (bid,)).fetchone()
+    if not row:
+        abort(404, "Booth tidak ditemukan.")
+    return row
+
+
+def booth_window(booth, now):
+    if not booth["published"] or not booth["starts"]-900 <= now <= booth["ends"]+1800:
+        abort(409, "Open House ini sedang tidak berlangsung.")
+
+
+def booth_code(secret, tick):
+    return hmac.digest(secret, b"booth:"+str(tick).encode(), "sha256").hex()[:20]
+
+
+def create_booth(open_house_id, org_id):
+    """Idempotent: a provider has at most one booth per open house."""
+    existing = db().execute("select id from booths where open_house_id=? and org_id=?", (open_house_id, org_id)).fetchone()
+    if existing:
+        return existing["id"], False
+    return db().execute("insert into booths(open_house_id,org_id,secret) values (?,?,?) returning id",
+                        (open_house_id, org_id, secrets.token_bytes(32))).fetchone()["id"], True
+
+
+def open_house_json(row, uid):
+    booths = db().execute("select count(*) as n from booths where open_house_id=?", (row["id"],)).fetchone()["n"]
+    visited = db().execute("""select count(*) as n from booth_visits v join booths b on b.id=v.booth_id
+                              where b.open_house_id=? and v.user_id=?""", (row["id"], uid)).fetchone()["n"]
+    return dict(id=row["id"], title=row["title"], starts_at=iso(row["starts"]), ends_at=iso(row["ends"]),
+                location=row["location"], campus=row["campus"], booths=booths, visited=visited)
+
+
+@app.get("/api/open-houses")
+@authenticated
+def open_houses():
+    """Open houses that are running or coming up (finished ones disappear a day after they end)."""
+    found = db().execute("select * from open_houses where published=1 and ends>? order by starts, id", (int(time.time())-86400,)).fetchall()
+    return jsonify([open_house_json(row, g.uid) for row in found])
+
+
+@app.get("/api/open-houses/<int:oid>")
+@authenticated
+def open_house_detail(oid):
+    row = db().execute("select * from open_houses where id=? and published=1", (oid,)).fetchone()
+    if not row:
+        abort(404, "Open House tidak ditemukan.")
+    booths = rows("""select b.id,o.id as org_id,o.name,v.at,v.interested from booths b join orgs o on o.id=b.org_id
+                     left join booth_visits v on v.booth_id=b.id and v.user_id=?
+                     where b.open_house_id=? and not exists(select 1 from provider_moderation m where m.org_id=o.id and m.status!='verified')
+                     order by o.name""", (g.uid, oid))
+    return jsonify(dict(open_house_json(row, g.uid), booth_list=[dict(
+        id=b["id"], provider=dict(id=b["org_id"], name=b["name"], type=provider_type(b["org_id"])),
+        category=provider_category(b["org_id"]), visited=b["at"] is not None, interested=bool(b["interested"])) for b in booths]))
+
+
+def provider_category(org):
+    found = rows("select category from provider_profile where org_id=?", (org,))
+    return found[0]["category"] if found else ""
+
+
+@app.get("/api/booths/<int:bid>/qr")
+@authenticated
+def booth_qr(bid):
+    booth = booth_row(bid)
+    owned(booth["org_id"])
+    now = int(time.time())
+    booth_window(booth, now)
+    image = segno.make_qr(f"unitry:booth:{bid}:{booth_code(booth['secret'], now//20)}").png_data_uri(scale=5)
+    return {"image": image}, 200, {"Cache-Control": "no-store"}
+
+
+@app.post("/api/booths/<int:bid>/visit")
+@authenticated
+def booth_visit(bid):
+    code = string(body(), "code", 64)
+    now = int(time.time())
+    with db():
+        db().execute("begin immediate")
+        booth = booth_row(bid)
+        booth_window(booth, now)
+        attempts = rows("select attempts from qr_attempts where user_id=? and bucket=?", (g.uid, now//60))
+        if attempts and attempts[0]["attempts"] >= 6:
+            abort(429, "Terlalu banyak percobaan.")
+        if any(hmac.compare_digest(code.encode(), booth_code(booth["secret"], tick).encode()) for tick in (now//20, now//20-1)):
+            db().execute("insert into booth_visits(booth_id,user_id,at) values (?,?,?) on conflict do nothing", (bid, g.uid, now))
+            at = db().execute("select at from booth_visits where booth_id=? and user_id=?", (bid, g.uid)).fetchone()["at"]
+            return {"visited_at": iso(at), "booth": {"id": bid, "name": booth["org_name"], "open_house": booth["title"]}}
+        db().execute("insert into qr_attempts values (?,?,?) on conflict(user_id) do update set bucket=excluded.bucket,attempts=excluded.attempts",
+                     (g.uid, now//60, 1+(attempts[0]["attempts"] if attempts else 0)))
+    abort(400, "Kode QR tidak valid.")
+
+
+@app.route("/api/booths/<int:bid>/interest", methods=["PUT","DELETE"])
+@authenticated
+def booth_interest(bid):
+    # "Tertarik" means the student chooses to share their email with this unit.
+    with db():
+        db().execute("begin immediate")
+        booth_row(bid)
+        if not db().execute("select 1 from booth_visits where booth_id=? and user_id=?", (bid, g.uid)).fetchone():
+            abort(409, "Pindai QR booth dulu sebelum menyatakan tertarik.")
+        db().execute("update booth_visits set interested=? where booth_id=? and user_id=?", (1 if request.method == "PUT" else 0, bid, g.uid))
+    return "", 204
+
+
+@app.get("/api/booths/<int:bid>/leads")
+@authenticated
+def booth_leads(bid):
+    booth = booth_row(bid)
+    owned(booth["org_id"], ("owner","staff"))
+    visits = db().execute("select count(*) as n from booth_visits where booth_id=?", (bid,)).fetchone()["n"]
+    leads = rows("""select u.email,v.at from booth_visits v join users u on u.id=v.user_id
+                    where v.booth_id=? and v.interested=1 order by v.at desc""", (bid,))
+    return {"visits": visits, "interested": len(leads), "leads": [dict(email=l["email"], at=iso(l["at"])) for l in leads]}, 200, {"Cache-Control": "no-store"}
+
+
+@app.get("/api/me/booths")
+@authenticated
+def my_booths():
+    found = rows("""select b.id,o.id as org_id,o.name as org_name,h.id as oid,h.title,h.starts,h.ends
+                    from booths b join open_houses h on h.id=b.open_house_id join orgs o on o.id=b.org_id
+                    left join provider_members m on m.org_id=o.id and m.user_id=?
+                    where (o.owner=? or m.user_id=?) and h.published=1 and h.ends>? order by h.starts, o.name""",
+                 (g.uid, g.uid, g.uid, int(time.time())-86400))
+    return jsonify([dict(id=b["id"], org=dict(id=b["org_id"], name=b["org_name"]),
+                         open_house=dict(id=b["oid"], title=b["title"], starts_at=iso(b["starts"]), ends_at=iso(b["ends"]))) for b in found])
+
+
+@app.get("/api/me/booth-visits")
+@authenticated
+def my_booth_visits():
+    found = rows("""select v.booth_id,v.at,v.interested,h.id as oid,h.title,o.id as org_id,o.name from booth_visits v
+                    join booths b on b.id=v.booth_id join open_houses h on h.id=b.open_house_id join orgs o on o.id=b.org_id
+                    where v.user_id=? order by v.at desc""", (g.uid,))
+    return jsonify([dict(booth_id=v["booth_id"], open_house_id=v["oid"], open_house=v["title"], provider=dict(id=v["org_id"], name=v["name"]),
+                         category=provider_category(v["org_id"]), visited_at=iso(v["at"]), interested=bool(v["interested"])) for v in found])
+
+
 @app.get("/api/me/passport")
 @authenticated
 def passport():
@@ -1460,12 +1600,13 @@ def trigger_demo_refresh():
     if not secret or not hmac.compare_digest(request.headers.get("Authorization", "").encode(),
                                              f"Bearer {secret}".encode()):
         abort(401, "Akses penjadwal diperlukan.")
-    from demo_seed import seed_catalog
+    from demo_seed import seed_catalog, seed_open_house
     with db():
         db().execute("begin immediate")
         created = seed_catalog(db(), refresh_only=True)
+        house = seed_open_house(db(), refresh_only=True) if created is not None else None
     # Only refreshes sample data that was created on purpose earlier; never creates it from nothing.
-    return {"refreshed": created is not None, **(created or {})}, 200, {"Cache-Control": "no-store"}
+    return {"refreshed": created is not None, **(created or {}), **({"open_house": house["open_house"]} if house else {})}, 200, {"Cache-Control": "no-store"}
 
 
 @app.delete("/api/sessions/<int:sid>")
@@ -1619,6 +1760,55 @@ def ensure_demo_organizer(password):
         db().execute("delete from auth_throttle where key in (?,?)", ("login:"+DEMO_ORGANIZER,"recover:"+DEMO_ORGANIZER))
         owned = db().execute("select count(*) as n from orgs where owner=?", (uid,)).fetchone()["n"]
     click.echo(f"Demo organizer ready: {DEMO_ORGANIZER} owns {owned} providers")
+
+
+@app.cli.command("create-open-house")
+@click.argument("title")
+@click.option("--starts", required=True, help="Waktu mulai, ISO; tanpa zona dibaca sebagai WIB, mis. 2027-08-10T09:00.")
+@click.option("--ends", required=True, help="Waktu selesai, format sama.")
+@click.option("--location", required=True)
+@click.option("--campus", default="ganesha", type=click.Choice(["ganesha", "jatinangor", "cirebon"]))
+def create_open_house(title, starts, ends, location, campus):
+    """Create an Open House Unit event; add units with add-booth."""
+    def parse(value):
+        moment = datetime.fromisoformat(value)
+        return int((moment if moment.tzinfo else moment.replace(tzinfo=timezone(timedelta(hours=7)))).timestamp())
+    try:
+        start, end = parse(starts), parse(ends)
+    except ValueError as error:
+        raise click.ClickException(f"Waktu tidak valid: {error}")
+    if end <= start:
+        raise click.ClickException("Waktu selesai harus setelah waktu mulai.")
+    with db():
+        db().execute("begin immediate")
+        oid = db().execute("insert into open_houses(title,starts,ends,location,campus,published) values (?,?,?,?,?,1) returning id",
+                           (title.strip(), start, end, location.strip(), campus)).fetchone()["id"]
+    click.echo(f"Open House {oid} dibuat.")
+
+
+@app.cli.command("add-booth")
+@click.argument("open_house_id", type=int)
+@click.argument("org_id", type=int)
+def add_booth(open_house_id, org_id):
+    """Give a provider a booth (a rotating check-in QR) at an open house. Safe to repeat."""
+    with db():
+        db().execute("begin immediate")
+        if not db().execute("select 1 from open_houses where id=?", (open_house_id,)).fetchone():
+            raise click.ClickException("Open House tidak ditemukan.")
+        if not db().execute("select 1 from orgs where id=?", (org_id,)).fetchone():
+            raise click.ClickException("Provider tidak ditemukan.")
+        bid, created = create_booth(open_house_id, org_id)
+    click.echo(f"Booth {bid} {'dibuat' if created else 'sudah ada'}.")
+
+
+@app.cli.command("seed-ohu-demo")
+def seed_ohu_demo():
+    """Create or extend a running sample Open House with a booth for every sample unit."""
+    from demo_seed import seed_open_house
+    with db():
+        db().execute("begin immediate")
+        result = seed_open_house(db())
+    click.echo(f"Open House contoh {result['open_house']} siap; {result['booths_added']} booth ditambahkan.")
 
 
 @app.cli.command("seed-itb-demo")

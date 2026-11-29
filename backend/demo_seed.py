@@ -233,3 +233,33 @@ def seed_catalog(conn, now=None, refresh_only=False):
             if week > 6:
                 break
     return created
+
+
+OPEN_HOUSE_TITLE = "Open House Unit (contoh)"
+
+
+def seed_open_house(conn, now=None, refresh_only=False):
+    """Satu Open House contoh yang selalu sedang berlangsung, dengan satu booth per unit contoh.
+    Dengan `refresh_only`, tidak membuat apa pun dari nol: hanya memperpanjang yang sudah ada."""
+    now = now or datetime.now(timezone.utc)
+    stamp = int(now.timestamp())
+    house = conn.execute("select id from open_houses where title=?", (OPEN_HOUSE_TITLE,)).fetchone()
+    if not house and refresh_only:
+        return None
+    # Mulai kemarin dan berakhir seminggu lagi, supaya saat dicoba selalu masih berlangsung.
+    starts, ends = stamp - 86400, stamp + 6 * 86400
+    if house:
+        hid = house["id"]
+        conn.execute("update open_houses set starts=?, ends=?, published=1 where id=?", (starts, ends, hid))
+    else:
+        hid = conn.execute("""insert into open_houses(title,starts,ends,location,campus,published)
+                              values (?,?,?,?,?,1) returning id""", (OPEN_HOUSE_TITLE, starts, ends, "Plaza Widya Nusantara (contoh)", "ganesha")).fetchone()["id"]
+    owners = sample_owner_ids(conn)
+    added = 0
+    if owners:
+        marks = ",".join("?" * len(owners))
+        for org in conn.execute(f"select id from orgs where owner in ({marks}) and name like '%(contoh)' order by id", tuple(owners)).fetchall():
+            if not conn.execute("select 1 from booths where open_house_id=? and org_id=?", (hid, org["id"])).fetchone():
+                conn.execute("insert into booths(open_house_id,org_id,secret) values (?,?,?)", (hid, org["id"], os.urandom(32)))
+                added += 1
+    return {"open_house": hid, "booths_added": added}
