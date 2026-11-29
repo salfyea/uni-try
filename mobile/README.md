@@ -50,6 +50,8 @@ flutter build web --release --base-href=/app/ --dart-define=USE_MOCK=false   --d
 Salin isi `build/web` ke `backend/public/app`, kecuali `.last_build_id` dan file `*.js.symbols`, lalu sertakan perubahan aset saat mengubah Flutter Web.
 Build ini memanggil API pada origin yang melayani `/app/`. Set `API_BASE_URL` hanya bila API ada di origin lain.
 
+Web app yang tayang adalah isi `backend/public/app` di `main`, bukan hasil build otomatis. Setelah kode di `mobile/lib` berubah (misalnya fitur baru), bangun ulang dan kirim lewat PR `chore(web)` tersendiri; tanpa itu situs tetap menampilkan versi build terakhir.
+
 ## Tes
 
 ```bash
