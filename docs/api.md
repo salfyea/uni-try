@@ -109,3 +109,24 @@
 - Check-in Sprint dan Kumpul berkuota memerlukan booking aktif. Pada Kumpul tanpa kuota, check-in valid membuat booking serta mencatat hadir dalam satu transaksi. Retry mengembalikan waktu kehadiran pertama. Sesi dibatalkan menolak check-in. Kode terikat sesi, diterima untuk interval sekarang atau satu interval sebelumnya dalam rentang 15 menit sebelum mulai sampai 30 menit setelah selesai.
 
 - `DELETE /me/account` menerima `{password}`. Akun yang dibuat lewat SSO ITB tidak punya kata sandi, jadi mereka mengirim `{confirm_email}` berisi email akunnya. Salah berulang mengembalikan 429.
+
+## Lapisan AI v3 (Gelombang 1, PR berlabel `kontrak`)
+
+Semua butuh token kecuali `GET /persona/questions`. Tanpa `LLM_API_KEY`, consent AI, atau saat AI gagal/plafon habis, server memakai versi berbasis aturan dan menandainya `source: "fallback"`. AI hanya memilih dari kandidat yang disiapkan server; tanggal dan status oprec selalu dari data.
+
+| Endpoint | Request | Sukses | Error |
+|---|---|---|---|
+| `GET /persona/questions` | | `{version, scenarios: [{id, depth: quick\|deep, text, options: [{id, label, signal}]}], open: [{id, prompt}]}` | |
+| `PUT /me/ai-consent` | | 204 | 401 |
+| `DELETE /me/ai-consent` | | 204, menghapus hasil Persona dan Jalur | 401 |
+| `POST /me/persona` | `{version, depth, signals: {sinyal: jumlah}, open?: {id: teks <=280}}` | 201 Persona. Tanpa consent AI: Persona versi aturan (bukan 403) | 400, 429 + `Retry-After` (3/hari) |
+| `GET /me/persona` | | Persona terbaru atau `null` | |
+| `DELETE /me/persona` | | 204 | |
+| `GET /me/path` | | Path atau `null` | |
+| `POST /me/path/refresh` | `{trials?: [{lesson_id, tags, rating}]}` | 200 Path | 400, 429 + `Retry-After` (5/hari) |
+| `PUT /me/path/steps/{key}` | `{state: saved\|done\|dismissed}` | 204 | 400, 404 |
+| `DELETE /me/path` | | 204 | |
+
+- **Persona:** `{id, name, summary, strengths, watch_outs, environments, roles: [{label, why}], suggested_tags, matches: [{kind: unit\|activity, ref, reason}], source: ai\|fallback, question_version, depth, created_at}`. `ref` unit = id katalog ITB, `ref` activity = id kegiatan sebagai teks (dibuka di `/activities/{ref}`).
+- **Path:** `{generated_at, source, focus, basis: {stamps, reflections, persona, trials}, stages: [{stage: now\|semester\|year, title, steps: [{key, kind: activity\|unit\|committee\|trial, ref, title, why: [teks], when, reliability: terverifikasi\|perlu_konfirmasi, guide_id, sources, state: open\|saved\|done\|dismissed}]}]}`. Tanpa riwayat: satu tahap `now` berjudul "Mulai dari sini". Langkah `activity` memakai `ref` = id kegiatan (`when` = mulai sesi terdekat), `unit` memakai id katalog atau `org-{id}` untuk penyelenggara UniTRY, `trial` memakai `ref` = tag topik (`umum` bila belum ada minat).
+- `trials` di body refresh dan sinyal trial di `signals` bersifat sementara sampai endpoint trial server (D3/D4).

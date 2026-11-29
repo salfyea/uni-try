@@ -1,0 +1,20 @@
+[
+  {"signal": "terstruktur", "name": "Penjaga Ritme", "summary": "Kamu suka membuat hal berjalan rapi dan tepat waktu. Di tim, kamu yang memastikan rencana tidak tinggal rencana.",
+   "strengths": ["menyusun rencana", "menjaga tenggat", "membuat tim tenang"], "watch_outs": ["kurang luwes saat rencana berubah", "menanggung terlalu banyak sendiri"],
+   "environments": ["tim dengan pembagian tugas jelas", "acara dengan jadwal padat"], "roles": [{"label": "Penjaga ritme", "why": "kamu nyaman memegang jadwal dan alur kerja"}]},
+  {"signal": "eksperimen", "name": "Penjelajah Ide", "summary": "Kamu belajar paling cepat dengan mencoba. Hal baru lebih terasa sebagai undangan daripada ancaman.",
+   "strengths": ["berani mencoba", "cepat bangkit dari gagal", "membawa ide segar"], "watch_outs": ["mudah pindah sebelum selesai", "melewatkan detail kecil"],
+   "environments": ["proyek eksperimen", "kompetisi dan hackathon"], "roles": [{"label": "Perancang ide", "why": "kamu senang menguji banyak kemungkinan"}]},
+  {"signal": "kolaboratif", "name": "Penghubung Tim", "summary": "Kamu bersemangat saat bekerja bersama. Kamu peka pada orang dan suka menyatukan pendapat.",
+   "strengths": ["membangun suasana", "menengahi perbedaan", "mengajak orang ikut"], "watch_outs": ["sulit menolak permintaan", "menunda keputusan demi semua setuju"],
+   "environments": ["kepanitiaan lintas divisi", "komunitas yang hangat"], "roles": [{"label": "Penghubung antar-tim", "why": "kamu nyaman menjembatani orang dan ide"}]},
+  {"signal": "mandiri", "name": "Perancang Sunyi", "summary": "Kamu paling fokus saat diberi ruang. Hasil kerjamu sering detail dan matang.",
+   "strengths": ["fokus mendalam", "teliti", "bertanggung jawab atas karya"], "watch_outs": ["jarang meminta bantuan", "berbagi hasil terlambat"],
+   "environments": ["tim kecil dengan peran jelas", "proyek karya atau riset"], "roles": [{"label": "Perancang", "why": "kamu menikmati menyusun detail sampai rapi"}]},
+  {"signal": "analitis", "name": "Pengurai Data", "summary": "Kamu suka memahami sebab sebelum bertindak. Pertanyaan 'kenapa' adalah titik awalmu.",
+   "strengths": ["berpikir runtut", "menimbang bukti", "menemukan pola"], "watch_outs": ["terlalu lama menimbang", "terlihat dingin saat mengkritik"],
+   "environments": ["divisi riset atau evaluasi", "tim yang menghargai data"], "roles": [{"label": "Analis", "why": "kamu nyaman mengurai masalah jadi bagian kecil"}]},
+  {"signal": "spontan", "name": "Penggerak Acara", "summary": "Kamu membawa energi ke ruangan. Kamu cepat bergerak dan pandai membuat orang ikut.",
+   "strengths": ["cepat beradaptasi", "berani tampil", "menyalakan semangat"], "watch_outs": ["kurang menyiapkan detail", "kehabisan tenaga di proyek panjang"],
+   "environments": ["acara dan festival", "tim yang dinamis"], "roles": [{"label": "Penggerak acara", "why": "kamu menikmati suasana ramai dan bergerak cepat"}]}
+]
