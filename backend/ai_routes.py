@@ -6,11 +6,11 @@ import json
 import os
 import time
 from datetime import datetime, timedelta, timezone
+from functools import wraps
 from pathlib import Path
 
 from flask import Blueprint, abort, g, jsonify, request
 
-import app as core
 import llm
 import path_rules
 import persona_rules
@@ -18,6 +18,27 @@ from itb_catalog import load_catalog
 from topics import TOPICS, normalize_topic
 
 ai = Blueprint("ai", __name__)
+# Modul app dipasang oleh app.py saat mendaftarkan blueprint. Tidak diimpor di sini: impor
+# melingkar gagal bila host memuat app.py dengan nama modul lain (mis. Vercel).
+class Core:
+    """Akses langsung ke nama-nama global app.py (db, authenticated, rows, ...)."""
+
+    def __init__(self, namespace):
+        self._ns = namespace
+
+    def __getattr__(self, name):
+        return self._ns[name]
+
+
+core = None
+
+
+def authenticated(fn):
+    @wraps(fn)
+    def wrapped(*args, **kwargs):
+        return core.authenticated(fn)(*args, **kwargs)
+    return wrapped
+
 complete = llm.complete_json  # diganti versi palsu di tes
 PERSONA_DAILY_LIMIT = 3
 CONSENT_VERSION = "v1"
@@ -70,7 +91,7 @@ def budget_left():
     """Plafon panggilan AI global per hari, pelindung biaya di atas batas di dasbor penyedia."""
     with core.db() as conn:
         row = conn.execute("select calls from ai_budget where day=?", (wib_day(),)).fetchone()
-        if row and row["calls"] >= int(os.getenv("LLM_DAILY_BUDGET_CALLS", "200")):
+        if row and row["calls"] >= llm.setting("LLM_DAILY_BUDGET_CALLS", "200"):
             return False
         conn.execute("insert into ai_budget values (?,1) on conflict(day) do update set calls=ai_budget.calls+1", (wib_day(),))
     return True
@@ -121,10 +142,11 @@ def clean_persona(data, pool, interests):
             and all(fields.values()) and isinstance(roles, list) and 1 <= len(roles) <= 3
             and all(isinstance(r, dict) and isinstance(r.get("label"), str) and isinstance(r.get("why"), str) for r in roles)):
         return None
-    refs = {(c["kind"], c["ref"]) for c in pool}
+    names = {(c["kind"], c["ref"]): c["nama"] for c in pool}
     allowed_tags = set(interests) | set(TOPICS)
-    matches = [{"kind": m["kind"], "ref": m["ref"], "reason": m["reason"][:200]} for m in data.get("matches") or []
-               if isinstance(m, dict) and (m.get("kind"), m.get("ref")) in refs and isinstance(m.get("reason"), str)]
+    matches = [{"kind": m["kind"], "ref": m["ref"], "name": names[(m["kind"], m["ref"])], "reason": m["reason"][:200]}
+               for m in data.get("matches") or []
+               if isinstance(m, dict) and (m.get("kind"), m.get("ref")) in names and isinstance(m.get("reason"), str)]
     tags = [t for t in data.get("suggested_tags") or [] if isinstance(t, str) and t in allowed_tags]
     return {"name": name.strip(), "summary": summary.strip(), **fields,
             "roles": [{"label": r["label"][:60], "why": r["why"][:200]} for r in roles],
@@ -151,14 +173,16 @@ def persona_payload():
     if not isinstance(opened, dict) or len(opened) > 3 or not all(
             isinstance(v, str) and len(v) <= 280 for v in opened.values()):
         abort(400, "Jawaban terbuka maksimal 280 karakter.")
-    return data["version"], data["depth"], {k: v for k, v in signals.items() if k in persona_rules.SIGNALS}, opened
+    signals = {k: v for k, v in signals.items() if k in persona_rules.SIGNALS}
+    return data["version"], data["depth"], signals, opened, data.get("use_ai") is True
 
 
 def ai_persona(version, depth, signals, opened, interests, pool):
     """Hasil AI, dari cache bila jawaban sama; None bila AI tidak dipakai atau gagal."""
     key = hashlib.sha256(json.dumps([version, depth, signals, sorted(interests), opened, [c["ref"] for c in pool]],
                                     sort_keys=True).encode()).hexdigest()
-    cached = core.db().execute("select payload from ai_cache where hash=?", (key,)).fetchone()
+    cacheable = not opened  # jawaban terbuka adalah teks pribadi: tidak pernah disimpan di cache bersama
+    cached = cacheable and core.db().execute("select payload from ai_cache where hash=?", (key,)).fetchone()
     if cached:
         return json.loads(cached["payload"])
     if not budget_left():
@@ -169,8 +193,9 @@ def ai_persona(version, depth, signals, opened, interests, pool):
     except llm.LLMUnavailable:
         return None
     result["model"] = os.getenv("LLM_MODEL", "")
-    with core.db() as conn:
-        conn.execute("insert into ai_cache values (?,?,?) on conflict(hash) do nothing", (key, json.dumps(result), int(time.time())))
+    if cacheable:
+        with core.db() as conn:
+            conn.execute("insert into ai_cache values (?,?,?) on conflict(hash) do nothing", (key, json.dumps(result), int(time.time())))
     return result
 
 
@@ -188,21 +213,24 @@ def persona_questions():
 
 
 @ai.route("/api/me/ai-consent", methods=["PUT", "DELETE"])
-@core.authenticated
+@authenticated
 def ai_consent():
     with core.db() as conn:
         if request.method == "PUT":
             conn.execute("""insert into ai_consent values (?,?,?) on conflict(user_id)
                 do update set version=excluded.version, given=excluded.given""", (g.uid, CONSENT_VERSION, int(time.time())))
         else:
-            # Mencabut persetujuan berarti hasil olahan AI ikut dihapus.
-            for table in ("ai_consent", "persona_results", "path_plans", "path_steps"):
-                conn.execute(f"delete from {table} where user_id=?", (g.uid,))
+            # Mencabut persetujuan menghapus hasil olahan AI; hasil berbasis aturan dan tanda langkah tetap.
+            conn.execute("delete from ai_consent where user_id=?", (g.uid,))
+            for table in ("persona_results", "path_plans"):
+                row = conn.execute(f"select payload from {table} where user_id=?", (g.uid,)).fetchone()
+                if row and json.loads(row["payload"]).get("source") == "ai":
+                    conn.execute(f"delete from {table} where user_id=?", (g.uid,))
     return "", 204
 
 
 @ai.route("/api/me/persona", methods=["GET", "POST", "DELETE"])
-@core.authenticated
+@authenticated
 def persona():
     method = request.method
     if method == "GET":
@@ -211,11 +239,12 @@ def persona():
         with core.db() as conn:
             conn.execute("delete from persona_results where user_id=?", (g.uid,))
         return "", 204
-    version, depth, signals, opened = persona_payload()
+    version, depth, signals, opened, use_ai = persona_payload()
     take_quota("persona", PERSONA_DAILY_LIMIT)
     interests = profile_interests()
     pool = candidates(interests)
-    result = (ai_persona(version, depth, signals, opened, interests, pool) if has_consent() else None) \
+    # AI hanya bila pengguna memilihnya di permintaan ini DAN consent tersimpan.
+    result = (ai_persona(version, depth, signals, opened, interests, pool) if use_ai and has_consent() else None) \
         or persona_rules.fallback(signals, interests, pool)
     result = {**result, "question_version": version, "depth": depth}
     with core.db() as conn:
@@ -237,7 +266,8 @@ def clean_path(data, keys):
     if not isinstance(data, dict) or not isinstance(data.get("steps"), list):
         return None
     steps = [{"key": s["key"], "why": s["why"].strip()[:160]} for s in data["steps"]
-             if isinstance(s, dict) and s.get("key") in keys and isinstance(s.get("why"), str) and s["why"].strip()]
+             if isinstance(s, dict) and s.get("key") in keys and isinstance(s.get("why"), str) and s["why"].strip()
+             and not any(ch.isdigit() for ch in s["why"])]
     return steps or None
 
 
@@ -285,7 +315,7 @@ def plan_with_states():
 
 
 @ai.route("/api/me/path", methods=["GET", "DELETE"])
-@core.authenticated
+@authenticated
 def path():
     if request.method == "DELETE":
         with core.db() as conn:
@@ -296,7 +326,7 @@ def path():
 
 
 @ai.post("/api/me/path/refresh")
-@core.authenticated
+@authenticated
 def refresh_path():
     trials = trials_from_body()
     take_quota("path", PATH_DAILY_LIMIT)
@@ -319,7 +349,7 @@ def refresh_path():
 
 
 @ai.put("/api/me/path/steps/<key>")
-@core.authenticated
+@authenticated
 def path_step(key):
     state = core.body().get("state")
     if state not in STEP_STATES:

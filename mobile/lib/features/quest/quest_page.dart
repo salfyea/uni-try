@@ -69,7 +69,9 @@ class _QuestScaffold extends StatelessWidget {
       children: [
         PixelBar(value: c.step.index / QuestStep.reveal.index),
         const SizedBox(height: 16),
-        if (c.error != null && c.step != QuestStep.thinking) ...[
+        if (c.error != null &&
+            c.step != QuestStep.thinking &&
+            c.step != QuestStep.cards) ...[
           Text(c.error!),
           const SizedBox(height: 8),
         ],
@@ -273,7 +275,7 @@ class _TryIt extends StatelessWidget {
           if (lesson != null)
             FilledButton(
               onPressed: () async {
-                await context.push('/trial/${lesson.id}');
+                await context.push('/trial/${lesson.id}?from=quest');
                 await c.next();
               },
               child: Text('Coba 60 detik: ${lesson.title}'),
@@ -294,6 +296,17 @@ class _Cards extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (c.questions == null && c.error != null) {
+      return Column(
+        children: [
+          Text(c.error!),
+          FilledButton(
+            onPressed: c.loadQuestions,
+            child: const Text('Coba lagi'),
+          ),
+        ],
+      );
+    }
     if (c.scenarios.isEmpty || c.card >= c.scenarios.length) {
       return const Center(child: PixelLoader());
     }

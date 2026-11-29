@@ -60,6 +60,8 @@ class QuestController extends ChangeNotifier {
   Persona? persona;
   List<Recommendation> recommendations = const [];
   String? error;
+  bool _useAi = false;
+  bool _disposed = false;
 
   List<PersonaScenario> get scenarios => questions?.of(depth) ?? const [];
 
@@ -70,12 +72,32 @@ class QuestController extends ChangeNotifier {
       final saved = await local.readJson(_key);
       if (saved is Map) _read(saved);
     }
+    await loadQuestions();
+  }
+
+  Future<void> loadQuestions() async {
+    error = null;
     try {
       questions = await repos.persona.questions();
+      // Bank pertanyaan bisa berubah versi: kartu tersimpan di luar jangkauan diulang dari awal.
+      if (card > scenarios.length) {
+        card = 0;
+        signals.clear();
+      }
     } catch (e) {
       error = errorMessage(e);
     }
-    notifyListeners();
+    _notify();
+  }
+
+  void _notify() {
+    if (!_disposed) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 
   void _read(Map saved) {
@@ -134,6 +156,7 @@ class QuestController extends ChangeNotifier {
   };
 
   Future<void> next() async {
+    if (_disposed) return;
     if (step == QuestStep.logistics && logistics < logisticsScreens - 1) {
       logistics++;
     } else if (step == QuestStep.logistics) {
@@ -178,14 +201,19 @@ class QuestController extends ChangeNotifier {
     slots: List.of(slots),
   );
 
+  /// "Nanti saja" tidak menyentuh consent tersimpan; server hanya memakai AI bila
+  /// permintaan ini memintanya (`use_ai`) dan consent ada.
   Future<void> chooseConsent(bool given) async {
+    _useAi = given;
     step = QuestStep.thinking;
     error = null;
     notifyListeners();
-    try {
-      await repos.persona.setConsent(given);
-    } catch (_) {
-      // Consent gagal tersimpan: tetap lanjut, server memakai versi aturan.
+    if (given) {
+      try {
+        await repos.persona.setConsent(true);
+      } catch (_) {
+        // Consent gagal tersimpan: server memakai versi aturan.
+      }
     }
     await think();
   }
@@ -201,6 +229,7 @@ class QuestController extends ChangeNotifier {
             depth: depth,
             signals: signals,
             open: open,
+            useAi: _useAi,
           )
           .timeout(const Duration(seconds: 40));
       recommendations = await repos.recommendations.fetch().catchError(

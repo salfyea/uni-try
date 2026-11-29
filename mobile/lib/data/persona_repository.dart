@@ -14,6 +14,7 @@ abstract class PersonaRepository {
     required PersonaDepth depth,
     required Map<String, int> signals,
     required Map<String, String> open,
+    required bool useAi,
   });
   Future<Persona?> current();
   Future<void> delete();
@@ -39,6 +40,7 @@ class HttpPersonaRepository implements PersonaRepository {
     required PersonaDepth depth,
     required Map<String, int> signals,
     required Map<String, String> open,
+    required bool useAi,
   }) async => Persona.fromJson(
     await _api.post(
       '/api/me/persona',
@@ -47,6 +49,7 @@ class HttpPersonaRepository implements PersonaRepository {
         'depth': depth.name,
         'signals': signals,
         'open': open,
+        'use_ai': useAi,
       },
     ) as Json,
   );
@@ -87,9 +90,10 @@ class FakePersonaRepository implements PersonaRepository {
     required PersonaDepth depth,
     required Map<String, int> signals,
     required Map<String, String> open,
+    required bool useAi,
   }) async => _current = Persona.fromJson({
     ...await _load('persona'),
-    'source': _consent ? 'ai' : 'fallback',
+    'source': useAi && _consent ? 'ai' : 'fallback',
   });
 
   @override

@@ -24,6 +24,7 @@ def dominant(signals):
 
 def fallback(signals, interests, candidates):
     base = next(p for p in personas() if p["signal"] == dominant(signals))
-    matches = [{"kind": c["kind"], "ref": c["ref"], "reason": f"Sesuai minatmu: {c['topik']}"} for c in candidates[:3]]
+    matches = [{"kind": c["kind"], "ref": c["ref"], "name": c["nama"], "reason": f"Sesuai minatmu: {c['topik']}"}
+               for c in candidates[:3]]
     return {**{k: v for k, v in base.items() if k != "signal"},
             "suggested_tags": list(interests)[:3], "matches": matches, "source": "fallback"}

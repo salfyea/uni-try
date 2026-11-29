@@ -2079,5 +2079,7 @@ def seed_demo(owner_email):
 
 
 # Lapisan AI Gelombang 1 di file terpisah (pengecualian wilayah, lihat docs/DECISIONS.md).
-from ai_routes import ai  # noqa: E402
-app.register_blueprint(ai)
+import ai_routes  # noqa: E402
+
+ai_routes.core = ai_routes.Core(globals())
+app.register_blueprint(ai_routes.ai)

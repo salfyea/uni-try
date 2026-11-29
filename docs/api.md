@@ -118,8 +118,8 @@ Semua butuh token kecuali `GET /persona/questions`. Tanpa `LLM_API_KEY`, consent
 |---|---|---|---|
 | `GET /persona/questions` | | `{version, scenarios: [{id, depth: quick\|deep, text, options: [{id, label, signal}]}], open: [{id, prompt}]}` | |
 | `PUT /me/ai-consent` | | 204 | 401 |
-| `DELETE /me/ai-consent` | | 204, menghapus hasil Persona dan Jalur | 401 |
-| `POST /me/persona` | `{version, depth, signals: {sinyal: jumlah}, open?: {id: teks <=280}}` | 201 Persona. Tanpa consent AI: Persona versi aturan (bukan 403) | 400, 429 + `Retry-After` (3/hari) |
+| `DELETE /me/ai-consent` | | 204, menghapus hasil Persona dan Jalur yang berasal dari AI; hasil berbasis aturan dan status langkah tetap | 401 |
+| `POST /me/persona` | `{version, depth, signals: {sinyal: jumlah}, open?: {id: teks <=280}, use_ai: bool}` | 201 Persona. AI hanya dipakai bila `use_ai` true **dan** consent tersimpan; selain itu versi aturan (bukan 403) | 400, 429 + `Retry-After` (3/hari) |
 | `GET /me/persona` | | Persona terbaru atau `null` | |
 | `DELETE /me/persona` | | 204 | |
 | `GET /me/path` | | Path atau `null` | |
@@ -127,6 +127,6 @@ Semua butuh token kecuali `GET /persona/questions`. Tanpa `LLM_API_KEY`, consent
 | `PUT /me/path/steps/{key}` | `{state: saved\|done\|dismissed}` | 204 | 400, 404 |
 | `DELETE /me/path` | | 204 | |
 
-- **Persona:** `{id, name, summary, strengths, watch_outs, environments, roles: [{label, why}], suggested_tags, matches: [{kind: unit\|activity, ref, reason}], source: ai\|fallback, question_version, depth, created_at}`. `ref` unit = id katalog ITB, `ref` activity = id kegiatan sebagai teks (dibuka di `/activities/{ref}`).
+- **Persona:** `{id, name, summary, strengths, watch_outs, environments, roles: [{label, why}], suggested_tags, matches: [{kind: unit\|activity, ref, name, reason}], source: ai\|fallback, question_version, depth, model?, id, created_at}`. `name` diambil dari data server, bukan tulisan AI. Jawaban terbuka tidak pernah di-cache. `ref` unit = id katalog ITB, `ref` activity = id kegiatan sebagai teks (dibuka di `/activities/{ref}`).
 - **Path:** `{generated_at, source, focus, basis: {stamps, reflections, persona, trials}, stages: [{stage: now\|semester\|year, title, steps: [{key, kind: activity\|unit\|committee\|trial, ref, title, why: [teks], when, reliability: terverifikasi\|perlu_konfirmasi, guide_id, sources, state: open\|saved\|done\|dismissed}]}]}`. Tanpa riwayat: satu tahap `now` berjudul "Mulai dari sini". Langkah `activity` memakai `ref` = id kegiatan (`when` = mulai sesi terdekat), `unit` memakai id katalog atau `org-{id}` untuk penyelenggara UniTRY, `trial` memakai `ref` = tag topik (`umum` bila belum ada minat).
-- `trials` di body refresh dan sinyal trial di `signals` bersifat sementara sampai endpoint trial server (D3/D4).
+- `trials` di body refresh bersifat sementara sampai endpoint trial server (D3/D4). Alasan dari AI di Jalur ditambahkan setelah alasan dari data dan tidak boleh berisi angka.

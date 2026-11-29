@@ -59,7 +59,8 @@ class PersonaCard extends StatelessWidget {
             for (final m in persona.matches)
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(m.reason),
+                title: Text(m.name ?? m.reason),
+                subtitle: m.name == null ? null : Text(m.reason),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.push(
                   m.kind == 'activity' ? '/activities/${m.ref}' : '/directory',
