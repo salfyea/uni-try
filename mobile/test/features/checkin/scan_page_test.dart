@@ -42,7 +42,7 @@ void main() {
   testWidgets('a foreign QR is explained', (tester) async {
     await openScanner(tester);
     await feed(tester, 'https://example.com');
-    expect(find.text('QR ini bukan QR check-in UniTRY.'), findsOneWidget);
+    expect(find.text('QR ini bukan QR UniTRY.'), findsOneWidget);
     expect(repo.calls, 0);
   });
 
