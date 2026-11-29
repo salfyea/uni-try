@@ -6,7 +6,7 @@
    "bring_items": "Laptop", "dress_code": "",
    "sessions": [
      {"id": 10, "activity_id": 1, "starts_at": "2026-12-03T09:00:00Z", "ends_at": "2026-12-03T09:45:00Z", "campus": "ganesha", "location": "Labtek VIII", "capacity": 5, "remaining": 2, "facilitator": "Kak Rani", "status": "published", "cancel_reason": null},
-     {"id": 11, "activity_id": 1, "starts_at": "2026-12-04T09:00:00Z", "ends_at": "2026-12-04T09:45:00Z", "campus": "ganesha", "location": "Labtek VIII", "capacity": 3, "remaining": 0, "facilitator": "Kak Rani", "status": "published", "cancel_reason": null}
+     {"id": 11, "activity_id": 1, "starts_at": "2026-12-04T09:00:00Z", "ends_at": "2026-12-04T09:45:00Z", "campus": "ganesha", "location": "Labtek VIII", "capacity": 3, "remaining": 0, "facilitator": "Kak Rani", "status": "published", "cancel_reason": null, "waitlist_count": 2}
    ]},
   {"id": 2, "provider": {"id": 2, "name": "UKM Desain (contoh)", "type": "ukm"}, "kind": "sprint",
    "title": "Redesain Satu Layar Aplikasi Kampus", "description": "Mengkritik dan memperbaiki satu layar aplikasi.",
