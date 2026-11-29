@@ -85,6 +85,25 @@ void main() {
     expect((steps[3] as BlocksStep).maxBlocks, 2);
   });
 
+  test('stages are optional and unknown kinds fall back to the plain step', () {
+    Map<String, dynamic> step(String kind) => {
+      'type': 'info',
+      'text': 'Halo',
+      'label': 'Masalah',
+      'stage': {'kind': kind, 'title': 'J', 'task': 'T', 'tip': 'P'},
+    };
+    expect(TrialStep.fromJson(step('sun')).stage!.kind, StageKind.sun);
+    expect(TrialStep.fromJson(step('hologram')).stage, isNull);
+    expect(bundled().first.steps.map((s) => s.stage?.kind).nonNulls, [
+      StageKind.problem,
+      StageKind.declutter,
+      StageKind.focus,
+      StageKind.contrast,
+      StageKind.sun,
+      StageKind.recap,
+    ]);
+  });
+
   test('unknown step type is rejected', () {
     expect(() => TrialStep.fromJson({'type': 'video'}), throwsFormatException);
   });

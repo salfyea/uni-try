@@ -9,6 +9,10 @@ from flask import abort, g, jsonify, request
 from persona_rules import SIGNALS
 
 
+# Panggung interaktif yang dikenal aplikasi (mobile/lib/models/trial_lesson.dart).
+STAGES = ("problem", "declutter", "focus", "contrast", "sun", "recap")
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -46,6 +50,12 @@ def validate_lesson(lesson):
     require(isinstance(steps, list) and 1 <= len(steps) <= 30, "Langkah tidak valid.")
     for step in steps:
         require(isinstance(step, dict), "Langkah harus berupa objek.")
+        if "label" in step:
+            require(short(step["label"], 24), "Nama langkah tidak valid.")
+        if "stage" in step:
+            stage = step["stage"]
+            require(isinstance(stage, dict) and stage.get("kind") in STAGES
+                    and all(short(stage.get(field)) for field in ("title", "task", "tip")), "Panggung tidak valid.")
         kind = step.get("type")
         require(kind in ("info", "choice", "scenario", "blocks", "fix_code", "predict", "reflect"), "Jenis langkah tidak dikenal.")
         if kind == "blocks":
