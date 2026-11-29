@@ -33,7 +33,8 @@
 // Session
 {"id": 10, "activity_id": 3, "starts_at": "2026-12-03T09:00:00Z", "ends_at": "2026-12-03T10:00:00Z",
  "campus": "ganesha", "location": "Labtek V", "capacity": 5, "remaining": 2,
- "facilitator": "Kak Rani", "status": "published", "cancel_reason": null}
+ "facilitator": "Kak Rani", "status": "published", "cancel_reason": null,
+ "waitlist_count": 0, "waitlist_position": null}
 // capacity & remaining null = tanpa batas; status: published | cancelled
 
 // Activity
@@ -64,6 +65,9 @@
 | `GET /activities/{id}` | | `Activity` | 404 |
 | `PUT /sessions/{id}/booking` | | 204 (idempoten) | 409 `sesi penuh` / `booking ditutup` |
 | `DELETE /sessions/{id}/booking` | | 204 | 409 `booking ditutup` |
+| `PUT /sessions/{id}/waitlist` | | 200 `{position}` (idempoten; 1 = terdepan) | 409 masih ada kursi / sudah terdaftar / booking ditutup / antrean penuh (50), 404 sesi tidak ada |
+| `DELETE /sessions/{id}/waitlist` | | 204 (idempoten) | |
+| `GET /me/waitlist` | | `[{session, activity, position}]`, hanya sesi mendatang | |
 | `GET /oprec` | | `[{provider: {id, name, type}, category, join_url, oprec_until}]`, tenggat terdekat dulu; publik | |
 | `GET /me/bookings` | | `[{session, activity, status, attended_at, reflection_done}]` | |
 | `POST /sessions/{id}/checkin` | `{code}` | 200 `{attended_at}` (idempoten) | 400 kode tidak valid, 403 belum booking |
@@ -77,7 +81,8 @@
 
 - Booking `status`: `booked | cancelled`. `fit_clarity`: 1 sampai 5 (wajib untuk sprint, `null` untuk meetup).
 - `next_step`: `join | another_session | explore | undecided | come_again`.
-- Notifikasi `kind`: `cancelled | changed | reminder`.
+- Notifikasi `kind`: `cancelled | changed | reminder | promoted`. `promoted` berarti kamu naik dari daftar tunggu dan sudah terdaftar; `session_id` menunjuk ke tiketnya.
+- Daftar tunggu: hanya untuk sesi penuh. Saat satu kursi kosong (booking dibatalkan atau akun dihapus), antrean terdepan otomatis didaftarkan dalam transaksi yang sama dan diberi notifikasi `promoted`. Sesi dibatalkan memberi tahu antrean lalu mengosongkannya. Objek sesi membawa `waitlist_count` dan `waitlist_position` (null bila pengguna tidak mengantre).
 - **QR check-in** berisi teks `unitry:checkin:<session_id>:<code>`; kode berganti tiap 20 detik.
 
 ## Usulan untuk review integrasi

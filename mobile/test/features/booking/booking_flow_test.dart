@@ -28,12 +28,17 @@ void main() {
     expect(find.text('Batalkan'), findsOneWidget);
   });
 
-  testWidgets('a full session cannot be booked', (tester) async {
+  testWidgets('a full session cannot be booked but offers the waitlist', (
+    tester,
+  ) async {
     await pumpApp(tester, auth: await signedIn(), initial: '/activities/1');
     final buttons = tester
         .widgetList<FilledButton>(sessionButton('Daftar'))
         .toList();
-    expect(buttons.map((b) => b.onPressed != null), [true, false]);
+    // Hanya sesi yang masih punya kursi yang bisa didaftar; yang penuh menawarkan antrean.
+    expect(buttons.map((b) => b.onPressed != null), [true]);
+    expect(find.byKey(const Key('waitlist-join-11')), findsOneWidget);
+    expect(find.text('2 orang mengantre'), findsOneWidget);
   });
 
   testWidgets('a conflict shows the server message and stays', (tester) async {

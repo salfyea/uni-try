@@ -5,6 +5,7 @@ import '../models/booking.dart';
 import '../models/enums.dart';
 import '../models/json.dart';
 import '../models/session.dart';
+import '../models/waitlist_entry.dart';
 import 'mock/mock_store.dart';
 
 typedef Reflection = ({int? fitClarity, String note, NextStep nextStep});
@@ -19,6 +20,11 @@ abstract class BookingRepository {
   Future<void> book(int sessionId);
   Future<void> cancel(int sessionId);
   Future<List<Booking>> mine();
+
+  /// Mengantre untuk sesi penuh; mengembalikan posisimu (1 = terdepan). Aman diulang.
+  Future<int> joinWaitlist(int sessionId);
+  Future<void> leaveWaitlist(int sessionId);
+  Future<List<WaitlistEntry>> myWaitlist();
   Future<DateTime> checkIn(int sessionId, String code);
   Future<Reflection?> reflection(int sessionId);
 
@@ -56,6 +62,22 @@ class HttpBookingRepository implements BookingRepository {
   @override
   Future<List<Booking>> mine() async =>
       _bookings(await _api.get('/api/me/bookings'));
+
+  @override
+  Future<int> joinWaitlist(int sessionId) async {
+    final json = await _api.put('/api/sessions/$sessionId/waitlist');
+    return (json as Json)['position'] as int;
+  }
+
+  @override
+  Future<void> leaveWaitlist(int sessionId) =>
+      _api.delete('/api/sessions/$sessionId/waitlist');
+
+  @override
+  Future<List<WaitlistEntry>> myWaitlist() async => [
+    for (final e in await _api.get('/api/me/waitlist') as List)
+      WaitlistEntry.fromJson(e as Json),
+  ];
 
   @override
   Future<Reflection?> reflection(int sessionId) async {
@@ -156,6 +178,58 @@ class FakeBookingRepository implements BookingRepository {
 
   @override
   Future<List<Booking>> mine() async => _bookings(_raw);
+
+  @override
+  Future<int> joinWaitlist(int sessionId) async {
+    final found = _find(sessionId);
+    if (found == null) {
+      throw const ApiException('Sesi tidak ditemukan', status: 404);
+    }
+    final session = found.$2;
+    final s = Session.fromJson(session);
+    if (s.isCancelled || !_clock().isBefore(s.startsAt)) {
+      throw const ApiException('booking ditutup', status: 409);
+    }
+    if (_active(sessionId) != null) {
+      throw const ApiException(
+        'Kamu sudah terdaftar di sesi ini.',
+        status: 409,
+      );
+    }
+    if (s.isUnlimited || !s.isFull) {
+      throw const ApiException(
+        'Masih ada kursi, langsung daftar saja.',
+        status: 409,
+      );
+    }
+    if (s.isWaiting) return s.waitlistPosition!;
+    final position = s.waitlistCount + 1;
+    session['waitlist_count'] = position;
+    session['waitlist_position'] = position;
+    return position;
+  }
+
+  @override
+  Future<void> leaveWaitlist(int sessionId) async {
+    final session = _find(sessionId)?.$2;
+    if (session == null) return;
+    final s = Session.fromJson(session);
+    if (!s.isWaiting) return;
+    session['waitlist_count'] = s.waitlistCount - 1;
+    session['waitlist_position'] = null;
+  }
+
+  @override
+  Future<List<WaitlistEntry>> myWaitlist() async => [
+    for (final a in _activities)
+      for (final s in (a['sessions'] as List).cast<Json>())
+        if (s['waitlist_position'] != null)
+          WaitlistEntry.fromJson({
+            'session': s,
+            'activity': {...a}..remove('sessions'),
+            'position': s['waitlist_position'],
+          }),
+  ];
 
   @override
   Future<DateTime> checkIn(int sessionId, String code) async {
