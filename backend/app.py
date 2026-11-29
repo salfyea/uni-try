@@ -542,7 +542,7 @@ def erase_account(uid):
         conn.execute("update orgs set owner=? where owner=?",(placeholder,uid))
     freed = [r["session_id"] for r in conn.execute("select session_id from bookings where user_id=?", (uid,)).fetchall()]
     for table in ("reflections","attendance_times","bookings","waitlist","preferences","profiles","activity_events",
-                  "reports","notifications","booth_visits","verification","deletion_codes","withdrawals","tokens","consent"):
+                  "reports","notifications","booth_visits","verification","withdrawals","tokens","consent"):
         conn.execute(f"delete from {table} where user_id=?", (uid,))
     conn.execute("delete from buddy_requests where from_user=? or to_user=?", (uid, uid))
     conn.execute("delete from buddy_reports where user_id=?", (uid,))
@@ -550,8 +550,8 @@ def erase_account(uid):
     conn.execute("delete from qr_attempts where user_id=?", (uid,))
     account = conn.execute("select email from users where id=?", (uid,)).fetchone()
     if account and not g.get("throttle_off"):
-        conn.execute("delete from auth_throttle where key in (?,?,?)",
-                     ("login:"+account["email"], "recover:"+account["email"], f"erase:{uid}"))
+        conn.execute("delete from auth_throttle where key in (?,?)",
+                     ("login:"+account["email"], f"erase:{uid}"))
     conn.execute("delete from users where id=?", (uid,))
     # Seats this account held go to the next people in line.
     for sid in freed:
@@ -586,45 +586,6 @@ def delete_account():
         clear_failures(key)
         erase_account(g.uid)
     return "", 204
-
-
-@app.post("/api/auth/deletion-otp")
-@app.post("/api/auth/delete-account")
-def recover_deletion():
-    data = body()
-    email = student_email(data)
-    password = data.get("password")
-    key = "recover:" + email
-    check_throttle(key)
-    user = db().execute("select * from users where email=?", (email,)).fetchone()
-    valid = isinstance(password,str) and len(password) <= 256 and check_password_hash(user["password"] if user else DUMMY_HASH, password)
-    if not user or not valid:
-        record_failure(key)
-        abort(400, "Kredensial salah.")
-    if email in PROTECTED_DEMO:
-        abort(403, "Akun demo tidak bisa dihapus.")
-    with db():
-        db().execute("begin immediate")
-        user = db().execute("select * from users where email=?", (email,)).fetchone()
-        if not user:
-            abort(400, "Kredensial salah.")
-        uid, now = user["id"], int(time.time())
-        saved = db().execute("select * from deletion_codes where user_id=?", (uid,)).fetchone()
-        if request.path.endswith("/deletion-otp"):
-            if saved and now-saved["sent"] < 60:
-                return {"error":"Tunggu sebelum meminta kode berikutnya."},429,{"Retry-After":str(60-now+saved["sent"])}
-            code = f"{secrets.randbelow(1000000):06d}"
-            db().execute("insert into deletion_codes values (?,?,?,0) on conflict(user_id) do update set hash=excluded.hash,sent=excluded.sent,attempts=excluded.attempts",(uid,generate_password_hash(code),now))
-            send_otp(email,code)
-            return "",202
-        if saved and now < saved["sent"]+600:
-            if saved["attempts"] >= 5:
-                abort(429, "Minta kode penghapusan baru.")
-            if check_password_hash(saved["hash"],string(data,"code",6)):
-                erase_account(uid)
-                return "",204
-            db().execute("update deletion_codes set attempts=attempts+1 where user_id=?",(uid,))
-    abort(400, "Kode penghapusan salah atau kedaluwarsa.")
 
 
 @app.route("/api/me/preferences", methods=["GET","PUT"])
@@ -2010,7 +1971,7 @@ def ensure_demo_user(password):
         for table in ("withdrawals","verification"):
             db().execute(f"delete from {table} where user_id=?", (uid,))
         db().execute("insert into profiles values (?,?) on conflict(user_id) do nothing", (uid,json.dumps(DEMO_PROFILE)))
-        db().execute("delete from auth_throttle where key in (?,?)", ("login:"+DEMO_EMAIL,"recover:"+DEMO_EMAIL))
+        db().execute("delete from auth_throttle where key=?", ("login:"+DEMO_EMAIL,))
     click.echo(f"Demo account ready: {DEMO_EMAIL}")
 
 
@@ -2034,7 +1995,7 @@ def ensure_demo_organizer(password):
         for table in ("withdrawals","verification"):
             db().execute(f"delete from {table} where user_id=?", (uid,))
         db().execute("update orgs set owner=? where owner=?", (uid, seed_owner["id"]))
-        db().execute("delete from auth_throttle where key in (?,?)", ("login:"+DEMO_ORGANIZER,"recover:"+DEMO_ORGANIZER))
+        db().execute("delete from auth_throttle where key=?", ("login:"+DEMO_ORGANIZER,))
         owned = db().execute("select count(*) as n from orgs where owner=?", (uid,)).fetchone()["n"]
     click.echo(f"Demo organizer ready: {DEMO_ORGANIZER} owns {owned} providers")
 

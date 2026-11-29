@@ -14,7 +14,6 @@ create table if not exists consent(user_id integer primary key references users,
 create table if not exists verification(user_id integer primary key references users, hash text not null, sent integer not null, attempts integer not null);
 
 create table if not exists withdrawals(user_id integer primary key references users, withdrawn_at integer not null);
-create table if not exists deletion_codes(user_id integer primary key references users, hash text not null, sent integer not null, attempts integer not null);
 create table if not exists anonymous_attendance(session_id integer primary key references sessions, total integer not null);
 
 create table if not exists profiles(user_id integer primary key references users, payload text not null);
@@ -109,3 +108,7 @@ create table if not exists buddy_reports(
     created integer not null,
     primary key(post_id, user_id)
 );
+
+-- Jalur hapus akun tanpa masuk sudah dihapus; bersihkan sisa data lamanya.
+drop table if exists deletion_codes;
+delete from auth_throttle where key like 'recover:%';
