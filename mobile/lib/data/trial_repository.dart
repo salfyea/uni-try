@@ -1,0 +1,60 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+
+import '../core/api/api_exception.dart';
+import '../core/storage/local_store.dart';
+import '../models/json.dart';
+import '../models/trial_lesson.dart';
+
+abstract class TrialRepository {
+  Future<List<TrialLesson>> lessons();
+  Future<TrialLesson> lesson(int id);
+
+  /// Satu percobaan terakhir per kelas (idempoten seperti PUT di kontrak).
+  Future<void> saveAttempt(TrialAttempt attempt);
+  Future<List<TrialAttempt>> attempts();
+}
+
+/// shortcut: kelas dibaca dari aset dan percobaan disimpan di perangkat karena
+/// endpoint trial server belum ada; ganti ke Http setelah D3 (Danar).
+class LocalTrialRepository implements TrialRepository {
+  LocalTrialRepository(this._bundle, this._store);
+
+  static const _key = 'trial_attempts';
+  final AssetBundle _bundle;
+  final LocalStore _store;
+  List<TrialLesson>? _lessons;
+
+  @override
+  Future<List<TrialLesson>> lessons() async => _lessons ??= [
+    for (final j in jsonDecode(
+      await _bundle.loadString('assets/trial/lessons.json'),
+    ) as List)
+      TrialLesson.fromJson(j as Json),
+  ];
+
+  @override
+  Future<TrialLesson> lesson(int id) async => (await lessons()).firstWhere(
+    (l) => l.id == id,
+    orElse: () =>
+        throw const ApiException('Kelas tidak ditemukan', status: 404),
+  );
+
+  @override
+  Future<void> saveAttempt(TrialAttempt attempt) async {
+    final others = (await attempts()).where(
+      (a) => a.lessonId != attempt.lessonId,
+    );
+    await _store.writeJson(_key, [
+      for (final a in [...others, attempt]) a.toJson(),
+    ]);
+  }
+
+  @override
+  Future<List<TrialAttempt>> attempts() async {
+    final raw = await _store.readJson(_key);
+    if (raw is! List) return [];
+    return [for (final a in raw) TrialAttempt.fromJson(a as Json)];
+  }
+}
