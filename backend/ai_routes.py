@@ -180,7 +180,7 @@ def persona_payload():
 
 def ai_persona(version, depth, signals, opened, interests, pool):
     """Hasil AI, dari cache bila jawaban sama; None bila AI tidak dipakai atau gagal."""
-    key = hashlib.sha256(json.dumps([PERSONA_SYSTEM, os.getenv("LLM_MODEL"), version, depth, signals, sorted(interests), opened, pool],
+    key = hashlib.sha256(json.dumps([PERSONA_SYSTEM, llm.credentials()[1], version, depth, signals, sorted(interests), opened, pool],
                                     sort_keys=True).encode()).hexdigest()
     cacheable = not opened  # jawaban terbuka adalah teks pribadi: tidak pernah disimpan di cache bersama
     cached = cacheable and core.db().execute("select payload from ai_cache where hash=? and created>?", (key, int(time.time()) - 86400,)).fetchone()
@@ -193,7 +193,7 @@ def ai_persona(version, depth, signals, opened, interests, pool):
         result = complete(PERSONA_SYSTEM, user, validate=lambda d: clean_persona(d, pool, interests))
     except llm.LLMUnavailable:
         return None
-    result["model"] = os.getenv("LLM_MODEL", "")
+    result["model"] = llm.credentials()[1]
     if cacheable:
         with core.db() as conn:
             conn.execute("delete from ai_cache where created<=?", (int(time.time()) - 86400,))

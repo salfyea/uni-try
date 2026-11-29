@@ -120,7 +120,7 @@ database tujuan yang sama dengan deployment.
 
 File: `llm.py` (satu pintu ke penyedia, kompatibel OpenAI), `ai_routes.py` (Blueprint), `persona_rules.py` dan `path_rules.py` (cadangan berbasis aturan), `schema.sql` (tabel dibuat lewat init-db dan data pribadi dihapus bersama akun), data di `data/persona/` dan `data/itb/pathways.json`. Kontrak di `docs/api.md` bagian "Lapisan AI v3".
 
-Isi env sesuai `backend/.env.example`: `LLM_API_KEY`, `LLM_MODEL`, `LLM_BASE_URL` (bawaan endpoint OpenAI-compatible Gemini), `LLM_TIMEOUT_SECONDS`, `LLM_DAILY_BUDGET_CALLS`. Tanpa kunci, semuanya tetap jalan dengan versi berbasis aturan (`source: "fallback"`). Batas: Persona 3/hari, refresh Jalur 5/hari per pengguna, ditambah plafon panggilan AI global per hari. Log hanya mencatat metadata, tidak pernah isi prompt atau jawaban.
+Isi env sesuai `backend/.env.example`. Untuk Gemini cukup `GEMINI_API_KEY`; model bawaannya `gemini-3.5-flash-lite`. Yang bisa diatur: `LLM_API_KEY`, `LLM_MODEL`, `LLM_BASE_URL` (bawaan endpoint OpenAI-compatible Gemini), `LLM_TIMEOUT_SECONDS`, `LLM_DAILY_BUDGET_CALLS`. Tanpa kunci, semuanya tetap jalan dengan versi berbasis aturan (`source: "fallback"`). Batas: Persona 3/hari, refresh Jalur 5/hari per pengguna, ditambah plafon panggilan AI global per hari. Log hanya mencatat metadata, tidak pernah isi prompt atau jawaban.
 
 ## CI
 
@@ -147,7 +147,7 @@ Dari direktori backend, arahkan DATABASE_URL ke database tujuan, jalankan
 Keduanya aman diulang. Jalankan migrasi sebelum mengalihkan trafik ke fungsi baru.
 Uji endpoint publik /api/trial-lessons (empat kelas), lalu pakai akun staging untuk mencoba satu kelas dua kali dan cek satu stempel Trial.
 
-Setel LLM_MODEL dan LLM_API_KEY per lingkungan setelah PM menyetujui model dan batas pengeluaran penyedia.
+Setel GEMINI_API_KEY (atau LLM_API_KEY) per lingkungan. LLM_MODEL opsional. Batas pengeluaran diatur di dasbor penyedia.
 Untuk rotasi, pasang kunci proyek pengganti di Vercel, redeploy, lakukan satu tes dengan consent di staging, baru cabut kunci lama.
 LLM_TIMEOUT_SECONDS bawaan 12 detik. Batasi di bawah durasi fungsi (60 detik).
 Kuota per pengguna dan anggaran panggilan dihitung per hari WIB. Setiap upaya HTTP termasuk retry memesan anggaran sendiri.

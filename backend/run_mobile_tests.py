@@ -14,7 +14,7 @@ from app import app, db, digest
 
 
 def main():
-    with TemporaryDirectory() as directory, patch.dict(os.environ, VERCEL="", LLM_API_KEY=""), patch.dict(
+    with TemporaryDirectory() as directory, patch.dict(os.environ, VERCEL="", LLM_API_KEY="", GEMINI_API_KEY=""), patch.dict(
         app.config, DATABASE_URL=None, DATABASE=str(Path(directory) / "trial.db")
     ):
         cli = app.test_cli_runner()
