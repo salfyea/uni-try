@@ -17,6 +17,12 @@ const _months = [
 // WIB tidak punya DST, jadi offset tetap lebih andal daripada zona waktu HP.
 DateTime _wib(DateTime t) => t.toUtc().add(const Duration(hours: 7));
 
+/// Tanggal kalender di WIB (tengah malam UTC pada tanggal itu), tidak bergantung zona HP.
+DateTime wibDate(DateTime instant) {
+  final w = _wib(instant);
+  return DateTime.utc(w.year, w.month, w.day);
+}
+
 /// Jam di WIB sebagai pecahan, misalnya 18.5 untuk 18.30.
 double wibHour(DateTime instant) {
   final w = _wib(instant);

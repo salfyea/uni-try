@@ -68,6 +68,7 @@
 | `PUT /sessions/{id}/waitlist` | | 200 `{position}` (idempoten; 1 = terdepan) | 409 masih ada kursi / sudah terdaftar / booking ditutup / antrean penuh (50), 404 sesi tidak ada |
 | `DELETE /sessions/{id}/waitlist` | | 204 (idempoten) | |
 | `GET /me/waitlist` | | `[{session, activity, position}]`, hanya sesi mendatang | |
+| `GET /oprec` | | `[{provider: {id, name, type}, category, join_url, oprec_until}]`, tenggat terdekat dulu; publik | |
 | `GET /me/bookings` | | `[{session, activity, status, attended_at, reflection_done}]` | |
 | `POST /sessions/{id}/checkin` | `{code}` | 200 `{attended_at}` (idempoten) | 400 kode tidak valid, 403 belum booking |
 | `PUT /sessions/{id}/reflection` | `{fit_clarity, note, next_step}` | 204 | 400, 403 belum hadir / sesi belum selesai |

@@ -225,3 +225,69 @@ bind("cancel","submit",async()=>{
   const id=el("session").value;await api(sessionPath()+"/cancel","POST",data(el("cancel")));el("cancel").reset();await loadOrg(el("activity").value);await loadActivity(id);
   notify("Sesi dibatalkan dan peserta diberi tahu.");
 });
+
+// ---------- Isi dari caption ----------
+// Hasilnya hanya mengisi formulir; tidak ada yang disimpan sebelum pengurus menekan tombol simpan.
+function setField(form, name, value) {
+  const field = form.elements[name];
+  if (!field || value == null || value === "") return false;
+  field.value = value;
+  field.classList.add("autofilled");
+  field.addEventListener("input", () => field.classList.remove("autofilled"), {once: true});
+  return true;
+}
+async function readCaption() {
+  const caption = el("captionText").value;
+  if (!caption.trim()) throw Error("Tempel caption acaranya dulu.");
+  return api(orgPath()+"/caption-draft", "POST", {caption});
+}
+function showCaption(result, filled, note) {
+  const box = el("captionResult");
+  box.replaceChildren();
+  const summary = document.createElement("p");
+  summary.textContent = filled.length ? note : "Tidak ada yang bisa diisi otomatis dari caption ini. Isi formulir secara manual.";
+  box.append(summary);
+  if (filled.length) {
+    const chips = document.createElement("ul");
+    chips.className = "chips";
+    for (const name of filled) { const li = document.createElement("li"); li.className = "chip live"; li.textContent = name; chips.append(li); }
+    box.append(chips);
+  }
+  const notes = [...result.warnings];
+  if (result.ambiguous.date) notes.push("Kandidat tanggal: " + result.ambiguous.date.join(", ") + ".");
+  if (result.ambiguous.time) notes.push("Kandidat jam: " + result.ambiguous.time.join(", ") + ".");
+  if (result.start_clock && !result.starts) notes.push("Jam terbaca " + result.start_clock + (result.end_clock ? "-" + result.end_clock : "") + ", tetapi tanggalnya belum jelas. Isi tanggal sendiri.");
+  if (result.date && !result.starts && !result.start_clock) notes.push("Tanggal terbaca " + result.date + ", tetapi jamnya belum jelas. Isi jam sendiri.");
+  if (result.online) notes.push("Acara tampaknya daring; periksa kolom lokasi.");
+  if (notes.length) {
+    const list = document.createElement("ul");
+    list.className = "warnings";
+    for (const text of notes) { const li = document.createElement("li"); li.textContent = text; list.append(li); }
+    box.append(list);
+  }
+}
+bind("captionActivity","click",async()=>{
+  const result = await readCaption();
+  el("activity").value = "";
+  await loadActivity();
+  const form = el("activityForm"), filled = [];
+  if (setField(form, "title", result.title)) filled.push("judul");
+  if (setField(form, "activity", result.description)) filled.push("deskripsi");
+  if (setField(form, "cost", result.cost)) filled.push("biaya");
+  showCaption(result, filled, "Formulir kegiatan baru terisi. Pilih topik, periksa, lalu simpan.");
+  form.scrollIntoView({behavior: "smooth", block: "start"});
+});
+bind("captionSession","click",async()=>{
+  if (!el("activity").value) throw Error("Pilih kegiatannya dulu, atau buat kegiatan baru lebih dulu.");
+  const result = await readCaption();
+  el("session").value = "";
+  loadSession();
+  const form = el("sessionForm"), filled = [];
+  if (setField(form, "starts", result.starts)) filled.push("mulai");
+  if (setField(form, "ends", result.ends)) filled.push("selesai");
+  if (setField(form, "location", result.location)) filled.push("lokasi");
+  if (setField(form, "campus", result.campus)) filled.push("kampus");
+  if (setField(form, "capacity", result.capacity)) filled.push("kuota");
+  showCaption(result, filled, "Formulir sesi baru terisi. Isi fasilitator, periksa semuanya, lalu simpan sebagai draf.");
+  form.scrollIntoView({behavior: "smooth", block: "center"});
+});

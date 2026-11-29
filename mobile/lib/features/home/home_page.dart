@@ -254,7 +254,7 @@ class _Shortcuts extends StatelessWidget {
   Widget build(BuildContext context) {
     final h = context.hue;
     // Yang bukan tab dibuka di atas Beranda supaya tombol kembali berfungsi.
-    const pushed = {'/directory', '/story', '/map'};
+    const pushed = {'/directory', '/story', '/map', '/oprec'};
     Widget tile(
       PixelArt art,
       String eyebrow,
@@ -341,6 +341,14 @@ class _Shortcuts extends StatelessWidget {
               ),
             ),
           ],
+        ),
+        const SizedBox(height: 12),
+        tile(
+          Sprites.flag,
+          'Kalender oprec',
+          'Yang dibuka dan yang akan datang',
+          '/oprec',
+          h.coral.withValues(alpha: 0.22),
         ),
       ],
     );

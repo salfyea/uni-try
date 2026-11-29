@@ -1,8 +1,10 @@
 import '../core/api/api_client.dart';
 import '../core/api/api_exception.dart';
+import '../core/clock.dart';
 import '../models/activity.dart';
 import '../models/enums.dart';
 import '../models/json.dart';
+import '../models/oprec.dart';
 import '../models/organizer.dart';
 import 'mock/mock_store.dart';
 
@@ -18,6 +20,9 @@ abstract class CatalogRepository {
   Future<Organizer> organizer(int id);
   Future<void> logView(int activityId);
   Future<void> report(int activityId, String reason);
+
+  /// Penyelenggara yang rekrutmennya masih dibuka, tenggat terdekat dulu.
+  Future<List<OprecItem>> openRecruitments();
 }
 
 List<Activity> _activities(Object? json) => [
@@ -67,11 +72,18 @@ class HttpCatalogRepository implements CatalogRepository {
     '/api/reports',
     body: {'activity_id': activityId, 'reason': reason},
   );
+
+  @override
+  Future<List<OprecItem>> openRecruitments() async => [
+    for (final item in await _api.get('/api/oprec') as List)
+      OprecItem.fromJson(item as Json),
+  ];
 }
 
 class FakeCatalogRepository implements CatalogRepository {
-  FakeCatalogRepository(this._store);
+  FakeCatalogRepository(this._store, {this._clock = DateTime.now});
   final MockStore _store;
+  final Clock _clock;
 
   List<Activity> get _all => _activities(_store.json('activities'));
 
@@ -124,6 +136,28 @@ class FakeCatalogRepository implements CatalogRepository {
   @override
   Future<void> logView(int activityId) async =>
       _append('events', {'type': 'view_activity', 'activity_id': activityId});
+
+  @override
+  Future<List<OprecItem>> openRecruitments() async {
+    final now = _clock().toUtc();
+    final items =
+        [
+            for (final p in (_store.json('providers') as List).cast<Json>())
+              if (p['oprec_until'] != null)
+                OprecItem.fromJson({
+                  'provider': {
+                    'id': p['id'],
+                    'name': p['name'],
+                    'type': p['type'],
+                  },
+                  'category': p['category'],
+                  'join_url': p['join_url'],
+                  'oprec_until': p['oprec_until'],
+                }),
+          ].where((i) => !i.until.isBefore(now)).toList()
+          ..sort((a, b) => a.until.compareTo(b.until));
+    return items;
+  }
 
   @override
   Future<void> report(int activityId, String reason) async =>

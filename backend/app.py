@@ -19,6 +19,7 @@ from pathlib import Path
 import click
 from flask import Flask, abort, g, jsonify, make_response, redirect, render_template, request
 from database import PostgresConnection, init_postgres
+from caption_parser import MAX_CAPTION, parse_caption
 from itb_catalog import catalog_results, https_links
 from topics import choices as topic_list, normalize_topic
 from sso_itb import (
@@ -1195,6 +1196,22 @@ def provider_detail(pid):
     return dict(**org[0],cover_url=None,**profile,activities=[activity_json(x["sprint_id"]) for x in active])
 
 
+@app.get("/api/oprec")
+def open_recruitments():
+    """Providers whose recruitment is still open, soonest deadline first. Public: it is the same
+    information the provider already publishes on its profile."""
+    today = datetime.now(timezone(timedelta(hours=7))).date().isoformat()
+    found = rows(f"""select o.id, o.name, p.category, p.join_url, p.oprec_until from orgs o
+                     join provider_profile p on p.org_id=o.id
+                     where p.oprec_until is not null and p.oprec_until>=?
+                     and not exists(select 1 from provider_moderation m where m.org_id=o.id and m.status!='verified')
+                     order by p.oprec_until, o.name""", (today,))
+    return jsonify([dict(provider=dict(id=r["id"], name=r["name"], type=provider_type(r["id"])), category=r["category"],
+                         join_url=(https_links([r["join_url"]]) or [None])[0] if r["join_url"] else None,
+                         # The provider chooses the last open day in WIB, so it closes at 23.59 WIB.
+                         oprec_until=r["oprec_until"] + "T16:59:59Z") for r in found])
+
+
 @app.get("/api/topics")
 def topic_choices():
     return jsonify(topic_list())
@@ -1496,6 +1513,19 @@ def pending_mail():
     """Deliver queued cancellations using the configured SMTP service."""
     while deliver_cancellation():
         pass
+
+
+@app.post("/api/orgs/<int:org>/caption-draft")
+@authenticated
+def caption_draft(org):
+    """Reads an event caption into form values. Nothing is saved: the organizer reviews the form first."""
+    owned(org, ("owner","staff"))
+    caption = body().get("caption")
+    if not isinstance(caption, str) or not caption.strip():
+        abort(400, "Tempel caption acaranya dulu.")
+    if len(caption) > MAX_CAPTION:
+        abort(400, f"Caption terlalu panjang (maksimal {MAX_CAPTION} karakter).")
+    return jsonify(parse_caption(caption)), 200, {"Cache-Control": "no-store"}
 
 
 @app.get("/api/internal/cancellation-mail")

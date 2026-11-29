@@ -47,6 +47,12 @@
     </details>
 
     <div id="management" class="content">
+      <section class="card" id="caption"><header><div><span class="eyebrow">Jalan pintas</span><h2>Isi dari caption</h2></div></header>
+        <p class="muted">Tempel caption acara dari Instagram. Kami hanya mengisi formulir di bawah dari tanggal, jam, tempat, dan kuota yang terbaca; kamu yang memeriksa dan menyimpannya. Jam dibaca sebagai WIB.</p>
+        <label>Caption acara<textarea id="captionText" rows="6" maxlength="4000" placeholder="Contoh:&#10;Workshop Rakit Robot!&#10;Sabtu, 5 Desember 2026&#10;09.00 - 12.00 WIB&#10;Lokasi: Labtek VIII&#10;Kuota 30 peserta"></textarea></label>
+        <div class="actions"><button id="captionActivity" type="button">Isi form kegiatan baru</button><button id="captionSession" type="button" class="secondary">Isi form sesi baru</button></div>
+        <div id="captionResult" aria-live="polite"></div>
+      </section>
       <section class="card" id="kegiatan"><header><div><span class="eyebrow">Langkah 1</span><h2>Kegiatan</h2></div>
         <label style="min-width:min(100%,18rem)">Pilih kegiatan<select id="activity"></select></label></header>
         <form id="activityForm"><fieldset>

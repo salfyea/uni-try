@@ -4,6 +4,37 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/app_harness.dart';
 
 void main() {
+  testWidgets('appearance and privacy remain usable when tags fail', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      auth: await signedIn(),
+      initial: '/profile',
+      seed: (store) => store.put('tags', null),
+    );
+    tester.view.physicalSize = const Size(320, 640);
+    await tester.pumpAndSettle();
+    expect(find.text('Coba lagi'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Malam').hitTestable(), 120);
+    await tester.tap(find.text('Malam'));
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Malam'))
+          .selected,
+      isTrue,
+    );
+    await tester.scrollUntilVisible(find.text('Hapus akun').hitTestable(), 120);
+    await tester.tap(find.text('Hapus akun'));
+    await tester.pumpAndSettle();
+    expect(find.text('Hapus permanen'), findsOneWidget);
+    await tester.tap(find.text('Batal'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('summarises the saved preferences', (tester) async {
     // Layar tinggi supaya seluruh ringkasan terbangun tanpa menggulir.
     tester.view.physicalSize = const Size(800, 2400);
