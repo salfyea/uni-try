@@ -75,6 +75,46 @@ function message(text) {
   return box;
 }
 
+// Open House Unit: QR booth yang berganti dan daftar mahasiswa yang menyatakan tertarik.
+let boothTimer;
+async function showBoothQr() {
+  clearTimeout(boothTimer);
+  const id = el("boothPick").value;
+  if (!id) return;
+  try {
+    const data = await api("booths/" + id + "/qr");
+    el("boothQr").src = data.image;
+    el("boothQr").hidden = false;
+    el("boothState").textContent = "";
+    boothTimer = setTimeout(showBoothQr, 15000);
+  } catch (error) {
+    el("boothQr").hidden = true;
+    el("boothState").textContent = error.message;
+  }
+}
+async function showBoothLeads(canSeeLeads) {
+  el("boothLeads").hidden = !canSeeLeads;
+  if (!canSeeLeads) return;
+  const result = await api("booths/" + el("boothPick").value + "/leads");
+  el("leadList").replaceChildren(...(result.leads.length ? result.leads.map(lead => {
+    const li = document.createElement("li"), who = document.createElement("span");
+    li.className = "person"; who.className = "who"; who.textContent = lead.email;
+    li.append(who);
+    return li;
+  }) : [Object.assign(document.createElement("li"), {className: "muted", textContent: result.visits + " mahasiswa memindai booth ini; belum ada yang menyatakan tertarik."})]));
+}
+async function loadBooths(org) {
+  clearTimeout(boothTimer);
+  let mine = [];
+  try { mine = (await api("me/booths")).filter(booth => booth.org.id === org.id); } catch (_) { mine = []; }
+  el("booths").hidden = !mine.length;
+  if (!mine.length) return;
+  options("boothPick", mine.map(b => ({id: b.id, label: b.open_house.title})), r => r.label, "", mine[0].id);
+  const refresh = async () => { await showBoothQr(); await showBoothLeads(org.role !== "facilitator"); };
+  el("boothPick").onchange = () => refresh().catch(error => notify(error.message));
+  await refresh();
+}
+
 async function loadOrg(chosen) {
   const org=orgs.find(row=>row.id===Number(el("org").value));
   el("owner").hidden=org?.role!=="owner";
@@ -103,6 +143,7 @@ async function loadOrg(chosen) {
   const next=stat(summary.next ? summary.next.title : "Belum ada","Sesi terdekat"+(summary.next ? " · "+when(summary.next.starts) : ""),"wide-text");
   next.style.gridColumn="1 / -1";
   el("overview").replaceChildren(next,...tiles);
+  await loadBooths(org);
   if (org.role==="facilitator") return;
   activities=await api(orgPath()+"/sprints");
   options("activity",activities,r=>r.title,"+ Kegiatan baru",chosen || activities[0]?.id);

@@ -46,6 +46,16 @@
         <div class="actions"><button>Tambah atau ubah pengurus</button></div></form>
     </details>
 
+    <section id="booths" class="card" hidden><header><div><span class="eyebrow">Open House Unit</span><h2>Booth unit</h2></div>
+      <label style="min-width:min(100%,18rem)">Pilih booth<select id="boothPick"></select></label></header>
+      <p class="muted">Tampilkan QR ini di booth. Mahasiswa memindainya dari aplikasi UniTRY untuk mendapat stempel booth; kodenya berganti tiap 20 detik, jadi foto QR tidak bisa dipakai nanti.</p>
+      <p><img id="boothQr" alt="QR booth" width="220" height="220" hidden></p>
+      <p id="boothState" class="muted"></p>
+      <div id="boothLeads" hidden><div class="eyebrow" style="margin:1rem 0 .5rem">Mahasiswa yang tertarik</div>
+        <p class="muted">Hanya mahasiswa yang sendiri menekan "Tertarik" di aplikasi yang muncul di sini, beserta emailnya.</p>
+        <ul id="leadList" class="people"></ul></div>
+    </section>
+
     <div id="management" class="content">
       <section class="card" id="caption"><header><div><span class="eyebrow">Jalan pintas</span><h2>Isi dari caption</h2></div></header>
         <p class="muted">Tempel caption acara dari Instagram. Kami hanya mengisi formulir di bawah dari tanggal, jam, tempat, dan kuota yang terbaca; kamu yang memeriksa dan menyimpannya. Jam dibaca sebagai WIB.</p>

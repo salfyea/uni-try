@@ -254,7 +254,7 @@ class _Shortcuts extends StatelessWidget {
   Widget build(BuildContext context) {
     final h = context.hue;
     // Yang bukan tab dibuka di atas Beranda supaya tombol kembali berfungsi.
-    const pushed = {'/directory', '/story', '/map', '/oprec'};
+    const pushed = {'/directory', '/story', '/map', '/oprec', '/open-house'};
     Widget tile(
       PixelArt art,
       String eyebrow,
@@ -349,6 +349,14 @@ class _Shortcuts extends StatelessWidget {
           'Yang dibuka dan yang akan datang',
           '/oprec',
           h.coral.withValues(alpha: 0.22),
+        ),
+        const SizedBox(height: 12),
+        tile(
+          Sprites.pin,
+          'Open House Unit',
+          'Pindai booth, kumpulkan stempel',
+          '/open-house',
+          h.mint.withValues(alpha: 0.3),
         ),
       ],
     );

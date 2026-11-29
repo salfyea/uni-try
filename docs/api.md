@@ -73,6 +73,14 @@
 | `POST /sessions/{id}/checkin` | `{code}` | 200 `{attended_at}` (idempoten) | 400 kode tidak valid, 403 belum booking |
 | `PUT /sessions/{id}/reflection` | `{fit_clarity, note, next_step}` | 204 | 400, 403 belum hadir / sesi belum selesai |
 | `GET /sessions/{id}/reflection` | | 200 `{fit_clarity, note, next_step}` milik pengguna atau `null` bila belum diisi | 403 belum hadir / sesi belum selesai, 404 sesi tidak ada |
+| `GET /open-houses` | | `[{id, title, starts_at, ends_at, location, campus, booths, visited}]`, yang berlangsung atau akan datang | 401 |
+| `GET /open-houses/{id}` | | Seperti di atas ditambah `booth_list: [{id, provider: {id, name, type}, category, visited, interested}]` | 404 |
+| `GET /booths/{id}/qr` | | `{image}`, QR booth yang berganti tiap 20 detik; hanya tim unit | 403, 409 di luar jam acara |
+| `POST /booths/{id}/visit` | `{code}` | 200 `{visited_at, booth: {id, name, open_house}}` (idempoten) | 400 kode tidak valid, 409 di luar jam acara, 429 |
+| `PUT/DELETE /booths/{id}/interest` | | 204; "tertarik" berarti mahasiswa setuju emailnya dilihat unit itu | 409 belum memindai booth |
+| `GET /booths/{id}/leads` | | `{visits, interested, leads: [{email, at}]}`, hanya yang menyatakan tertarik; owner/staff unit | 403 |
+| `GET /me/booths` | | `[{id, org: {id, name}, open_house: {id, title, starts_at, ends_at}}]`, booth milik unit yang kukelola | |
+| `GET /me/booth-visits` | | `[{booth_id, open_house_id, open_house, provider: {id, name}, category, visited_at, interested}]` | |
 | `GET /me/passport` | | `[{session_id, activity_title, provider_name, category, attended_at}]` | |
 | `GET /me/notifications` | | `[{id, kind, session_id, message, created_at, read}]` | |
 | `PUT /me/notifications/{id}/read` | | 204, termasuk jika sudah dibaca | 404 ID tidak ditemukan atau milik pengguna lain |

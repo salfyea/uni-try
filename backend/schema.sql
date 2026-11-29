@@ -54,6 +54,29 @@ create table if not exists auth_throttle(
     failures integer not null
 );
 
+create table if not exists open_houses(
+    id integer primary key,
+    title text not null,
+    starts integer not null,
+    ends integer not null,
+    location text not null,
+    campus text not null default 'ganesha',
+    published integer not null default 1
+);
+create table if not exists booths(
+    id integer primary key,
+    open_house_id integer not null references open_houses on delete cascade,
+    org_id integer not null references orgs,
+    secret blob not null,
+    unique(open_house_id, org_id)
+);
+create table if not exists booth_visits(
+    booth_id integer not null references booths on delete cascade,
+    user_id integer not null references users on delete cascade,
+    at integer not null,
+    interested integer not null default 0,
+    primary key(booth_id, user_id)
+);
 create table if not exists waitlist(
     session_id integer not null references sessions on delete cascade,
     user_id integer not null references users on delete cascade,

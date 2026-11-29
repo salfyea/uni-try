@@ -15,6 +15,7 @@ import '../../ui/widgets.dart';
 import '../progress/level_card.dart';
 import '../progress/progress.dart';
 import '../progress/progress_controller.dart';
+import '../../models/open_house.dart';
 
 /// Gambar dan warna stempel menurut kategori; kategori yang sama selalu tampil sama.
 ({PixelArt art, Color color}) stampStyle(String category, Hue h) {
@@ -82,6 +83,7 @@ class _PassportPageState extends State<PassportPage> {
             ),
             const SizedBox(height: 28),
             ..._stampBook(context, loader),
+            const _BoothStamps(),
             const SizedBox(height: 28),
             const _Badges(),
           ],
@@ -391,4 +393,75 @@ class _BadgeTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Stempel dari booth Open House Unit. Bagian pelengkap: kalau gagal dimuat atau kosong, tidak tampil.
+class _BoothStamps extends StatefulWidget {
+  const _BoothStamps();
+
+  @override
+  State<_BoothStamps> createState() => _BoothStampsState();
+}
+
+class _BoothStampsState extends State<_BoothStamps> {
+  late final Future<List<BoothVisit>> _visits = context
+      .read<Repositories>()
+      .openHouses
+      .myVisits()
+      .catchError((_) => <BoothVisit>[]);
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<List<BoothVisit>>(
+    future: _visits,
+    builder: (context, snapshot) {
+      final visits = snapshot.data ?? const <BoothVisit>[];
+      if (visits.isEmpty) return const SizedBox.shrink();
+      final h = context.hue;
+      return Padding(
+        padding: const EdgeInsets.only(top: 28),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SectionHeader(
+              eyebrow: 'Open House Unit',
+              title: '${visits.length} stempel booth',
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final v in visits)
+                  Container(
+                    key: Key('booth-stamp-${v.boothId}'),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: h.mint.withValues(alpha: 0.25),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: h.mint, width: 1.5),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        PixelSprite(Sprites.flag, pixel: 2),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            v.providerName,
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      );
+    },
+  );
 }

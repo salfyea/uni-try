@@ -23,6 +23,15 @@ class DashboardPages(unittest.TestCase):
             # Only the module script from our own origin.
             self.assertEqual(re.findall(r"<script[^>]*>", html), ['<script type="module" src="/assets/' + ("dashboard" if url == "/dashboard" else "roster") + '.js">'])
 
+    def test_booth_section_is_present_but_starts_hidden_and_has_no_inline_handlers(self):
+        html = self.text("/dashboard")
+        self.assertRegex(html, r'<section id="booths"[^>]*\bhidden\b')
+        for needed in ("boothPick", "boothQr", "leadList"):
+            self.assertIn(f'id="{needed}"', html)
+        script = self.text("/assets/dashboard.js")
+        self.assertIn('api("booths/" + id + "/qr")', script)
+        self.assertNotIn("innerHTML", script)
+
     def test_content_security_policy_stays_strict(self):
         policy = self.client.get("/dashboard").headers["Content-Security-Policy"]
         self.assertIn("default-src 'self'", policy)

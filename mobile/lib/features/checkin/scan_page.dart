@@ -9,7 +9,7 @@ import '../../ui/confetti.dart';
 import '../../ui/pixel_art.dart';
 import '../../ui/sprites.dart';
 
-/// Scan QR check-in dari fasilitator (M11).
+/// Memindai QR check-in dari fasilitator (M11) atau QR booth Open House Unit.
 class ScanPage extends StatefulWidget {
   const ScanPage({super.key});
 
@@ -21,27 +21,33 @@ class _ScanPageState extends State<ScanPage> {
   final _seen = <String>{};
   bool _busy = false;
   String? _message;
-  int? _doneSession;
+  bool _done = false;
+  int? _boothId;
 
   Future<void> _onCode(String raw) async {
     // Kamera mengirim kode yang sama berkali-kali per detik.
-    if (_busy || _doneSession != null || !_seen.add(raw)) return;
-    final parsed = parseCheckinCode(raw);
-    if (parsed == null) {
-      setState(() => _message = 'QR ini bukan QR check-in UniTRY.');
+    if (_busy || _done || !_seen.add(raw)) return;
+    final session = parseCheckinCode(raw);
+    final booth = session == null ? parseBoothCode(raw) : null;
+    if (session == null && booth == null) {
+      setState(() => _message = 'QR ini bukan QR UniTRY.');
       return;
     }
     setState(() {
       _busy = true;
       _message = null;
     });
+    final repos = context.read<Repositories>();
     try {
-      await context.read<Repositories>().bookings.checkIn(
-        parsed.sessionId,
-        parsed.code,
-      );
-      _doneSession = parsed.sessionId;
-      _message = 'Check-in berhasil';
+      if (session != null) {
+        await repos.bookings.checkIn(session.sessionId, session.code);
+        _message = 'Check-in berhasil';
+      } else {
+        final scan = await repos.openHouses.visit(booth!.boothId, booth.code);
+        _message = 'Stempel booth ${scan.name} didapat';
+        _boothId = scan.boothId;
+      }
+      _done = true;
       if (mounted) showConfetti(context);
     } catch (e) {
       _message = errorMessage(e);
@@ -51,7 +57,7 @@ class _ScanPageState extends State<ScanPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Scan check-in')),
+    appBar: AppBar(title: const Text('Pindai QR')),
     body: Column(
       children: [
         Expanded(child: context.read<CodeScanner>()(_onCode)),
@@ -60,16 +66,21 @@ class _ScanPageState extends State<ScanPage> {
           child: Column(
             children: [
               if (_busy) const CircularProgressIndicator(),
-              if (_doneSession != null) ...[
+              if (_done) ...[
                 PixelSprite(Sprites.triHappy, pixel: 5),
                 const SizedBox(height: 8),
               ],
               Text(
-                _message ??
-                    'Arahkan kamera ke QR yang ditunjukkan fasilitator.',
+                _message ?? 'Arahkan kamera ke QR fasilitator atau booth unit.',
                 textAlign: TextAlign.center,
               ),
-              if (_doneSession != null)
+              if (_done && _boothId != null)
+                OutlinedButton(
+                  key: const Key('scan-open-house'),
+                  onPressed: () => context.pushReplacement('/open-house'),
+                  child: const Text('Lihat booth lain'),
+                ),
+              if (_done)
                 FilledButton(
                   onPressed: () =>
                       context.canPop() ? context.pop() : context.go('/home'),
