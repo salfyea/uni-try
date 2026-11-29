@@ -217,7 +217,7 @@ class RecapCard extends StatelessWidget {
                         const SizedBox(width: 12),
                         PixelSprite(
                           Sprites.triHappy,
-                          pixel: 5,
+                          pixel: 4,
                           overlays: triOutfit(recap.level),
                         ),
                       ],

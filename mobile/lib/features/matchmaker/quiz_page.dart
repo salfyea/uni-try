@@ -214,7 +214,7 @@ class _QuizPageState extends State<QuizPage> {
                   _step == _titles.length - 1
                       ? Sprites.triHappy
                       : Sprites.triIdle,
-                  pixel: 3,
+                  pixel: 2,
                 ),
                 const SizedBox(width: 12),
                 Eyebrow('Langkah ${_step + 1} dari ${_titles.length}'),

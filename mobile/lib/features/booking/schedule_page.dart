@@ -117,7 +117,7 @@ class _BookingList extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            PixelSprite(Sprites.triIdle, pixel: 4),
+            PixelSprite(Sprites.triIdle, pixel: 3),
             const SizedBox(height: 12),
             Text(empty, style: Theme.of(context).textTheme.bodyLarge),
             if (emptyAction != null) ...[

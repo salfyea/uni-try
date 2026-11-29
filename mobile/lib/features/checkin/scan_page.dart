@@ -69,7 +69,7 @@ class _ScanPageState extends State<ScanPage> {
             children: [
               if (_busy) const CircularProgressIndicator(),
               if (_done) ...[
-                PixelSprite(Sprites.triHappy, pixel: 5),
+                PixelSprite(Sprites.triHappy, pixel: 4),
                 const SizedBox(height: 8),
               ],
               Text(

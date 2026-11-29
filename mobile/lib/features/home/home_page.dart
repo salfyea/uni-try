@@ -204,7 +204,7 @@ class _NotificationButton extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      PixelSprite(Sprites.triIdle, pixel: 4),
+                      PixelSprite(Sprites.triIdle, pixel: 3),
                       const SizedBox(height: 12),
                       const Text('Belum ada notifikasi.'),
                     ],

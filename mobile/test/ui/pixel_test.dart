@@ -17,11 +17,11 @@ void main() {
       }
     });
 
-    test('ikon berukuran 12x12 dan maskot 16x16', () {
+    test('ikon berukuran 12x12 dan maskot 22x20', () {
       for (final e in Sprites.all.entries) {
         final mascot = e.key.startsWith('tri') || e.key.startsWith('acc');
-        expect(e.value.width, mascot ? 16 : 12, reason: e.key);
-        expect(e.value.height, mascot ? 16 : 12, reason: e.key);
+        expect(e.value.width, mascot ? 22 : 12, reason: e.key);
+        expect(e.value.height, mascot ? 20 : 12, reason: e.key);
       }
     });
 

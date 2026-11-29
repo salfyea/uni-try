@@ -98,7 +98,7 @@ class _TriCodeBoardState extends State<TriCodeBoard> {
                           border: Border.all(color: h.line),
                         ),
                         child: (tri ?? _start(grid)) == (r, c)
-                            ? PixelSprite(Sprites.triIdle, pixel: 2)
+                            ? PixelSprite(Sprites.triIdle, pixel: 1.5)
                             : grid[r][c] == 'F'
                             ? PixelSprite(Sprites.flag, pixel: 3)
                             : null,
