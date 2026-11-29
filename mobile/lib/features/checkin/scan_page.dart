@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../path/path_page.dart';
 import '../../app.dart';
 import '../../core/api/api_exception.dart';
 import 'checkin_code.dart';
@@ -42,6 +43,7 @@ class _ScanPageState extends State<ScanPage> {
       if (session != null) {
         await repos.bookings.checkIn(session.sessionId, session.code);
         _message = 'Check-in berhasil';
+        refreshPathInBackground(repos);
       } else {
         final scan = await repos.openHouses.visit(booth!.boothId, booth.code);
         _message = 'Stempel booth ${scan.name} didapat';

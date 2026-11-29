@@ -84,6 +84,7 @@ class _PassportPageState extends State<PassportPage> {
             const SizedBox(height: 28),
             ..._stampBook(context, loader),
             const _BoothStamps(),
+            const _TrialStamps(),
             const SizedBox(height: 28),
             const _Badges(),
           ],
@@ -459,6 +460,61 @@ class _BoothStampsState extends State<_BoothStamps> {
                   ),
               ],
             ),
+          ],
+        ),
+      );
+    },
+  );
+}
+
+/// Trial Class yang sudah dicoba. Pelengkap seperti stempel booth: kosong berarti tidak tampil.
+class _TrialStamps extends StatefulWidget {
+  const _TrialStamps();
+
+  @override
+  State<_TrialStamps> createState() => _TrialStampsState();
+}
+
+class _TrialStampsState extends State<_TrialStamps> {
+  late final Future<List<String>> _titles = _load();
+
+  Future<List<String>> _load() async {
+    try {
+      final trials = context.read<Repositories>().trials;
+      final (attempts, lessons) = await (
+        trials.attempts(),
+        trials.lessons(),
+      ).wait;
+      final byId = {for (final l in lessons) l.id: l.title};
+      return [for (final a in attempts) ?byId[a.lessonId]];
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<List<String>>(
+    future: _titles,
+    builder: (context, snapshot) {
+      final titles = snapshot.data ?? const <String>[];
+      if (titles.isEmpty) return const SizedBox.shrink();
+      return Padding(
+        padding: const EdgeInsets.only(top: 28),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SectionHeader(
+              eyebrow: 'Coba dulu',
+              title: '${titles.length} kelas dicoba',
+            ),
+            const SizedBox(height: 12),
+            for (final t in titles)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: PixelSprite(Sprites.cobaStamp, pixel: 3),
+                title: Text(t),
+                subtitle: const Text('Stempel Trial'),
+              ),
           ],
         ),
       );

@@ -21,9 +21,9 @@ const _titles = [
   'Kapan dan di mana kamu bisa ikut?',
   'Kegiatan seperti apa yang cocok?',
 ];
-const _weekdays = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
-const _durations = [30, 45, 60, 90, 120];
-const _levelLabels = {
+const weekdayLabels = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+const durationChoices = [30, 45, 60, 90, 120];
+const experienceLabels = {
   ExperienceLevel.beginner: 'Pemula',
   ExperienceLevel.intermediate: 'Pernah mencoba',
   ExperienceLevel.advanced: 'Berpengalaman',
@@ -33,7 +33,7 @@ const _campusLabels = {
   Campus.jatinangor: 'Jatinangor',
   Campus.cirebon: 'Cirebon',
 };
-const _formatLabels = {
+const formatLabels = {
   FormatPref.smallGroup: 'Kelompok kecil',
   FormatPref.largeGroup: 'Kelompok besar',
   FormatPref.offline: 'Tatap muka',
@@ -162,7 +162,7 @@ class _QuizPageState extends State<QuizPage> {
         const Text('Boleh pilih beberapa tujuan atau langsung lanjut.'),
         _chips(slugs(TagKind.goal), labelOf, _goals),
       ],
-      2 => [_choice(_levelLabels, _level, (v) => _level = v)],
+      2 => [_choice(experienceLabels, _level, (v) => _level = v)],
       3 => [
         const Text('Kampus'),
         _choice(_campusLabels, _campus, (v) => _campus = v),
@@ -171,17 +171,17 @@ class _QuizPageState extends State<QuizPage> {
         for (var d = 0; d < 7; d++)
           _chips(
             [for (final p in PartOfDay.values) Slot(weekday: d, part: p)],
-            (s) => '${_weekdays[s.weekday]} · ${s.part.wire}',
+            (s) => '${weekdayLabels[s.weekday]} · ${s.part.wire}',
             _slots,
           ),
       ],
       _ => [
         const Text('Format yang kamu suka (boleh dilewati)'),
-        _chips(FormatPref.values, (f) => _formatLabels[f]!, _formats),
+        _chips(FormatPref.values, (f) => formatLabels[f]!, _formats),
         const SizedBox(height: 16),
         const Text('Durasi maksimal'),
         _choice(
-          {for (final m in _durations) m: '$m menit'},
+          {for (final m in durationChoices) m: '$m menit'},
           _duration,
           (v) => _duration = v,
         ),

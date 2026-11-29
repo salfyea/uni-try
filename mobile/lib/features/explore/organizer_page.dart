@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../trial/trial_shortcut.dart';
 import '../../app.dart';
 import '../../core/format/wib.dart';
 import '../../core/state/loader.dart';
@@ -62,6 +63,7 @@ class _OrganizerBody extends StatelessWidget {
               ),
             ),
         ],
+        TrialShortcut(tags: o.activities.expand((a) => a.tags)),
         const SizedBox(height: 16),
         Text('Kegiatan', style: text.titleMedium),
         if (o.activities.isEmpty) const Text('Belum ada kegiatan.'),

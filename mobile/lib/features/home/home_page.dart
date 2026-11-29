@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../models/path_plan.dart';
+import '../path/path_page.dart';
 import '../../app.dart';
 import '../../core/format/wib.dart';
 import '../../core/state/async_state.dart';
@@ -68,6 +70,9 @@ class _HomePageState extends State<HomePage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   LevelCard(),
+                  SizedBox(height: 16),
+                  _NextStep(),
+                  _TrialCard(),
                   SizedBox(height: 16),
                   _Shortcuts(),
                   SizedBox(height: 28),
@@ -558,4 +563,73 @@ class _TopRecommendations extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Satu langkah berikutnya dari Peta Jalur. Pelengkap: gagal dimuat berarti tidak tampil.
+class _NextStep extends StatefulWidget {
+  const _NextStep();
+
+  @override
+  State<_NextStep> createState() => _NextStepState();
+}
+
+class _NextStepState extends State<_NextStep> {
+  late final Future<PathStep?> _step = loadPath(context.read<Repositories>())
+      .then<PathStep?>(
+        (p) => p.allSteps
+            .where(
+              (s) =>
+                  s.state == PathStepState.open ||
+                  s.state == PathStepState.saved,
+            )
+            .firstOrNull,
+      )
+      .catchError((_) => null);
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<PathStep?>(
+    future: _step,
+    builder: (context, snapshot) {
+      final step = snapshot.data;
+      if (step == null) return const SizedBox.shrink();
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 16),
+        child: SoftCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Eyebrow('Langkah berikutnya'),
+              const SizedBox(height: 4),
+              Text(step.title, style: Theme.of(context).textTheme.titleMedium),
+              if (step.why.isNotEmpty) Text(step.why.first),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  onPressed: () => context.push('/path'),
+                  child: const Text('Lihat jalurmu'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
+
+class _TrialCard extends StatelessWidget {
+  const _TrialCard();
+
+  @override
+  Widget build(BuildContext context) => SoftCard(
+    onTap: () => context.push('/trial'),
+    child: Row(
+      children: [
+        PixelSprite(Sprites.cobaStamp, pixel: 3),
+        const SizedBox(width: 12),
+        const Expanded(child: Text('Coba kelas 5 menit')),
+        const Icon(Icons.chevron_right),
+      ],
+    ),
+  );
 }

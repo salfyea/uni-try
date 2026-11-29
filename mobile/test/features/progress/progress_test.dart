@@ -26,6 +26,12 @@ List<Booking> bookings() => [
 
 void main() {
   group('level dan XP', () {
+    test('trial memberi XP kecil dan hanya 5 yang dihitung', () {
+      final p = computeProgress(stamps: [], bookings: [], now: now, trials: 7);
+      expect(p.xp, xpProfile + 5 * xpPerTrial);
+      expect(xpPerTrial, lessThan(xpPerStamp));
+    });
+
     test('pengguna baru ada di level 1 dan hanya mendapat XP profil', () {
       final p = computeProgress(stamps: [], bookings: [], now: now);
       expect(p.xp, xpProfile);

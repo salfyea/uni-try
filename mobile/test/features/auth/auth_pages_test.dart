@@ -114,8 +114,8 @@ void main() {
 
     await tester.tap(find.byKey(const Key('demo-login')));
     await tester.pumpAndSettle();
-    // Akun demo baru belum punya profil, jadi diarahkan ke kuis seperti pengguna baru.
-    expect(h.location, '/quiz');
+    // Akun demo baru belum punya profil, jadi diarahkan ke Tri Quest seperti pengguna baru.
+    expect(h.location, '/quest');
   });
 
   testWidgets('a demo account from the build config shows up with a real repo', (

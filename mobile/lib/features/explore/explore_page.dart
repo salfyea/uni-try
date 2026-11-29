@@ -27,7 +27,16 @@ class ExplorePage extends StatelessWidget {
           context.read<ProfileController>().profile?.campus ?? Campus.ganesha,
     ),
     child: Scaffold(
-      appBar: AppBar(title: const Text('Jelajah')),
+      appBar: AppBar(
+        title: const Text('Jelajah'),
+        actions: [
+          IconButton(
+            tooltip: 'Coba dulu',
+            icon: const Icon(Icons.science_outlined),
+            onPressed: () => context.push('/trial'),
+          ),
+        ],
+      ),
       body: Consumer<ExploreController>(
         builder: (context, c, _) => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

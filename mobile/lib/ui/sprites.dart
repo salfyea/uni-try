@@ -405,6 +405,22 @@ k..........k
 kkk......kkk
 ''');
 
+  /// Stempel "Coba dulu" untuk Trial Class: tabung percobaan.
+  static final cobaStamp = PixelArt('''
+....kkkk....
+....kwwk....
+....kwwk....
+....kwwk....
+...kkwwkk...
+..kwwwwwwk..
+.kwbbbbbbwk.
+.kbbBbbBbbk.
+.kbbbbbbbbk.
+.kbBbbbbBbk.
+..kbbbbbbk..
+...kkkkkk...
+''');
+
   /// Untuk tes: semua sprite harus rapi.
   static Map<String, PixelArt> get all => {
     'triIdle': triIdle,
@@ -432,5 +448,6 @@ kkk......kkk
     'coin': coin,
     'bolt': bolt,
     'scan': scan,
+    'cobaStamp': cobaStamp,
   };
 }

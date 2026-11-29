@@ -39,9 +39,10 @@ class ProgressController extends ChangeNotifier {
     if (_loading) return;
     _loading = true;
     try {
-      final (stamps, bookings) = await (
+      final (stamps, bookings, trials) = await (
         _repos.passport.stamps(),
         _repos.bookings.mine(),
+        _repos.trials.attempts(),
       ).wait;
       _state = AsyncData(
         computeProgress(
@@ -49,6 +50,7 @@ class ProgressController extends ChangeNotifier {
           bookings: bookings,
           now: _clock(),
           hasProfile: hasProfile(),
+          trials: trials.length,
         ),
       );
     } catch (e) {

@@ -20,6 +20,10 @@ const xpPerReflection = 10;
 const xpPerUpcoming = 5;
 const xpProfile = 10;
 
+/// Jauh di bawah XP kehadiran agar Trial Class tidak menggantikan sesi nyata.
+const xpPerTrial = 3;
+const maxTrialsForXp = 5;
+
 class Achievement {
   const Achievement({
     required this.id,
@@ -99,6 +103,7 @@ Progress computeProgress({
   required List<Booking> bookings,
   required DateTime now,
   bool hasProfile = true,
+  int trials = 0,
 }) {
   final attended = bookings.where((b) => b.attendedAt != null).toList();
   final reflections = attended.where((b) => b.reflectionDone).length;
@@ -121,7 +126,8 @@ Progress computeProgress({
       stamps.length * xpPerStamp +
       reflections * xpPerReflection +
       (upcoming > 6 ? 6 : upcoming) * xpPerUpcoming +
-      (hasProfile ? xpProfile : 0);
+      (hasProfile ? xpProfile : 0) +
+      (trials > maxTrialsForXp ? maxTrialsForXp : trials) * xpPerTrial;
 
   var level = 1;
   for (var i = 0; i < levelStarts.length; i++) {

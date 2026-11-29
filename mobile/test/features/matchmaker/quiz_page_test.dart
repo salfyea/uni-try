@@ -26,6 +26,7 @@ void main() {
       tester,
       auth: await signedIn(),
       profile: null,
+      initial: '/quiz',
       seed: (store) => store.put('tags', []),
     );
     expect(find.textContaining('Belum ada topik'), findsOneWidget);
@@ -33,17 +34,27 @@ void main() {
     expect(find.text('Langkah 2 dari 5'), findsOneWidget);
   });
 
-  testWidgets('a signed-in user without a profile is sent to the quiz', (
+  testWidgets('the old quiz stays reachable for a user without a profile', (
     tester,
   ) async {
-    final h = await pumpApp(tester, auth: await signedIn(), profile: null);
+    final h = await pumpApp(
+      tester,
+      auth: await signedIn(),
+      profile: null,
+      initial: '/quiz',
+    );
     expect(h.location, '/quiz');
   });
 
   testWidgets('next stays disabled until required answers are given', (
     tester,
   ) async {
-    await pumpApp(tester, auth: await signedIn(), profile: null);
+    await pumpApp(
+      tester,
+      auth: await signedIn(),
+      profile: null,
+      initial: '/quiz',
+    );
     expect(enabled(tester, 'next'), isFalse);
     await tapText(tester, 'Desain');
     expect(enabled(tester, 'next'), isTrue);
@@ -52,7 +63,12 @@ void main() {
   testWidgets(
     'completing the quiz saves the answers and shows recommendations',
     (tester) async {
-      final h = await pumpApp(tester, auth: await signedIn(), profile: null);
+      final h = await pumpApp(
+        tester,
+        auth: await signedIn(),
+        profile: null,
+        initial: '/quiz',
+      );
 
       await tapText(tester, 'Desain');
       await tapText(tester, 'Robotika');
@@ -84,7 +100,12 @@ void main() {
   );
 
   testWidgets('going back keeps earlier answers', (tester) async {
-    await pumpApp(tester, auth: await signedIn(), profile: null);
+    await pumpApp(
+      tester,
+      auth: await signedIn(),
+      profile: null,
+      initial: '/quiz',
+    );
     await tapText(tester, 'Desain');
     await next(tester);
     await tester.tap(find.byKey(const Key('back')));
