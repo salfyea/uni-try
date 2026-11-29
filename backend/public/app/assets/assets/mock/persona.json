@@ -1,0 +1,5 @@
+{"id": 1, "name": "Penjaga Ritme", "summary": "Kamu suka membuat hal berjalan rapi dan tepat waktu. Di tim, kamu yang memastikan rencana tidak tinggal rencana.",
+ "strengths": ["menyusun rencana", "menjaga tenggat", "membuat tim tenang"], "watch_outs": ["kurang luwes saat rencana berubah", "menanggung terlalu banyak sendiri"],
+ "environments": ["tim dengan pembagian tugas jelas", "acara dengan jadwal padat"], "roles": [{"label": "Penjaga ritme", "why": "kamu nyaman memegang jadwal dan alur kerja"}],
+ "suggested_tags": ["desain"], "matches": [{"kind": "activity", "ref": "2", "name": "Redesain Satu Layar Aplikasi Kampus", "reason": "Sesuai minatmu: desain"}],
+ "source": "fallback", "question_version": "v1", "depth": "quick", "created_at": "2026-12-01T09:00:00Z"}
