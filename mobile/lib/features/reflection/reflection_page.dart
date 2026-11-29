@@ -154,7 +154,7 @@ class _ReflectionFormState extends State<_ReflectionForm> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              PixelSprite(Sprites.triHappy, pixel: 6),
+              PixelSprite(Sprites.triHappy, pixel: 5),
               const SizedBox(height: 12),
               const Text('Refleksi tersimpan'),
               if (widget.saved == null) ...[

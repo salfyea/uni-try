@@ -631,7 +631,7 @@ class _CampusSceneState extends State<CampusScene> {
                 top: (78 + (_tick % 8 < 4 ? 0 : 1)) * scale,
                 child: PixelSprite(
                   mascot,
-                  pixel: scale * 1.5,
+                  pixel: scale * 1.2,
                   overlays: widget.mascotOverlays,
                 ),
               ),

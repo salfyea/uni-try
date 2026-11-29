@@ -298,7 +298,7 @@ class _TriSays extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.end,
     children: [
-      PixelSprite(Sprites.triIdle, pixel: 3),
+      PixelSprite(Sprites.triIdle, pixel: 2),
       const SizedBox(width: 8),
       Expanded(child: SpeechBubble(child: Text(text))),
     ],

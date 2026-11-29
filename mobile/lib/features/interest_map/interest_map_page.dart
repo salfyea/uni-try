@@ -108,7 +108,7 @@ class _MapViewState extends State<_MapView> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              PixelSprite(Sprites.triIdle, pixel: 4),
+              PixelSprite(Sprites.triIdle, pixel: 3),
               const SizedBox(height: 12),
               const Text(
                 'Isi kuis minat dulu supaya petamu bisa dibuat.',

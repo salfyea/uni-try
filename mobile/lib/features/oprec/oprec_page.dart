@@ -172,7 +172,7 @@ class _OprecBody extends StatelessWidget {
                   SoftCard(
                     child: Row(
                       children: [
-                        PixelSprite(Sprites.triIdle, pixel: 3),
+                        PixelSprite(Sprites.triIdle, pixel: 2),
                         const SizedBox(width: 12),
                         const Expanded(
                           child: Text(

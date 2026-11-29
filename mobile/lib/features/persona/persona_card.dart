@@ -30,7 +30,7 @@ class PersonaCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              PixelSprite(Sprites.triHappy, pixel: 3),
+              PixelSprite(Sprites.triHappy, pixel: 2),
               const SizedBox(width: 12),
               Expanded(child: Text(persona.name, style: text.headlineSmall)),
             ],

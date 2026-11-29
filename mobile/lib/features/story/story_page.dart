@@ -204,7 +204,7 @@ class _StoryBodyState extends State<_StoryBody> {
   Widget _empty(BuildContext context) => SoftCard(
     child: Column(
       children: [
-        PixelSprite(Sprites.triIdle, pixel: 4),
+        PixelSprite(Sprites.triIdle, pixel: 3),
         const SizedBox(height: 10),
         Text(
           'Belum ada yang cocok dengan ceritamu. Coba kata lain, misalnya:',

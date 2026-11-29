@@ -376,7 +376,7 @@ class _PixelLoaderState extends State<PixelLoader> {
                   alignment: up ? Alignment.topCenter : Alignment.bottomCenter,
                   child: PixelSprite(
                     _tick % 9 == 8 ? Sprites.triBlink : Sprites.triIdle,
-                    pixel: 3,
+                    pixel: 2,
                   ),
                 ),
               ),
