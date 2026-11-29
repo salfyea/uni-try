@@ -534,7 +534,7 @@ def erase_account(uid):
     conn = db()
     conn.execute("""insert into anonymous_attendance(session_id,total)
         select session_id,1 from bookings where user_id=? and attended=1
-        on conflict(session_id) do update set total=total+1""",(uid,))
+        on conflict(session_id) do update set total=anonymous_attendance.total+1""",(uid,))
     if conn.execute("select 1 from orgs where owner=?", (uid,)).fetchone():
         # Keep the provider and its sessions accessible to its students.
         placeholder = conn.execute("insert into users(email,password) values (?, '') returning id",
