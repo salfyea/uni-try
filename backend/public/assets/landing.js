@@ -1,4 +1,4 @@
-// Adegan kampus pixel-art untuk hero. Digambar di kanvas kecil lalu diperbesar tanpa dihaluskan.
+// Adegan kampus pixel-art untuk hero: aula bergaya ITB, patung Ganesha, dan jam taman. Digambar di kanvas kecil lalu diperbesar tanpa dihaluskan.
 // Waktu mengikuti jam WIB pengunjung (pagi/siang, sore, malam) dan bisa diganti dengan tombol.
 
 document.documentElement.classList.add("js");
@@ -74,26 +74,61 @@ function tree(c, p, x, ground, size) {
   rect(c, p.leaf2, x + 2, ground - trunkH - 3, 2, 2);
 }
 
-function building(c, p, x, ground, w, h, windowsOn) {
-  const top = ground - h;
-  rect(c, p.wall, x, top, w, h);
-  rect(c, p.shade, x, top, w, 2);
-  rect(c, p.shade, x + w - 3, top, 3, h);
-  rect(c, p.roof, x - 2, top - 4, w + 4, 4);
-  rect(c, p.shade, x - 2, top, w + 4, 1);
-  for (let wy = top + 7; wy < ground - 8; wy += 9) {
-    for (let wx = x + 5; wx < x + w - 9; wx += 9) {
-      const on = windowsOn && ((wx * 7 + wy * 3) % 5 !== 0);
-      rect(c, on ? p.lit : p.glass, wx, wy, 4, 5);
-      rect(c, p.shade, wx, wy + 5, 4, 1);
-    }
+// Aula berarkade dengan atap tumpang yang curam dan ujung atap melengkung ke atas, seperti aula kampus ITB.
+function aula(c, p, x, ground, w) {
+  const wallH = 17, top = ground - wallH, lit = mode !== "day";
+  const tile = mix(p.roof, "#000000", 0.2);
+  rect(c, p.wall, x, top, w, wallH);
+  rect(c, p.shade, x, ground - 2, w, 2);        // sloof
+  rect(c, p.shade, x - 3, top - 1, w + 6, 2);   // bibir atap
+  for (let cx = x + 2; cx + 6 <= x + w; cx += 7) {
+    rect(c, p.shade, cx, top + 2, 1, wallH - 4); // tiang
+    rect(c, p.shade, cx + 2, top + 4, 3, 1);     // lengkung jendela
+    rect(c, lit && (cx * 3) % 4 !== 0 ? p.lit : p.glass, cx + 2, top + 5, 3, 8);
   }
-  // pintu
-  const dx = x + Math.floor(w / 2) - 3;
-  rect(c, p.shade, dx - 1, ground - 11, 8, 11);
-  rect(c, p.roof, dx, ground - 10, 6, 10);
+  for (let r = 0; r < 9; r++) rect(c, r % 2 ? tile : p.roof, x - 4 + r, top - 2 - r, w + 8 - 2 * r, 1);   // atap bawah
+  for (let r = 0; r < 8; r++) rect(c, r % 2 ? tile : p.roof, x + 7 + r, top - 11 - r, w - 14 - 2 * r, 1); // atap atas
+  rect(c, p.shade, x + 14, top - 19, w - 28, 1);                                                          // bubungan
+  rect(c, p.shade, x + Math.floor(w / 2) - 1, top - 24, 2, 5);                                           // mahkota atap
+  // ujung atap yang terangkat
+  rect(c, p.roof, x - 6, top - 4, 3, 2); rect(c, p.roof, x - 7, top - 6, 2, 2);
+  rect(c, p.roof, x + w + 3, top - 4, 3, 2); rect(c, p.roof, x + w + 5, top - 6, 2, 2);
+  // jendela dormer di tengah atap
+  const mx = x + Math.floor(w / 2);
+  rect(c, p.shade, mx - 4, top - 10, 8, 6);
+  rect(c, lit ? p.lit : p.glass, mx - 3, top - 9, 6, 4);
+  rect(c, p.shade, mx - 4, top - 11, 8, 1);
 }
 
+const STONE = { day: "#c9c5b5", dusk: "#a8909a", night: "#6b749a" };
+
+// Patung Ganesha di tengah halaman: telinga lebar, belalai melengkung, dan mahkota emas di atas alas batu.
+function ganesha(c, cx, ground) {
+  const stone = STONE[mode], dark = mix(stone, "#000000", 0.3), light = mix(stone, "#ffffff", 0.35);
+  rect(c, dark, cx - 8, ground - 3, 17, 3);                                   // alas
+  rect(c, stone, cx - 7, ground - 5, 15, 2);
+  rect(c, stone, cx - 4, ground - 14, 9, 9);                                  // perut
+  rect(c, dark, cx + 3, ground - 13, 2, 7);
+  rect(c, stone, cx - 3, ground - 21, 7, 7);                                  // kepala
+  rect(c, stone, cx - 8, ground - 22, 5, 8); rect(c, stone, cx + 4, ground - 22, 5, 8); // telinga
+  rect(c, light, cx - 7, ground - 20, 2, 5); rect(c, light, cx + 5, ground - 20, 2, 5);
+  rect(c, dark, cx - 2, ground - 18, 1, 1); rect(c, dark, cx + 2, ground - 18, 1, 1);   // mata
+  rect(c, light, cx, ground - 17, 2, 8);                                      // belalai
+  rect(c, light, cx + 2, ground - 10, 2, 1); rect(c, light, cx + 3, ground - 11, 1, 1);
+  rect(c, "#f4efe0", cx - 2, ground - 15, 1, 2); rect(c, "#f4efe0", cx + 3, ground - 15, 1, 2); // gading
+  rect(c, "#f2b84b", cx - 3, ground - 24, 7, 2); rect(c, "#f2b84b", cx - 1, ground - 26, 3, 2); // mahkota
+}
+
+// Jam taman di tepi jalan. Jarumnya digambar di frame() dan menunjukkan waktu WIB.
+const CLOCK_AT = 0.3;
+function clockPost(c, p, cx, base) {
+  rect(c, p.lamp, cx, base - 18, 1, 18);
+  rect(c, p.lamp, cx - 2, base - 1, 5, 1);
+  disc(c, p.lamp, cx, base - 23, 5);
+  disc(c, "#fffbe8", cx, base - 23, 4);
+}
+
+const LAMPS = [0.16, 0.45, 0.86];
 function lamp(c, p, x, ground) {
   rect(c, p.lamp, x, ground - 22, 1, 22);
   rect(c, p.lamp, x - 2, ground - 24, 5, 2);
@@ -128,30 +163,20 @@ function paintBase(p) {
     const near = ground - 12 - Math.round(4 * Math.sin(x / 15 + 2));
     rect(c, p.near, x, near, 1, ground - near);
   }
-  const lit = mode !== "day";
-  // gedung dan menara
-  const hallW = Math.max(52, Math.min(118, Math.round(W * 0.34)));
-  building(c, p, Math.round(W * 0.06), ground, hallW, 44, lit);
-  const libW = Math.max(40, Math.min(70, Math.round(W * 0.17)));
-  building(c, p, Math.round(W * 0.8), ground, libW, 34, lit);
-  const tx = Math.round(W * 0.58);
-  rect(c, p.wall, tx, ground - 72, 14, 72);
-  rect(c, p.shade, tx + 11, ground - 72, 3, 72);
-  for (let i = 0; i < 4; i++) rect(c, lit ? p.lit : p.glass, tx + 5, ground - 22 - i * 9, 3, 5);
-  for (let i = 0; i < 6; i++) rect(c, p.roof, tx - 1 + i, ground - 80 + i, 16 - i * 2, 1); // atap limas
-  rect(c, p.roof, tx + 6, ground - 87, 2, 8);
-  rect(c, "#fffbe8", tx + 2, ground - 70, 10, 10); // wajah jam
-  rect(c, p.shade, tx + 2, ground - 70, 10, 1);
-  rect(c, p.shade, tx + 2, ground - 61, 10, 1);
+  // dua aula yang saling berhadapan, dengan patung Ganesha di antaranya
+  aula(c, p, Math.round(W * 0.05), ground, Math.max(46, Math.round(W * 0.35)));
+  aula(c, p, Math.round(W * 0.62), ground, Math.max(42, Math.round(W * 0.33)));
+  ganesha(c, Math.round(W * 0.5), ground + 2);
   // pohon
-  [[0.03, 9], [0.47, 11], [0.72, 10], [0.95, 9], [0.36, 7]].forEach(([f, s]) => tree(c, p, Math.round(W * f), ground + 1, s));
+  [[0.43, 9], [0.585, 8], [0.01, 8], [0.99, 8]].forEach(([f, s]) => tree(c, p, Math.round(W * f), ground + 1, s));
   // rumput dan jalan
   rect(c, p.grass, 0, ground, W, H - ground);
   for (let x = 0; x < W; x += 2) for (let y = ground + 1; y < H; y += 3) if (rng() < 0.18) rect(c, p.grass2, x, y, 2, 1);
   rect(c, p.path, 0, ground + 7, W, 7);
   for (let x = 0; x < W; x += 3) if (rng() < 0.4) rect(c, p.path2, x, ground + 8 + Math.floor(rng() * 5), 2, 1);
   // lampu dan bangku
-  [0.2, 0.52, 0.88].forEach(f => lamp(c, p, Math.round(W * f), ground + 7));
+  LAMPS.forEach(f => lamp(c, p, Math.round(W * f), ground + 7));
+  clockPost(c, p, Math.round(W * CLOCK_AT), ground + 7);
   const bx = Math.round(W * 0.68);
   rect(c, p.trunk, bx, ground + 3, 10, 2); rect(c, p.trunk, bx, ground + 5, 1, 2); rect(c, p.trunk, bx + 9, ground + 5, 1, 2);
   return { sky, layer, ground };
@@ -231,20 +256,19 @@ function frame() {
   });
   ctx.drawImage(base.layer, 0, 0);
   // lampu menyala
-  if (p.lampGlow) [0.2, 0.52, 0.88].forEach(f => {
+  if (p.lampGlow) LAMPS.forEach(f => {
     const lx = Math.round(W * f), ly = base.ground + 7 - 21;
     for (let r = 7; r >= 3; r -= 2) disc(ctx, p.lampGlow + (r > 5 ? "22" : "44"), lx, ly, r);
     rect(ctx, p.lampGlow, lx - 1, ly - 1, 3, 2);
   });
-  // jam di menara menunjukkan waktu WIB sungguhan
-  const tx = Math.round(W * 0.58);
-  const cxm = tx + 7, cym = base.ground - 65;
+  // jam taman menunjukkan waktu WIB sungguhan
+  const cxm = Math.round(W * CLOCK_AT), cym = base.ground + 7 - 23;
   const m = (hour % 1) * 60, hh = hour % 12;
   const hand = (len, ang, color) => {
     for (let i = 1; i <= len; i++) rect(ctx, color, cxm + Math.round(Math.sin(ang) * i), cym - Math.round(Math.cos(ang) * i), 1, 1);
   };
-  hand(3, (hh + m / 60) / 12 * Math.PI * 2, "#1c211d");
-  hand(4, m / 60 * Math.PI * 2, "#1c211d");
+  hand(2, (hh + m / 60) / 12 * Math.PI * 2, "#1c211d");
+  hand(3, m / 60 * Math.PI * 2, "#1c211d");
   walkers.forEach(w => drawWalker(ctx, w, base.ground, tick));
 }
 
@@ -313,6 +337,10 @@ const ICONS = {
   flag: ["kk......", "krrrr...", "krrrrr..", "krrrr...", "k.......", "k.......", "k.......", "kkkk...."],
   booth: ["yyyyyyyy", "ryryryry", "rrrrrrrr", "k......k", "k.bbbb.k", "k.bbbb.k", "k......k", "kkkkkkkk"],
   buddy: ["..hh.hh.", ".hhhhhhh", "..bb.bb.", ".bbbbbbb", "..bb.bb.", "..bb.bb.", "..d..d..", ".dd..dd."],
+  quest: ["bbbbbbb.", "b.....b.", "b.y.y.b.", "b.....b.", "bbbbbbb.", "..b.....", ".b......", "........"],
+  trial: ["gg......", "gg.rr...", "...rr.yy", "......yy", "bb......", "bb.rr...", "...rr.yy", "......yy"],
+  persona: ["..hhhh..", ".hhhhhh.", ".hkhhkh.", ".hhhhhh.", ".hhrrhh.", "..hhhh..", ".bbbbbb.", "bbbbbbbb"],
+  path: ["......kk", "......kr", ".....y..", "....yy..", "..yyyy..", ".yyyyy..", "yyyyyy..", "oooooooo"],
 };
 const COLORS = { o: "#2f5d46", g: "#5eab59", y: "#f2b84b", b: "#4f7cc9", c: "#9aa8c9", r: "#e0584f", k: "#1c211d", h: "#f0c9a1", d: "#2a3157" };
 document.querySelectorAll("canvas[data-icon]").forEach(el => {

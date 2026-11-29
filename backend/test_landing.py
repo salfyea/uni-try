@@ -26,7 +26,7 @@ class LandingPage(unittest.TestCase):
             self.assertEqual(self.client.get(ref).status_code, 200, ref)
 
     def test_no_inline_script_or_style_and_no_third_party_hosts(self):
-        self.assertEqual(re.findall(r"<script[^>]*>", self.html), ['<script type="module" src="/assets/landing.js?v=2">'])
+        self.assertEqual(re.findall(r"<script[^>]*>", self.html), ['<script type="module" src="/assets/landing.js?v=3">'])
         self.assertNotIn("<style", self.html)
         self.assertNotIn("onclick=", self.html)
         hosts = set(re.findall(r'(?:href|src)="https?://([^/"]+)', self.html))
@@ -50,6 +50,29 @@ class LandingPage(unittest.TestCase):
         # Halaman ini tidak boleh memasang angka pengguna atau pencapaian yang tidak ada.
         self.assertNotRegex(self.html, r"\d[\d.,]*\s*(?:\+|ribu|juta)?\s*(?:mahasiswa|pengguna|unit)\b(?!\s*(?:yang|,|\.))")
         self.assertIn("Contoh tampilan dashboard", self.html)
+
+    def test_unreleased_features_are_labelled_as_coming_soon(self):
+        # Fitur yang belum rilis hanya boleh tampil sebagai "Segera", bukan sebagai isi aplikasi.
+        section = self.html.split('id="segera"')[1].split("</section>")[0]
+        for name in ("Tri Quest", "Trial Class", "Persona Kampus", "Peta Jalur"):
+            self.assertIn(name, section)
+        self.assertEqual(section.count('class="tag">Segera<'), 4)
+        self.assertIn("bukan diagnosis", section)
+        self.assertIn("Belum tersedia", section)
+        live = self.html.split('id="isi-app"')[1].split("</section>")[0]
+        for name in ("Tri Quest", "Trial Class", "Persona Kampus", "Peta Jalur"):
+            self.assertNotIn(name, live)
+
+    def test_new_sections_exist_and_internal_links_resolve(self):
+        for anchor in ("kenapa", "lihat", "sehari", "isi-app", "cara-kerja", "segera", "untuk-unit", "data", "tanya", "atas"):
+            self.assertIn(f'id="{anchor}"', self.html)
+        for target in set(re.findall(r'href="#([^"]+)"', self.html)):
+            self.assertIn(f'id="{target}"', self.html, target)
+        self.assertGreaterEqual(self.html.count("<details>"), 6)
+        # Contoh di mockup harus diberi tanda contoh.
+        self.assertIn("Build Your First AI Mini-Project (contoh)", self.html)
+        self.assertIn("Redesign a Campus App Screen (contoh)", self.html)
+        self.assertIn("Contoh tampilan", self.html)
 
     def test_script_has_reduced_motion_and_no_external_calls(self):
         script = (ASSETS / "landing.js").read_text(encoding="utf-8")
