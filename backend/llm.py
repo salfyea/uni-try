@@ -3,6 +3,7 @@ versi berbasis aturan, jadi kunci kosong atau penyedia mati tidak pernah jadi la
 import http.client
 import json
 import logging
+import math
 import os
 import time
 import urllib.error
@@ -20,18 +21,20 @@ def _post(url, payload, key, timeout):
     request = urllib.request.Request(url, data=json.dumps(payload).encode(), method="POST", headers={
         "Content-Type": "application/json", "Authorization": f"Bearer {key}"})
     with urllib.request.urlopen(request, timeout=timeout) as response:
-        return json.loads(response.read())["choices"][0]["message"]["content"]
+        reply = json.loads(response.read(262145))
+        return reply["choices"][0]["message"]["content"], reply.get("usage") or {}
 
 
 def setting(name, default):
     """Angka dari env; nilai rusak memakai bawaan alih-alih membuat 500."""
     try:
-        return float(os.getenv(name, default))
+        value = float(os.getenv(name, default))
+        return value if math.isfinite(value) and value >= 0 else float(default)
     except ValueError:
         return float(default)
 
 
-def complete_json(system, user, validate, timeout=None):
+def complete_json(system, user, validate, timeout=None, reserve=None, record=None):
     """Meminta jawaban JSON lewat endpoint kompatibel OpenAI dalam satu tenggat total. `validate`
     mengembalikan objek bersih atau None; hanya keluaran rusak yang dicoba ulang, bukan timeout."""
     key, model = os.getenv("LLM_API_KEY", ""), os.getenv("LLM_MODEL", "")
@@ -45,9 +48,16 @@ def complete_json(system, user, validate, timeout=None):
         remaining = deadline - time.monotonic()
         if remaining < 1:
             break
+        if reserve is not None:
+            reserve()
         started = time.monotonic()
         try:
-            raw = _post(url, payload, key, remaining)
+            reply = _post(url, payload, key, remaining)
+            raw, usage = reply if isinstance(reply, tuple) else (reply, {})
+            if record is not None:
+                record(model, usage, time.monotonic() - started)
+            if time.monotonic() > deadline:
+                raise TimeoutError()
         except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException, KeyError, IndexError,
                 ValueError, TypeError) as error:
             # Hanya metadata yang dicatat; isi prompt dan jawaban pengguna tidak pernah masuk log.

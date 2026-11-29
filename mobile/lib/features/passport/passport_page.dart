@@ -476,26 +476,21 @@ class _TrialStamps extends StatefulWidget {
 }
 
 class _TrialStampsState extends State<_TrialStamps> {
-  late final Future<List<String>> _titles = _load();
+  late Future<List<String>> _titles = _load();
 
-  Future<List<String>> _load() async {
-    try {
-      final trials = context.read<Repositories>().trials;
-      final (attempts, lessons) = await (
-        trials.attempts(),
-        trials.lessons(),
-      ).wait;
-      final byId = {for (final l in lessons) l.id: l.title};
-      return [for (final a in attempts) ?byId[a.lessonId]];
-    } catch (_) {
-      return const [];
-    }
-  }
+  Future<List<String>> _load() =>
+      context.read<Repositories>().trials.stampTitles();
 
   @override
   Widget build(BuildContext context) => FutureBuilder<List<String>>(
     future: _titles,
     builder: (context, snapshot) {
+      if (snapshot.hasError) {
+        return TextButton(
+          onPressed: () => setState(() => _titles = _load()),
+          child: const Text('Muat ulang stempel Trial'),
+        );
+      }
       final titles = snapshot.data ?? const <String>[];
       if (titles.isEmpty) return const SizedBox.shrink();
       return Padding(

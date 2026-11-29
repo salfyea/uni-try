@@ -2,10 +2,10 @@ name: mobile
 
 on:
   pull_request:
-    paths: ['mobile/**', '.github/workflows/mobile.yml']
+    paths: ['mobile/**', 'backend/**', '.github/workflows/mobile.yml']
   push:
     branches: [main]
-    paths: ['mobile/**']
+    paths: ['mobile/**', 'backend/**']
 
 permissions:
   contents: read
@@ -28,4 +28,10 @@ jobs:
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed lib test integration_test
       - run: flutter analyze
-      - run: flutter test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: python -m pip install -r ../backend/requirements.txt
+      - run: python ../backend/run_mobile_tests.py

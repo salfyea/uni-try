@@ -9,5 +9,10 @@
       "path": "/api/internal/refresh-demo-data",
       "schedule": "0 1 * * *"
     }
-  ]
+  ],
+  "functions": {
+    "app.py": {
+      "maxDuration": 60
+    }
+  }
 }

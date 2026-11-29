@@ -183,6 +183,7 @@ class TrialAttempt {
     required this.finishedAt,
     required this.rating,
     required this.signals,
+    this.note = '',
   });
 
   final int lessonId;
@@ -191,12 +192,14 @@ class TrialAttempt {
   /// Seberapa seru, 1 sampai 5. Bukan nilai lulus.
   final int rating;
   final List<String> signals;
+  final String note;
 
   factory TrialAttempt.fromJson(Json j) => TrialAttempt(
     lessonId: j['lesson_id'] as int,
     finishedAt: parseTime(j['finished_at']),
     rating: j['rating'] as int,
     signals: stringList(j['signals']),
+    note: j['note'] as String? ?? '',
   );
 
   Json toJson() => {
@@ -204,5 +207,6 @@ class TrialAttempt {
     'finished_at': finishedAt.toUtc().toIso8601String(),
     'rating': rating,
     'signals': signals,
+    'note': note,
   };
 }

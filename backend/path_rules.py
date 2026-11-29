@@ -76,7 +76,9 @@ def build_plan(*, stamp_topics, reflections, trials, interests, persona, session
                      f"{o['oprec_until']}T16:59:59Z", "terverifikasi") for o in oprec if o["topic"] == focus]
     gabung = ladder.get("gabung", {})
     for oid in gabung.get("orgs", []):
-        e = orgs[oid]
+        e = orgs.get(oid)
+        if not e:
+            continue
         why = [f"Peran yang bisa dicoba: {gabung['role_hint']}", *([gabung["note"]] if gabung.get("note") else [])]
         semester.append(step(f"u-{oid}", "unit", oid, e["name"], why, guide_id=e.get("guide_id"),
                              sources=https_links(e.get("sources", []))))
@@ -84,8 +86,8 @@ def build_plan(*, stamp_topics, reflections, trials, interests, persona, session
     kontribusi = ladder.get("kontribusi", {})
     year = []
     for cid in kontribusi.get("committees", []):
-        e = committees[cid]
-        if e.get("recruitment_status") == "ditutup":
+        e = committees.get(cid)
+        if not e or e.get("recruitment_status") == "ditutup":
             continue
         why = [f"Peran yang bisa dicoba: {kontribusi['role_hint']}"]
         if e.get("typical_window"):

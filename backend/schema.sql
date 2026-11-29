@@ -112,3 +112,19 @@ create table if not exists buddy_reports(
 -- Jalur hapus akun tanpa masuk sudah dihapus; bersihkan sisa data lamanya.
 drop table if exists deletion_codes;
 delete from auth_throttle where key like 'recover:%';
+
+create table if not exists ai_consent(user_id integer primary key references users on delete cascade, version text not null, given integer not null);
+create table if not exists persona_results(user_id integer primary key references users on delete cascade, payload text not null, created integer not null);
+create table if not exists path_plans(user_id integer primary key references users on delete cascade, payload text not null, created integer not null);
+create table if not exists path_steps(user_id integer not null references users on delete cascade, step_key text not null, state text not null, primary key(user_id, step_key));
+create table if not exists ai_usage(user_id integer not null references users on delete cascade, kind text not null, day text not null, total integer not null, primary key(user_id, kind, day));
+create table if not exists ai_budget(day text primary key, calls integer not null);
+create table if not exists ai_cache(hash text primary key, payload text not null, created integer not null);
+
+create table if not exists trial_lessons(id integer primary key, slug text not null unique, content text not null, provider_id integer references orgs on delete set null);
+create table if not exists trial_attempts(user_id integer not null references users on delete cascade,
+    lesson_id integer not null references trial_lessons, rating integer not null check(rating between 1 and 5),
+    signals text not null, note text not null, finished_at integer not null, primary key(user_id, lesson_id));
+create table if not exists ai_meter(user_id integer not null references users on delete cascade, day text not null,
+    model text not null, calls integer not null, input_tokens integer not null, output_tokens integer not null,
+    latency_ms integer not null, primary key(user_id, day, model));

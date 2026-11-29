@@ -8,6 +8,7 @@ from app import app
 import test_capacity
 import test_dashboard
 import test_flow
+import test_trial_production
 
 
 @contextmanager
@@ -30,6 +31,12 @@ class PostgresIntegration(unittest.TestCase):
     def setUp(self):
         url = self.enterContext(postgres_test_database(os.environ["UNITRY_TEST_POSTGRES_URL"]))
         self.enterContext(patch.dict(app.config, DATABASE_URL=url, TESTING=True))
+
+    def test_trial_seed_attempt_privacy_and_passport(self):
+        test_trial_production.TrialProduction("test_trial_lifecycle").debug()
+
+    def test_concurrent_persona_quota(self):
+        test_trial_production.TrialProduction("test_concurrent_persona_quota").debug()
 
     def test_booking_capacity(self):
         test_capacity.CapacityTest("test_twenty_students_compete_for_five_places").debug()

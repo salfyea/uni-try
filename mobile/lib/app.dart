@@ -120,7 +120,7 @@ Repositories httpRepositories(ApiClient api, {LocalStore? local}) =>
       directory: HttpDirectoryRepository(api),
       openHouses: HttpOpenHouseRepository(api),
       buddies: HttpBuddyRepository(api),
-      trials: LocalTrialRepository(rootBundle, local ?? MemoryLocalStore()),
+      trials: HttpTrialRepository(api),
       persona: HttpPersonaRepository(api),
       paths: HttpPathRepository(api, local ?? MemoryLocalStore()),
     );
