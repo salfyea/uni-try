@@ -1,124 +1,130 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UniTRY — coba dulu, gabung belakangan</title>
+<title>UniTRY: coba dulu, gabung belakangan</title>
 <meta name="description" content="UniTRY mempertemukan mahasiswa ITB dengan unit lewat sesi coba 20 sampai 60 menit. Bukan seleksi, tanpa komitmen di awal.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --cream:#f3ede0; --ink:#1b2a4a; --navy:#16213f; --navy-deep:#0f1830;
-  --blue:#4f7cc9; --gold:#e8a33d; --brown:#6b4a2b; --line:#1b2a4a;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 "Segoe UI",sans-serif;transition:background .4s,color .4s}
-h1,h2,h3,.pixel{font-family:"Pixelify Sans",monospace;line-height:1.2}
-a{color:inherit}
-.wrap{max-width:68rem;margin:auto;padding:0 1.25rem}
-nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem}
-nav .pixel{font-size:1.4rem;font-weight:700}
-nav .links{display:flex;gap:1.5rem;align-items:center;font-size:.95rem}
-nav .links a{text-decoration:none}
-.hero{background:linear-gradient(180deg,#7ec8f2,#bfe3fb);padding:2.5rem 0 3rem;transition:background .4s}
-body.night .hero{background:linear-gradient(180deg,#0f1830,#1c2b52)}
-body.night{background:#0c1324;color:#eef1fb}
-body.night nav .pixel{color:#eef1fb}
-.hero-inner{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:2rem;align-items:start}
-@media (max-width:760px){.hero-inner{grid-template-columns:1fr}}
-.card{background:var(--cream);border:3px solid var(--navy);border-radius:4px;padding:1.75rem;box-shadow:6px 6px 0 rgba(0,0,0,.15)}
-body.night .card{background:#1a2342;border-color:#3a4a7a;color:#eef1fb}
-.card .eyebrow{font-size:.85rem;letter-spacing:.04em;opacity:.75;margin:0 0 .3rem}
-.card h1{font-size:2rem;margin:0 0 .75rem}
-.card p{margin:0 0 1.25rem}
-.scene{min-height:260px;border-radius:4px;background:repeating-linear-gradient(135deg,#4f9b57,#4f9b57 18px,#469150 18px,#469150 36px);display:flex;align-items:flex-end;justify-content:center;padding:1.5rem;position:relative;overflow:hidden}
-body.night .scene{background:repeating-linear-gradient(135deg,#16321f,#16321f 18px,#102719 18px,#102719 36px)}
-.scene .tree{font-size:5rem;filter:drop-shadow(2px 4px 0 rgba(0,0,0,.2))}
-.btn{display:inline-block;font:inherit;font-weight:600;padding:.75rem 1.1rem;border-radius:4px;border:2px solid var(--navy);background:var(--brown);color:#fff;text-decoration:none;cursor:pointer;margin:.25rem .4rem .25rem 0}
-.btn.secondary{background:var(--cream);color:var(--ink)}
-body.night .btn.secondary{background:#1a2342;color:#eef1fb;border-color:#3a4a7a}
-.btn.gold{background:var(--gold);color:var(--navy)}
-section{padding:3rem 0}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:1.75rem}
-@media (max-width:760px){.steps{grid-template-columns:1fr 1fr}}
-.step .num{display:inline-flex;align-items:center;justify-content:center;width:1.8rem;height:1.8rem;border-radius:3px;background:var(--navy);color:#fff;font-family:"Pixelify Sans";font-size:.95rem}
-body.night .step .num{background:var(--gold);color:var(--navy)}
-.step h3{font-size:1.1rem;margin:.6rem 0 .4rem}
-.step p{margin:0;font-size:.92rem;opacity:.85}
-.provider{background:var(--navy);color:#fff;padding:3rem 0}
-.provider .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
-@media (max-width:760px){.provider .wrap{grid-template-columns:1fr}}
-.provider h2{font-size:1.6rem}
-.provider ul{padding-left:1.1rem;margin:1rem 0}
-.provider li{margin:.4rem 0}
-.mock{background:#0f1830;border:2px solid #3a4a7a;border-radius:4px;padding:1.25rem;font-size:.85rem}
-.mock .label{opacity:.6;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
-footer{padding:1.5rem 1.25rem;font-size:.85rem;opacity:.75;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
-.placeholder{opacity:.6;font-style:italic}
-</style></head>
-<body>
-<nav>
-  <span class="pixel">Uni<span style="color:var(--blue)">TRY</span></span>
-  <span class="links">
-    <a href="#cara-kerja">Cara kerjanya</a>
-    <a href="#untuk-unit">Untuk unit</a>
-    <a class="btn secondary" href="/dashboard" style="margin:0">Masuk</a>
-  </span>
-</nav>
+<meta name="theme-color" content="#6ec6f5">
+<link rel="icon" href="/assets/tri.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/PixelifySans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/landing.css?v=2">
+</head>
+<body data-time="day">
+<a class="skip" href="#isi">Lewati ke konten</a>
 
-<div class="hero">
-  <div class="wrap hero-inner">
-    <div class="card">
-      <p class="eyebrow" id="greeting">Selamat datang, petualang</p>
-      <h1>Coba dulu, gabung belakangan.</h1>
-      <p>UniTRY mempertemukan mahasiswa ITB dengan unit lewat sesi coba 20 sampai 60 menit. Bukan seleksi, tanpa komitmen di awal.</p>
-      <a class="btn" href="/app">Aku mahasiswa</a>
-      <a class="btn secondary" href="#untuk-unit">Aku pengurus unit</a>
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="UniTRY, beranda"><img src="/assets/tri-happy.svg" alt=""><span>Uni<b>TRY</b></span></a>
+  <nav class="nav-right" aria-label="Utama">
+    <a class="nav-link" href="#sehari">Sehari di kampus</a>
+    <a class="nav-link" href="#untuk-unit">Untuk unit</a>
+    <a class="nav-cta" href="/app/">Coba UniTRY</a>
+  </nav>
+</header>
+
+<main id="isi">
+<div class="hero" id="atas">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="wrap hero-copy">
+    <p class="label" id="greeting" style="color:var(--hero-muted)">Selamat datang, petualang</p>
+    <h1>Coba dulu, <em>gabung</em> belakangan.</h1>
+    <p class="lead">UniTRY mempertemukan mahasiswa ITB dengan unit kegiatan lewat sesi coba 20 sampai 60 menit. Bukan seleksi, tanpa komitmen di awal.</p>
+    <div class="hero-actions">
+      <a class="btn" href="/app/">Aku mahasiswa</a>
+      <a class="btn ghost" href="#untuk-unit">Aku pengurus unit</a>
     </div>
-    <div class="scene"><span class="tree">🌳</span></div>
   </div>
+  <img class="tri" src="/assets/tri-happy.svg" alt="" aria-hidden="true">
+  <button class="time-toggle" id="timeToggle" type="button" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="timeLabel">Siang di kampus</span></button>
 </div>
 
-<section id="cara-kerja" class="wrap">
-  <h2>Dari penasaran sampai yakin</h2>
-  <p>Poster dan stand OHU cuma bisa cerita. Di UniTRY kamu ikut sebentar, ketemu anggotanya, lalu putuskan sendiri.</p>
-  <div class="steps">
-    <div class="step"><span class="num">1</span><h3>Temukan</h3><p>Pilih kampusmu. Sprint yang muncul makin pas seiring kamu membuka dan ikut sesi.</p></div>
-    <div class="step"><span class="num">2</span><h3>Coba</h3><p>Ikut satu sesi singkat bareng anggota unit. Kuotanya kecil supaya kamu benar-benar ngobrol, bukan cuma nonton.</p></div>
-    <div class="step"><span class="num">3</span><h3>Refleksi</h3><p>Empat pertanyaan singkat setelah hadir. Jawabanmu juga membantu unit memperbaiki sesinya.</p></div>
-    <div class="step"><span class="num">4</span><h3>Putuskan</h3><p>Gabung, coba unit lain, atau berhenti dulu. Ketiganya sah, yang penting kamu tahu rasanya.</p></div>
+<div class="wrap">
+  <div class="chips reveal" aria-label="Isi aplikasi">
+    <div class="chip"><span class="icon"><canvas width="8" height="8" data-icon="map"></canvas></span><div><span class="label">Peta Minat</span><strong>Lihat unit yang cocok denganmu</strong></div></div>
+    <div class="chip"><span class="icon"><canvas width="8" height="8" data-icon="story"></canvas></span><div><span class="label">Cari lewat cerita</span><strong>Tulis apa yang kamu suka</strong></div></div>
+    <div class="chip"><span class="icon"><canvas width="8" height="8" data-icon="stamp"></canvas></span><div><span class="label">Passport</span><strong>Kumpulkan stempel tiap mencoba</strong></div></div>
+    <div class="chip"><span class="icon"><canvas width="8" height="8" data-icon="flag"></canvas></span><div><span class="label">Kalender oprec</span><strong>Jangan sampai ketinggalan</strong></div></div>
+    <div class="chip"><span class="icon"><canvas width="8" height="8" data-icon="booth"></canvas></span><div><span class="label">Open House Unit</span><strong>Pindai booth, dapat stempel</strong></div></div>
+    <div class="chip"><span class="icon"><canvas width="8" height="8" data-icon="buddy"></canvas></span><div><span class="label">Teman kegiatan</span><strong>Datang bareng, kalau kamu mau</strong></div></div>
   </div>
-</section>
+  <p class="chips-note reveal"><span aria-hidden="true">📍</span> Ganesha, Jatinangor, dan Cirebon <b>·</b> unit dan kepanitiaan dari direktori ITB</p>
 
-<section id="untuk-unit" class="provider">
+  <section id="kenapa">
+    <p class="label kicker reveal">Kenapa UniTRY</p>
+    <h2 class="big reveal">Poster dan stand cuma bisa cerita. <span class="soft">Rasanya baru ketahuan kalau dicoba.</span></h2>
+    <p class="sub reveal">Banyak mahasiswa tertarik tapi ragu: takut tidak cocok, takut tidak diterima, takut terikat. Jadi di sini kamu cukup datang sebentar.</p>
+    <div class="compare reveal">
+      <div class="row before"><span class="label">Biasanya</span><strong>Daftar dulu, baru tahu cocok atau tidak.</strong></div>
+      <div class="row after"><span class="label">Di UniTRY</span><strong>Ikut satu sesi singkat, ngobrol dengan anggotanya, lalu putuskan sendiri.</strong></div>
+    </div>
+  </section>
+
+  <section id="sehari">
+    <p class="label kicker reveal">Sehari di kampus</p>
+    <h2 class="big reveal">Dari penasaran <span class="soft">sampai yakin, dalam satu hari.</span></h2>
+    <div class="day reveal" role="list">
+      <div class="stop" role="listitem"><time>09.00</time><div class="box"><b>Buka Peta Minat</b><span>Ceritakan apa yang kamu suka; unit yang cocok muncul beserta alasannya.</span></div></div>
+      <div class="stop" role="listitem"><time>12.30</time><div class="box"><b>Pesan satu sesi</b><span>Kuotanya kecil. Kalau penuh, masuk daftar tunggu dan kursi datang otomatis.</span></div></div>
+      <div class="stop" role="listitem"><time>15.00</time><div class="box"><b>Ikut dan ngobrol</b><span>Pindai QR di lokasi. Kehadiranmu tercatat dan stempel pertama masuk Passport.</span></div></div>
+      <div class="stop" role="listitem"><time>16.10</time><div class="box"><b>Refleksi empat pertanyaan</b><span>Cocok atau belum? Jawabanmu juga membantu unit memperbaiki sesinya.</span></div></div>
+      <div class="stop" role="listitem"><time>Malam</time><div class="box"><b>Putuskan</b><span>Gabung, coba unit lain, atau berhenti dulu. Ketiganya sah.</span></div></div>
+    </div>
+  </section>
+
+  <section id="cara-kerja">
+    <p class="label kicker reveal">Cara kerjanya</p>
+    <h2 class="big reveal">Empat langkah, <span class="soft">tanpa tekanan.</span></h2>
+    <div class="steps reveal">
+      <div class="step"><h3>Temukan</h3><p>Pilih kampusmu. Rekomendasi makin pas seiring kamu membuka dan mengikuti sesi.</p></div>
+      <div class="step"><h3>Coba</h3><p>Sesi 20 sampai 60 menit bareng anggota unit, dengan kuota kecil supaya benar-benar ngobrol.</p></div>
+      <div class="step"><h3>Refleksi</h3><p>Empat pertanyaan singkat setelah hadir, untuk memahami kecocokanmu.</p></div>
+      <div class="step"><h3>Putuskan</h3><p>Gabung, coba unit lain, atau berhenti dulu. Yang penting kamu tahu rasanya.</p></div>
+    </div>
+  </section>
+</div>
+
+<section id="untuk-unit" class="units">
   <div class="wrap">
-    <div>
-      <h2>Untuk pengurus unit: kenalkan unitmu lewat pengalaman</h2>
-      <p>Isi satu form singkat untuk membuat Sprint: judul, jadwal, kuota, dan lokasi. Begitu diterbitkan, kuota, daftar peserta, dan absen ada di satu tempat.</p>
+    <div class="reveal">
+      <p class="label kicker" style="color:#8fa0d6">Untuk pengurus unit</p>
+      <h2>Kenalkan unitmu lewat pengalaman.</h2>
       <ul>
-        <li>Atur sesi di Ganesha atau Jatinangor dengan kuota yang tidak bisa jebol</li>
-        <li>Centang hadir, peserta langsung dapat stempel</li>
+        <li>Buat Sprint dari satu formulir singkat, atau tempel caption Instagram dan biarkan formulirnya terisi</li>
+        <li>Kuota yang tidak bisa jebol, daftar tunggu otomatis, dan absen dengan QR</li>
+        <li>Booth Open House dengan QR yang berganti tiap 20 detik, dan daftar mahasiswa yang memang ingin dihubungi</li>
         <li>Lihat siapa yang mau lanjut setelah mencoba</li>
       </ul>
       <a class="btn gold" href="/dashboard">Masuk dashboard unit</a>
     </div>
-    <div class="mock">
-      <p class="label">Draf Sprint</p>
-      <p>Judul<br><strong class="placeholder">[diisi di form]</strong></p>
-      <p>Waktu<br><strong class="placeholder">[diisi di form]</strong></p>
-      <p>Lokasi<br><strong class="placeholder">[diisi di form]</strong></p>
+    <div class="panel reveal" aria-hidden="true">
+      <span class="label">Contoh tampilan dashboard</span>
+      <div class="bar"><canvas class="qr" id="qrDeco" width="21" height="21"></canvas><div><p><b>UKM Robotika</b></p><p>QR berganti tiap 20 detik, jadi foto QR tidak bisa dipakai nanti.</p></div></div>
+      <span class="label">Peminat</span>
+      <div class="bar"><i style="width:68%"></i><span>mahasiswa yang menekan "Tertarik"</span></div>
     </div>
   </div>
 </section>
 
-<footer class="wrap">
-  <span>UniTRY adalah proyek tim Negara Kita Darurat! untuk STACK 2026 by GDGoC ITB, bukan layanan resmi ITB.</span>
-  <a href="#top">Kembali ke atas</a>
-</footer>
+<div class="wrap">
+  <section id="tanya">
+    <p class="label kicker reveal">Pertanyaan umum</p>
+    <h2 class="big reveal">Masih ragu? <span class="soft">Wajar.</span></h2>
+    <div class="faq reveal">
+      <details><summary>Apakah ini seleksi?</summary><p>Bukan. Sesi coba bukan penilaian dan tidak ada yang dipilih atau dicoret. Tujuannya supaya kamu tahu rasanya sebelum memutuskan.</p></details>
+      <details><summary>Apakah gratis?</summary><p>Biaya kegiatan ditentukan tiap unit dan selalu tertulis jelas sebelum kamu mendaftar. Banyak sesi gratis.</p></details>
+      <details><summary>Data apa yang dibagikan ke unit?</summary><p>Emailmu hanya terlihat oleh unit kalau kamu sendiri menekan "Tertarik" di booth, atau saat kamu terdaftar di sesi mereka. Di fitur Teman kegiatan, hanya nama panggilan yang tampil, dan kontak baru terbuka kalau kalian sama-sama setuju.</p></details>
+      <details><summary>Apakah ini layanan resmi ITB?</summary><p>Bukan. UniTRY adalah proyek mahasiswa. Data unit dan kepanitiaan diambil dari direktori publik, dan unit contoh diberi tanda "(contoh)".</p></details>
+    </div>
+  </section>
 
-<script>
-  var hour = new Date().getHours();
-  var night = hour < 6 || hour >= 18;
-  if (night) document.body.classList.add('night');
-  document.getElementById('greeting').textContent = 'Selamat ' + (night ? 'malam' : 'pagi') + ', petualang';
-</script>
+  <section class="final">
+    <h2 class="big reveal">Satu sesi saja <span class="soft">sudah cukup untuk mulai.</span></h2>
+    <div class="hero-actions reveal"><a class="btn" href="/app/">Aku mahasiswa, ayo coba</a><a class="btn gold" href="/dashboard">Aku pengurus unit</a></div>
+  </section>
+
+  <footer>
+    <span>UniTRY adalah proyek tim Negara Kita Darurat! untuk STACK 2026 by GDGoC ITB, bukan layanan resmi ITB.</span>
+    <a href="#atas">Kembali ke atas</a>
+  </footer>
+</div>
+</main>
+
+<script type="module" src="/assets/landing.js?v=2"></script>
 </body></html>

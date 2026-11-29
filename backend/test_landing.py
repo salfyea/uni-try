@@ -1,0 +1,63 @@
+import re
+import unittest
+from pathlib import Path
+
+from app import app
+
+ASSETS = Path(__file__).parent / "public" / "assets"
+
+
+class LandingPage(unittest.TestCase):
+    def setUp(self):
+        self.client = app.test_client()
+        self.html = self.client.get("/").get_data(as_text=True)
+
+    def test_it_renders_and_keeps_the_team_credit_and_disclaimer(self):
+        self.assertEqual(self.client.get("/").status_code, 200)
+        self.assertIn("Coba dulu,", self.html)
+        self.assertIn("bukan layanan resmi ITB", self.html)
+        self.assertIn("proyek tim Negara Kita Darurat!", self.html)
+
+    def test_every_local_asset_it_references_exists(self):
+        refs = re.findall(r'(?:href|src)="(/assets/[^"?#]+)', self.html)
+        self.assertTrue(refs)
+        for ref in refs:
+            self.assertTrue((ASSETS / ref.removeprefix("/assets/")).exists(), ref)
+            self.assertEqual(self.client.get(ref).status_code, 200, ref)
+
+    def test_no_inline_script_or_style_and_no_third_party_hosts(self):
+        self.assertEqual(re.findall(r"<script[^>]*>", self.html), ['<script type="module" src="/assets/landing.js?v=2">'])
+        self.assertNotIn("<style", self.html)
+        self.assertNotIn("onclick=", self.html)
+        hosts = set(re.findall(r'(?:href|src)="https?://([^/"]+)', self.html))
+        self.assertEqual(hosts, set())  # font dan gambar semuanya dari origin sendiri
+
+    def test_both_audiences_have_a_way_in(self):
+        self.assertIn('href="/app/"', self.html)
+        self.assertIn('href="/dashboard"', self.html)
+        for path in ("/app/", "/dashboard"):
+            self.assertIn(self.client.get(path).status_code, (200, 301, 302, 308), path)
+
+    def test_headings_and_landmarks_for_accessibility(self):
+        self.assertEqual(self.html.count("<h1"), 1)
+        self.assertIn('<main id="isi">', self.html)
+        self.assertIn('class="skip"', self.html)
+        # Adegan dan hiasan tidak dibacakan pembaca layar.
+        self.assertIn('<canvas id="scene" aria-hidden="true">', self.html)
+        self.assertNotRegex(self.html, r"<img(?![^>]*alt=)")
+
+    def test_claims_stay_honest_no_invented_numbers(self):
+        # Halaman ini tidak boleh memasang angka pengguna atau pencapaian yang tidak ada.
+        self.assertNotRegex(self.html, r"\d[\d.,]*\s*(?:\+|ribu|juta)?\s*(?:mahasiswa|pengguna|unit)\b(?!\s*(?:yang|,|\.))")
+        self.assertIn("Contoh tampilan dashboard", self.html)
+
+    def test_script_has_reduced_motion_and_no_external_calls(self):
+        script = (ASSETS / "landing.js").read_text(encoding="utf-8")
+        self.assertIn("prefers-reduced-motion", script)
+        self.assertNotIn("fetch(", script)
+        self.assertNotIn("innerHTML", script)
+        self.assertNotRegex(script, r"https?://")
+
+
+if __name__ == "__main__":
+    unittest.main()
