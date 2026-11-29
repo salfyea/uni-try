@@ -2,6 +2,11 @@
 
 Format: tanggal, keputusan, alasan, siapa yang memutuskan.
 
+## 2026-11-30: Cukup GEMINI_API_KEY
+- **Keputusan:** di endpoint Google, backend menerima `GEMINI_API_KEY` bila `LLM_API_KEY` kosong, dan memakai `gemini-3.5-flash-lite` bila `LLM_MODEL` kosong.
+- **Alasan:** kunci di Vercel sudah bernama `GEMINI_API_KEY`. Model dipilih karena berstatus stabil dan paling hemat di dokumentasi Google per 30 Nov.
+- **Diminta oleh:** salfyea; model dipilih saat implementasi. **Menunggu PM:** konfirmasi model, batas pengeluaran, dan tier. Menurut halaman harga Google, data di tier gratis dipakai untuk memperbaiki produk, dan layar persetujuan AI belum menyebut hal itu.
+
 ## 2026-11-29: Backend v3 diambil alih Danar
 
 Skema Trial, Persona dan Jalur dibuat oleh satu perintah init-db. Data per pengguna mengikuti penghapusan akun melalui foreign key. Consent AI versi v2 diperlukan untuk pemrosesan luar. Passport lama hanya membaca stempel sesi; klien yang mendukung Trial meminta include=trial.

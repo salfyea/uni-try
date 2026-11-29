@@ -11,6 +11,7 @@ import urllib.request
 
 log = logging.getLogger(__name__)
 DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
 
 class LLMUnavailable(Exception):
@@ -34,13 +35,26 @@ def setting(name, default):
         return float(default)
 
 
+def base_url():
+    return (os.getenv("LLM_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
+
+
+def credentials():
+    """Kunci dan model. Di endpoint bawaan (Google), GEMINI_API_KEY saja sudah cukup; ke penyedia
+    lain kunci Gemini tidak pernah ikut terkirim."""
+    key, model = os.getenv("LLM_API_KEY", ""), os.getenv("LLM_MODEL", "")
+    if base_url() == DEFAULT_BASE_URL.rstrip("/"):
+        key, model = key or os.getenv("GEMINI_API_KEY", ""), model or DEFAULT_MODEL
+    return key, model
+
+
 def complete_json(system, user, validate, timeout=None, reserve=None, record=None):
     """Meminta jawaban JSON lewat endpoint kompatibel OpenAI dalam satu tenggat total. `validate`
     mengembalikan objek bersih atau None; hanya keluaran rusak yang dicoba ulang, bukan timeout."""
-    key, model = os.getenv("LLM_API_KEY", ""), os.getenv("LLM_MODEL", "")
+    key, model = credentials()
     if not key or not model:
-        raise LLMUnavailable("LLM_API_KEY atau LLM_MODEL belum diisi")
-    url = os.getenv("LLM_BASE_URL", DEFAULT_BASE_URL).rstrip("/") + "/chat/completions"
+        raise LLMUnavailable("kunci atau model AI belum diisi")
+    url = base_url() + "/chat/completions"
     deadline = time.monotonic() + (timeout or setting("LLM_TIMEOUT_SECONDS", "12"))
     payload = {"model": model, "response_format": {"type": "json_object"},
                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}

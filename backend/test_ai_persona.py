@@ -12,7 +12,7 @@ SIGNALS = {"terstruktur": 3, "kolaboratif": 1}
 
 class LlmModule(unittest.TestCase):
     def test_without_key_the_llm_is_unavailable(self):
-        with patch.dict("os.environ", {"LLM_API_KEY": "", "LLM_MODEL": ""}):
+        with patch.dict("os.environ", {"LLM_API_KEY": "", "LLM_MODEL": "", "GEMINI_API_KEY": ""}):
             with self.assertRaises(llm.LLMUnavailable):
                 llm.complete_json("s", "u", validate=lambda d: d)
 
