@@ -98,6 +98,7 @@ class _TicketBody extends StatelessWidget {
     final canCancel = active && now.isBefore(s.startsAt);
     final canScan = active && b.attendedAt == null && s.isCheckinOpen(now);
     final canReflect = b.attendedAt != null && !now.isBefore(s.endsAt);
+    final canBuddy = active && b.attendedAt == null && now.isBefore(s.endsAt);
     final text = Theme.of(context).textTheme;
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -182,6 +183,12 @@ class _TicketBody extends StatelessWidget {
               loader.load();
             },
             child: const Text('Scan check-in'),
+          ),
+        if (canBuddy)
+          OutlinedButton(
+            key: const Key('open-buddy'),
+            onPressed: () => context.push('/buddy/${s.id}'),
+            child: const Text('Cari teman datang'),
           ),
         if (canReflect)
           FilledButton(

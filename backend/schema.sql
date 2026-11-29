@@ -83,3 +83,29 @@ create table if not exists waitlist(
     joined integer not null,
     primary key(session_id, user_id)
 );
+
+create table if not exists buddy_posts(
+    id integer primary key,
+    session_id integer not null references sessions on delete cascade,
+    user_id integer not null references users on delete cascade,
+    alias text not null,
+    note text not null default '',
+    contact text not null default '',
+    created integer not null,
+    unique(session_id, user_id)
+);
+create table if not exists buddy_requests(
+    id integer primary key,
+    session_id integer not null references sessions on delete cascade,
+    from_user integer not null references users on delete cascade,
+    to_user integer not null references users on delete cascade,
+    status text not null default 'pending' check(status in ('pending','accepted','declined')),
+    created integer not null,
+    unique(session_id, from_user, to_user)
+);
+create table if not exists buddy_reports(
+    post_id integer not null references buddy_posts on delete cascade,
+    user_id integer not null references users on delete cascade,
+    created integer not null,
+    primary key(post_id, user_id)
+);

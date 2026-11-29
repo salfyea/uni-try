@@ -7,6 +7,7 @@ import 'core/clock.dart';
 import 'core/scanner.dart';
 import 'core/router/app_router.dart';
 import 'data/booking_repository.dart';
+import 'data/buddy_repository.dart';
 import 'data/catalog_repository.dart';
 import 'data/directory_repository.dart';
 import 'data/mock/mock_store.dart';
@@ -37,6 +38,7 @@ class Repositories {
     required this.passport,
     required this.directory,
     required this.openHouses,
+    required this.buddies,
   });
 
   final ProfileRepository profile;
@@ -46,6 +48,7 @@ class Repositories {
   final PassportRepository passport;
   final DirectoryRepository directory;
   final OpenHouseRepository openHouses;
+  final BuddyRepository buddies;
 
   Repositories copyWith({
     ProfileRepository? profile,
@@ -55,6 +58,7 @@ class Repositories {
     PassportRepository? passport,
     DirectoryRepository? directory,
     OpenHouseRepository? openHouses,
+    BuddyRepository? buddies,
   }) => Repositories(
     profile: profile ?? this.profile,
     recommendations: recommendations ?? this.recommendations,
@@ -63,6 +67,7 @@ class Repositories {
     passport: passport ?? this.passport,
     directory: directory ?? this.directory,
     openHouses: openHouses ?? this.openHouses,
+    buddies: buddies ?? this.buddies,
   );
 }
 
@@ -75,6 +80,7 @@ Repositories mockRepositories(MockStore store, {Clock clock = DateTime.now}) =>
       passport: FakePassportRepository(store),
       directory: FakeDirectoryRepository(store),
       openHouses: FakeOpenHouseRepository(clock: clock),
+      buddies: FakeBuddyRepository(),
     );
 
 Repositories httpRepositories(ApiClient api) => Repositories(
@@ -85,6 +91,7 @@ Repositories httpRepositories(ApiClient api) => Repositories(
   passport: HttpPassportRepository(api),
   directory: HttpDirectoryRepository(api),
   openHouses: HttpOpenHouseRepository(api),
+  buddies: HttpBuddyRepository(api),
 );
 
 class UniTryApp extends StatefulWidget {

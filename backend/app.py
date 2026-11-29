@@ -544,6 +544,9 @@ def erase_account(uid):
     for table in ("reflections","attendance_times","bookings","waitlist","preferences","profiles","activity_events",
                   "reports","notifications","booth_visits","verification","deletion_codes","withdrawals","tokens","consent"):
         conn.execute(f"delete from {table} where user_id=?", (uid,))
+    conn.execute("delete from buddy_requests where from_user=? or to_user=?", (uid, uid))
+    conn.execute("delete from buddy_reports where user_id=?", (uid,))
+    conn.execute("delete from buddy_posts where user_id=?", (uid,))
     conn.execute("delete from qr_attempts where user_id=?", (uid,))
     account = conn.execute("select email from users where id=?", (uid,)).fetchone()
     if account and not g.get("throttle_off"):
@@ -1041,6 +1044,7 @@ def book(sid):
             if rows("select 1 from bookings where session_id=? and user_id=? and attended=1",args):
                 abort(409,"Kehadiran sudah tercatat.")
             db().execute("delete from bookings where session_id=? and user_id=?", args)
+            clear_buddy(sid, g.uid)
             promote_waitlist(sid)
         elif not db().execute("select 1 from bookings where session_id=? and user_id=?", args).fetchone():
             used = db().execute("select count(*) as used from bookings where session_id=?", (sid,)).fetchone()["used"]
@@ -1506,6 +1510,191 @@ def my_booth_visits():
                     where v.user_id=? order by v.at desc""", (g.uid,))
     return jsonify([dict(booth_id=v["booth_id"], open_house_id=v["oid"], open_house=v["title"], provider=dict(id=v["org_id"], name=v["name"]),
                          category=provider_category(v["org_id"]), visited_at=iso(v["at"]), interested=bool(v["interested"])) for v in found])
+
+
+BUDDY_PENDING_LIMIT = 5   # ajakan yang menunggu jawaban sekaligus, per orang
+BUDDY_HIDE_AT = 3         # laporan dari tiga orang berbeda menyembunyikan kartu
+
+
+def buddy_text(data, key, limit, required=True):
+    """Alias dan catatan tampil ke orang lain sebelum mereka saling setuju, jadi tidak boleh memuat
+    tautan, email, atau nomor telepon. Kontak dititipkan terpisah dan baru terbuka setelah saling setuju."""
+    value = data.get(key)
+    if value is None or value == "":
+        if required:
+            abort(400, f"invalid {key}")
+        return ""
+    if not isinstance(value, str):
+        abort(400, f"invalid {key}")
+    value = " ".join("".join(ch for ch in value if ch.isprintable() or ch.isspace()).split())
+    if len(value) > limit or (required and not value):
+        abort(400, f"invalid {key}")
+    squeezed = re.sub(r"[\s.\-]", "", value.lower())
+    if "@" in value or "http" in squeezed or "www" in squeezed or re.search(r"\d{7,}", squeezed):
+        abort(400, "Jangan menulis tautan, email, atau nomor telepon di sini. Kontak dititipkan di kolom kontak.")
+    return value
+
+
+def buddy_gate(sid):
+    """Hanya yang terdaftar di sesi yang belum selesai, dan bukan akun demo yang dipakai bersama."""
+    if is_demo(g.uid):
+        abort(403, "Akun demo tidak bisa memakai fitur teman kegiatan.")
+    session = session_row(sid)
+    cancelled = db().execute("select 1 from cancellations where session_id=?", (sid,)).fetchone()
+    if not session["published"] or cancelled or session["ends"] <= time.time():
+        abort(409, "Sesi ini sudah tidak membuka pencarian teman.")
+    if not db().execute("select 1 from bookings where session_id=? and user_id=?", (sid, g.uid)).fetchone():
+        abort(403, "Daftar ke sesi ini dahulu.")
+    return session
+
+
+def buddy_post(pid):
+    post = db().execute("select * from buddy_posts where id=?", (pid,)).fetchone()
+    if not post:
+        abort(404, "Kartu tidak ditemukan.")
+    return post
+
+
+def buddy_hidden(pid):
+    return db().execute("select count(*) as n from buddy_reports where post_id=?", (pid,)).fetchone()["n"] >= BUDDY_HIDE_AT
+
+
+def clear_buddy(sid, uid):
+    db().execute("delete from buddy_requests where session_id=? and (from_user=? or to_user=?)", (sid, uid, uid))
+    db().execute("delete from buddy_posts where session_id=? and user_id=?", (sid, uid))
+
+
+@app.get("/api/sessions/<int:sid>/buddies")
+@authenticated
+def buddies(sid):
+    buddy_gate(sid)
+    mine = db().execute("select * from buddy_posts where session_id=? and user_id=?", (sid, g.uid)).fetchone()
+    candidates = db().execute("""select p.* from buddy_posts p join bookings b on b.session_id=p.session_id and b.user_id=p.user_id
+                                 where p.session_id=? and p.user_id!=? order by p.created, p.id""", (sid, g.uid)).fetchall()
+    candidates = [p for p in candidates if not buddy_hidden(p["id"])
+                  and not db().execute("select 1 from buddy_reports where post_id=? and user_id=?", (p["id"], g.uid)).fetchone()]
+    result = dict(mine=None, others=[], others_count=len(candidates))
+    if not mine:
+        return result, 200, {"Cache-Control": "no-store"}
+    result["mine"] = dict(id=mine["id"], alias=mine["alias"], note=mine["note"], contact=mine["contact"])
+    for post in candidates:
+        theirs = db().execute("select * from buddy_requests where session_id=? and from_user=? and to_user=?", (sid, post["user_id"], g.uid)).fetchone()
+        sent = db().execute("select * from buddy_requests where session_id=? and from_user=? and to_user=?", (sid, g.uid, post["user_id"])).fetchone()
+        state, request_id = "none", None
+        if (theirs and theirs["status"] == "accepted") or (sent and sent["status"] == "accepted"):
+            state = "matched"
+        elif theirs and theirs["status"] == "declined":
+            continue  # kamu sudah menolaknya; tidak ditawarkan lagi
+        elif theirs:
+            state, request_id = "received", theirs["id"]
+        elif sent:
+            state = "sent"  # termasuk yang ditolak: penolakan tidak diberitahukan
+        result["others"].append(dict(id=post["id"], alias=post["alias"], note=post["note"], state=state, request_id=request_id,
+                                     contact=post["contact"] if state == "matched" else ""))
+    return result, 200, {"Cache-Control": "no-store"}
+
+
+@app.route("/api/sessions/<int:sid>/buddy", methods=["PUT", "DELETE"])
+@authenticated
+def buddy_opt(sid):
+    with db():
+        db().execute("begin immediate")
+        if request.method == "DELETE":
+            session_row(sid)
+            clear_buddy(sid, g.uid)
+            return "", 204
+        buddy_gate(sid)
+        data = body()
+        alias = buddy_text(data, "alias", 24)
+        note = buddy_text(data, "note", 80, required=False)
+        contact = data.get("contact")
+        if contact in (None, ""):
+            contact = ""
+        elif not isinstance(contact, str) or len(contact.strip()) > 40 or not contact.strip().isprintable():
+            abort(400, "invalid contact")
+        else:
+            contact = contact.strip()
+        db().execute("""insert into buddy_posts(session_id,user_id,alias,note,contact,created) values (?,?,?,?,?,?)
+                        on conflict(session_id,user_id) do update set alias=excluded.alias,note=excluded.note,contact=excluded.contact""",
+                     (sid, g.uid, alias, note, contact, int(time.time())))
+    return "", 204
+
+
+@app.post("/api/buddy/posts/<int:pid>/request")
+@authenticated
+def buddy_request(pid):
+    with db():
+        db().execute("begin immediate")
+        post = buddy_post(pid)
+        sid = post["session_id"]
+        buddy_gate(sid)
+        if post["user_id"] == g.uid:
+            abort(400, "Tidak bisa mengajak diri sendiri.")
+        if not db().execute("select 1 from buddy_posts where session_id=? and user_id=?", (sid, g.uid)).fetchone():
+            abort(409, "Buat kartumu dulu sebelum mengajak orang lain.")
+        if not db().execute("select 1 from bookings where session_id=? and user_id=?", (sid, post["user_id"])).fetchone() or buddy_hidden(pid):
+            abort(404, "Kartu tidak ditemukan.")
+        if db().execute("""select 1 from buddy_requests where session_id=? and
+                           ((from_user=? and to_user=?) or (from_user=? and to_user=?))""", (sid, g.uid, post["user_id"], post["user_id"], g.uid)).fetchone():
+            abort(409, "Sudah ada ajakan antara kalian berdua.")
+        pending = db().execute("select count(*) as n from buddy_requests where from_user=? and status='pending'", (g.uid,)).fetchone()["n"]
+        if pending >= BUDDY_PENDING_LIMIT:
+            abort(429, f"Tunggu jawaban dulu: maksimal {BUDDY_PENDING_LIMIT} ajakan menunggu.")
+        rid = db().execute("insert into buddy_requests(session_id,from_user,to_user,status,created) values (?,?,?,'pending',?) returning id",
+                           (sid, g.uid, post["user_id"], int(time.time()))).fetchone()["id"]
+    return {"id": rid}, 201
+
+
+@app.put("/api/buddy/requests/<int:rid>")
+@authenticated
+def buddy_answer(rid):
+    accept = body().get("accept")
+    if not isinstance(accept, bool):
+        abort(400, "invalid accept")
+    with db():
+        db().execute("begin immediate")
+        found = db().execute("select * from buddy_requests where id=? and to_user=?", (rid, g.uid)).fetchone()
+        if not found:
+            abort(404, "Ajakan tidak ditemukan.")
+        buddy_gate(found["session_id"])
+        if found["status"] != "pending":
+            abort(409, "Ajakan ini sudah dijawab.")
+        db().execute("update buddy_requests set status=? where id=?", ("accepted" if accept else "declined", rid))
+    return "", 204
+
+
+@app.post("/api/buddy/posts/<int:pid>/report")
+@authenticated
+def buddy_report(pid):
+    with db():
+        db().execute("begin immediate")
+        post = buddy_post(pid)
+        buddy_gate(post["session_id"])
+        if post["user_id"] == g.uid:
+            abort(400, "Tidak bisa melaporkan kartu sendiri.")
+        db().execute("insert into buddy_reports(post_id,user_id,created) values (?,?,?) on conflict do nothing", (pid, g.uid, int(time.time())))
+    return "", 204
+
+
+@app.get("/api/me/buddy")
+@authenticated
+def my_buddy():
+    now = int(time.time())
+    base = """select r.id,r.session_id,r.from_user,r.to_user,s.starts,s.ends,p.title from buddy_requests r
+              join sessions s on s.id=r.session_id join sprints p on p.id=s.sprint_id
+              where (r.from_user=? or r.to_user=?) and s.ends>? """
+    matches, incoming = [], []
+    for item in db().execute(base + "and r.status='accepted' order by s.starts", (g.uid, g.uid, now - 86400)).fetchall():
+        other = item["to_user"] if item["from_user"] == g.uid else item["from_user"]
+        post = db().execute("select alias,contact from buddy_posts where session_id=? and user_id=?", (item["session_id"], other)).fetchone()
+        if post:
+            matches.append(dict(session_id=item["session_id"], activity_title=item["title"], starts_at=iso(item["starts"]),
+                                alias=post["alias"], contact=post["contact"]))
+    for item in db().execute(base + "and r.status='pending' and r.to_user=? order by r.created", (g.uid, g.uid, now, g.uid)).fetchall():
+        post = db().execute("select alias,note from buddy_posts where session_id=? and user_id=?", (item["session_id"], item["from_user"])).fetchone()
+        if post:
+            incoming.append(dict(id=item["id"], session_id=item["session_id"], activity_title=item["title"], alias=post["alias"], note=post["note"]))
+    return {"matches": matches, "incoming": incoming}, 200, {"Cache-Control": "no-store"}
 
 
 @app.get("/api/me/passport")
