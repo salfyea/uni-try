@@ -9,8 +9,6 @@ abstract class AuthRepository {
   Future<void> resendOtp(String email);
   Future<void> withdrawConsent();
   Future<void> deleteAccount(String password);
-  Future<void> requestDeletionCode(String email, String password);
-  Future<void> confirmDeletion(String email, String password, String code);
   Future<String> login(String email, String password);
   Future<String> loginWithSsoItb(String email);
   Future<String> verifySsoTicket(String ticket, String service);
@@ -74,19 +72,6 @@ class HttpAuthRepository implements AuthRepository {
   );
 
   @override
-  Future<void> requestDeletionCode(String email, String password) => _api.post(
-    '/api/auth/deletion-otp',
-    body: {'email': email, 'password': password},
-  );
-
-  @override
-  Future<void> confirmDeletion(String email, String password, String code) =>
-      _api.post(
-        '/api/auth/delete-account',
-        body: {'email': email, 'password': password, 'code': code},
-      );
-
-  @override
   Future<void> logout() => _api.post('/api/auth/logout');
 }
 
@@ -139,18 +124,6 @@ class FakeAuthRepository implements AuthRepository {
 
   @override
   Future<void> deleteAccount(String password) async {}
-
-  @override
-  Future<void> requestDeletionCode(String email, String password) async {}
-
-  @override
-  Future<void> confirmDeletion(
-    String email,
-    String password,
-    String code,
-  ) async {
-    await verify(email, code);
-  }
 
   @override
   Future<void> logout() async {}

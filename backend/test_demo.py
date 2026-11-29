@@ -81,8 +81,9 @@ class DemoAccount(unittest.TestCase):
         for body in ({"password": PASSWORD}, {"password": "wrong-password"}, {}):
             self.assertEqual(self.client.delete("/api/me/account", headers=headers, json=body).status_code, 403)
         self.assertEqual(self.client.delete("/api/me/consent", headers=headers).status_code, 403)
-        self.assertEqual(
-            self.client.post("/api/auth/delete-account", json={"email": DEMO_EMAIL, "password": PASSWORD}).status_code, 403
+        # Jalur hapus tanpa masuk sudah tidak ada, jadi akun demo juga tidak bisa dihapus lewat sana.
+        self.assertIn(
+            self.client.post("/api/auth/delete-account", json={"email": DEMO_EMAIL, "password": PASSWORD}).status_code, (404, 405)
         )
         with app.app_context():
             self.assertIsNotNone(db().execute("select 1 from users where email=?", (DEMO_EMAIL,)).fetchone())

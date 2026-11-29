@@ -110,15 +110,6 @@ class AuthController extends ChangeNotifier {
     await _dropSession();
   });
 
-  Future<bool> requestDeletionCode(String email, String password) =>
-      _run(() => _repo.requestDeletionCode(normalizeEmail(email), password));
-
-  Future<bool> confirmDeletion(String email, String password, String code) =>
-      _run(
-        () =>
-            _repo.confirmDeletion(normalizeEmail(email), password, code.trim()),
-      );
-
   Future<void> logout() async {
     try {
       // Server yang sedang bangun tidak boleh menahan user keluar.
