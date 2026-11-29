@@ -60,12 +60,16 @@ class PersonaMatch {
     required this.kind,
     required this.ref,
     required this.reason,
+    this.name,
   });
 
   /// `unit` = id katalog ITB, `activity` = id kegiatan.
   final String kind;
   final String ref;
   final String reason;
+
+  /// Nama unit atau kegiatan dari data server, bukan tulisan AI.
+  final String? name;
 }
 
 /// Bahan refleksi, bukan diagnosis psikologis.
@@ -111,6 +115,7 @@ class Persona {
           kind: (m as Json)['kind'] as String,
           ref: m['ref'] as String,
           reason: m['reason'] as String,
+          name: m['name'] as String?,
         ),
     ],
     isFallback: j['source'] != 'ai',

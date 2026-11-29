@@ -67,8 +67,11 @@ class TrialListPage extends StatelessWidget {
 }
 
 class TrialPage extends StatelessWidget {
-  const TrialPage({super.key, required this.id});
+  const TrialPage({super.key, required this.id, this.fromQuest = false});
   final int id;
+
+  /// Dibuka dari Tri Quest: hasil hanya menawarkan kembali, agar pengguna baru tidak tersesat.
+  final bool fromQuest;
 
   @override
   Widget build(BuildContext context) => ChangeNotifierProvider(
@@ -76,7 +79,7 @@ class TrialPage extends StatelessWidget {
         Loader(() => context.read<Repositories>().trials.lesson(id))..load(),
     child: Consumer<Loader<TrialLesson>>(
       builder: (_, loader, _) => switch (loader.state) {
-        AsyncData(:final value) => _LessonRun(value),
+        AsyncData(:final value) => _LessonRun(value, fromQuest: fromQuest),
         _ => Scaffold(
           appBar: AppBar(title: const Text('Coba dulu')),
           body: AsyncView(
@@ -91,8 +94,9 @@ class TrialPage extends StatelessWidget {
 }
 
 class _LessonRun extends StatefulWidget {
-  const _LessonRun(this.lesson);
+  const _LessonRun(this.lesson, {required this.fromQuest});
   final TrialLesson lesson;
+  final bool fromQuest;
 
   @override
   State<_LessonRun> createState() => _LessonRunState();
@@ -232,7 +236,12 @@ class _LessonRunState extends State<_LessonRun> {
         if (_rating != null) ...[
           const Text('Tersimpan di Passport'),
           const SizedBox(height: 16),
-          if (_l.linkedActivityId != null)
+          if (widget.fromQuest)
+            FilledButton(
+              onPressed: () => context.pop(),
+              child: const Text('Kembali ke Tri Quest'),
+            )
+          else if (_l.linkedActivityId != null)
             FilledButton(
               onPressed: () =>
                   context.push('/activities/${_l.linkedActivityId}'),
@@ -243,15 +252,17 @@ class _LessonRunState extends State<_LessonRun> {
               onPressed: () => context.go('/explore'),
               child: const Text('Jelajah kegiatan'),
             ),
-          const SizedBox(height: 8),
-          OutlinedButton(
-            onPressed: () => context.go('/trial'),
-            child: const Text('Coba kelas lain'),
-          ),
-          TextButton(
-            onPressed: () => context.push('/persona'),
-            child: const Text('Kenali persona kampusmu'),
-          ),
+          if (!widget.fromQuest) ...[
+            const SizedBox(height: 8),
+            OutlinedButton(
+              onPressed: () => context.go('/trial'),
+              child: const Text('Coba kelas lain'),
+            ),
+            TextButton(
+              onPressed: () => context.push('/persona'),
+              child: const Text('Kenali persona kampusmu'),
+            ),
+          ],
         ],
       ],
     );

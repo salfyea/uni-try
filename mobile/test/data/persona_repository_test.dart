@@ -36,6 +36,7 @@ void main() {
         depth: PersonaDepth.quick,
         signals: {'terstruktur': 2},
         open: const {},
+        useAi: false,
       );
       expect(sent.url.path, '/api/me/persona');
       expect(jsonDecode(sent.body), {
@@ -43,6 +44,7 @@ void main() {
         'depth': 'quick',
         'signals': {'terstruktur': 2},
         'open': {},
+        'use_ai': false,
       });
       expect(
         (p.name, p.isFallback, p.matches.single.ref),
@@ -77,14 +79,16 @@ void main() {
     'fake marks results ai only after consent, and delete clears them',
     () async {
       final fake = FakePersonaRepository(DiskBundle());
-      Future<Persona> make() => fake.create(
+      Future<Persona> make({bool useAi = true}) => fake.create(
         version: 'v1',
         depth: PersonaDepth.quick,
         signals: const {},
         open: const {},
+        useAi: useAi,
       );
       expect((await make()).isFallback, isTrue);
       await fake.setConsent(true);
+      expect((await make(useAi: false)).isFallback, isTrue);
       expect((await make()).isFallback, isFalse);
       expect(await fake.current(), isNotNull);
       await fake.delete();

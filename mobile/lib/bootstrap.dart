@@ -45,6 +45,7 @@ Future<Widget> bootstrap(AppConfig config, {TokenStore? tokens}) async {
     config.useMock ? FakeAuthRepository() : HttpAuthRepository(api),
     store,
     demo: config.demo,
+    local: local,
   );
   final profile = ProfileController(repos.profile)..follow(auth);
   await auth.restore();

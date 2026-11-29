@@ -119,7 +119,10 @@ GoRouter buildRouter(
       ),
       GoRoute(
         path: '/trial/:id',
-        builder: (_, s) => TrialPage(id: _id(s)),
+        builder: (_, s) => TrialPage(
+          id: _id(s),
+          fromQuest: s.uri.queryParameters['from'] == 'quest',
+        ),
       ),
       GoRoute(
         path: '/buddy/:sessionId',

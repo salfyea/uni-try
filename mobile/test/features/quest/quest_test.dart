@@ -57,6 +57,7 @@ class _Limited extends FakePersonaRepository {
     required PersonaDepth depth,
     required Map<String, int> signals,
     required Map<String, String> open,
+    required bool useAi,
   }) async => throw const ApiException(
     'Batas harian tercapai. Coba lagi besok.',
     status: 429,

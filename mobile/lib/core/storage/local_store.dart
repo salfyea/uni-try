@@ -2,6 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+/// Data milik akun yang sedang masuk; dihapus saat keluar, token dicabut, atau akun dihapus.
+const userDataKeys = ['trial_attempts', 'path_cache', 'quest_progress'];
+
 /// Penyimpanan kecil di perangkat untuk data milik pengguna yang belum ada di server
 /// (percobaan Trial Class, kemajuan Tri Quest, cache jalur).
 abstract class LocalStore {

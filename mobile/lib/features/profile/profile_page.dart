@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/api/api_exception.dart';
+import '../../app.dart';
 import '../../core/storage/local_store.dart';
 import '../quest/quest_controller.dart';
 import '../../core/state/async_state.dart';
@@ -133,6 +135,36 @@ class _ProfilePageState extends State<ProfilePage> {
                           );
                           if (context.mounted) context.push('/quest');
                         },
+                      ),
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.delete_outline),
+                        title: const Text('Hapus jalurku'),
+                        onTap: () => _confirmThen(
+                          context,
+                          title: 'Hapus Peta Jalur?',
+                          action: 'Hapus',
+                          run: context.read<Repositories>().paths.delete,
+                          done: 'Peta Jalur dihapus',
+                        ),
+                      ),
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.block),
+                        title: const Text('Cabut izin AI'),
+                        subtitle: const Text(
+                          'Hasil olahan AI dihapus; persona dan jalur berbasis aturan tetap.',
+                        ),
+                        onTap: () => _confirmThen(
+                          context,
+                          title: 'Cabut izin AI?',
+                          action: 'Cabut',
+                          run: () => context
+                              .read<Repositories>()
+                              .persona
+                              .setConsent(false),
+                          done: 'Izin AI dicabut',
+                        ),
                       ),
                     ],
                   ),
@@ -409,5 +441,39 @@ class _IconBadge extends StatelessWidget {
         size: 19,
       ),
     );
+  }
+}
+
+/// Konfirmasi lalu jalankan aksi data pribadi; hasilnya dikabarkan, termasuk bila gagal.
+Future<void> _confirmThen(
+  BuildContext context, {
+  required String title,
+  required String action,
+  required Future<void> Function() run,
+  required String done,
+}) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (dialog) => AlertDialog(
+      title: Text(title),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(dialog, false),
+          child: const Text('Batal'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(dialog, true),
+          child: Text(action),
+        ),
+      ],
+    ),
+  );
+  if (ok != true) return;
+  try {
+    await run();
+    messenger.showSnackBar(SnackBar(content: Text(done)));
+  } catch (e) {
+    messenger.showSnackBar(SnackBar(content: Text(errorMessage(e))));
   }
 }

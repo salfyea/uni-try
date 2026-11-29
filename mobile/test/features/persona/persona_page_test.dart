@@ -13,6 +13,7 @@ Future<FakePersonaRepository> withPersona() async {
     depth: PersonaDepth.quick,
     signals: const {},
     open: const {},
+    useAi: false,
   );
   return repo;
 }

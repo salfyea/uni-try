@@ -1,3 +1,5 @@
+import '../../core/storage/local_store.dart';
+
 import 'package:flutter/foundation.dart';
 
 import '../../core/api/api_exception.dart';
@@ -18,11 +20,12 @@ String? validateCampusEmail(String email) {
 }
 
 class AuthController extends ChangeNotifier {
-  AuthController(this._repo, this._tokens, {this._demo});
+  AuthController(this._repo, this._tokens, {this._demo, this._local});
 
   final AuthRepository _repo;
   final TokenStore _tokens;
   final DemoAccount? _demo;
+  final LocalStore? _local;
 
   bool _loggedIn = false;
   bool _busy = false;
@@ -141,6 +144,10 @@ class AuthController extends ChangeNotifier {
 
   Future<void> _dropSession() async {
     await _tokens.clear();
+    // Pengguna berikutnya di HP yang sama tidak boleh melihat data akun ini.
+    for (final key in userDataKeys) {
+      await _local?.remove(key);
+    }
     _loggedIn = false;
     notifyListeners();
   }
