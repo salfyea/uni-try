@@ -186,6 +186,32 @@ class _SessionTile extends StatelessWidget {
     }
   }
 
+  Future<void> _setWaiting(
+    BuildContext context, {
+    required bool waiting,
+  }) async {
+    final booking = context.read<BookingController>();
+    final loader = context.read<Loader<Activity>>();
+    final messenger = ScaffoldMessenger.of(context);
+    final outcome = await booking.setWaiting(s.id, waiting: waiting);
+    if (outcome == WaitlistOutcome.ignored) return;
+    if (outcome == WaitlistOutcome.failed) {
+      messenger.showSnackBar(SnackBar(content: Text(booking.error!)));
+    } else {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            waiting
+                ? 'Kamu masuk daftar tunggu. Kami beri tahu kalau ada kursi kosong.'
+                : 'Kamu keluar dari daftar tunggu.',
+          ),
+        ),
+      );
+    }
+    // Muat ulang supaya posisi dan sisa kursi terbaru terlihat.
+    await loader.load();
+  }
+
   @override
   Widget build(BuildContext context) {
     final busy = context.watch<BookingController>().busy;
@@ -195,6 +221,8 @@ class _SessionTile extends StatelessWidget {
         ? s.capacity! - s.remaining!
         : 0;
     final shown = joined.clamp(0, 4);
+    // Antre hanya untuk sesi berkuota yang penuh dan belum mulai.
+    final canQueue = open && s.isFull && !s.isUnlimited && !s.isWaiting;
     return SoftCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -220,14 +248,31 @@ class _SessionTile extends StatelessWidget {
               ),
               if (!s.isCancelled) ...[
                 const SizedBox(width: 12),
-                FilledButton(
-                  onPressed: open && !s.isFull && !busy
-                      ? () => _book(context)
-                      : null,
-                  child: Text(
-                    kind == ActivityKind.meetup ? 'Aku ikut' : 'Daftar',
+                if (s.isWaiting)
+                  OutlinedButton(
+                    key: Key('waitlist-leave-${s.id}'),
+                    onPressed: busy
+                        ? null
+                        : () => _setWaiting(context, waiting: false),
+                    child: const Text('Keluar antrean'),
+                  )
+                else if (canQueue)
+                  FilledButton.tonal(
+                    key: Key('waitlist-join-${s.id}'),
+                    onPressed: busy
+                        ? null
+                        : () => _setWaiting(context, waiting: true),
+                    child: const Text('Antre'),
+                  )
+                else
+                  FilledButton(
+                    onPressed: open && !s.isFull && !busy
+                        ? () => _book(context)
+                        : null,
+                    child: Text(
+                      kind == ActivityKind.meetup ? 'Aku ikut' : 'Daftar',
+                    ),
                   ),
-                ),
               ],
             ],
           ),
@@ -253,6 +298,16 @@ class _SessionTile extends StatelessWidget {
               ),
             ],
           ),
+          if (s.isWaiting || (s.isFull && s.waitlistCount > 0)) ...[
+            const SizedBox(height: 6),
+            Text(
+              s.isWaiting
+                  ? 'Kamu antre ke-${s.waitlistPosition}. Kalau ada yang batal, kamu otomatis terdaftar.'
+                  : '${s.waitlistCount} orang mengantre',
+              key: Key('waitlist-status-${s.id}'),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ],
         ],
       ),
     );

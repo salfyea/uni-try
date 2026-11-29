@@ -4,10 +4,12 @@ import 'package:provider/provider.dart';
 
 import '../../app.dart';
 import '../../core/format/wib.dart';
+import '../../core/state/async_state.dart';
 import '../../core/state/loader.dart';
 import '../../core/widgets/async_view.dart';
 import '../../models/booking.dart';
 import '../../models/enums.dart';
+import '../../models/waitlist_entry.dart';
 import '../../ui/cards.dart';
 import '../../ui/pixel_art.dart';
 import '../../ui/sprites.dart';
@@ -17,8 +19,18 @@ class SchedulePage extends StatelessWidget {
   const SchedulePage({super.key});
 
   @override
-  Widget build(BuildContext context) => ChangeNotifierProvider(
-    create: (_) => Loader(context.read<Repositories>().bookings.mine)..load(),
+  Widget build(BuildContext context) => MultiProvider(
+    providers: [
+      ChangeNotifierProvider(
+        create: (_) =>
+            Loader(context.read<Repositories>().bookings.mine)..load(),
+      ),
+      // Antrean hanya pelengkap: bila gagal dimuat, jadwal tetap tampil tanpanya.
+      ChangeNotifierProvider(
+        create: (_) =>
+            Loader(context.read<Repositories>().bookings.myWaitlist)..load(),
+      ),
+    ],
     child: DefaultTabController(
       length: 2,
       child: Scaffold(
@@ -34,6 +46,12 @@ class SchedulePage extends StatelessWidget {
         body: Consumer<Loader<List<Booking>>>(
           builder: (context, loader, _) {
             final now = context.read<Clock>()();
+            final waiting = switch (context
+                .watch<Loader<List<WaitlistEntry>>>()
+                .state) {
+              AsyncData(:final value) => value,
+              _ => const <WaitlistEntry>[],
+            };
             bool upcoming(Booking b) =>
                 b.status == BookingStatus.booked &&
                 b.session.endsAt.isAfter(now);
@@ -47,6 +65,7 @@ class SchedulePage extends StatelessWidget {
                       (a, b) =>
                           a.session.startsAt.compareTo(b.session.startsAt),
                     ),
+                    waiting: waiting,
                     empty: 'Belum ada jadwal. Yuk cari kegiatan!',
                     emptyAction: FilledButton(
                       onPressed: () => context.go('/explore'),
@@ -71,8 +90,14 @@ class SchedulePage extends StatelessWidget {
 }
 
 class _BookingList extends StatelessWidget {
-  const _BookingList(this.items, {required this.empty, this.emptyAction});
+  const _BookingList(
+    this.items, {
+    required this.empty,
+    this.emptyAction,
+    this.waiting = const [],
+  });
   final List<Booking> items;
+  final List<WaitlistEntry> waiting;
   final String empty;
   final Widget? emptyAction;
 
@@ -87,7 +112,7 @@ class _BookingList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (items.isEmpty) {
+    if (items.isEmpty && waiting.isEmpty) {
       return Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -105,10 +130,23 @@ class _BookingList extends StatelessWidget {
     }
     return ListView.separated(
       padding: const EdgeInsets.all(16),
-      itemCount: items.length,
+      itemCount: waiting.length + items.length,
       separatorBuilder: (_, _) => const SizedBox(height: 10),
       itemBuilder: (_, i) {
-        final b = items[i];
+        if (i < waiting.length) {
+          final w = waiting[i];
+          return ListingCard(
+            eyebrow: 'Daftar tunggu · antre ke-${w.position}',
+            title: w.activity.title,
+            lines: [
+              formatWibRange(w.session.startsAt, w.session.endsAt),
+              'Kamu otomatis terdaftar kalau ada yang batal.',
+            ],
+            leading: PixelSprite(Sprites.sparkle, pixel: 3),
+            onTap: () => context.push('/activities/${w.activity.id}'),
+          );
+        }
+        final b = items[i - waiting.length];
         return ListingCard(
           eyebrow: _note(b, context.read<Clock>()()),
           title: b.activity.title,

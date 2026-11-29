@@ -77,3 +77,9 @@ create table if not exists booth_visits(
     interested integer not null default 0,
     primary key(booth_id, user_id)
 );
+create table if not exists waitlist(
+    session_id integer not null references sessions on delete cascade,
+    user_id integer not null references users on delete cascade,
+    joined integer not null,
+    primary key(session_id, user_id)
+);

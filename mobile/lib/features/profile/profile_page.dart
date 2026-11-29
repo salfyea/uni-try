@@ -1,13 +1,4 @@
 import 'package:flutter/material.dart';
-
-import '../../ui/avatar.dart';
-import '../../ui/palette.dart';
-import '../../ui/widgets.dart';
-import '../avatar/avatar_controller.dart';
-import '../avatar/avatar_editor.dart';
-import '../progress/progress_controller.dart';
-import '../settings/theme_controller.dart';
-
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -16,9 +7,16 @@ import '../../core/widgets/async_view.dart';
 import '../../models/enums.dart';
 import '../../models/profile.dart';
 import '../../models/tag.dart';
+import '../../ui/avatar.dart';
+import '../../ui/palette.dart';
+import '../../ui/widgets.dart';
+import '../avatar/avatar_controller.dart';
+import '../avatar/avatar_editor.dart';
 import '../auth/auth_controller.dart';
 import '../explore/labels.dart';
 import '../matchmaker/profile_controller.dart';
+import '../progress/progress_controller.dart';
+import '../settings/theme_controller.dart';
 
 const _levelLabels = {
   ExperienceLevel.beginner: 'Pemula',
@@ -39,7 +37,11 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   void initState() {
     super.initState();
-    context.read<ProfileController>().ensureTags();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context.read<ProfileController>().ensureTags();
+      context.read<ProgressController>().load();
+    });
   }
 
   @override
@@ -56,45 +58,91 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
         ],
       ),
-      body: AsyncView(
-        state: controller.tags,
-        onRetry: controller.loadTags,
-        builder: (List<Tag> tags) => ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            const _CharacterCard(),
-            const SizedBox(height: 20),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: FilledButton.tonal(
-                onPressed: () => context.push('/quiz'),
-                child: const Text('Ubah preferensi'),
-              ),
-            ),
-            const SizedBox(height: 16),
-            if (controller.state case AsyncFailure(:final message)) ...[
-              Text(message),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton(
-                  onPressed: controller.load,
-                  child: const Text('Coba lagi'),
+      body: SafeArea(
+        top: false,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 680),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+              children: [
+                const _CharacterCard(),
+                const SizedBox(height: 16),
+                SoftCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SectionHeader(
+                        eyebrow: 'Matchmaker',
+                        title: 'Preferensi kegiatan',
+                      ),
+                      const SizedBox(height: 12),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: FilledButton.tonalIcon(
+                          icon: const Icon(Icons.tune, size: 18),
+                          onPressed: () => context.push('/quiz'),
+                          label: const Text('Ubah preferensi'),
+                        ),
+                      ),
+                      const Divider(),
+                      if (controller.state case AsyncFailure(
+                        :final message,
+                      )) ...[
+                        Text(message),
+                        TextButton(
+                          onPressed: controller.load,
+                          child: const Text('Coba lagi'),
+                        ),
+                      ] else if (profile != null)
+                        AsyncView(
+                          state: controller.tags,
+                          onRetry: controller.loadTags,
+                          builder: (List<Tag> tags) => Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: _summary(profile, tags),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
-            if (profile != null) ..._summary(profile, tags),
-            const SizedBox(height: 8),
-            const _ThemePicker(),
-            const SizedBox(height: 8),
-            TextButton(
-              onPressed: () => _managePrivacy(delete: false),
-              child: const Text('Tarik persetujuan'),
+                const SizedBox(height: 16),
+                const SoftCard(child: _ThemePicker()),
+                const SizedBox(height: 16),
+                SoftCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SectionHeader(
+                        eyebrow: 'Pengaturan',
+                        title: 'Privasi dan akun',
+                      ),
+                      const SizedBox(height: 8),
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const _IconBadge(Icons.privacy_tip_outlined),
+                        title: const Text('Tarik persetujuan'),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => _managePrivacy(delete: false),
+                      ),
+                      const Divider(height: 1),
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const _IconBadge(
+                          Icons.delete_outline,
+                          destructive: true,
+                        ),
+                        title: const Text('Hapus akun'),
+                        textColor: Theme.of(context).colorScheme.error,
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => _managePrivacy(delete: true),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            TextButton(
-              onPressed: () => _managePrivacy(delete: true),
-              child: const Text('Hapus akun'),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -152,20 +200,44 @@ class _ProfilePageState extends State<ProfilePage> {
           Wrap(
             spacing: 8,
             runSpacing: 4,
-            children: [for (final v in values) Chip(label: Text(v))],
+            children: [
+              for (final v in values)
+                Chip(label: Text(v), backgroundColor: context.hue.paper),
+            ],
           ),
         ],
       ),
     );
     return [
-      section('Minat', p.interests.map(label).toList()),
+      if (p.interests.isNotEmpty)
+        section('Minat', p.interests.map(label).toList()),
       if (p.goals.isNotEmpty) section('Tujuan', p.goals.map(label).toList()),
-      section('Kampus', [campusLabels[p.campus]!]),
-      section('Pengalaman', [_levelLabels[p.experienceLevel]!]),
-      section('Durasi maksimal', ['${p.maxDurationMin} menit']),
-      section('Waktu kosong', [
-        for (final s in p.slots) '${_weekdays[s.weekday]} · ${s.part.wire}',
-      ]),
+      for (final (icon, title, value) in [
+        (Icons.location_on_outlined, 'Kampus', campusLabels[p.campus]!),
+        (Icons.school_outlined, 'Pengalaman', _levelLabels[p.experienceLevel]!),
+        (Icons.schedule, 'Durasi maksimal', '${p.maxDurationMin} menit'),
+      ])
+        ListTile(
+          dense: true,
+          contentPadding: EdgeInsets.zero,
+          leading: _IconBadge(icon),
+          title: Text(title),
+          subtitle: Text(value),
+        ),
+      if (p.formatPrefs.isNotEmpty)
+        section('Format kegiatan', [
+          for (final f in p.formatPrefs)
+            switch (f) {
+              FormatPref.smallGroup => 'Kelompok kecil',
+              FormatPref.largeGroup => 'Kelompok besar',
+              FormatPref.offline => 'Tatap muka',
+              FormatPref.online => 'Online',
+            },
+        ]),
+      if (p.slots.isNotEmpty)
+        section('Waktu kosong', [
+          for (final s in p.slots) '${_weekdays[s.weekday]} · ${s.part.wire}',
+        ]),
     ];
   }
 }
@@ -179,37 +251,68 @@ class _CharacterCard extends StatelessWidget {
     final h = context.hue;
     final p = context.watch<ProgressController>().progress;
     final avatar = context.watch<AvatarController>().spec;
+    final type = Theme.of(context).textTheme;
     return SoftCard(
-      child: Row(
+      color: h.forestSoft,
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            width: 88,
-            height: 88,
-            decoration: BoxDecoration(
-              color: h.forestSoft,
-              borderRadius: BorderRadius.circular(18),
-            ),
-            alignment: Alignment.bottomCenter,
-            child: PixelAvatar(avatar, pixel: 6, semanticLabel: 'Karaktermu'),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Eyebrow('Level ${p.level}'),
-                const SizedBox(height: 2),
-                Text(p.title, style: Type.pixelTitle(h.ink, size: 22)),
-                const SizedBox(height: 10),
-                OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(0, 40),
-                  ),
-                  onPressed: () => showAvatarEditor(context),
-                  child: const Text('Ubah karakter'),
+          Row(
+            children: [
+              Container(
+                width: 88,
+                height: 88,
+                decoration: BoxDecoration(
+                  color: h.card,
+                  border: Border.all(color: h.line, width: 1.5),
+                  borderRadius: BorderRadius.circular(16),
                 ),
-              ],
-            ),
+                alignment: Alignment.bottomCenter,
+                child: PixelAvatar(
+                  avatar,
+                  pixel: 6,
+                  semanticLabel: 'Karaktermu',
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Eyebrow('Level ${p.level}', color: h.forest),
+                    const SizedBox(height: 4),
+                    Text(p.title, style: type.headlineSmall),
+                    const SizedBox(height: 10),
+                    PixelBar(value: p.levelFraction, color: h.berry),
+                    const SizedBox(height: 6),
+                    Text(
+                      p.isMaxLevel
+                          ? 'Level tertinggi'
+                          : '${p.xpForLevel - p.xpIntoLevel} XP ke level ${p.level + 1}',
+                      style: type.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              FilledButton.icon(
+                icon: const Icon(Icons.edit_outlined, size: 18),
+                onPressed: () => showAvatarEditor(context),
+                label: const Text('Ubah karakter'),
+              ),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.book_outlined, size: 18),
+                onPressed: () => context.go('/passport'),
+                label: const Text('Passport'),
+              ),
+            ],
           ),
         ],
       ),
@@ -224,23 +327,24 @@ class _ThemePicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = context.watch<ThemeController>();
-    const labels = {
-      ThemeMode.system: 'Ikuti perangkat',
-      ThemeMode.light: 'Siang',
-      ThemeMode.dark: 'Malam',
+    const options = {
+      ThemeMode.system: ('Ikuti perangkat', Icons.devices_outlined),
+      ThemeMode.light: ('Siang', Icons.light_mode_outlined),
+      ThemeMode.dark: ('Malam', Icons.dark_mode_outlined),
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Eyebrow('Tampilan'),
-        const SizedBox(height: 4),
+        const SectionHeader(eyebrow: 'Pengaturan', title: 'Tampilan'),
+        const SizedBox(height: 12),
         Wrap(
           spacing: 8,
           runSpacing: 4,
           children: [
-            for (final e in labels.entries)
+            for (final e in options.entries)
               ChoiceChip(
-                label: Text(e.value),
+                avatar: Icon(e.value.$2, size: 18),
+                label: Text(e.value.$1),
                 selected: controller.mode == e.key,
                 showCheckmark: false,
                 onSelected: (_) => controller.set(e.key),
@@ -248,6 +352,31 @@ class _ThemePicker extends StatelessWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+class _IconBadge extends StatelessWidget {
+  const _IconBadge(this.icon, {this.destructive = false});
+
+  final IconData icon;
+  final bool destructive;
+
+  @override
+  Widget build(BuildContext context) {
+    final h = context.hue;
+    return Container(
+      width: 36,
+      height: 36,
+      decoration: BoxDecoration(
+        color: destructive ? h.coral.withValues(alpha: .12) : h.forestSoft,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Icon(
+        icon,
+        color: destructive ? Theme.of(context).colorScheme.error : h.forest,
+        size: 19,
+      ),
     );
   }
 }

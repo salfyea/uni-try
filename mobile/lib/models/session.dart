@@ -14,6 +14,8 @@ class Session {
     this.capacity,
     this.remaining,
     this.cancelReason,
+    this.waitlistCount = 0,
+    this.waitlistPosition,
   });
 
   final int id;
@@ -28,9 +30,14 @@ class Session {
   final int? remaining;
   final String? cancelReason;
 
+  /// Jumlah orang yang mengantre untuk sesi penuh, dan posisimu (1 = terdepan) bila kamu mengantre.
+  final int waitlistCount;
+  final int? waitlistPosition;
+
   bool get isUnlimited => capacity == null;
   bool get isFull => remaining == 0;
   bool get isCancelled => status == SessionStatus.cancelled;
+  bool get isWaiting => waitlistPosition != null;
 
   /// Jendela check-in mengikuti PRD: 15 menit sebelum mulai sampai 30 menit setelah selesai.
   bool isCheckinOpen(DateTime now) =>
@@ -49,5 +56,7 @@ class Session {
     capacity: j['capacity'] as int?,
     remaining: j['remaining'] as int?,
     cancelReason: j['cancel_reason'] as String?,
+    waitlistCount: (j['waitlist_count'] as int?) ?? 0,
+    waitlistPosition: j['waitlist_position'] as int?,
   );
 }
