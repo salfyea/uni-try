@@ -81,6 +81,13 @@
 | `GET /booths/{id}/leads` | | `{visits, interested, leads: [{email, at}]}`, hanya yang menyatakan tertarik; owner/staff unit | 403 |
 | `GET /me/booths` | | `[{id, org: {id, name}, open_house: {id, title, starts_at, ends_at}}]`, booth milik unit yang kukelola | |
 | `GET /me/booth-visits` | | `[{booth_id, open_house_id, open_house, provider: {id, name}, category, visited_at, interested}]` | |
+| `GET /sessions/{id}/buddies` | | `{mine, others, others_count}`; `others` baru terisi setelah kamu membuat kartu sendiri: `[{id, alias, note, state: none/sent/received/matched, request_id, contact}]`, `contact` hanya terisi bila `matched` | 403 belum terdaftar / akun demo, 409 sesi selesai |
+| `PUT /sessions/{id}/buddy` | `{alias (maks 24), note? (maks 80), contact? (maks 40)}` | 204; alias dan catatan tidak boleh memuat tautan, email, atau nomor telepon | 400, 403, 409 |
+| `DELETE /sessions/{id}/buddy` | | 204 (idempoten); menarik kartu beserta ajakan dan pasangan | |
+| `POST /buddy/posts/{id}/request` | | 201 `{id}` | 400 diri sendiri, 404, 409 belum punya kartu / sudah ada ajakan, 429 maks 5 menunggu |
+| `PUT /buddy/requests/{id}` | `{accept: bool}` | 204; penolakan tidak diberitahukan ke pengaju | 404, 409 sudah dijawab |
+| `POST /buddy/posts/{id}/report` | | 204; tiga pelapor berbeda menyembunyikan kartu | 400 kartu sendiri |
+| `GET /me/buddy` | | `{matches: [{session_id, activity_title, starts_at, alias, contact}], incoming: [{id, session_id, activity_title, alias, note}]}` | |
 | `GET /me/passport` | | `[{session_id, activity_title, provider_name, category, attended_at}]` | |
 | `GET /me/notifications` | | `[{id, kind, session_id, message, created_at, read}]` | |
 | `PUT /me/notifications/{id}/read` | | 204, termasuk jika sudah dibaca | 404 ID tidak ditemukan atau milik pengguna lain |
