@@ -8,6 +8,7 @@ import '../../features/auth/register_page.dart';
 import '../../features/auth/verify_page.dart';
 import '../../features/booking/schedule_page.dart';
 import '../../features/booking/ticket_page.dart';
+import '../../features/buddy/buddy_page.dart';
 import '../../features/checkin/scan_page.dart';
 import '../../features/directory/directory_page.dart';
 import '../../features/interest_map/interest_map_page.dart';
@@ -95,6 +96,10 @@ GoRouter buildRouter(
       GoRoute(path: '/recap', builder: (_, _) => const RecapPage()),
       GoRoute(path: '/open-house', builder: (_, _) => const OpenHousePage()),
       GoRoute(path: '/map', builder: (_, _) => const InterestMapPage()),
+      GoRoute(
+        path: '/buddy/:sessionId',
+        builder: (_, s) => BuddyPage(sessionId: _id(s, 'sessionId')),
+      ),
       GoRoute(
         path: '/reflect/:sessionId',
         builder: (_, s) => ReflectionPage(sessionId: _id(s, 'sessionId')),
