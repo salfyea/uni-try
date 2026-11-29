@@ -130,3 +130,15 @@ Semua butuh token kecuali `GET /persona/questions`. Tanpa `LLM_API_KEY`, consent
 - **Persona:** `{id, name, summary, strengths, watch_outs, environments, roles: [{label, why}], suggested_tags, matches: [{kind: unit\|activity, ref, name, reason}], source: ai\|fallback, question_version, depth, model?, id, created_at}`. `name` diambil dari data server, bukan tulisan AI. Jawaban terbuka tidak pernah di-cache. `ref` unit = id katalog ITB, `ref` activity = id kegiatan sebagai teks (dibuka di `/activities/{ref}`).
 - **Path:** `{generated_at, source, focus, basis: {stamps, reflections, persona, trials}, stages: [{stage: now\|semester\|year, title, steps: [{key, kind: activity\|unit\|committee\|trial, ref, title, why: [teks], when, reliability: terverifikasi\|perlu_konfirmasi, guide_id, sources, state: open\|saved\|done\|dismissed}]}]}`. Tanpa riwayat: satu tahap `now` berjudul "Mulai dari sini". Langkah `activity` memakai `ref` = id kegiatan (`when` = mulai sesi terdekat), `unit` memakai id katalog atau `org-{id}` untuk penyelenggara UniTRY, `trial` memakai `ref` = tag topik (`umum` bila belum ada minat).
 - `trials` di body refresh bersifat sementara sampai endpoint trial server (D3/D4). Alasan dari AI di Jalur ditambahkan setelah alasan dari data dan tidak boleh berisi angka.
+
+### Trial Class (backend v3)
+
+| Metode dan path | Akses | Hasil |
+| --- | --- | --- |
+| GET /api/trial-lessons?q=&tag= | Publik | Ringkasan kelas tanpa steps |
+| GET /api/trial-lessons/{id} | Login | Kelas lengkap, 404 jika tidak ditemukan |
+| PUT /api/trial-lessons/{id}/attempt | Login | Kirim rating integer 1?5, signals berupa objek hitungan dan note opsional maksimal 280 karakter. 204. Pengiriman ulang memperbarui isi dan mempertahankan waktu selesai pertama. |
+| GET /api/me/trial-attempts | Login | Daftar lesson_id, rating, finished_at milik pemanggil |
+| GET /api/me/passport?include=trial | Login | Stempel sesi dengan kind=stamp dan stempel kelas dengan kind=trial serta lesson_id. Tanpa parameter hanya stempel sesi. |
+
+Consent AI v2 diperlukan untuk mengirim data ke penyedia. Versi pertanyaan lama menghasilkan 400 dan klien dapat memuat ulang GET /api/persona/questions. Jika kuota habis, respons 429 menyertakan Retry-After dalam detik.

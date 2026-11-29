@@ -2,30 +2,209 @@
   "basis": "panduan_praktis",
   "note": "Saran umum per topik, bukan klaim bahwa unit tertentu punya divisi tertentu. Semua id harus ada di dataset_organisasi_itb.min.json (dites di test_ai_path.py). Tahap 'pimpin' belum dimuat sampai PM memutuskan (brief v3, keputusan 5).",
   "topics": [
-    {"topic": "desain", "stages": [
-      {"stage": "coba", "note": "Sesi pengantar desain atau Trial Class UI/UX."},
-      {"stage": "gabung", "orgs": ["hmps-ikatan-pemuda-pemudi-desain-grafis-itb-ippdig-itb", "hmps-himpunan-mahasiswa-desain-produk-inddes-itb-hmdp-inddes-itb"],
-       "role_hint": "staf divisi desain", "note": "Himpunan ini untuk mahasiswa prodi terkait. Dari prodi lain, cari divisi desain di unit atau kepanitiaan."},
-      {"stage": "kontribusi", "committees": ["panitia-pasar-seni-2025", "panitia-ukm-fest-2026"], "role_hint": "tim visual atau dekorasi acara"}]},
-    {"topic": "robotika", "stages": [
-      {"stage": "coba", "note": "Sesi pengantar robotika atau Trial Class Tri Code."},
-      {"stage": "gabung", "orgs": ["ukm-unit-robotika-uro", "ukm-aksantara"], "role_hint": "anggota tim riset atau lomba"},
-      {"stage": "kontribusi", "committees": ["panitia-mechanical-festival-2025"], "role_hint": "tim teknis lomba"}]},
-    {"topic": "ai", "stages": [
-      {"stage": "coba", "note": "Sesi pengantar data atau Trial Class tebak pola."},
-      {"stage": "gabung", "orgs": ["chapter-gdgoc-itb"], "role_hint": "anggota komunitas atau pengisi study jam"},
-      {"stage": "kontribusi", "committees": ["panitia-arkavidia"], "role_hint": "panitia lomba atau workshop teknologi"}]},
-    {"topic": "film", "stages": [
-      {"stage": "coba", "note": "Sesi pengantar media, film, atau penyiaran."},
-      {"stage": "gabung", "orgs": ["ukm-liga-film-mahasiswa-lfm-itb", "ukm-8eh-radio-itb", "ukm-boulevard-itb"], "role_hint": "kru produksi atau reporter"},
-      {"stage": "kontribusi", "committees": ["panitia-ukm-fest-2026", "panitia-oskm-itb-2026"], "role_hint": "tim dokumentasi acara"}]},
-    {"topic": "olahraga", "stages": [
-      {"stage": "coba", "note": "Latihan terbuka atau Kumpul Rutin olahraga."},
-      {"stage": "gabung", "orgs": ["ukm-unit-panahan-pasopati", "ukm-unit-renang-dan-polo-air-urpa", "ukm-fit-levitating"], "role_hint": "anggota latihan rutin"},
-      {"stage": "kontribusi", "committees": ["panitia-olimpiade-km-itb-2026"], "role_hint": "panitia pertandingan"}]},
-    {"topic": "seni", "stages": [
-      {"stage": "coba", "note": "Sesi pengantar seni atau Trial Class cerita dan karya."},
-      {"stage": "gabung", "orgs": ["ukm-itb-student-orchestra-iso", "ukm-itbjazz", "ukm-apres-itb"], "role_hint": "anggota latihan atau produksi"},
-      {"stage": "kontribusi", "committees": ["panitia-pasar-seni-2025", "panitia-ukm-fest-2026"], "role_hint": "pengisi acara atau tim produksi"}]}
+    {
+      "topic": "desain",
+      "stages": [
+        {
+          "stage": "coba",
+          "note": "Sesi pengantar desain atau Trial Class UI/UX."
+        },
+        {
+          "stage": "gabung",
+          "orgs": [
+            "hmps-ikatan-pemuda-pemudi-desain-grafis-itb-ippdig-itb",
+            "hmps-himpunan-mahasiswa-desain-produk-inddes-itb-hmdp-inddes-itb"
+          ],
+          "role_hint": "staf divisi desain",
+          "note": "Himpunan ini untuk mahasiswa prodi terkait. Dari prodi lain, cari divisi desain di unit atau kepanitiaan. Bawa satu contoh karya dan minta umpan balik sebelum memilih tim.",
+          "sources": [
+            "https://kemahasiswaan.itb.ac.id/students-organization",
+            "https://km.itb.ac.id/lembaga/hmps/hmdp-inddes-itb",
+            "https://km.itb.ac.id/lembaga/hmps/ippdig"
+          ]
+        },
+        {
+          "stage": "kontribusi",
+          "committees": [
+            "panitia-pasar-seni-2025",
+            "panitia-ukm-fest-2026"
+          ],
+          "role_hint": "tim visual atau dekorasi acara",
+          "sources": [
+            "https://itb.ac.id/rektor/agenda/rektor-itb-wali-kota-bandung-dan-mahasiswa-siapkan-pasar-seni-itb-2025",
+            "https://kemahasiswaan.itb.ac.id/students-organization"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "robotika",
+      "stages": [
+        {
+          "stage": "coba",
+          "note": "Sesi pengantar robotika atau Trial Class Tri Code."
+        },
+        {
+          "stage": "gabung",
+          "orgs": [
+            "ukm-unit-robotika-uro",
+            "ukm-aksantara"
+          ],
+          "role_hint": "anggota tim riset atau lomba",
+          "note": "Coba satu tugas rakit atau dokumentasi bersama anggota.",
+          "sources": [
+            "https://itb.ac.id/news/61215",
+            "https://kemahasiswaan.itb.ac.id/students-organization",
+            "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/aksantara",
+            "https://km.itb.ac.id/lembaga/ukm/rumpun-pendidikan/uro"
+          ]
+        },
+        {
+          "stage": "kontribusi",
+          "committees": [
+            "panitia-mechanical-festival-2025"
+          ],
+          "role_hint": "tim teknis lomba",
+          "sources": [
+            "https://ftmd.itb.ac.id/m-fest-2025-kolaborasi-inovatif-mahasiswa-teknik-mesin-itb-untuk-masa-depan-berkelanjutan/"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "ai",
+      "stages": [
+        {
+          "stage": "coba",
+          "note": "Sesi pengantar data atau Trial Class tebak pola."
+        },
+        {
+          "stage": "gabung",
+          "orgs": [
+            "chapter-gdgoc-itb"
+          ],
+          "role_hint": "anggota komunitas atau pengisi study jam",
+          "note": "Mulai dari satu studi kasus data dan diskusikan hasilnya.",
+          "sources": []
+        },
+        {
+          "stage": "kontribusi",
+          "committees": [
+            "panitia-arkavidia"
+          ],
+          "role_hint": "panitia lomba atau workshop teknologi",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "topic": "film",
+      "stages": [
+        {
+          "stage": "coba",
+          "note": "Sesi pengantar media, film, atau penyiaran."
+        },
+        {
+          "stage": "gabung",
+          "orgs": [
+            "ukm-liga-film-mahasiswa-lfm-itb",
+            "ukm-8eh-radio-itb",
+            "ukm-boulevard-itb"
+          ],
+          "role_hint": "kru produksi atau reporter",
+          "note": "Pilih satu liputan atau latihan produksi singkat.",
+          "sources": [
+            "https://itb.ac.id/unit-kegiatan-mahasiswa",
+            "https://kemahasiswaan.itb.ac.id/students-organization",
+            "https://km.itb.ac.id/lembaga/ukm/rumpun-media/8-eh-radio",
+            "https://km.itb.ac.id/lembaga/ukm/rumpun-media/boulevard",
+            "https://km.itb.ac.id/lembaga/ukm/rumpun-media/lfm-itb"
+          ]
+        },
+        {
+          "stage": "kontribusi",
+          "committees": [
+            "panitia-ukm-fest-2026",
+            "panitia-oskm-itb-2026"
+          ],
+          "role_hint": "tim dokumentasi acara",
+          "sources": [
+            "https://kemahasiswaan.itb.ac.id/students-organization"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "olahraga",
+      "stages": [
+        {
+          "stage": "coba",
+          "note": "Latihan terbuka atau Kumpul Rutin olahraga."
+        },
+        {
+          "stage": "gabung",
+          "orgs": [
+            "ukm-unit-panahan-pasopati",
+            "ukm-unit-renang-dan-polo-air-urpa",
+            "ukm-fit-levitating"
+          ],
+          "role_hint": "anggota latihan rutin",
+          "note": "Tanyakan jadwal latihan pemula dan alat yang perlu dibawa.",
+          "sources": [
+            "https://kemahasiswaan.itb.ac.id/students-organization",
+            "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/fit-levitating",
+            "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/unit-panahan-pasopati",
+            "https://km.itb.ac.id/lembaga/ukm/rumpun-olahraga-dan-kesehatan/urpa"
+          ]
+        },
+        {
+          "stage": "kontribusi",
+          "committees": [
+            "panitia-olimpiade-km-itb-2026"
+          ],
+          "role_hint": "panitia pertandingan",
+          "sources": [
+            "https://kemahasiswaan.itb.ac.id/students-organization"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "seni",
+      "stages": [
+        {
+          "stage": "coba",
+          "note": "Sesi pengantar seni atau Trial Class cerita dan karya."
+        },
+        {
+          "stage": "gabung",
+          "orgs": [
+            "ukm-itb-student-orchestra-iso",
+            "ukm-itbjazz",
+            "ukm-apres-itb"
+          ],
+          "role_hint": "anggota latihan atau produksi",
+          "note": "Coba satu latihan terbuka sebelum memilih peran pertunjukan.",
+          "sources": [
+            "https://kemahasiswaan.itb.ac.id/students-organization",
+            "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/apres-itb",
+            "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/iso",
+            "https://km.itb.ac.id/lembaga/ukm/rumpun-seni-budaya/itbjazz"
+          ]
+        },
+        {
+          "stage": "kontribusi",
+          "committees": [
+            "panitia-pasar-seni-2025",
+            "panitia-ukm-fest-2026"
+          ],
+          "role_hint": "pengisi acara atau tim produksi",
+          "sources": [
+            "https://itb.ac.id/rektor/agenda/rektor-itb-wali-kota-bandung-dan-mahasiswa-siapkan-pasar-seni-itb-2025",
+            "https://kemahasiswaan.itb.ac.id/students-organization"
+          ]
+        }
+      ]
+    }
   ]
 }

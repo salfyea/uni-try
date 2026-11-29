@@ -137,6 +137,11 @@ async function loadOrg(chosen) {
   const summary=await api(orgPath()+"/overview");
   const tiles=[stat(summary.drafts,"Sesi draf")];
   if (summary.funnel) {
+    tiles.push(stat(summary.saved_path_count, "Menyimpan langkah ke unit"));
+    for (const lesson of summary.trial_lessons || []) {
+      const rating = lesson.average_rating == null ? "belum ada rating" : "rating " + lesson.average_rating.toFixed(1) + "/5";
+      tiles.push(stat(lesson.completed, lesson.title + " ? selesai ? " + rating));
+    }
     const f=summary.funnel;
     tiles.push(stat(f.views,"Dilihat"),stat(f.booked,"Terdaftar"),stat(f.attended,"Hadir"),stat(f.continuing,"Memilih lanjut"));
   }

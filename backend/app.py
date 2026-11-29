@@ -1666,6 +1666,15 @@ def passport():
         join orgs o on o.id=p.org_id where t.user_id=? order by t.at desc""",(g.uid,))
     for item in data:
         item["attended_at"] = iso(item.pop("at"))
+        item["kind"] = "stamp"
+    # Older clients parse every row as a physical session and award attendance XP.
+    if request.args.get("include") == "trial":
+        for row in rows("""select l.id,l.content,a.finished_at from trial_attempts a join trial_lessons l
+                           on l.id=a.lesson_id where a.user_id=? order by l.id""", (g.uid,)):
+            lesson = json.loads(row["content"])
+            data.append(dict(kind="trial", lesson_id=row["id"], activity_title=lesson["title"],
+                             provider_name="UniTRY", category=lesson["tags"][0], attended_at=iso(row["finished_at"])))
+        data.sort(key=lambda stamp: stamp["attended_at"], reverse=True)
     return jsonify(data)
 
 
@@ -1910,6 +1919,14 @@ def overview(org):
             for key in totals:
                 totals[key] += stats[key]
         summary["funnel"] = totals
+        summary["saved_path_count"] = rows("select count(*) as n from path_steps where step_key=? and state='saved'",
+                                           (f"u-org-{org}",))[0]["n"]
+        summary["trial_lessons"] = [
+            dict(title=json.loads(row["content"])["title"], completed=row["completed"],
+                 average_rating=float(row["rating"]) if row["rating"] is not None else None)
+            for row in rows("""select l.id,l.content,count(a.lesson_id) as completed,avg(a.rating) as rating
+                from trial_lessons l left join trial_attempts a on a.lesson_id=l.id
+                where l.provider_id=? group by l.id,l.content order by l.id""", (org,))]
     return summary
 
 
@@ -2078,7 +2095,9 @@ def seed_demo(owner_email):
     click.echo(f"Demo session {sid}")
 
 
-# Lapisan AI Gelombang 1 di file terpisah (pengecualian wilayah, lihat docs/DECISIONS.md).
+import trial
+trial.register(app, db, authenticated, iso)
+
 import ai_routes  # noqa: E402
 
 ai_routes.core = ai_routes.Core(globals())

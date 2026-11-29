@@ -1,0 +1,356 @@
+[
+  {
+    "id": 1,
+    "slug": "kenalan-ui-ux",
+    "title": "Kenalan dengan UI/UX",
+    "tags": [
+      "desain"
+    ],
+    "est_minutes": 6,
+    "level": "beginner",
+    "provider": null,
+    "linked_activity_id": null,
+    "steps": [
+      {
+        "type": "info",
+        "text": "UI itu tampilan, UX itu rasa saat memakainya. Yuk bandingkan dua layar."
+      },
+      {
+        "type": "choice",
+        "prompt": "Layar mana yang lebih mudah dipahami?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Layar A",
+            "mock": "cluttered"
+          },
+          {
+            "id": "b",
+            "label": "Layar B",
+            "mock": "clean"
+          }
+        ],
+        "answer": "b",
+        "explain": "Layar B punya satu tombol utama dan ruang kosong yang cukup, jadi mata langsung tahu harus ke mana."
+      },
+      {
+        "type": "choice",
+        "prompt": "Teks mana yang lebih nyaman dibaca?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Abu-abu tipis",
+            "mock": "low_contrast"
+          },
+          {
+            "id": "b",
+            "label": "Gelap tegas",
+            "mock": "high_contrast"
+          }
+        ],
+        "answer": "b",
+        "explain": "Kontras yang cukup membantu semua orang membaca, termasuk saat layar terkena matahari."
+      },
+      {
+        "type": "scenario",
+        "text": "Teman bilang desainmu membingungkan. Kamu akan...",
+        "options": [
+          {
+            "id": "a",
+            "label": "Tanya bagian mana yang membingungkan",
+            "signal": "kolaboratif"
+          },
+          {
+            "id": "b",
+            "label": "Coba perbaiki sendiri dulu",
+            "signal": "mandiri"
+          },
+          {
+            "id": "c",
+            "label": "Minta tiga orang lain mencobanya",
+            "signal": "eksperimen"
+          }
+        ]
+      },
+      {
+        "type": "reflect",
+        "prompt": "Bagian mana yang paling seru?"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "logika-robot",
+    "title": "Logika robot: bantu Tri sampai bendera",
+    "tags": [
+      "robotika"
+    ],
+    "est_minutes": 7,
+    "level": "beginner",
+    "provider": null,
+    "linked_activity_id": null,
+    "steps": [
+      {
+        "type": "info",
+        "text": "Tri hanya mengerti perintah maju, belok kiri, dan belok kanan. Tri mulai menghadap ke kanan."
+      },
+      {
+        "type": "blocks",
+        "grid": [
+          "S..F"
+        ],
+        "allowed": [
+          "maju"
+        ],
+        "max_blocks": 4,
+        "solution": [
+          "maju",
+          "maju",
+          "maju"
+        ]
+      },
+      {
+        "type": "blocks",
+        "grid": [
+          "S.",
+          ".F"
+        ],
+        "allowed": [
+          "maju",
+          "kiri",
+          "kanan"
+        ],
+        "max_blocks": 4,
+        "solution": [
+          "maju",
+          "kanan",
+          "maju"
+        ]
+      },
+      {
+        "type": "blocks",
+        "grid": [
+          "S....F"
+        ],
+        "allowed": [
+          "maju",
+          "ulangi3"
+        ],
+        "max_blocks": 4,
+        "solution": [
+          "ulangi3",
+          "maju",
+          "maju",
+          "maju"
+        ]
+      },
+      {
+        "type": "blocks",
+        "grid": [
+          "S.#",
+          ".##",
+          "..F"
+        ],
+        "allowed": [
+          "maju",
+          "kiri",
+          "kanan",
+          "ulangi3"
+        ],
+        "max_blocks": 6,
+        "solution": [
+          "kanan",
+          "maju",
+          "maju",
+          "kiri",
+          "maju",
+          "maju"
+        ]
+      },
+      {
+        "type": "fix_code",
+        "prompt": "Tri mulai menghadap kanan dan harus turun ke bawah. Baris mana yang salah?",
+        "lines": [
+          "belok kiri",
+          "maju",
+          "maju"
+        ],
+        "bug_line": 0,
+        "explain": "Untuk turun dari arah kanan, Tri perlu belok kanan."
+      },
+      {
+        "type": "scenario",
+        "text": "Robot tim kamu gagal saat latihan lomba. Kamu akan...",
+        "options": [
+          {
+            "id": "a",
+            "label": "Cek bagian satu per satu",
+            "signal": "terstruktur"
+          },
+          {
+            "id": "b",
+            "label": "Langsung coba ide baru",
+            "signal": "eksperimen"
+          },
+          {
+            "id": "c",
+            "label": "Ajak tim diskusi dulu",
+            "signal": "kolaboratif"
+          }
+        ]
+      },
+      {
+        "type": "reflect",
+        "prompt": "Bagian mana yang paling seru?"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "slug": "tebak-pola-data",
+    "title": "Data itu seru: tebak polanya",
+    "tags": [
+      "ai"
+    ],
+    "est_minutes": 5,
+    "level": "beginner",
+    "provider": null,
+    "linked_activity_id": null,
+    "steps": [
+      {
+        "type": "info",
+        "text": "AI belajar dari pola di data. Coba tebak polanya."
+      },
+      {
+        "type": "predict",
+        "prompt": "Angka berikutnya?",
+        "code": [
+          "angka = [2, 4, 6, 8]",
+          "berikutnya = ?"
+        ],
+        "options": [
+          "9",
+          "10",
+          "12"
+        ],
+        "answer": 1,
+        "explain": "Polanya selalu bertambah 2."
+      },
+      {
+        "type": "predict",
+        "prompt": "Kira-kira berapa rata-ratanya?",
+        "code": [
+          "suhu = [30, 31, 29, 32, 30]",
+          "rata2 = jumlah / 5"
+        ],
+        "options": [
+          "25",
+          "30,4",
+          "35"
+        ],
+        "answer": 1,
+        "explain": "Jumlahnya 152, dibagi 5 menjadi 30,4."
+      },
+      {
+        "type": "choice",
+        "prompt": "Data mana yang lebih adil untuk melatih pengenal wajah?",
+        "options": [
+          {
+            "id": "a",
+            "label": "1.000 foto dari satu kota"
+          },
+          {
+            "id": "b",
+            "label": "1.000 foto dari banyak daerah dan usia"
+          }
+        ],
+        "answer": "b",
+        "explain": "Model belajar dari contoh yang diberikan. Data yang beragam membuatnya tidak pilih kasih."
+      },
+      {
+        "type": "scenario",
+        "text": "Hasil model kamu ternyata sering salah. Kamu akan...",
+        "options": [
+          {
+            "id": "a",
+            "label": "Periksa datanya dulu",
+            "signal": "analitis"
+          },
+          {
+            "id": "b",
+            "label": "Coba model lain",
+            "signal": "eksperimen"
+          },
+          {
+            "id": "c",
+            "label": "Tanya teman yang lebih paham",
+            "signal": "kolaboratif"
+          }
+        ]
+      },
+      {
+        "type": "reflect",
+        "prompt": "Bagian mana yang paling seru?"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "slug": "cerita-dan-karya",
+    "title": "Cerita dan karya",
+    "tags": [
+      "seni"
+    ],
+    "est_minutes": 5,
+    "level": "beginner",
+    "provider": null,
+    "linked_activity_id": null,
+    "steps": [
+      {
+        "type": "info",
+        "text": "Karya yang kuat sering dimulai dari cerita kecil."
+      },
+      {
+        "type": "choice",
+        "prompt": "Pembuka cerita mana yang bikin penasaran?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Hari itu cerah."
+          },
+          {
+            "id": "b",
+            "label": "Lampu kos mati tepat saat pesan itu masuk."
+          }
+        ],
+        "answer": "b",
+        "explain": "Pembuka B memberi kejadian dan pertanyaan: pesan apa?"
+      },
+      {
+        "type": "scenario",
+        "text": "Pameran tinggal seminggu dan karyamu belum selesai. Kamu akan...",
+        "options": [
+          {
+            "id": "a",
+            "label": "Bikin jadwal harian",
+            "signal": "terstruktur"
+          },
+          {
+            "id": "b",
+            "label": "Kerjakan saat ide datang",
+            "signal": "spontan"
+          },
+          {
+            "id": "c",
+            "label": "Minta masukan teman",
+            "signal": "kolaboratif"
+          }
+        ]
+      },
+      {
+        "type": "reflect",
+        "prompt": "Bagian mana yang paling seru?"
+      }
+    ]
+  }
+]

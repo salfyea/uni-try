@@ -2,10 +2,9 @@
 
 Format: tanggal, keputusan, alasan, siapa yang memutuskan.
 
-## 2026-11-29: Pengecualian wilayah backend untuk Gelombang 1 (brief v3, 5.0)
-- **Keputusan:** Alfredo boleh menambah file baru di `backend/` untuk lapisan AI tipis: `llm.py`, `ai_routes.py` (Blueprint), `persona_rules.py`, `path_rules.py`, `ai_schema.sql`, `data/persona/*`, `data/itb/pathways.json`, `.env.example`, serta tiga baris di akhir `app.py` (`import ai_routes`, `ai_routes.core = ai_routes.Core(globals())`, `register_blueprint`; tanpa impor melingkar). Route dan tabel lama tidak diubah.
-- **Alasan:** Danar baru masuk di Gelombang 2; file terpisah menghindari konflik. Tabel AI dibuat otomatis oleh blueprint dari `ai_schema.sql` dan memakai `ON DELETE CASCADE` ke `users`, jadi `erase_account` menghapusnya tanpa diubah.
-- **Pemutus:** brief v3 (PM), dicatat Alfredo. Dihapus setelah Danar menggabungkannya (D1).
+## 2026-11-29: Backend v3 diambil alih Danar
+
+Skema Trial, Persona dan Jalur dibuat oleh satu perintah init-db. Data per pengguna mengikuti penghapusan akun melalui foreign key. Consent AI versi v2 diperlukan untuk pemrosesan luar. Passport lama hanya membaca stempel sesi; klien yang mendukung Trial meminta include=trial.
 
 ## 2026-11-29: Penyedia AI dan kunci
 - **Keputusan:** penyedia Gemini (keputusan PM 25 Nov) lewat endpoint kompatibel OpenAI di `llm.py`, tanpa dependensi baru. Model, kunci, dan plafon diatur env (`LLM_MODEL`, `LLM_API_KEY`, `LLM_DAILY_BUDGET_CALLS`). Kunci hanya di environment variable server, tidak pernah di app atau repo.

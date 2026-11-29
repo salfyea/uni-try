@@ -105,6 +105,14 @@ class PathApi(unittest.TestCase):
         ai_step = next(s for st in plan["stages"] for s in st["steps"] if "Ini cocok untukmu" in s["why"])
         self.assertNotEqual(ai_step["when"], "2030-01-01")
 
+    def test_missing_catalog_entries_do_not_break_refresh(self):
+        self.seed_robotics()
+        with patch("ai_routes.load_catalog", return_value={"organizations": [], "committees": []}):
+            plan = self.refresh().json
+        steps = [step for stage in plan["stages"] for step in stage["steps"]]
+        self.assertFalse(any(s["kind"] == "committee" for s in steps))
+        self.assertTrue(any(s["kind"] == "activity" for s in steps))
+
     def test_ai_failure_falls_back(self):
         self.seed_robotics()
         self.client.put("/api/me/ai-consent", headers=self.headers)

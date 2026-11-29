@@ -118,7 +118,7 @@ database tujuan yang sama dengan deployment.
 
 ## Lapisan AI (Persona dan Peta Jalur)
 
-File: `llm.py` (satu pintu ke penyedia, kompatibel OpenAI), `ai_routes.py` (Blueprint), `persona_rules.py` dan `path_rules.py` (cadangan berbasis aturan), `ai_schema.sql` (tabel dibuat otomatis saat route AI pertama dipanggil, `ON DELETE CASCADE` ke `users`), data di `data/persona/` dan `data/itb/pathways.json`. Kontrak di `docs/api.md` bagian "Lapisan AI v3".
+File: `llm.py` (satu pintu ke penyedia, kompatibel OpenAI), `ai_routes.py` (Blueprint), `persona_rules.py` dan `path_rules.py` (cadangan berbasis aturan), `schema.sql` (tabel dibuat lewat init-db dan data pribadi dihapus bersama akun), data di `data/persona/` dan `data/itb/pathways.json`. Kontrak di `docs/api.md` bagian "Lapisan AI v3".
 
 Isi env sesuai `backend/.env.example`: `LLM_API_KEY`, `LLM_MODEL`, `LLM_BASE_URL` (bawaan endpoint OpenAI-compatible Gemini), `LLM_TIMEOUT_SECONDS`, `LLM_DAILY_BUDGET_CALLS`. Tanpa kunci, semuanya tetap jalan dengan versi berbasis aturan (`source: "fallback"`). Batas: Persona 3/hari, refresh Jalur 5/hari per pengguna, ditambah plafon panggilan AI global per hari. Log hanya mencatat metadata, tidak pernah isi prompt atau jawaban.
 
@@ -139,3 +139,19 @@ Workflow `.github/workflows/backend.yml` menjalankan tes backend dengan PostgreS
 - Topik kegiatan dibakukan lewat `topics.py`: "Robot", "robotik", dan "drone" disimpan sebagai `robotika`, sedangkan topik di luar daftar tetap diterima dan hanya dirapikan. Pencocokan rekomendasi membandingkan nama baku, jadi minat lama yang berupa teks bebas tetap cocok. Saran topik ada di `GET /api/topics` dan di kolom topik dashboard.
 - Akun demo publik (`demo@mahasiswa.itb.ac.id`, bisa diganti lewat `DEMO_EMAIL`): `python -m flask --app app ensure-demo-user --password <sandi>` membuat atau mereset akun terverifikasi lengkap dengan profil. Kredensialnya ditampilkan di layar masuk app, jadi akun ini tidak bisa dihapus atau ditarik persetujuannya (403), dan pendaftaran aktifnya dibatasi 3 supaya tidak menghabiskan kuota mahasiswa lain. Jalankan ulang perintah itu untuk mereset sandi atau membuka kunci login.
 
+
+## Rilis backend v3
+
+Dari direktori backend, arahkan DATABASE_URL ke database tujuan, jalankan
+`python -m flask --app app init-db` lalu `python -m flask --app app seed-trial-lessons`.
+Keduanya aman diulang. Jalankan migrasi sebelum mengalihkan trafik ke fungsi baru.
+Uji endpoint publik /api/trial-lessons (empat kelas), lalu pakai akun staging untuk mencoba satu kelas dua kali dan cek satu stempel Trial.
+
+Setel LLM_MODEL dan LLM_API_KEY per lingkungan setelah PM menyetujui model dan batas pengeluaran penyedia.
+Untuk rotasi, pasang kunci proyek pengganti di Vercel, redeploy, lakukan satu tes dengan consent di staging, baru cabut kunci lama.
+LLM_TIMEOUT_SECONDS bawaan 12 detik. Batasi di bawah durasi fungsi (60 detik).
+Kuota per pengguna dan anggaran panggilan dihitung per hari WIB. Setiap upaya HTTP termasuk retry memesan anggaran sendiri.
+Pantau 429, laju fallback, dan peringatan timeout melalui log Vercel.
+ai_meter menyimpan jumlah respons, token masuk/keluar dan latensi kumulatif per pengguna/hari/model.
+Estimasi biaya = (input_tokens ? tarif input per juta + output_tokens ? tarif output per juta) / 1.000.000.
+Gunakan tarif model yang berlaku dan tagihan penyedia untuk biaya aktual. Log aplikasi tidak memuat isi prompt.
