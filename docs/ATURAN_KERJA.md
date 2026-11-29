@@ -131,3 +131,11 @@ Boleh memakai asisten AI, dengan syarat:
 - Kode hasil AI dibaca dan dites sendiri sebelum masuk PR. Penulis PR tetap bertanggung jawab penuh.
 - Jangan menempelkan rahasia, data pribadi, atau data peserta ke layanan AI.
 - Ikuti aturan pemakaian AI dari panitia hackathon kalau ada (cek sebelum mulai).
+
+## 11. Format proposal semifinal (STACK 2026)
+
+Mengikuti Handbook STACK 2026. Tidak ada template resmi, jadi tampilan bebas selama aturan ini terpenuhi:
+- Dikirim sebagai PDF, maksimal 10 halaman isi. Sampul, referensi, dan deklarasi orisinalitas bertanda tangan tidak dihitung.
+- Ditulis dalam bahasa Inggris.
+- Saran format: kertas A4, huruf 11 sampai 12 pt, spasi 1,15, margin 2,5 cm. Hiasan halaman cukup di dalam area margin supaya ruang tulis tidak berkurang.
+- Pemakaian AI yang material wajib dicantumkan di proposal.
