@@ -37,6 +37,30 @@ void main() {
     expect(runTriCode(['S..F'], ['maju']).reason, 'Tri belum sampai bendera');
   });
 
+  group('frames for the animation', () {
+    test('turns are their own frames and keep the heading', () {
+      final run = runTriCode(['S.', '.F'], ['maju', 'kanan', 'maju']);
+      expect(run.frames.map((f) => (f.cell, f.heading, f.block)), [
+        ((0, 0), 0, -1),
+        ((0, 1), 0, 0),
+        ((0, 1), 1, 1),
+        ((1, 1), 1, 2),
+      ]);
+    });
+
+    test('ulangi3 points every repeat at the block it repeats', () {
+      final run = runTriCode(['S...F'], ['ulangi3', 'maju']);
+      expect(run.frames.skip(1).map((f) => f.block), [1, 1, 1]);
+    });
+
+    test('a bump is the last frame and stays on the same cell', () {
+      final run = runTriCode(['S#F'], ['maju', 'maju']);
+      expect(run.frames.last.bump, isTrue);
+      expect(run.frames.last.cell, (0, 0));
+      expect(run.frames.last.block, 0);
+    });
+  });
+
   test('ulangi3 repeats the next block three times', () {
     expect(runTriCode(['S...F'], ['ulangi3', 'maju', 'maju']).won, isTrue);
     expect(runTriCode(['S..F'], ['maju', 'ulangi3']).won, isFalse);

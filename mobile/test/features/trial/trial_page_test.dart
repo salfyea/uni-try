@@ -217,6 +217,62 @@ void main() {
     expect(nextEnabled(tester), isTrue);
   });
 
+  testWidgets('Tri Code shows capacity, undo, stars and a win card', (
+    tester,
+  ) async {
+    await pumpApp(tester, auth: await signedIn(), initial: '/trial/2');
+    await next(tester);
+
+    expect(find.byKey(const Key('tricode-count')), findsOneWidget);
+    expect(find.text('0/4'), findsOneWidget);
+    final maju = find.byKey(const Key('block-maju'));
+    await tester.tap(maju);
+    await tester.tap(maju);
+    await tester.pumpAndSettle();
+    expect(find.text('2/4'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('tricode-undo')));
+    await tester.pumpAndSettle();
+    expect(find.text('1/4'), findsOneWidget);
+
+    await tester.tap(maju);
+    await tester.tap(maju);
+    await tester.tap(maju);
+    await tester.pumpAndSettle();
+    expect(find.text('4/4'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('tricode-run')));
+    await tester.pumpAndSettle();
+    // Solusinya tiga blok, jadi empat blok memberi dua bintang.
+    expect(find.byKey(const Key('tricode-win')), findsOneWidget);
+    expect(find.text('Tri sampai bendera!'), findsOneWidget);
+    expect(find.textContaining('bintang penuh'), findsOneWidget);
+  });
+
+  testWidgets('Tri Code gives three stars for the shortest program', (
+    tester,
+  ) async {
+    await pumpApp(tester, auth: await signedIn(), initial: '/trial/2');
+    await next(tester);
+    final maju = find.byKey(const Key('block-maju'));
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(maju);
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(find.byKey(const Key('tricode-run')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Sempurna'), findsOneWidget);
+  });
+
+  testWidgets('Tri Code points at the block that stopped Tri', (tester) async {
+    await pumpApp(tester, auth: await signedIn(), initial: '/trial/2');
+    await next(tester);
+    await tester.tap(find.byKey(const Key('block-maju')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('tricode-run')));
+    await tester.pumpAndSettle();
+    expect(find.text('Tri belum sampai bendera'), findsOneWidget);
+    expect(find.textContaining('Tambahkan blok lagi'), findsOneWidget);
+  });
+
   testWidgets('fix the code by tapping the wrong line', (tester) async {
     await pumpApp(tester, auth: await signedIn(), initial: '/trial/2');
     await next(tester);
