@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../onboarding/app_tour.dart';
 import '../../core/api/api_exception.dart';
 import '../../app.dart';
 import '../../core/storage/local_store.dart';
@@ -124,6 +125,16 @@ class _ProfilePageState extends State<ProfilePage> {
                         leading: const Icon(Icons.auto_stories_outlined),
                         title: const Text('Persona kampus'),
                         onTap: () => context.push('/persona'),
+                      ),
+                      ListTile(
+                        key: const Key('replay-tour'),
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.tour_outlined),
+                        title: const Text('Ulangi tur singkat'),
+                        onTap: () {
+                          context.read<AppTourGate>().restart();
+                          context.go('/home');
+                        },
                       ),
                       ListTile(
                         contentPadding: EdgeInsets.zero,

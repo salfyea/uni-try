@@ -1,3 +1,4 @@
+import 'features/onboarding/app_tour.dart';
 import 'features/onboarding/welcome_gate.dart';
 
 import 'package:flutter/foundation.dart';
@@ -63,5 +64,6 @@ Future<Widget> bootstrap(AppConfig config, {TokenStore? tokens}) async {
     themeStore: SecureThemeStore(),
     localStore: local,
     welcome: await WelcomeGate.load(local),
+    tour: await AppTourGate.load(local),
   );
 }

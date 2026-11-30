@@ -21,6 +21,7 @@ import 'data/path_repository.dart';
 import 'core/storage/local_store.dart';
 import 'data/recommendation_repository.dart';
 import 'features/auth/auth_controller.dart';
+import 'features/onboarding/app_tour.dart';
 import 'features/onboarding/welcome_gate.dart';
 import 'features/avatar/avatar_controller.dart';
 import 'features/progress/progress_controller.dart';
@@ -141,6 +142,7 @@ class UniTryApp extends StatefulWidget {
     this.themeStore,
     this.localStore,
     this.welcome,
+    this.tour,
   });
 
   final Repositories repos;
@@ -163,6 +165,9 @@ class UniTryApp extends StatefulWidget {
   /// Sambutan untuk perangkat baru; kosong berarti tidak ada sambutan (tes).
   final WelcomeGate? welcome;
 
+  /// Tur singkat di Beranda; kosong berarti tidak ada tur (tes).
+  final AppTourGate? tour;
+
   @override
   State<UniTryApp> createState() => _UniTryAppState();
 }
@@ -178,6 +183,8 @@ class _UniTryAppState extends State<UniTryApp> {
     widget.avatarStore ?? MemoryAvatarStore(),
   )..load();
   late final LocalStore _local = widget.localStore ?? MemoryLocalStore();
+  late final AppTourGate _tour =
+      widget.tour ?? AppTourGate(_local, pending: false);
   late final WelcomeGate _welcome =
       widget.welcome ?? WelcomeGate(_local, pending: false);
   late final ThemeController _theme = ThemeController(
@@ -193,6 +200,7 @@ class _UniTryAppState extends State<UniTryApp> {
   void dispose() {
     _theme.dispose();
     if (widget.welcome == null) _welcome.dispose();
+    if (widget.tour == null) _tour.dispose();
     _avatar.dispose();
     _progress.dispose();
     _router.dispose();
@@ -213,6 +221,7 @@ class _UniTryAppState extends State<UniTryApp> {
       ChangeNotifierProvider.value(value: _progress),
       ChangeNotifierProvider.value(value: _theme),
       ChangeNotifierProvider.value(value: _welcome),
+      ChangeNotifierProvider.value(value: _tour),
     ],
     child: Consumer<ThemeController>(
       builder: (_, theme, _) => MaterialApp.router(
