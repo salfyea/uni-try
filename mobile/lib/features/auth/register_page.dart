@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../ui/palette.dart';
+import '../../ui/widgets.dart';
+import '../onboarding/onboarding_widgets.dart';
 import 'auth_controller.dart';
 import 'auth_form.dart';
 
@@ -22,6 +25,7 @@ class _RegisterPageState extends State<RegisterPage> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   bool _consent = false;
+  bool _hidden = true;
   String? _emailError;
 
   @override
@@ -45,6 +49,8 @@ class _RegisterPageState extends State<RegisterPage> {
     return AuthForm(
       title: 'Daftar',
       subtitle: 'Pakai email kampusmu, lalu verifikasi dengan kode.',
+      step: 0,
+      tip: 'Cukup email kampus dan kata sandi. Habis ini aku kenalan sama kamu lewat Tri Quest.',
       busy: auth.busy,
       error: auth.error,
       submitLabel: 'Daftar',
@@ -65,20 +71,44 @@ class _RegisterPageState extends State<RegisterPage> {
         TextField(
           key: const Key('password'),
           controller: _password,
-          obscureText: true,
-          decoration: const InputDecoration(
+          obscureText: _hidden,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
             labelText: 'Kata sandi (min. 8 karakter)',
+            suffixIcon: IconButton(
+              key: const Key('toggle-password'),
+              tooltip: _hidden
+                  ? 'Tampilkan kata sandi'
+                  : 'Sembunyikan kata sandi',
+              icon: Icon(
+                _hidden
+                    ? Icons.visibility_outlined
+                    : Icons.visibility_off_outlined,
+              ),
+              onPressed: () => setState(() => _hidden = !_hidden),
+            ),
           ),
         ),
-        const SizedBox(height: 12),
-        CheckboxListTile(
-          key: const Key('consent'),
-          value: _consent,
-          onChanged: (v) => setState(() => _consent = v ?? false),
-          controlAffinity: ListTileControlAffinity.leading,
-          contentPadding: EdgeInsets.zero,
-          title: const Text(
-            'Saya setuju minat, jadwal, kehadiran, dan refleksi saya dipakai untuk rekomendasi kegiatan. Persetujuan bisa ditarik kapan saja.',
+        const SizedBox(height: 10),
+        PasswordMeter(_password.text),
+        const SizedBox(height: 16),
+        SoftCard(
+          color: _consent ? context.hue.forestSoft : null,
+          borderColor: _consent ? context.hue.forest : null,
+          padding: EdgeInsets.zero,
+          child: CheckboxListTile(
+            key: const Key('consent'),
+            value: _consent,
+            onChanged: (v) => setState(() => _consent = v ?? false),
+            controlAffinity: ListTileControlAffinity.leading,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 2,
+            ),
+            title: Text(
+              'Saya setuju minat, jadwal, kehadiran, dan refleksi saya dipakai untuk rekomendasi kegiatan. Persetujuan bisa ditarik kapan saja.',
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
           ),
         ),
       ],

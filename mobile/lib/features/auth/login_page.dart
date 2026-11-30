@@ -37,6 +37,8 @@ class _LoginPageState extends State<LoginPage> {
     return AuthForm(
       title: 'Masuk',
       subtitle: 'Coba satu kegiatan baru, kumpulkan stempelnya.',
+      tip:
+          'Selamat datang! Masuk dulu, nanti aku antar ke kegiatan yang cocok.',
       busy: auth.busy,
       error: auth.error,
       submitLabel: 'Masuk',

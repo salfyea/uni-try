@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/onboarding/welcome_gate.dart';
+import '../../features/onboarding/welcome_page.dart';
 import '../../features/path/path_page.dart';
 import '../../features/persona/persona_page.dart';
 import '../../features/quest/quest_page.dart';
@@ -36,23 +38,28 @@ import '../../features/matchmaker/recommendations_page.dart';
 int _id(GoRouterState s, [String name = 'id']) =>
     int.tryParse(s.pathParameters[name] ?? '') ?? -1;
 
-const _authRoutes = {'/login', '/register', '/verify'};
+const _authRoutes = {'/welcome', '/login', '/register', '/verify'};
 
 GoRouter buildRouter(
   AuthController auth,
   ProfileController profile, {
   String initialLocation = '/home',
+  WelcomeGate? welcome,
 }) {
   return GoRouter(
     initialLocation: initialLocation,
-    refreshListenable: Listenable.merge([auth, profile]),
+    refreshListenable: Listenable.merge([auth, profile, ?welcome]),
     redirect: (_, state) {
       final loc = state.matchedLocation;
       if (loc == '/home' && state.uri.queryParameters.containsKey('token')) {
         return '/home';
       }
       final onAuthPage = _authRoutes.contains(loc);
-      if (!auth.isLoggedIn) return onAuthPage ? null : '/login';
+      if (!auth.isLoggedIn) {
+        // Perangkat yang belum melihat sambutan mendarat di sana, bukan langsung di layar masuk.
+        if (loc == '/login' && (welcome?.pending ?? false)) return '/welcome';
+        return onAuthPage ? null : '/login';
+      }
       if (onAuthPage) return '/home';
       // Pengguna baru masuk lewat Tri Quest; kuis lama dan Trial Class tetap bisa dibuka dari sana.
       if (profile.needsQuiz &&
@@ -74,6 +81,7 @@ GoRouter buildRouter(
           GoRoute(path: '/profile', builder: (_, _) => const ProfilePage()),
         ],
       ),
+      GoRoute(path: '/welcome', builder: (_, _) => const WelcomePage()),
       GoRoute(path: '/login', builder: (_, _) => const LoginPage()),
       GoRoute(path: '/register', builder: (_, _) => const RegisterPage()),
       GoRoute(path: '/verify', builder: (_, _) => const VerifyPage()),

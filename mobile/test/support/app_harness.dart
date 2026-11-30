@@ -7,6 +7,7 @@ import 'package:unitry/data/auth_repository.dart';
 import 'package:unitry/data/mock/mock_store.dart';
 import 'package:unitry/features/auth/auth_controller.dart';
 import 'package:unitry/features/matchmaker/profile_controller.dart';
+import 'package:unitry/features/onboarding/welcome_gate.dart';
 import 'package:unitry/models/profile.dart';
 
 import 'test_store.dart';
@@ -47,6 +48,7 @@ Future<Harness> pumpApp(
   void Function(MockStore)? seed,
   OpenLink? openLink,
   CodeScanner? scanner,
+  WelcomeGate? welcome,
 }) async {
   // Ukuran HP yang tinggi: layar kini lebih panjang, dan daftar malas hanya membangun yang terlihat.
   tester.view.physicalSize = const Size(400, 2400);
@@ -72,6 +74,7 @@ Future<Harness> pumpApp(
       clock: () => MockStore.anchor,
       openLink: openLink ?? (_) async => true,
       scanner: scanner ?? (_) => const SizedBox.shrink(),
+      welcome: welcome,
     ),
   );
   await tester.pumpAndSettle();
