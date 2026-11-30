@@ -37,39 +37,74 @@ class PhoneFrame extends StatelessWidget {
       data: media.copyWith(size: Size(width, tall)),
       child: ClipRect(child: child),
     );
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: hue.sunken,
-        gradient: Theme.of(context).brightness == Brightness.dark
-            ? Hue.nightBackdrop
-            : null,
-      ),
-      child: Center(
-        child: Container(
-          key: const Key('phone-frame'),
-          width: width,
-          height: tall,
-          decoration: BoxDecoration(
-            color: hue.paper,
-            borderRadius: BorderRadius.circular(framed ? 28 : 0),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x33000000),
-                blurRadius: 32,
-                offset: Offset(0, 8),
-              ),
-            ],
-          ),
-          foregroundDecoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(framed ? 28 : 0),
-            border: Border.symmetric(
-              vertical: BorderSide(color: hue.line, width: 2),
+    return NightBackdrop(
+      child: ColoredBox(
+        color: Theme.of(context).brightness == Brightness.dark
+            ? Colors.transparent
+            : hue.sunken,
+        child: Center(
+          child: Container(
+            key: const Key('phone-frame'),
+            width: width,
+            height: tall,
+            decoration: BoxDecoration(
+              color: hue.paper,
+              borderRadius: BorderRadius.circular(framed ? 28 : 0),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x33000000),
+                  blurRadius: 32,
+                  offset: Offset(0, 8),
+                ),
+              ],
             ),
+            foregroundDecoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(framed ? 28 : 0),
+              border: Border.symmetric(
+                vertical: BorderSide(color: hue.line, width: 2),
+              ),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: inner,
           ),
-          clipBehavior: Clip.antiAlias,
-          child: inner,
         ),
       ),
     );
   }
+}
+
+/// Latar mode malam dengan titik piksel kecil yang tidak ikut bergulir.
+class NightBackdrop extends StatelessWidget {
+  const NightBackdrop({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (Theme.of(context).brightness != Brightness.dark) return child;
+    return DecoratedBox(
+      decoration: const BoxDecoration(gradient: Hue.nightBackdrop),
+      child: CustomPaint(painter: const _BackdropPixels(), child: child),
+    );
+  }
+}
+
+class _BackdropPixels extends CustomPainter {
+  const _BackdropPixels();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const spacing = 12.0;
+    final pixels = Path();
+    for (var y = spacing / 2; y < size.height; y += spacing) {
+      final offset = (y ~/ spacing).isEven ? spacing / 2 : spacing;
+      for (var x = offset; x < size.width; x += spacing) {
+        pixels.addRect(Rect.fromLTWH(x, y, 2, 2));
+      }
+    }
+    canvas.drawPath(pixels, Paint()..color = const Color(0x1CBCD4C0));
+  }
+
+  @override
+  bool shouldRepaint(_BackdropPixels oldDelegate) => false;
 }
