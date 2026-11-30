@@ -55,7 +55,7 @@ function localDate(epoch) {
   const date=new Date(epoch*1000);
   return new Date(date-date.getTimezoneOffset()*60000).toISOString().slice(0,16);
 }
-const when = epoch => new Date(epoch*1000).toLocaleString("id-ID", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
+
 
 function stat(value,label,className) {
   const tile=document.createElement("div"), number=document.createElement("strong"), text=document.createElement("span");
@@ -142,16 +142,26 @@ async function loadOrg(chosen) {
   const summary=await api(orgPath()+"/overview");
   const next = stat(summary.next?.title || "Belum ada sesi terjadwal", "Sesi terdekat", "upcoming");
   if (summary.next) {
-    const time = document.createElement("time");
-    time.dateTime = new Date(summary.next.starts * 1000).toISOString();
-    time.textContent = when(summary.next.starts);
-    next.append(time);
+    const starts = new Date(summary.next.starts * 1000);
+    const date = document.createElement("time");
+    const day = document.createElement("b");
+    const month = document.createElement("span");
+    date.className = "ticket-date";
+    date.dateTime = starts.toISOString();
+    day.textContent = starts.getDate();
+    month.textContent = starts.toLocaleDateString("id-ID", {month: "short"});
+    date.append(day, month);
+
+    const clock = document.createElement("p");
+    clock.className = "ticket-clock";
+    clock.textContent = starts.toLocaleString("id-ID", {weekday: "long", hour: "2-digit", minute: "2-digit"});
+    next.append(clock, date);
   }
-  const tiles = [stat(summary.drafts, "Sesi draf")];
+  const tiles = [stat(summary.drafts, "Sesi draf", "draft-stat")];
   if (summary.funnel) {
     const f = summary.funnel;
-    tiles.push(stat(f.views, "Dilihat"), stat(f.booked, "Terdaftar"), stat(f.attended, "Hadir"),
-      stat(f.continuing, "Memilih lanjut"), stat(summary.saved_path_count, "Menyimpan langkah ke unit"));
+    tiles.push(stat(f.views, "Dilihat"), stat(f.booked, "Terdaftar", "booked-stat"), stat(f.attended, "Hadir", "attendance-stat"),
+      stat(f.continuing, "Memilih lanjut"), stat(summary.saved_path_count, "Simpan langkah", "saved-stat"));
     for (const lesson of summary.trial_lessons || []) {
       const rating = lesson.average_rating == null ? "Belum ada rating" : "Rating " + lesson.average_rating.toFixed(1) + "/5";
       const tile = stat(lesson.completed, lesson.title, "trial-stat");

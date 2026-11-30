@@ -52,14 +52,14 @@
       <div id="overview"></div>
     </section>
     <div id="management" class="content">
-      <details class="card" id="caption"><summary><h2>Isi dari caption</h2></summary>
-        <p class="muted">Tempel caption acara dari Instagram. Kami hanya mengisi formulir di bawah dari tanggal, jam, tempat, dan kuota yang terbaca; kamu yang memeriksa dan menyimpannya. Jam dibaca sebagai WIB.</p>
-        <label>Caption acara<textarea id="captionText" rows="6" maxlength="4000" placeholder="Contoh caption&#10;Workshop Rakit Robot!&#10;Sabtu, 5 Desember 2026&#10;09.00 - 12.00 WIB&#10;Lokasi Labtek VIII&#10;Kuota 30 peserta"></textarea></label>
-        <div class="actions"><button id="captionActivity" type="button">Isi form kegiatan baru</button><button id="captionSession" type="button" class="secondary">Isi form sesi baru</button></div>
-        <div id="captionResult" aria-live="polite"></div>
-      </details>
       <section class="card work-card" id="kegiatan"><header><div><h2>Kegiatan</h2></div>
         <label class="section-select">Pilih kegiatan<select id="activity"></select></label></header>
+        <details id="caption"><summary>Isi dari caption</summary>
+          <p class="muted">Tempel caption acara dari Instagram. Kami hanya mengisi formulir di bawah dari tanggal, jam, tempat, dan kuota yang terbaca; kamu yang memeriksa dan menyimpannya. Jam dibaca sebagai WIB.</p>
+          <label>Caption acara<textarea id="captionText" rows="6" maxlength="4000" placeholder="Contoh caption&#10;Workshop Rakit Robot!&#10;Sabtu, 5 Desember 2026&#10;09.00 - 12.00 WIB&#10;Lokasi Labtek VIII&#10;Kuota 30 peserta"></textarea></label>
+          <div class="actions"><button id="captionActivity" type="button">Isi form kegiatan baru</button><button id="captionSession" type="button" class="secondary">Isi form sesi baru</button></div>
+          <div id="captionResult" aria-live="polite"></div>
+        </details>
         <form id="activityForm"><fieldset>
           <label>Judul<input name="title" required></label>
           <label>Jenis<select name="kind"><option value="sprint">Sprint</option><option value="meetup">Kumpul rutin</option></select></label>
