@@ -2,22 +2,21 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard pengurus | UniTRY</title>
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="/assets/tri.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/unitry-mascot.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/dashboard.css">
 </head><body class="organizer-dashboard">
 <a class="skip" href="#main">Lewati ke konten</a>
 <header class="topbar"><div class="topbar-inner">
-  <a class="brand" href="/dashboard"><img src="/assets/tri.svg" alt=""><span><strong>UniTRY</strong><span class="eyebrow">Pengurus</span></span></a>
+  <a class="brand" href="/dashboard"><img src="/assets/unitry-mascot.svg" alt=""><span><strong>UniTRY</strong><span class="eyebrow">Pengurus</span></span></a>
   <nav class="nav" aria-label="Utama"><a href="/dashboard" aria-current="page">Dashboard</a><a href="/dashboard/roster">Roster &amp; check-in</a></nav>
 </div></header>
 <main id="main" class="page">
 
 <div class="login-wrap" id="loginWrap">
   <div class="login-intro">
-    <p class="login-brand">UniTRY</p>
     <h1>Dashboard pengurus</h1>
     <p>Kelola kegiatan, atur sesi, dan lihat kehadiran mahasiswa.</p>
-    <img src="/assets/tri-happy.svg" alt="" width="160" height="160">
+    <div class="campus-illustration" aria-hidden="true"><img src="/assets/unitry-mascot.svg" alt="" width="72" height="72"></div>
   </div>
   <form id="login" class="login-form">
     <h2>Masuk</h2>
@@ -59,7 +58,7 @@
         <div class="actions"><button id="captionActivity" type="button">Isi form kegiatan baru</button><button id="captionSession" type="button" class="secondary">Isi form sesi baru</button></div>
         <div id="captionResult" aria-live="polite"></div>
       </details>
-      <section class="card" id="kegiatan"><header><div><h2>Kegiatan</h2></div>
+      <section class="card work-card" id="kegiatan"><header><div><h2>Kegiatan</h2></div>
         <label class="section-select">Pilih kegiatan<select id="activity"></select></label></header>
         <form id="activityForm"><fieldset>
           <label>Judul<input name="title" required></label>
@@ -82,7 +81,7 @@
       </section>
 
       <div id="activityPanel" class="content">
-        <section class="card" id="sesi"><header><div><h2>Sesi</h2></div>
+        <section class="card work-card" id="sesi"><header><div><h2>Sesi</h2></div>
           <label class="section-select">Pilih sesi<select id="session"></select></label></header>
           <p><span id="sessionState" class="chip" hidden></span></p>
           <form id="sessionForm"><fieldset>
@@ -98,7 +97,7 @@
           <p id="cancelled" class="muted cancellation-note"></p>
         </section>
 
-        <section class="card" id="hasil"><header><div><h2>Hasil kegiatan</h2></div></header>
+        <section class="card work-card" id="hasil"><header><div><h2>Hasil kegiatan</h2></div></header>
           <div id="results"></div>
           <h3 class="subheading">Rencana lanjutan peserta</h3>
           <ul id="steps" class="chips"></ul>
