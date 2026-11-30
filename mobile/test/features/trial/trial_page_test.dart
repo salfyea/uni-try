@@ -23,6 +23,16 @@ Future<void> skip(WidgetTester t) async {
   await t.pumpAndSettle();
 }
 
+Future<void> tapMock(WidgetTester t, String id) async {
+  await t.tap(find.byKey(Key('mock-$id')));
+  await t.pumpAndSettle();
+}
+
+Future<void> darken(WidgetTester t) async {
+  await t.drag(find.byKey(const Key('stage-contrast')), const Offset(500, 0));
+  await t.pumpAndSettle();
+}
+
 void main() {
   testWidgets('the list shows the four pilot classes', (tester) async {
     await pumpApp(tester, auth: await signedIn(), initial: '/trial');
@@ -46,19 +56,91 @@ void main() {
     expect(find.text('Cerita dan karya'), findsNothing);
   });
 
-  testWidgets('a choice needs an answer, then explains without judging', (
+  testWidgets('each interactive step unlocks only after the user does it', (
     tester,
   ) async {
     await pumpApp(tester, auth: await signedIn(), initial: '/trial/1');
-    expect(find.textContaining('UI itu tampilan'), findsOneWidget);
+    expect(find.text('Langkah 1 dari 8 · Masalah'), findsOneWidget);
+    expect(find.text('3 dari 10 orang berhasil daftar'), findsOneWidget);
+    expect(find.text('Lanjut: Rapikan'), findsOneWidget);
     await next(tester);
 
     expect(nextEnabled(tester), isFalse);
-    await tapText(tester, 'Layar A');
-    expect(find.textContaining('satu tombol utama'), findsOneWidget);
-    expect(find.textContaining('salah'), findsNothing);
+    await tapMock(tester, 'jadwal');
+    expect(find.textContaining('Biarkan, ya'), findsOneWidget);
+    for (final id in ['survei', 'promo', 'sejarah', 'medsos']) {
+      await tapMock(tester, id);
+    }
+    expect(find.byKey(const Key('mock-promo')), findsNothing);
+    expect(find.text('+ Iklan kaos hilang'), findsOneWidget);
+    expect(find.text('5 dari 10 orang berhasil daftar'), findsOneWidget);
+    await next(tester);
+
+    await tapMock(tester, 'bagikan');
+    expect(find.textContaining('Coba lagi'), findsOneWidget);
+    expect(nextEnabled(tester), isFalse);
+    await tapMock(tester, 'daftar');
+    expect(find.text('7 dari 10 orang berhasil daftar'), findsOneWidget);
+    await next(tester);
+
+    expect(nextEnabled(tester), isFalse);
+    await darken(tester);
+    expect(find.textContaining('Sudah lewat batas nyaman'), findsOneWidget);
+    expect(find.text('9 dari 10 orang berhasil daftar'), findsOneWidget);
+    await next(tester);
+
+    expect(nextEnabled(tester), isFalse);
+    await tester.tap(find.byKey(const Key('stage-sun')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('(simulasi)'), findsOneWidget);
+    await next(tester);
+
+    expect(find.text('Sebelum'), findsOneWidget);
+    expect(find.text('Buatanmu'), findsOneWidget);
+    expect(find.text('3 dari 10 berhasil'), findsOneWidget);
+    expect(find.text('9 dari 10 berhasil'), findsOneWidget);
+    expect(find.byIcon(Icons.check_box), findsNWidgets(3));
     expect(nextEnabled(tester), isTrue);
   });
+
+  testWidgets('an interactive step can be reset or skipped', (tester) async {
+    await pumpApp(tester, auth: await signedIn(), initial: '/trial/1');
+    await next(tester);
+    await tapMock(tester, 'promo');
+    expect(find.byKey(const Key('mock-promo')), findsNothing);
+    await tester.tap(find.byKey(const Key('stage-reset')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('mock-promo')), findsOneWidget);
+
+    for (var i = 0; i < 4; i++) {
+      await skip(tester);
+    }
+    expect(find.byIcon(Icons.check_box_outline_blank), findsNWidgets(3));
+  });
+
+  for (final (name, size, brightness) in [
+    ('a small phone', const Size(320, 640), Brightness.light),
+    ('a desktop window at night', const Size(1280, 720), Brightness.dark),
+  ]) {
+    testWidgets('every step of the UI class fits on $name', (tester) async {
+      await pumpApp(tester, auth: await signedIn(), initial: '/trial/1');
+      tester.view.physicalSize = size;
+      tester.platformDispatcher.platformBrightnessTestValue = brightness;
+      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+      await tester.pumpAndSettle();
+      await next(tester);
+      for (var i = 0; i < 4; i++) {
+        await skip(tester);
+      }
+      await tester.drag(find.byType(ListView), const Offset(0, -600));
+      await tester.pumpAndSettle();
+      await next(tester);
+      // Langkah baru mulai dari atas, bukan dari posisi gulir sebelumnya.
+      expect(find.text('Langkah 7 dari 8 · Cerita'), findsOneWidget);
+      expect(find.textContaining('desainmu'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('finishing a class saves the rating and scenario signals', (
     tester,
@@ -69,10 +151,10 @@ void main() {
       initial: '/trial/1',
     );
     await next(tester);
-    await tapText(tester, 'Layar B');
-    await next(tester);
-    await tapText(tester, 'Gelap tegas');
-    await next(tester);
+    for (var i = 0; i < 4; i++) {
+      await skip(tester);
+    }
+    await next(tester); // hasil
     await tapText(tester, 'Minta tiga orang lain mencobanya');
     await next(tester);
     await tester.enterText(find.byType(TextField), 'Mau coba lagi');
@@ -90,6 +172,19 @@ void main() {
 
     await tapText(tester, 'Pesan sesi offline');
     expect(h.location, '/activities/2');
+  });
+
+  testWidgets('a choice explains without judging or inventing votes', (
+    tester,
+  ) async {
+    await pumpApp(tester, auth: await signedIn(), initial: '/trial/4');
+    await next(tester);
+    expect(nextEnabled(tester), isFalse);
+    await tapText(tester, 'Hari itu cerah.');
+    expect(find.textContaining('Yang disarankan:'), findsOneWidget);
+    expect(find.textContaining('Banyak orang'), findsNothing);
+    expect(find.textContaining('salah'), findsNothing);
+    expect(nextEnabled(tester), isTrue);
   });
 
   testWidgets('Tri Code runs the program and only a win unlocks next', (

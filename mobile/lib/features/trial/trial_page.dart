@@ -12,8 +12,10 @@ import '../../ui/pixel_art.dart';
 import '../../ui/sprites.dart';
 import '../../ui/widgets.dart';
 import '../path/path_page.dart';
+import 'step_trail.dart';
 import 'tri_code_board.dart';
 import 'ui_mock.dart';
+import 'ui_stage.dart';
 
 /// Daftar Trial Class; `tag` menyaring sesuai minat.
 class TrialListPage extends StatelessWidget {
@@ -108,6 +110,8 @@ class _LessonRunState extends State<_LessonRun> {
   int _index = 0;
   bool _done = false; // langkah sekarang sudah dijawab
   final _signals = <String>[];
+  final _design = ScreenDesign();
+  final _scroll = ScrollController();
   int? _rating;
   bool _saving = false;
   String? _error;
@@ -121,11 +125,25 @@ class _LessonRunState extends State<_LessonRun> {
     if (signal != null) _signals.add(signal);
   });
 
-  void _next() => setState(() {
-    _index++;
-    final s = _finished ? null : _l.steps[_index];
-    _done = s is InfoStep || s is ReflectStep;
-  });
+  void _next() {
+    // Langkah baru selalu dibaca dari atas.
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+    setState(() {
+      _index++;
+      _done = !_finished && _startsDone(_l.steps[_index]);
+    });
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  /// Langkah yang tidak menunggu jawaban atau tindakan.
+  bool _startsDone(TrialStep s) => s.stage != null
+      ? !s.stage!.kind.interactive
+      : s is InfoStep || s is ReflectStep;
 
   Future<void> _rate(int value) async {
     if (_saving) return;
@@ -158,26 +176,42 @@ class _LessonRunState extends State<_LessonRun> {
   @override
   void initState() {
     super.initState();
-    final first = _l.steps.first;
-    _done = first is InfoStep || first is ReflectStep;
+    _done = _startsDone(_l.steps.first);
   }
 
   @override
   Widget build(BuildContext context) {
     final step = _finished ? null : _l.steps[_index];
-    final skippable = step is BlocksStep || step is FixCodeStep;
+    final skippable =
+        step is BlocksStep ||
+        step is FixCodeStep ||
+        (step?.stage?.kind.interactive ?? false);
+    final labels = [for (final s in _l.steps) ?s.label];
+    final upcoming = _index + 1 < _l.steps.length
+        ? _l.steps[_index + 1].label
+        : null;
     return Scaffold(
       appBar: AppBar(title: Text(_l.title)),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          PixelBar(value: _finished ? 1 : _index / _l.steps.length),
-          const SizedBox(height: 16),
-          if (step == null)
-            _result()
-          else
-            KeyedSubtree(key: ValueKey(_index), child: _stepView(step)),
-        ],
+      body: LayoutBuilder(
+        builder: (context, box) => ListView(
+          controller: _scroll,
+          // Di layar lebar isinya tetap di tengah, tidak melar.
+          padding: EdgeInsets.symmetric(
+            horizontal: box.maxWidth > 992 ? (box.maxWidth - 960) / 2 : 16,
+            vertical: 16,
+          ),
+          children: [
+            if (labels.length == _l.steps.length)
+              StepTrail(labels: labels, index: _index)
+            else
+              PixelBar(value: _finished ? 1 : _index / _l.steps.length),
+            const SizedBox(height: 16),
+            if (step == null)
+              _result()
+            else
+              KeyedSubtree(key: ValueKey(_index), child: _stepView(step)),
+          ],
+        ),
       ),
       bottomNavigationBar: step == null
           ? null
@@ -192,11 +226,20 @@ class _LessonRunState extends State<_LessonRun> {
                         onPressed: _next,
                         child: const Text('Lewati'),
                       ),
-                    const Spacer(),
-                    FilledButton(
-                      key: const Key('trial-next'),
-                      onPressed: _done ? _next : null,
-                      child: const Text('Lanjut'),
+                    Expanded(
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        heightFactor: 1,
+                        child: FilledButton(
+                          key: const Key('trial-next'),
+                          onPressed: _done ? _next : null,
+                          child: Text(
+                            upcoming == null ? 'Lanjut' : 'Lanjut: $upcoming',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -205,7 +248,11 @@ class _LessonRunState extends State<_LessonRun> {
     );
   }
 
-  Widget _stepView(TrialStep step) => switch (step) {
+  Widget _stepView(TrialStep step) => step.stage != null
+      ? StageView(spec: step.stage!, design: _design, onDone: _complete)
+      : _plainStep(step);
+
+  Widget _plainStep(TrialStep step) => switch (step) {
     InfoStep(:final text) => _TriSays(text),
     ChoiceStep() => _Choice(step, onAnswer: _complete),
     ScenarioStep() => _Scenario(step, onAnswer: _complete),
@@ -354,7 +401,7 @@ class _ChoiceState extends State<_Choice> {
         ),
         if (_picked != null) ...[
           const SizedBox(height: 12),
-          if (popular != null) Text('Banyak orang memilih ${popular.label}.'),
+          if (popular != null) Text('Yang disarankan: ${popular.label}.'),
           Text(s.explain),
         ],
       ],

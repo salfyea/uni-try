@@ -141,4 +141,6 @@ Semua butuh token kecuali `GET /persona/questions`. Tanpa `LLM_API_KEY`, consent
 | GET /api/me/trial-attempts | Login | Daftar lesson_id, rating, finished_at milik pemanggil |
 | GET /api/me/passport?include=trial | Login | Stempel sesi dengan kind=stamp dan stempel kelas dengan kind=trial serta lesson_id. Tanpa parameter hanya stempel sesi. |
 
+Setiap langkah boleh membawa `label` (nama pendek, maksimal 24 karakter) dan `stage: {kind, title, task, tip}` dengan `kind` salah satu dari `problem`, `declutter`, `focus`, `contrast`, `sun`, `recap`. Keduanya opsional: aplikasi yang belum mengenalnya menampilkan langkah biasa.
+
 Consent AI v2 diperlukan untuk mengirim data ke penyedia. Versi pertanyaan lama menghasilkan 400 dan klien dapat memuat ulang GET /api/persona/questions. Jika kuota habis, respons 429 menyertakan Retry-After dalam detik.

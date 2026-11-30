@@ -278,7 +278,7 @@ class _TryIt extends StatelessWidget {
                 await context.push('/trial/${lesson.id}?from=quest');
                 await c.next();
               },
-              child: Text('Coba 60 detik: ${lesson.title}'),
+              child: Text('Coba sekarang: ${lesson.title}'),
             ),
           TextButton(
             onPressed: c.next,

@@ -13,7 +13,14 @@
     "steps": [
       {
         "type": "info",
-        "text": "UI itu tampilan, UX itu rasa saat memakainya. Yuk bandingkan dua layar."
+        "text": "UI itu tampilan yang kamu lihat, UX itu rasanya waktu kamu pakai. Yuk, benahi satu layar bareng.",
+        "label": "Masalah",
+        "stage": {
+          "kind": "problem",
+          "title": "Kok banyak yang batal daftar?",
+          "task": "Ini layar pendaftaran Hunting Foto Sore. Coba lihat sebentar: matamu lari ke mana dulu?",
+          "tip": "Kalau orang bingung, yang perlu dibenahi desainnya, bukan orangnya."
+        }
       },
       {
         "type": "choice",
@@ -31,7 +38,25 @@
           }
         ],
         "answer": "b",
-        "explain": "Layar B punya satu tombol utama dan ruang kosong yang cukup, jadi mata langsung tahu harus ke mana."
+        "explain": "Layar B punya satu tombol utama dan ruang kosong yang cukup, jadi mata langsung tahu harus ke mana.",
+        "label": "Rapikan",
+        "stage": {
+          "kind": "declutter",
+          "title": "Buang yang bikin ramai",
+          "task": "Ketuk semua hal yang nggak dibutuhkan orang buat daftar.",
+          "tip": "Setiap tambahan di layar ikut rebutan perhatian."
+        }
+      },
+      {
+        "type": "info",
+        "text": "Satu layar sebaiknya punya satu tombol utama. Tombol lain dibuat lebih kalem.",
+        "label": "Fokus",
+        "stage": {
+          "kind": "focus",
+          "title": "Tombol mana yang paling penting?",
+          "task": "Ketuk tombol di layar yang menurutmu harus paling menonjol.",
+          "tip": "Kalau semua tombol sama mencoloknya, mata jadi nggak tahu harus ke mana."
+        }
       },
       {
         "type": "choice",
@@ -49,11 +74,40 @@
           }
         ],
         "answer": "b",
-        "explain": "Kontras yang cukup membantu semua orang membaca, termasuk saat layar terkena matahari."
+        "explain": "Kontras yang cukup membantu semua orang membaca, termasuk saat layar terkena matahari.",
+        "label": "Kontras",
+        "stage": {
+          "kind": "contrast",
+          "title": "Teksnya kebaca nggak?",
+          "task": "Tulisan jadwalnya samar banget. Geser sampai nyaman dibaca.",
+          "tip": "Kontras itu selisih terang antara teks dan latarnya. Angka 4,5 : 1 jadi patokan umum untuk teks biasa."
+        }
+      },
+      {
+        "type": "info",
+        "text": "Bayangkan layarmu dibuka di bawah matahari. Teks yang tipis cepat banget hilang.",
+        "label": "Matahari",
+        "stage": {
+          "kind": "sun",
+          "title": "Gimana kalau dibuka di lapangan?",
+          "task": "Nyalakan sakelarnya. Teksmu masih kebaca? Kalau kurang, geser lagi.",
+          "tip": "Banyak orang buka HP di luar ruangan, jadi kasih kontras lebih dari sekadar pas."
+        }
+      },
+      {
+        "type": "info",
+        "text": "Layar rapi, satu tombol utama, dan teks yang jelas. Tiga hal kecil yang bikin orang nggak gampang menyerah.",
+        "label": "Hasil",
+        "stage": {
+          "kind": "recap",
+          "title": "Lihat bedanya",
+          "task": "Bandingkan layar awal dengan buatanmu.",
+          "tip": "Desainer biasanya nggak sekali jadi. Mereka coba, lihat orang pakai, lalu benahi lagi."
+        }
       },
       {
         "type": "scenario",
-        "text": "Teman bilang desainmu membingungkan. Kamu akan...",
+        "text": "Teman bilang desainmu masih membingungkan. Kamu bakal...",
         "options": [
           {
             "id": "a",
@@ -70,11 +124,13 @@
             "label": "Minta tiga orang lain mencobanya",
             "signal": "eksperimen"
           }
-        ]
+        ],
+        "label": "Cerita"
       },
       {
         "type": "reflect",
-        "prompt": "Bagian mana yang paling seru?"
+        "prompt": "Bagian mana yang paling seru?",
+        "label": "Catatan"
       }
     ]
   },
@@ -176,7 +232,7 @@
           "maju"
         ],
         "bug_line": 0,
-        "explain": "Untuk turun dari arah kanan, Tri perlu belok kanan."
+        "explain": "Tri sedang menghadap kanan, jadi buat turun dia perlu belok kanan."
       },
       {
         "type": "scenario",
@@ -265,7 +321,7 @@
           }
         ],
         "answer": "b",
-        "explain": "Model belajar dari contoh yang diberikan. Data yang beragam membuatnya tidak pilih kasih."
+        "explain": "Model belajar dari contoh yang kamu kasih. Makin beragam datanya, makin kecil kemungkinan ia pilih kasih."
       },
       {
         "type": "scenario",
@@ -324,7 +380,7 @@
           }
         ],
         "answer": "b",
-        "explain": "Pembuka B memberi kejadian dan pertanyaan: pesan apa?"
+        "explain": "Pembuka kedua langsung kasih kejadian dan bikin penasaran: pesan apa?"
       },
       {
         "type": "scenario",

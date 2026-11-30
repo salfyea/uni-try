@@ -66,18 +66,69 @@ List<StepOption> _options(Object? raw) => [
   for (final o in raw as List) StepOption.fromJson(o as Json),
 ];
 
+/// Panggung interaktif di atas sebuah langkah. Aplikasi lama mengabaikannya dan
+/// menampilkan langkah biasa, jadi isi kelas boleh diperbarui tanpa merusaknya.
+enum StageKind {
+  problem,
+  declutter,
+  focus,
+  contrast,
+  sun,
+  recap;
+
+  /// Perlu dikerjakan dulu sebelum boleh lanjut.
+  bool get interactive => this != problem && this != recap;
+}
+
+class StageSpec {
+  const StageSpec({
+    required this.kind,
+    required this.title,
+    required this.task,
+    required this.tip,
+  });
+  final StageKind kind;
+  final String title;
+  final String task;
+  final String tip;
+
+  /// Null bila tidak ada panggung atau jenisnya belum dikenal versi ini.
+  static StageSpec? fromJson(Object? raw) {
+    if (raw is! Json) return null;
+    final kind = StageKind.values.asNameMap()[raw['kind']];
+    if (kind == null) return null;
+    return StageSpec(
+      kind: kind,
+      title: raw['title'] as String,
+      task: raw['task'] as String,
+      tip: raw['tip'] as String,
+    );
+  }
+}
+
 sealed class TrialStep {
-  const TrialStep();
+  const TrialStep({this.label, this.stage});
+
+  /// Nama pendek untuk jejak langkah.
+  final String? label;
+  final StageSpec? stage;
 
   factory TrialStep.fromJson(Json j) => switch (j['type']) {
-    'info' => InfoStep(j['text'] as String),
+    'info' => InfoStep(
+      j['text'] as String,
+      label: j['label'] as String?,
+      stage: StageSpec.fromJson(j['stage']),
+    ),
     'choice' => ChoiceStep(
+      label: j['label'] as String?,
+      stage: StageSpec.fromJson(j['stage']),
       prompt: j['prompt'] as String,
       options: _options(j['options']),
       answer: j['answer'] as String?,
       explain: j['explain'] as String,
     ),
     'scenario' => ScenarioStep(
+      label: j['label'] as String?,
       text: j['text'] as String,
       options: _options(j['options']),
     ),
@@ -100,23 +151,28 @@ sealed class TrialStep {
       answer: j['answer'] as int,
       explain: j['explain'] as String,
     ),
-    'reflect' => ReflectStep(j['prompt'] as String),
+    'reflect' => ReflectStep(
+      j['prompt'] as String,
+      label: j['label'] as String?,
+    ),
     final t => throw FormatException('Jenis langkah tidak dikenal: $t'),
   };
 }
 
 class InfoStep extends TrialStep {
-  const InfoStep(this.text);
+  const InfoStep(this.text, {super.label, super.stage});
   final String text;
 }
 
-/// Tanpa jawaban salah; [answer] hanya untuk "banyak orang memilih ini".
+/// Tanpa jawaban salah; [answer] hanya pilihan yang disarankan.
 class ChoiceStep extends TrialStep {
   const ChoiceStep({
     required this.prompt,
     required this.options,
     required this.explain,
     this.answer,
+    super.label,
+    super.stage,
   });
   final String prompt;
   final List<StepOption> options;
@@ -125,7 +181,7 @@ class ChoiceStep extends TrialStep {
 }
 
 class ScenarioStep extends TrialStep {
-  const ScenarioStep({required this.text, required this.options});
+  const ScenarioStep({required this.text, required this.options, super.label});
   final String text;
   final List<StepOption> options;
 }
@@ -173,7 +229,7 @@ class PredictStep extends TrialStep {
 }
 
 class ReflectStep extends TrialStep {
-  const ReflectStep(this.prompt);
+  const ReflectStep(this.prompt, {super.label});
   final String prompt;
 }
 
