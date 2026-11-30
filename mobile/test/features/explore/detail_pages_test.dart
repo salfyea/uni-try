@@ -23,7 +23,7 @@ void main() {
     ) async {
       await pumpApp(tester, auth: await signedIn(), initial: '/activities/3');
       expect(find.text('Tanpa batas kuota'), findsOneWidget);
-      expect(find.text('Dibatalkan: Hujan deras'), findsOneWidget);
+      expect(find.text('Dibatalkan (Hujan deras)'), findsOneWidget);
       expect(find.text('Pakaian olahraga'), findsOneWidget);
     });
 

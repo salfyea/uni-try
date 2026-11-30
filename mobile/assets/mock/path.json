@@ -8,10 +8,10 @@
     {"key": "u-org-1", "kind": "unit", "ref": "org-1", "title": "UKM Robotika (contoh)", "why": ["Pendaftaran terbuka di UniTRY"],
      "when": "2026-12-20T16:59:59Z", "reliability": "terverifikasi", "guide_id": null, "sources": [], "state": "open"},
     {"key": "u-ukm-unit-robotika-uro", "kind": "unit", "ref": "ukm-unit-robotika-uro", "title": "Unit Robotika (URO)",
-     "why": ["Peran yang bisa dicoba: anggota tim riset atau lomba"], "when": null, "reliability": "perlu_konfirmasi",
+     "why": ["Bisa coba peran anggota tim riset atau lomba"], "when": null, "reliability": "perlu_konfirmasi",
      "guide_id": "panduan-ukm", "sources": ["https://km.itb.ac.id"], "state": "open"}]},
   {"stage": "year", "title": "Tahun depan", "steps": [
     {"key": "c-panitia-mechanical-festival-2025", "kind": "committee", "ref": "panitia-mechanical-festival-2025",
-     "title": "Mechanical Festival (M-Fest)", "why": ["Peran yang bisa dicoba: tim teknis lomba"], "when": null,
+     "title": "Mechanical Festival (M-Fest)", "why": ["Bisa coba peran tim teknis lomba"], "when": null,
      "reliability": "perlu_konfirmasi", "guide_id": "panduan-panitia", "sources": [], "state": "open"}]}
  ]}

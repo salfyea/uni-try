@@ -113,7 +113,7 @@ class Routes(unittest.TestCase):
         self.assertEqual(self.client.put("/api/me/profile", headers=student, json=profile).status_code, 204)
         recommended = self.client.get("/api/me/recommendations", headers=student).json
         reasons = [reason for item in recommended for reason in item["reasons"]]
-        self.assertTrue(any(reason == "Sesuai minatmu: robotika" for reason in reasons), reasons)
+        self.assertTrue(any(reason == "Sesuai minatmu di robotika" for reason in reasons), reasons)
 
 
 if __name__ == "__main__":

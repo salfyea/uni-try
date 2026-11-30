@@ -27,7 +27,7 @@ void main() {
           r.copyWith(trials: LocalTrialRepository(DiskBundle(), local)),
     );
     await tester.scrollUntilVisible(
-      find.text('Logika robot: bantu Tri sampai bendera'),
+      find.text('Logika robot, bantu Tri sampai bendera'),
       300,
     );
     expect(find.text('1 kelas dicoba'), findsOneWidget);

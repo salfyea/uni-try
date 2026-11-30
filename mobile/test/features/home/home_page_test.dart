@@ -33,7 +33,7 @@ void main() {
   ) async {
     await pumpApp(tester, auth: await signedIn());
     expect(find.text('Redesain Satu Layar Aplikasi Kampus'), findsOneWidget);
-    expect(find.text('Dibatalkan: Hujan deras'), findsOneWidget);
+    expect(find.text('Dibatalkan (Hujan deras)'), findsOneWidget);
   });
 
   testWidgets('home shows the top recommendations', (tester) async {
@@ -58,7 +58,7 @@ void main() {
     await tester.tap(find.byTooltip('Notifikasi'));
     await tester.pumpAndSettle();
     expect(
-      find.text('Lari Sore Saraga dibatalkan: Hujan deras'),
+      find.text('Lari Sore Saraga dibatalkan karena hujan deras'),
       findsOneWidget,
     );
   });

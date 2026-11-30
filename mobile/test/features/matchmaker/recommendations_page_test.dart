@@ -27,7 +27,7 @@ void main() {
 
     expect(find.text('Gerakkan Robot Pertamamu'), findsOneWidget);
     expect(find.text('Kam, 3 Des · 16.00–16.45 WIB'), findsOneWidget);
-    expect(find.text('Sesuai minatmu: Robotika'), findsOneWidget);
+    expect(find.text('Sesuai minatmu di Robotika'), findsOneWidget);
     expect(find.text('Cuma 45 menit'), findsOneWidget);
   });
 

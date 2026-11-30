@@ -658,7 +658,7 @@ List<StoryHit> matchStory(String story, List<MatchDoc> docs, {int limit = 8}) {
     if (queryWords.isNotEmpty && !onTopic) continue;
     if (!onTopic && bonus == 0) continue;
     final reasons = <String>[
-      if (onTopic) 'Cocok dengan ceritamu: ${_describe(matches.take(3))}.',
+      if (onTopic) 'Cocok dengan ceritamu soal ${_describe(matches.take(3))}.',
       if (facts.isNotEmpty) 'Cocok dengan ${_join(facts.take(3).toList())}.',
     ];
     hits.add(StoryHit(doc, score + bonus, reasons));

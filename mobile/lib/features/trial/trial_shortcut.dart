@@ -35,7 +35,7 @@ class _TrialShortcutState extends State<TrialShortcut> {
         child: OutlinedButton.icon(
           icon: const Icon(Icons.science_outlined),
           onPressed: () => context.push('/trial/${l.id}'),
-          label: Text('Coba dulu: ${l.title} (${l.estMinutes} menit)'),
+          label: Text('Coba dulu ${l.title} (${l.estMinutes} menit)'),
         ),
       );
     },

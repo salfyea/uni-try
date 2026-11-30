@@ -189,7 +189,7 @@ class RecapCard extends StatelessWidget {
     );
     return Semantics(
       label:
-          '${recap.label}: ${recap.title}. ${recap.stamps} stempel, ${recap.categories.length} kategori.',
+          '${recap.label}, ${recap.title}. ${recap.stamps} stempel, ${recap.categories.length} kategori.',
       child: ExcludeSemantics(
         child: ClipRRect(
           borderRadius: BorderRadius.circular(20),
@@ -280,7 +280,7 @@ class RecapCard extends StatelessWidget {
                       if (recap.topCategory != null) ...[
                         const SizedBox(height: 14),
                         Text(
-                          'Paling sering: ${recap.topCategory}',
+                          'Paling sering ${recap.topCategory}',
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontFamily: Type.body,

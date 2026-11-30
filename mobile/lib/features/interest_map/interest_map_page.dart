@@ -253,7 +253,7 @@ class _Sky extends StatelessWidget {
       child: Semantics(
         button: true,
         selected: isSelected,
-        label: '${_kindLabel(n.kind)}: ${n.label}',
+        label: '${_kindLabel(n.kind)}, ${n.label}',
         child: GestureDetector(
           key: Key('map-${n.id}'),
           behavior: HitTestBehavior.opaque,
@@ -409,7 +409,7 @@ class _Panel extends StatelessWidget {
       MapKind.interest || MapKind.goal =>
         children.isEmpty
             ? 'Belum ada kegiatan yang cocok dengan ini.'
-            : '${children.length} kegiatan cocok: ${children.join(', ')}.',
+            : '${children.length} kegiatan cocok, yaitu ${children.join(', ')}.',
       _ => node.detail,
     };
     return SoftCard(

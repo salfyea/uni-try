@@ -88,7 +88,7 @@ void main() {
   ) async {
     await pumpApp(tester, auth: await signedIn(), initial: '/schedule');
     expect(find.text('Redesain Satu Layar Aplikasi Kampus'), findsOneWidget);
-    expect(find.text('Dibatalkan: Hujan deras'), findsOneWidget);
+    expect(find.text('Dibatalkan (Hujan deras)'), findsOneWidget);
 
     await tester.tap(find.text('Riwayat'));
     await tester.pumpAndSettle();

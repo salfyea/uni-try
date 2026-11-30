@@ -24,7 +24,7 @@ SEEDS = [
     {
         "catalog": "ukm-aksantara", "category": "Teknologi", "topic": "robotika", "kind": "sprint", "level": "beginner",
         "title": "Terbangkan Drone Pertamamu",
-        "activity": "Kenalan dengan dasar pesawat tanpa awak: komponen, kendali, dan terbang uji di lapangan terbuka bersama tim riset UAV.",
+        "activity": "Kenalan dengan dasar pesawat tanpa awak, mulai dari komponen, kendali, dan terbang uji di lapangan terbuka bersama tim riset UAV.",
         "expectations": "Kamu mencoba menerbangkan drone latih dan paham bagian-bagian utamanya. Tidak perlu pengalaman.",
         "requirements": "Mahasiswa aktif, bersedia mengikuti arahan keselamatan.", "bring": "Topi dan air minum",
         "dress": "Pakaian olahraga", "cost": 0, "duration": 90, "goals": ["coba-skill", "teman-proyek"], "formats": ["offline", "small_group"],
@@ -54,7 +54,7 @@ SEEDS = [
     {
         "catalog": "ukm-keluarga-paduan-angklung-kpa-itb", "category": "Seni budaya", "topic": "seni", "kind": "meetup", "level": "all",
         "title": "Latihan Angklung Santai",
-        "activity": "Ikut latihan terbuka: dipandu memainkan satu lagu bersama, tanpa perlu bisa membaca not.",
+        "activity": "Ikut latihan terbuka, dipandu memainkan satu lagu bersama, tanpa perlu bisa membaca not.",
         "expectations": "Kamu memainkan satu angklung dan ikut membawakan satu lagu bersama.",
         "requirements": "", "bring": "", "dress": "Bebas", "cost": 0, "duration": 90, "goals": ["cari-teman", "coba-skill"], "formats": ["offline", "large_group"],
         "facilitator": "Pengurus KPA (contoh)", "oprec_days": None,

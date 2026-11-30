@@ -21,7 +21,7 @@ const organizerTypeLabels = {
 };
 
 String seatStatus(Session s) => s.isCancelled
-    ? 'Dibatalkan: ${s.cancelReason ?? '-'}'
+    ? 'Dibatalkan (${s.cancelReason ?? '-'})'
     : s.isUnlimited
     ? 'Tanpa batas kuota'
     : s.isFull

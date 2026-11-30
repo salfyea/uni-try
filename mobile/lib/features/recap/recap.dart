@@ -160,10 +160,10 @@ String _hours(double h) =>
 /// Teks siap tempel. Hanya angka dan julukan; tidak memuat nama, email, atau nama kegiatan.
 String recapText(Recap r) {
   if (r.isEmpty) {
-    return '${r.label} di UniTRY: aku baru mulai. Doakan aku dapat stempel pertama!';
+    return '${r.label} di UniTRY, aku baru mulai. Doakan aku dapat stempel pertama!';
   }
   final lines = [
-    '${r.label} di UniTRY: ${r.title}',
+    '${r.label} di UniTRY, ${r.title}',
     '${r.stamps} stempel dari ${r.categories.length} kategori, ${_hours(r.hours)} jam mencoba hal baru',
     if (r.longestStreakWeeks > 1)
       'Rekor ${r.longestStreakWeeks} minggu berturut-turut hadir',

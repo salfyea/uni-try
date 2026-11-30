@@ -46,7 +46,7 @@ def step(key, kind, ref, title, why, when=None, reliability="perlu_konfirmasi", 
 def start_here(interests, sessions):
     """Tanpa riwayat: ajakan mencoba dulu, tanpa jalur yang tampak pasti dari data kosong."""
     topic = next((t for t in interests if any(p["topic"] == t for p in pathways()["topics"])), None)
-    steps = [step(f"s-{s['id']}", "activity", str(s["activity_id"]), s["title"], [f"Sesuai minatmu: {topic}"],
+    steps = [step(f"s-{s['id']}", "activity", str(s["activity_id"]), s["title"], [f"Sesuai minatmu di {topic}"],
                   iso(s["starts"]), "terverifikasi") for s in sessions if topic and s["topic"] == topic][:1]
     steps.append(step(f"t-{topic or 'umum'}", "trial", topic or "umum",
                       f"Coba kelas singkat {topic}" if topic else "Coba satu kelas singkat dulu",
@@ -79,7 +79,7 @@ def build_plan(*, stamp_topics, reflections, trials, interests, persona, session
         e = orgs.get(oid)
         if not e:
             continue
-        why = [f"Peran yang bisa dicoba: {gabung['role_hint']}", *([gabung["note"]] if gabung.get("note") else [])]
+        why = [f"Bisa coba peran {gabung['role_hint']}", *([gabung["note"]] if gabung.get("note") else [])]
         semester.append(step(f"u-{oid}", "unit", oid, e["name"], why, guide_id=e.get("guide_id"),
                              sources=https_links(e.get("sources", []))))
 
@@ -89,7 +89,7 @@ def build_plan(*, stamp_topics, reflections, trials, interests, persona, session
         e = committees.get(cid)
         if not e or e.get("recruitment_status") == "ditutup":
             continue
-        why = [f"Peran yang bisa dicoba: {kontribusi['role_hint']}"]
+        why = [f"Bisa coba peran {kontribusi['role_hint']}"]
         if e.get("typical_window"):
             why.append(f"Biasanya buka {e['typical_window']} (perlu konfirmasi)")
         year.append(step(f"c-{cid}", "committee", cid, e["name"], why, guide_id=e.get("guide_id"),

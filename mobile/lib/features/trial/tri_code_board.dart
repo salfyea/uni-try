@@ -123,7 +123,7 @@ class _TriCodeBoardState extends State<TriCodeBoard> {
         ),
         const SizedBox(height: 12),
         Text(
-          'Program kamu (ketuk blok untuk menghapus):',
+          'Program kamu (ketuk blok untuk menghapus)',
           style: Theme.of(context).textTheme.labelLarge,
         ),
         const SizedBox(height: 6),

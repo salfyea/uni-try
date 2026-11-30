@@ -59,7 +59,7 @@
     <div id="management" class="content">
       <section class="card" id="caption"><header><div><span class="eyebrow">Jalan pintas</span><h2>Isi dari caption</h2></div></header>
         <p class="muted">Tempel caption acara dari Instagram. Kami hanya mengisi formulir di bawah dari tanggal, jam, tempat, dan kuota yang terbaca; kamu yang memeriksa dan menyimpannya. Jam dibaca sebagai WIB.</p>
-        <label>Caption acara<textarea id="captionText" rows="6" maxlength="4000" placeholder="Contoh:&#10;Workshop Rakit Robot!&#10;Sabtu, 5 Desember 2026&#10;09.00 - 12.00 WIB&#10;Lokasi: Labtek VIII&#10;Kuota 30 peserta"></textarea></label>
+        <label>Caption acara<textarea id="captionText" rows="6" maxlength="4000" placeholder="Contoh caption&#10;Workshop Rakit Robot!&#10;Sabtu, 5 Desember 2026&#10;09.00 - 12.00 WIB&#10;Lokasi Labtek VIII&#10;Kuota 30 peserta"></textarea></label>
         <div class="actions"><button id="captionActivity" type="button">Isi form kegiatan baru</button><button id="captionSession" type="button" class="secondary">Isi form sesi baru</button></div>
         <div id="captionResult" aria-live="polite"></div>
       </section>
@@ -97,7 +97,7 @@
             <label>Fasilitator<input name="facilitator" required></label>
             <label>Kuota <small>(kosongkan untuk Kumpul rutin)</small><input type="number" min="1" name="capacity"></label></fieldset>
             <div class="actions"><button>Simpan draf</button><button id="publish" type="button" class="secondary">Terbitkan</button><button id="deleteSession" type="button" class="danger">Hapus draf</button></div></form>
-          <form id="cancel" class="card" style="margin-top:1rem"><label>Alasan pembatalan<input name="reason" required maxlength="500" placeholder="Contoh: hujan deras, lokasi tidak bisa dipakai"></label>
+          <form id="cancel" class="card" style="margin-top:1rem"><label>Alasan pembatalan<input name="reason" required maxlength="500" placeholder="Contohnya hujan deras, lokasi tidak bisa dipakai"></label>
             <div class="actions"><button class="danger">Batalkan sesi</button></div></form>
           <p id="cancelled" class="muted" style="margin-top:.75rem"></p>
         </section>

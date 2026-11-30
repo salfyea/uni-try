@@ -50,7 +50,7 @@ class _TicketBody extends StatelessWidget {
 
   String _status(DateTime now) {
     if (b.session.isCancelled) {
-      return 'Dibatalkan: ${b.session.cancelReason ?? '-'}';
+      return 'Dibatalkan (${b.session.cancelReason ?? '-'})';
     }
     if (b.status == BookingStatus.cancelled) {
       return 'Kamu membatalkan booking ini';
@@ -155,7 +155,7 @@ class _TicketBody extends StatelessWidget {
                       style: text.bodyMedium,
                     ),
                     Text(
-                      'Fasilitator: ${s.facilitator}',
+                      'Difasilitasi ${s.facilitator}',
                       style: text.bodyMedium,
                     ),
                     const SizedBox(height: 14),

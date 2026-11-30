@@ -59,7 +59,7 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('map-activity-1')));
     await tester.pumpAndSettle();
-    expect(detail(tester), contains('Sesuai minatmu: Robotika'));
+    expect(detail(tester), contains('Sesuai minatmu di Robotika'));
     expect(find.byKey(const Key('map-open')), findsOneWidget);
   });
 

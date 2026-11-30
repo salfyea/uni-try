@@ -278,7 +278,7 @@ class _TryIt extends StatelessWidget {
                 await context.push('/trial/${lesson.id}?from=quest');
                 await c.next();
               },
-              child: Text('Coba sekarang: ${lesson.title}'),
+              child: Text('Coba kelas ${lesson.title}'),
             ),
           TextButton(
             onPressed: c.next,
@@ -453,9 +453,9 @@ class _Consent extends StatelessWidget {
       ),
       const SizedBox(height: 12),
       const Text(
-        'Yang dikirim: jawaban kartu, minat, dan jawaban terbuka (bila ada).',
+        'Yang dikirim cuma jawaban kartu, minat, dan jawaban terbuka (bila ada).',
       ),
-      const Text('Yang tidak dikirim: nama, email, atau data akunmu.'),
+      const Text('Nama, email, dan data akunmu tidak ikut dikirim.'),
       const Text(
         'Kamu bisa menghapus hasilnya kapan saja dari Profil. Tanpa AI, persona tetap dibuat dengan aturan sederhana.',
       ),

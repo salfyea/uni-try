@@ -248,7 +248,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(button);
       await tester.pumpAndSettle();
-      expect(find.textContaining('emailku dibagikan'), findsOneWidget);
+      expect(find.textContaining('Emailku sudah dibagikan'), findsOneWidget);
       await tester.tap(find.byKey(const Key('booth-interest-1')));
       await tester.pumpAndSettle();
       expect(find.text('Tertarik, boleh kabari aku'), findsOneWidget);

@@ -946,7 +946,7 @@ def promote_waitlist(sid):
                 continue
         db().execute("insert into bookings(session_id,user_id) values (?,?)", (sid, uid))
         db().execute("insert into notifications(user_id,kind,session_id,message,created) values (?,?,?,?,?)",
-                     (uid, "promoted", sid, f"Kursi kosong! Kamu naik dari daftar tunggu: {title}. Pendaftaranmu sudah tercatat.", int(time.time())))
+                     (uid, "promoted", sid, f"Kursi kosong! Kamu naik dari daftar tunggu untuk {title}. Pendaftaranmu sudah tercatat.", int(time.time())))
         promoted.append(uid)
     return promoted
 
@@ -1262,16 +1262,16 @@ def profile_matches(pref):
         contributions = []
         if topics & interests:
             contributions.append((weights["interest"]*len(topics & interests)/len(topics | interests),
-                                  "Sesuai minatmu: "+row["topic"]))
+                                  "Sesuai minatmu di "+row["topic"]))
         if goal_hits:
             contributions.append((weights["goal"]*len(goal_hits)/len(goals),
-                                  "Pas untuk tujuanmu: "+", ".join(GOALS[key] for key in goal_hits)))
+                                  "Pas untuk tujuanmu ("+", ".join(GOALS[key] for key in goal_hits)+")"))
         duration_fit = max(0, 1-max(0,duration-limit)/limit)
         if duration_fit:
             contributions.append((weights["duration"]*duration_fit, f"Durasi {duration} menit"))
         if format_hits:
             contributions.append((weights["format"]*len(format_hits)/len(formats),
-                                  "Format pilihanmu: "+", ".join(FORMATS[key] for key in format_hits)))
+                                  "Sesuai format pilihanmu ("+", ".join(FORMATS[key] for key in format_hits)+")"))
         if session["campus"] == pref["campus"]:
             contributions.append((weights["campus"],"Di kampus pilihanmu"))
         contributions.sort(key=lambda pair:-pair[0])
@@ -1600,7 +1600,7 @@ def buddy_request(pid):
             abort(409, "Sudah ada ajakan antara kalian berdua.")
         pending = db().execute("select count(*) as n from buddy_requests where from_user=? and status='pending'", (g.uid,)).fetchone()["n"]
         if pending >= BUDDY_PENDING_LIMIT:
-            abort(429, f"Tunggu jawaban dulu: maksimal {BUDDY_PENDING_LIMIT} ajakan menunggu.")
+            abort(429, f"Tunggu jawaban dulu, maksimal {BUDDY_PENDING_LIMIT} ajakan menunggu.")
         rid = db().execute("insert into buddy_requests(session_id,from_user,to_user,status,created) values (?,?,?,'pending',?) returning id",
                            (sid, g.uid, post["user_id"], int(time.time()))).fetchone()["id"]
     return {"id": rid}, 201

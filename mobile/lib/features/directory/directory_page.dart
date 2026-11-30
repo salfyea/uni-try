@@ -281,7 +281,7 @@ class _Detail extends StatelessWidget {
               ),
               if (committee!.window.isNotEmpty)
                 InfoChip(
-                  'Biasanya buka: ${committee!.window}',
+                  'Biasanya buka ${committee!.window}',
                   color: h.sky.withValues(alpha: 0.28),
                 ),
             ],
