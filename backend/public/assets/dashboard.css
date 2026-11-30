@@ -16,10 +16,10 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0b1030; --card: #141b40; --sunken: #0f1538; --line: #2a3470;
-    --ink: #eaf0ff; --muted: #9aa6d6;
-    --forest: #7fd6a8; --on-forest: #0b1030; --forest-soft: #173a45;
-    --berry: #ff8db0; --coral: #ff8a78; --focus: #8fc2ff;
+    --paper: #121714; --card: #1b241e; --sunken: #151d18; --line: #46574a;
+    --ink: #eef3ec; --muted: #b6c5b9;
+    --forest: #7fd6a8; --on-forest: #121714; --forest-soft: #253e32;
+    --berry: #ff8db0; --sky: #8bbcc5; --lilac: #c9b493; --coral: #ff8a78; --focus: #9edcc6;
     color-scheme: dark;
   }
 }
@@ -343,9 +343,15 @@ body.busy::before { content: ""; position: fixed; inset: 0 0 auto 0; height: 4px
 @media (prefers-color-scheme: dark) {
   .campus-page {
     --campus: url("/assets/dashboard-campus-night.png");
-    --campus-sky: #070d2b;
-    --campus-tint: rgb(11 16 48 / 22%);
+    --campus-sky: #101a16;
+    --campus-tint: rgb(18 23 20 / 22%);
   }
+  .organizer-dashboard .upcoming, .roster-page #panel > :first-child > header {
+    background: #20342b;
+    color: var(--ink);
+  }
+  .organizer-dashboard .upcoming, .ticket-date, .roster-page #logout { border-color: #607b69; }
+  .ticket-clock, .ticket-date span { color: var(--muted); }
 }
 @media (max-width: 42rem) {
   .roster-page #panel:has(#qrBox:not([hidden])) { grid-template-columns: 1fr; }

@@ -17,9 +17,9 @@ const PALETTES = {
     wall: "#e2c9b8", shade: "#bf9fa0", roof: "#8e3f4f", glass: "#ffd27a", lit: "#ffd27a", trunk: "#4e3550", leaf: "#356c53", leaf2: "#285a47", cloud: "#ffc1a0", lamp: "#34304a", lampGlow: "#ffd27a",
   },
   night: {
-    label: "Malam di kampus", theme: "#0a1030",
-    sky: ["#070d2b", "#26407a"], far: "#1b2d5a", near: "#15244d", grass: "#1c4636", grass2: "#183c2f", path: "#3a4a74", path2: "#33426a",
-    wall: "#56648f", shade: "#47547d", roof: "#2c3560", glass: "#27345f", lit: "#ffd86b", trunk: "#2a2438", leaf: "#1f4f45", leaf2: "#193f3a", cloud: "#47598f", lamp: "#1a1f35", lampGlow: "#ffe08a",
+    label: "Malam di kampus", theme: "#151f19",
+    sky: ["#121c16", "#434d47"], far: "#303a34", near: "#28322c", grass: "#1c4636", grass2: "#183c2f", path: "#4e5852", path2: "#46504a",
+    wall: "#68726c", shade: "#58625c", roof: "#3a443e", glass: "#38423c", lit: "#ffd86b", trunk: "#2b352f", leaf: "#1f4f45", leaf2: "#193f3a", cloud: "#5d6761", lamp: "#242e28", lampGlow: "#ffe08a",
   },
 };
 const ORDER = ["day", "dusk", "night"];
@@ -100,7 +100,7 @@ function aula(c, p, x, ground, w) {
   rect(c, p.shade, mx - 4, top - 11, 8, 1);
 }
 
-const STONE = { day: "#c9c5b5", dusk: "#a8909a", night: "#6b749a" };
+const STONE = { day: "#c9c5b5", dusk: "#a8909a", night: "#758477" };
 
 // Patung Ganesha di tengah halaman: telinga lebar, belalai melengkung, dan mahkota emas di atas alas batu.
 function ganesha(c, cx, ground) {
@@ -222,7 +222,7 @@ function sun(c, p, hour) {
   const cy = Math.round(H * 0.5 - arc * H * 0.32);
   if (isNight) {
     disc(c, "#f6f2d4", cx, cy, 6);
-    disc(c, "#0e1740", cx + 3, cy - 2, 5);
+    disc(c, "#1a241e", cx + 3, cy - 2, 5);
     rect(c, "#d9d4ae", cx - 2, cy + 2, 1, 1);
   } else if (mode === "dusk") {
     disc(c, "#ffd59a", cx, cy + 14, 9);
