@@ -119,6 +119,19 @@ void main() {
     expect(find.textContaining('berbasis aturan'), findsNothing);
   });
 
+  testWidgets('the progress track names the step and Tri celebrates the end', (
+    tester,
+  ) async {
+    await pumpApp(tester, auth: await signedIn(), profile: null);
+    expect(find.text('Langkah 1 dari 8'), findsOneWidget);
+    expect(find.text('Kenalan'), findsOneWidget);
+    await toConsent(tester);
+    expect(find.text('Langkah 6 dari 8'), findsOneWidget);
+    await tapText(tester, 'Setuju');
+    expect(find.text('Langkah 8 dari 8'), findsOneWidget);
+    expect(find.textContaining('persona pertamamu'), findsOneWidget);
+  });
+
   testWidgets('a daily limit is explained with a way out', (tester) async {
     final h = await pumpApp(
       tester,
