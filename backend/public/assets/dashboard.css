@@ -153,3 +153,204 @@ body.busy::before { content: ""; position: fixed; inset: 0 0 auto 0; height: 4px
 @keyframes slide { to { background-position: 64px 0; } }
 [inert] { opacity: .6; }
 @media (prefers-reduced-motion: reduce) { body.busy::before { animation: none; } button { transition: none; } }
+
+/* Organizer workspace. Roster keeps the shared form and attendance styles. */
+/* Day and night surfaces come from the shared UniTRY app palette above. */
+.organizer-dashboard {
+  --panel-edge: color-mix(in srgb, var(--forest) 18%, var(--line));
+  --panel-shadow: color-mix(in srgb, var(--ink) 12%, var(--paper));
+}
+.organizer-dashboard .page, .organizer-dashboard .topbar-inner { max-width: 85rem; }
+.organizer-dashboard .page { padding: 2rem clamp(1rem, 3vw, 2rem) 5rem; }
+.organizer-dashboard .topbar-inner { padding-inline: clamp(1rem, 3vw, 2rem); }
+.organizer-dashboard .layout { grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.75rem); }
+.organizer-dashboard .side { gap: .75rem; padding: .85rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 2px 0 var(--panel-shadow); }
+.organizer-dashboard .side button { justify-self: start; }
+.unit-picker { border-bottom: 1px solid var(--line); padding-bottom: .75rem; }
+.unit-picker p { margin: .35rem 0 0; font-size: .85rem; }
+.unit-picker p:empty { display: none; }
+.section-nav { display: flex; flex-direction: column; gap: .15rem; }
+.section-nav a {
+  display: block;
+  padding: .62rem .75rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 550;
+}
+.section-nav a:hover, .section-nav a:focus-visible { background: var(--forest-soft); }
+.section-nav a::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 .55rem .15em 0; background: var(--forest); }
+.organizer-dashboard [id] { scroll-margin-top: 5rem; }
+.overview-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .8rem; margin-bottom: 1.15rem; }
+.overview-label { margin-bottom: .35rem; color: var(--muted); font: .72rem/1.4 "Silkscreen", monospace; }
+.overview-heading h1 { font-size: clamp(1.55rem, 3vw, 2.5rem); overflow-wrap: anywhere; }
+#overview .stats {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .65rem;
+}
+.organizer-dashboard .stat {
+  display: flex;
+  flex-direction: column;
+  gap: .28rem;
+  padding: .8rem .95rem;
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 0 var(--panel-shadow);
+}
+.organizer-dashboard .stat::before { content: none; }
+.organizer-dashboard .stat strong { margin: 0; font: 600 2rem/1 "Pixelify", sans-serif; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.organizer-dashboard .stat > span { order: -1; }
+#overview .draft-stat { background: color-mix(in srgb, var(--butter) 24%, var(--card)); }
+#overview .booked-stat { background: color-mix(in srgb, var(--sky) 20%, var(--card)); }
+#overview .attendance-stat { background: color-mix(in srgb, var(--mint) 25%, var(--card)); }
+#overview .saved-stat, #overview .trial-stat { background: color-mix(in srgb, var(--lilac) 17%, var(--card)); }
+.organizer-dashboard .upcoming {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .4rem 1.25rem;
+  align-content: center;
+  min-height: 8rem;
+  margin-bottom: .85rem;
+  padding: 1.05rem 1.25rem;
+  background: #14213d;
+  border-color: #34457a;
+  color: #f3f6ff;
+  box-shadow: 0 4px 0 rgb(12 21 48 / 28%);
+}
+.organizer-dashboard .upcoming > span { grid-area: 1 / 1; order: 0; color: #f6cb57; font: .72rem/1.3 "Silkscreen", monospace; }
+.organizer-dashboard .upcoming strong { grid-area: 2 / 1; font-size: clamp(1.25rem, 2.4vw, 1.85rem); }
+.ticket-clock { grid-area: 3 / 1; margin: 0; font-size: .9rem; color: #cdd7f5; }
+.ticket-date {
+  grid-area: 1 / 2 / 4 / 3;
+  align-self: stretch;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  min-width: 4.65rem;
+  padding-left: .85rem;
+  border-left: 1px dashed #6476a4;
+}
+.ticket-date b { font: 600 clamp(1.8rem, 4vw, 2.7rem)/1 "Pixelify", sans-serif; }
+.ticket-date span { color: #cdd7f5; font: .75rem/1.3 "Silkscreen", monospace; }
+.organizer-dashboard .trial-stat span:last-child { order: 1; }
+.overview-section .empty { grid-column: 1 / -1; }
+.organizer-dashboard .card { border-width: 1px; padding: clamp(1rem, 2.5vw, 1.55rem); }
+.organizer-dashboard h2 { font-size: 1.45rem; }
+.organizer-dashboard .card > header { align-items: center; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.organizer-dashboard .work-card { box-shadow: 0 2px 0 var(--panel-shadow); }
+.organizer-dashboard .work-card > header {
+  margin: calc(-1 * clamp(1rem, 2.5vw, 1.55rem)) calc(-1 * clamp(1rem, 2.5vw, 1.55rem)) 1.15rem;
+  padding: .85rem clamp(1rem, 2.5vw, 1.55rem);
+  background: var(--forest-soft);
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+}
+.organizer-dashboard #sesi > header { background: color-mix(in srgb, var(--sky) 18%, var(--card)); }
+.organizer-dashboard #hasil > header { background: color-mix(in srgb, var(--butter) 20%, var(--card)); }
+#caption {
+  margin-bottom: 1.15rem;
+  padding: .25rem .8rem .25rem .9rem;
+  background: color-mix(in srgb, var(--butter) 13%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--butter) 42%, var(--line));
+  border-radius: var(--radius-sm);
+}
+#caption summary { cursor: pointer; padding: .58rem 0; font-weight: 650; }
+#caption[open] { padding-bottom: .85rem; }
+#caption > p { margin-top: .25rem; }
+.organizer-dashboard button:not(.secondary, .danger) { box-shadow: 0 2px 0 var(--panel-shadow); }
+.organizer-dashboard .section-select { width: min(100%, 19rem); }
+.organizer-dashboard fieldset fieldset { border-style: solid; background: var(--paper); }
+.organizer-dashboard legend { font: 600 .85rem/1.3 "Geist", sans-serif; text-transform: none; letter-spacing: 0; }
+.organizer-dashboard input:not([type="checkbox"]), .organizer-dashboard select, .organizer-dashboard textarea { border-width: 1px; }
+.section-divider { border: 0; border-top: 1px solid var(--line); margin: 1.5rem 0; }
+.team-list { margin: .75rem 0 1rem; }
+.subheading { margin: 1.2rem 0 .65rem; }
+.cancel-form { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.cancellation-note:not(:empty) { margin-top: .75rem; }
+.organizer-dashboard .card > p:has(> #sessionState[hidden]) { display: none; }
+.organizer-dashboard .login-wrap {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: stretch;
+  place-items: stretch;
+  min-height: 0;
+  width: min(100%, 54rem);
+  margin: clamp(1rem, 9vh, 6rem) auto 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.login-intro { padding: clamp(1.5rem, 4vw, 3rem); background: var(--forest-soft); }
+.login-intro h1 { max-width: 12ch; font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: .65rem; }
+.login-intro > p { max-width: 32ch; color: var(--muted); }
+.login-mascot { display: block; width: 4.5rem; height: 4.5rem; margin-top: 1rem; object-fit: contain; image-rendering: pixelated; }
+.login-form { display: grid; gap: 1rem; align-content: center; padding: clamp(1.5rem, 4vw, 3rem); }
+.login-form h2 { font-size: 1.65rem; }
+.login-form p { font-size: .85rem; margin: 0; }
+@media (max-width: 56rem) {
+  .organizer-dashboard .layout { grid-template-columns: minmax(0, 1fr); }
+  .section-nav { flex-flow: row wrap; }
+}
+@media (max-width: 38rem) {
+  .organizer-dashboard .login-wrap { grid-template-columns: minmax(0, 1fr); }
+  .login-mascot { width: 3.25rem; height: 3.25rem; }
+  #overview .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .organizer-dashboard .side { gap: .5rem; }
+  .organizer-dashboard .topbar-inner { flex-wrap: wrap; gap: .35rem; }
+  .organizer-dashboard .nav a { padding-inline: .55rem; font-size: .875rem; }
+  .organizer-dashboard [id] { scroll-margin-top: 7rem; }
+}
+/* The landing page's campus scene sits behind both organizer workspaces. */
+.campus-page {
+  --campus: url("/assets/dashboard-campus-day.png");
+  --campus-sky: #5db8f0;
+  --campus-tint: rgb(244 244 239 / 26%);
+  isolation: isolate;
+  min-height: 100vh;
+}
+.campus-page::after {
+  content: "";
+  position: fixed;
+  inset: -12px;
+  z-index: -1;
+  filter: blur(5px);
+  pointer-events: none;
+  background: linear-gradient(var(--campus-tint), var(--campus-tint)), var(--campus) center bottom / cover no-repeat var(--campus-sky);
+  image-rendering: pixelated;
+}
+.campus-page .topbar { background: var(--paper); }
+.campus-page .overview-heading {
+  padding: .65rem 1rem;
+  width: fit-content;
+  max-width: 100%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.campus-page .login-wrap { box-shadow: 0 4px 0 var(--panel-shadow); }
+.roster-page #panel { max-width: 64rem; margin-inline: auto; }
+.roster-page #panel:has(#qrBox:not([hidden])) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+.roster-page #panel > :first-child { grid-column: 1 / -1; }
+.roster-page #panel > :first-child > header {
+  color: #f3f6ff;
+  background: #14213d;
+}
+.roster-page #logout { border-color: #6476a4; color: inherit; }
+.roster-page .roster-attendance > header { background: color-mix(in srgb, var(--sky) 18%, var(--card)); }
+.roster-page .person { background: var(--paper); }
+.roster-page .qr-box { background: var(--card); }
+.roster-page .qr-box p { color: var(--muted); text-align: center; }
+.roster-page .qr-box img { background: #fff; padding: .75rem; }
+@media (prefers-color-scheme: dark) {
+  .campus-page {
+    --campus: url("/assets/dashboard-campus-night.png");
+    --campus-sky: #070d2b;
+    --campus-tint: rgb(11 16 48 / 22%);
+  }
+}
+@media (max-width: 42rem) {
+  .roster-page #panel:has(#qrBox:not([hidden])) { grid-template-columns: 1fr; }
+}
+@media (max-width: 26rem) {
+  .organizer-dashboard .upcoming { padding: .9rem; gap: .45rem .6rem; }
+  .ticket-date { min-width: 3.25rem; padding-left: .55rem; }
+}

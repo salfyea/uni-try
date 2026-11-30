@@ -55,7 +55,7 @@ function localDate(epoch) {
   const date=new Date(epoch*1000);
   return new Date(date-date.getTimezoneOffset()*60000).toISOString().slice(0,16);
 }
-const when = epoch => new Date(epoch*1000).toLocaleString("id-ID", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
+
 
 function stat(value,label,className) {
   const tile=document.createElement("div"), number=document.createElement("strong"), text=document.createElement("span");
@@ -107,7 +107,7 @@ async function loadBooths(org) {
   clearTimeout(boothTimer);
   let mine = [];
   try { mine = (await api("me/booths")).filter(booth => booth.org.id === org.id); } catch (_) { mine = []; }
-  el("booths").hidden = !mine.length;
+  el("booths").hidden = el("boothLink").hidden = !mine.length;
   if (!mine.length) return;
   options("boothPick", mine.map(b => ({id: b.id, label: b.open_house.title})), r => r.label, "", mine[0].id);
   const refresh = async () => { await showBoothQr(); await showBoothLeads(org.role !== "facilitator"); };
@@ -117,8 +117,13 @@ async function loadBooths(org) {
 
 async function loadOrg(chosen) {
   const org=orgs.find(row=>row.id===Number(el("org").value));
-  el("owner").hidden=org?.role!=="owner";
-  el("management").hidden=!org || org.role==="facilitator";
+  el("orgTitle").textContent = org?.name || "Dashboard pengurus";
+  el("orgRole").textContent = org ? (roles[org.role] || org.role) : "";
+  el("owner").hidden = el("profileLink").hidden = org?.role !== "owner";
+  el("management").hidden = el("activityLink").hidden = !org || org.role === "facilitator";
+  el("sessionLink").hidden = el("resultsLink").hidden = true;
+  el("booths").hidden = el("boothLink").hidden = true;
+  clearTimeout(boothTimer);
   if (!org) {el("overview").replaceChildren(message("Akun ini belum terhubung ke provider."));return;}
   if (org.role==="owner") {
     fill("profile",{...await api(orgPath()+"/profile"),name:org.name});
@@ -135,19 +140,41 @@ async function loadOrg(chosen) {
     }
   }
   const summary=await api(orgPath()+"/overview");
-  const tiles=[stat(summary.drafts,"Sesi draf")];
-  if (summary.funnel) {
-    tiles.push(stat(summary.saved_path_count, "Menyimpan langkah ke unit"));
-    for (const lesson of summary.trial_lessons || []) {
-      const rating = lesson.average_rating == null ? "belum ada rating" : "rating " + lesson.average_rating.toFixed(1) + "/5";
-      tiles.push(stat(lesson.completed, lesson.title + " ? selesai ? " + rating));
-    }
-    const f=summary.funnel;
-    tiles.push(stat(f.views,"Dilihat"),stat(f.booked,"Terdaftar"),stat(f.attended,"Hadir"),stat(f.continuing,"Memilih lanjut"));
+  const next = stat(summary.next?.title || "Belum ada sesi terjadwal", "Sesi terdekat", "upcoming");
+  if (summary.next) {
+    const starts = new Date(summary.next.starts * 1000);
+    const date = document.createElement("time");
+    const day = document.createElement("b");
+    const month = document.createElement("span");
+    date.className = "ticket-date";
+    date.dateTime = starts.toISOString();
+    day.textContent = starts.getDate();
+    month.textContent = starts.toLocaleDateString("id-ID", {month: "short"});
+    date.append(day, month);
+
+    const clock = document.createElement("p");
+    clock.className = "ticket-clock";
+    clock.textContent = starts.toLocaleString("id-ID", {weekday: "long", hour: "2-digit", minute: "2-digit"});
+    next.append(clock, date);
   }
-  const next=stat(summary.next ? summary.next.title : "Belum ada","Sesi terdekat"+(summary.next ? " · "+when(summary.next.starts) : ""),"wide-text");
-  next.style.gridColumn="1 / -1";
-  el("overview").replaceChildren(next,...tiles);
+  const tiles = [stat(summary.drafts, "Sesi draf", "draft-stat")];
+  if (summary.funnel) {
+    const f = summary.funnel;
+    tiles.push(stat(f.views, "Dilihat"), stat(f.booked, "Terdaftar", "booked-stat"), stat(f.attended, "Hadir", "attendance-stat"),
+      stat(f.continuing, "Memilih lanjut"), stat(summary.saved_path_count, "Simpan langkah", "saved-stat"));
+    for (const lesson of summary.trial_lessons || []) {
+      const rating = lesson.average_rating == null ? "Belum ada rating" : "Rating " + lesson.average_rating.toFixed(1) + "/5";
+      const tile = stat(lesson.completed, lesson.title, "trial-stat");
+      const detail = document.createElement("span");
+      detail.textContent = "Kelas selesai / " + rating;
+      tile.append(detail);
+      tiles.push(tile);
+    }
+  }
+  const metrics = document.createElement("div");
+  metrics.className = "stats";
+  metrics.append(...tiles);
+  el("overview").replaceChildren(next, metrics);
   await loadBooths(org);
   if (org.role==="facilitator") return;
   activities=await api(orgPath()+"/sprints");
@@ -157,7 +184,7 @@ async function loadOrg(chosen) {
 async function loadActivity(chosen) {
   const activity=activities.find(r=>r.id===Number(el("activity").value));
   fill("activityForm",activity || {});
-  el("activityPanel").hidden=!activity;
+  el("activityPanel").hidden = el("sessionLink").hidden = el("resultsLink").hidden = !activity;
   el("deleteActivity").hidden=!activity;
   if (!activity) return;
   sessions=await api(sprintPath()+"/sessions");
@@ -202,6 +229,8 @@ function loadSession() {
     chip.textContent=state[0]; chip.className="chip "+state[1];
   }
 }
+el("profileLink").addEventListener("click", () => { el("owner").open = true; });
+
 function showWorkspace() {
   el("loginWrap").hidden = true;
   el("workspace").hidden = false;
