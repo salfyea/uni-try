@@ -24,6 +24,10 @@
     <label>Kata sandi<input type="password" name="password" autocomplete="current-password" required></label>
     <button>Masuk ke dashboard</button>
     <p class="muted">Perlu akses? Hubungi tim UniTRY untuk menghubungkan akunmu ke unit.</p>
+    <div class="demo-login">
+      <button id="demoLogin" type="button" class="secondary">Coba dulu dengan akun demo</button>
+      <p class="muted"><small>Akun bersama untuk melihat-lihat: email peserta disamarkan dan kegiatan hanya bisa disiapkan sebagai draf.</small></p>
+    </div>
   </form>
 </div>
 
@@ -41,7 +45,8 @@
       <a href="#booths" id="boothLink" hidden>Booth unit</a>
       <a href="#owner" id="profileLink" hidden>Profil dan tim</a>
     </nav>
-    <button id="logout" class="secondary small">Keluar</button>
+    <div class="side-actions"><button id="tourBtn" type="button" class="secondary small">Tur singkat</button>
+    <button id="logout" class="secondary small">Keluar</button></div>
   </aside>
 
   <div class="content">

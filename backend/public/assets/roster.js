@@ -1,3 +1,4 @@
+import { startTour, seen, markSeen } from "/assets/tour.js";
 const el = id => document.getElementById(id);
 let token;
 async function api(path, options = {}) {
@@ -89,17 +90,35 @@ async function openPanel() {
   }
   el("loginWrap").hidden = true;
   el("panel").hidden = false;
+  if (!seen("roster")) setTimeout(tour, 500);
   if (!el("sessions").value) report(new Error("Belum ada sesi untuk akun ini."));
   await roster();
+}
+const tourSteps = [
+  {target:"#sessions", title:"Pilih sesi", text:"Semua sesi dari unit yang kamu kelola ada di sini. Pilih sesi yang sedang berlangsung."},
+  {target:"#refresh", title:"Muat peserta", text:"Ambil daftar terbaru mahasiswa yang sudah mendaftar ke sesi itu."},
+  {target:"#showQr", title:"QR check-in", text:"Tampilkan QR ini di lokasi. Kodenya berganti tiap 20 detik, jadi foto QR tidak bisa dipakai nanti."},
+  {target:"#participants", title:"Daftar kehadiran", text:"Tandai peserta yang hadir secara manual kalau mereka tidak bisa memindai QR."},
+];
+function tour() { startTour(tourSteps, {onEnd: () => markSeen("roster")}); }
+el("tourBtn").onclick = tour;
+async function enter(session) {
+  token = session.token;
+  try { localStorage.setItem("token", token); } catch (_) {}
+  await openPanel();
 }
 el("login").onsubmit = async event => {
   event.preventDefault();
   try {
     const credentials = Object.fromEntries(new FormData(event.target));
-    token = (await api("auth/login", {method:"POST",body:JSON.stringify(credentials)})).token;
+    const session = await api("auth/login", {method:"POST",body:JSON.stringify(credentials)});
     event.target.reset();
-    await openPanel();
+    await enter(session);
   } catch (error) { report(error); }
+};
+el("demoLogin").onclick = async () => {
+  try { await enter(await api("auth/demo", {method:"POST",body:JSON.stringify({role:"organizer"})})); }
+  catch (error) { report(error); }
 };
 // Reuse the session from the dashboard so accounts that sign in with ITB SSO can open the roster too.
 try {

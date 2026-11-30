@@ -1,3 +1,4 @@
+import { startTour, seen, markSeen } from "/assets/tour.js";
 const el = id => document.getElementById(id);
 const data = form => Object.fromEntries(new FormData(form));
 let token, orgs = [], activities = [], sessions = [];
@@ -231,16 +232,30 @@ function loadSession() {
 }
 el("profileLink").addEventListener("click", () => { el("owner").open = true; });
 
+const tourSteps = [
+  {target:"#org", title:"Pilih unit", text:"Satu akun bisa mengelola beberapa unit. Pilih unit yang mau diatur di sini."},
+  {target:"#ringkasan", title:"Ringkasan unit", text:"Lihat sesi draf, sesi terdekat, dan perjalanan mahasiswa dari melihat kegiatan sampai hadir."},
+  {target:"#kegiatan", title:"Kegiatan", text:"Buat kegiatan baru, atau tempel caption Instagram supaya formulirnya terisi sendiri."},
+  {target:"#sesi", title:"Sesi", text:"Setiap kegiatan punya sesi dengan jadwal dan kuota. Simpan dulu sebagai draf, baru terbitkan kalau sudah siap."},
+  {target:"#hasil", title:"Hasil kegiatan", text:"Pantau berapa mahasiswa yang mendaftar, hadir, dan berencana lanjut."},
+  {target:".nav a[href=\"/dashboard/roster\"]", title:"Roster dan check-in", text:"Saat sesi berlangsung, buka halaman ini untuk menandai kehadiran dan menampilkan QR."},
+];
+function tour() { startTour(tourSteps, {onEnd: () => markSeen("dashboard")}); }
 function showWorkspace() {
   el("loginWrap").hidden = true;
   el("workspace").hidden = false;
+  // Tur otomatis hanya sekali per perangkat; sesudahnya lewat tombol Tur singkat.
+  if (!seen("dashboard")) setTimeout(tour, 500);
 }
-bind("login","submit",async()=>{
-  token=(await api("auth/login","POST",data(el("login")))).token;
+el("tourBtn").addEventListener("click", tour);
+async function enter(session) {
+  token=session.token;
   localStorage.setItem("token", token);
   orgs=await api("me/orgs");options("org",orgs,r=>r.name);
   await loadOrg();el("login").reset();showWorkspace();
-});
+}
+bind("login","submit",async()=>enter(await api("auth/login","POST",data(el("login")))));
+bind("demoLogin","click",async()=>enter(await api("auth/demo","POST",{role:"organizer"})));
 bind("logout","click",async()=>{
   localStorage.removeItem("token");
   await api("auth/logout","POST");

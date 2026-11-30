@@ -125,6 +125,16 @@ class DemoLogin(unittest.TestCase):
         self.assertIn("r***@mahasiswa.itb.ac.id", emails)
         self.assertNotIn("rahasia@mahasiswa.itb.ac.id", emails)
 
+    def test_pages_offer_the_demo_button_and_the_tour(self):
+        for page, script in (("/dashboard", "dashboard.js"), ("/dashboard/roster", "roster.js")):
+            html = self.client.get(page).get_data(as_text=True)
+            self.assertIn('id="demoLogin"', html)
+            self.assertIn('id="tourBtn"', html)
+            code = self.client.get("/assets/" + script).get_data(as_text=True)
+            self.assertIn("/api/".replace("/api/", "") + "auth/demo", code)
+            self.assertIn('from "/assets/tour.js"', code)
+        self.assertEqual(self.client.get("/assets/tour.js").status_code, 200)
+
     def test_mask_email(self):
         self.assertEqual(mask_email("danar@mahasiswa.itb.ac.id"), "d***@mahasiswa.itb.ac.id")
         self.assertEqual(mask_email("tanpa-at"), "***")
