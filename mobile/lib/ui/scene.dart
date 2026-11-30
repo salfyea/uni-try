@@ -103,17 +103,17 @@ class _Look {
 
   static const night = _Look(
     sky: [
-      Color(0xFF090E2C),
-      Color(0xFF0E1846),
-      Color(0xFF142459),
-      Color(0xFF1A306B),
-      Color(0xFF233F80),
-      Color(0xFF2C4D92),
+      Color(0xFF101A16),
+      Color(0xFF172720),
+      Color(0xFF20362E),
+      Color(0xFF29433A),
+      Color(0xFF365449),
+      Color(0xFF46675B),
     ],
-    hill: Color(0xFF14224F),
-    building: Color(0xFF1B2A5E),
-    roof: Color(0xFF0E1740),
-    column: Color(0xFF2E3F7A),
+    hill: Color(0xFF243B32),
+    building: Color(0xFF39463D),
+    roof: Color(0xFF1E2B24),
+    column: Color(0xFF657268),
     lit: Color(0xFFFFE08A),
     grass: Color(0xFF1C4C3F),
     grassLight: Color(0xFF265E4B),
@@ -121,8 +121,8 @@ class _Look {
     leafDark: Color(0xFF0F3B30),
     leafMid: Color(0xFF17503F),
     leafLight: Color(0xFF226150),
-    path: Color(0xFF4A5A7A),
-    wire: Color(0xFF0A1030),
+    path: Color(0xFF515B4B),
+    wire: Color(0xFF141C17),
   );
 
   static _Look of(SceneMood m) => switch (m) {
@@ -216,7 +216,7 @@ class _StaticPainter extends CustomPainter {
           final x = rng.nextInt(_w), y = rng.nextInt(46);
           _r(
             canvas,
-            i % 7 == 0 ? const Color(0xFFFFF4B0) : const Color(0xFFC9D6FF),
+            i % 7 == 0 ? const Color(0xFFFFF4B0) : const Color(0xFFD5E6DA),
             x,
             y,
             1,

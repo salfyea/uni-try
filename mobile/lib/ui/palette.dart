@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Warna antarmuka. Ada dua set: "Siang" (krem tenang) dan "Malam" (biru tua).
+/// Warna antarmuka. Ada dua set: "Siang" (krem tenang) dan "Malam" (arang kehijauan).
 /// Diakses lewat `context.hue`.
 @immutable
 class Hue extends ThemeExtension<Hue> {
@@ -57,21 +57,28 @@ class Hue extends ThemeExtension<Hue> {
   );
 
   static const night = Hue(
-    paper: Color(0xFF0B1030),
-    card: Color(0xFF141B40),
-    sunken: Color(0xFF0F1538),
-    line: Color(0xFF2A3470),
-    ink: Color(0xFFEAF0FF),
-    muted: Color(0xFF9AA6D6),
+    paper: Color(0xFF121714),
+    card: Color(0xFF1B241E),
+    sunken: Color(0xFF151D18),
+    line: Color(0xFF46574A),
+    ink: Color(0xFFEEF3EC),
+    muted: Color(0xFFB6C5B9),
     forest: Color(0xFF7FD6A8),
-    onForest: Color(0xFF0B1030),
-    forestSoft: Color(0xFF173A45),
+    onForest: Color(0xFF121714),
+    forestSoft: Color(0xFF253E32),
     berry: Color(0xFFFF8DB0),
     butter: Color(0xFFF6CB57),
-    sky: Color(0xFF7DBBF5),
-    lilac: Color(0xFFBBA5F5),
+    sky: Color(0xFF8BBCC5),
+    lilac: Color(0xFFC9B493),
     coral: Color(0xFFFF8A78),
     mint: Color(0xFF7FD6A8),
+  );
+
+  static const nightBackdrop = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF2A4134), Color(0xFF1C2B22), Color(0xFF121714)],
+    stops: [0, 0.64, 1],
   );
 
   @override

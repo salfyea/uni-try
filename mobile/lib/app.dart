@@ -211,7 +211,8 @@ class _UniTryAppState extends State<UniTryApp> {
         darkTheme: buildTheme(Brightness.dark),
         themeMode: theme.mode,
         routerConfig: _router,
-        builder: (_, child) => PhoneFrame(child: child ?? const SizedBox()),
+        builder: (_, child) =>
+            PhoneFrame(child: NightBackdrop(child: child ?? const SizedBox())),
       ),
     ),
   );

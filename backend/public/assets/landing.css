@@ -10,7 +10,7 @@
   --body: "Geist", system-ui, "Segoe UI", sans-serif; --pixel: "Pixelify", "Courier New", monospace; --label: "Silkscreen", "Courier New", monospace;
 }
 body[data-time="dusk"] { --hero-ink: #fff7ec; --hero-muted: #ffe3c8; --pill-bg: rgba(28,20,60,.55); }
-body[data-time="night"] { --hero-ink: #eef1ff; --hero-muted: #b9c6f2; --pill-bg: rgba(10,16,48,.6); }
+body[data-time="night"] { --hero-ink: #eef3ec; --hero-muted: #d5e6da; --pill-bg: rgba(18,23,20,.78); }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
