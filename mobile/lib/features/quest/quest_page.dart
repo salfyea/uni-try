@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -10,6 +12,8 @@ import '../../models/persona.dart';
 import '../../models/profile.dart';
 import '../../models/tag.dart';
 import '../../models/trial_lesson.dart';
+import '../../ui/confetti.dart';
+import '../../ui/palette.dart';
 import '../../ui/pixel_art.dart';
 import '../../ui/sprites.dart';
 import '../../ui/widgets.dart';
@@ -67,7 +71,7 @@ class _QuestScaffold extends StatelessWidget {
     body: ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        PixelBar(value: c.step.index / QuestStep.reveal.index),
+        _QuestProgress(step: c.step),
         const SizedBox(height: 16),
         if (c.error != null &&
             c.step != QuestStep.thinking &&
@@ -102,6 +106,85 @@ class _QuestScaffold extends StatelessWidget {
     QuestStep.thinking => _Thinking(c),
     QuestStep.reveal => _Reveal(c),
   };
+}
+
+/// Tri berjalan di sepanjang bilah kemajuan; di ujungnya ada bendera. Setiap langkah diberi
+/// nama supaya pengguna tahu masih berapa jauh.
+class _QuestProgress extends StatelessWidget {
+  const _QuestProgress({required this.step});
+  final QuestStep step;
+
+  static const _labels = {
+    QuestStep.greet: 'Kenalan',
+    QuestStep.bubbles: 'Minat',
+    QuestStep.tryIt: 'Coba dulu',
+    QuestStep.cards: 'Gaya',
+    QuestStep.logistics: 'Jadwal',
+    QuestStep.consent: 'Izin AI',
+    QuestStep.thinking: 'Berpikir',
+    QuestStep.reveal: 'Persona',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final h = context.hue;
+    final value = step.index / QuestStep.reveal.index;
+    final done = step == QuestStep.reveal;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        LayoutBuilder(
+          builder: (_, box) {
+            const sprite = 16 * 2.0;
+            final left = (box.maxWidth - sprite) * value;
+            return SizedBox(
+              height: sprite + 8,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: PixelBar(value: value, segments: 16),
+                  ),
+                  Positioned(
+                    right: 0,
+                    bottom: 12,
+                    child: PixelSprite(Sprites.flag, pixel: 1.5),
+                  ),
+                  AnimatedPositioned(
+                    duration: PixelMotion.of(context)
+                        ? const Duration(milliseconds: 420)
+                        : Duration.zero,
+                    curve: Curves.easeOutCubic,
+                    left: left,
+                    bottom: 10,
+                    child: PixelSprite(
+                      done ? Sprites.triHappy : Sprites.triIdle,
+                      pixel: 2,
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+        const SizedBox(height: 6),
+        Row(
+          children: [
+            Eyebrow(_labels[step]!),
+            const Spacer(),
+            Text(
+              'Langkah ${step.index + 1} dari ${QuestStep.values.length}',
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: h.muted),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
 }
 
 class _TriSays extends StatelessWidget {
@@ -481,28 +564,66 @@ class _Consent extends StatelessWidget {
   );
 }
 
-class _Thinking extends StatelessWidget {
+/// Tri bekerja sambil memberi tahu apa yang sedang dikerjakannya.
+class _Thinking extends StatefulWidget {
   const _Thinking(this.c);
   final QuestController c;
 
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      if (c.error == null) ...[
-        const PixelLoader(),
-        const SizedBox(height: 12),
-        const Text('Tri sedang berpikir...'),
-      ] else ...[
-        Text(c.error!),
-        const SizedBox(height: 12),
-        FilledButton(onPressed: c.think, child: const Text('Coba lagi')),
-        TextButton(
-          onPressed: () => context.go('/home'),
-          child: const Text('Ke Beranda'),
-        ),
+  State<_Thinking> createState() => _ThinkingState();
+}
+
+class _ThinkingState extends State<_Thinking> {
+  static const _lines = [
+    'Tri sedang berpikir...',
+    'Membaca pilihan kartumu...',
+    'Mencocokkan dengan unit di kampus...',
+    'Menyusun persona-mu...',
+  ];
+  Timer? _timer;
+  int _line = 0;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _timer?.cancel();
+    _timer = PixelMotion.of(context)
+        ? Timer.periodic(const Duration(milliseconds: 1800), (_) {
+            if (mounted) setState(() => _line = (_line + 1) % _lines.length);
+          })
+        : null;
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.c;
+    return Column(
+      children: [
+        if (c.error == null) ...[
+          const PixelLoader(),
+          const SizedBox(height: 12),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 250),
+            child: Text(_lines[_line], key: ValueKey(_line)),
+          ),
+        ] else ...[
+          Text(c.error!),
+          const SizedBox(height: 12),
+          FilledButton(onPressed: c.think, child: const Text('Coba lagi')),
+          TextButton(
+            onPressed: () => context.go('/home'),
+            child: const Text('Ke Beranda'),
+          ),
+        ],
       ],
-    ],
-  );
+    );
+  }
 }
 
 class _Reveal extends StatefulWidget {
@@ -517,12 +638,27 @@ class _RevealState extends State<_Reveal> {
   final _tags = <String>{};
 
   @override
+  void initState() {
+    super.initState();
+    // Perayaan kecil begitu persona selesai, setelah layar pertama kali tergambar.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) showConfetti(context);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final p = widget.c.persona!;
     final deep = widget.c.depth == PersonaDepth.deep;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        _TriSays(
+          deep
+              ? 'Persona-mu sudah diperdalam. Lihat bedanya!'
+              : 'Selesai, ${widget.c.nickname}! Ini persona pertamamu.',
+        ),
+        const SizedBox(height: 12),
         PersonaCard(p),
         if (p.suggestedTags.isNotEmpty) ...[
           const SizedBox(height: 16),
