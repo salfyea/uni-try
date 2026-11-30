@@ -3,9 +3,12 @@
 <title>UniTRY · Coba dulu, gabung belakangan</title>
 <meta name="description" content="UniTRY mempertemukan mahasiswa ITB dengan unit lewat sesi coba 20 sampai 60 menit. Bukan seleksi, tanpa komitmen di awal.">
 <meta name="theme-color" content="#6ec6f5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UniTRY, coba dulu, gabung belakangan">
+<meta property="og:description" content="Rasakan dulu kegiatan unit lewat sesi coba 20 sampai 60 menit. Bukan seleksi, tanpa komitmen di awal.">
 <link rel="icon" href="/assets/unitry-mascot.svg?v=1" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/PixelifySans.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/landing.css?v=3">
+<link rel="stylesheet" href="/assets/landing.css?v=4">
 </head>
 <body data-time="day">
 <a class="skip" href="#isi">Lewati ke konten</a>
@@ -26,14 +29,18 @@
   <div class="wrap hero-copy">
     <p class="label" id="greeting" style="color:var(--hero-muted)">Selamat datang, petualang</p>
     <h1>Coba dulu, <em>gabung</em> belakangan.</h1>
-    <p class="lead">UniTRY mempertemukan mahasiswa ITB dengan unit kegiatan lewat sesi coba 20 sampai 60 menit. Bukan seleksi, tanpa komitmen di awal.</p>
+    <p class="lead">Bingung mau masuk UKM yang mana? Rasakan dulu lewat sesi coba 20 sampai 60 menit bersama anggotanya. Bukan seleksi, tanpa komitmen di awal.</p>
     <div class="hero-actions">
       <a class="btn" href="/app/">Aku mahasiswa</a>
       <a class="btn ghost" href="#untuk-unit">Aku pengurus unit</a>
     </div>
-    <p class="hero-note">Masuk dengan email mahasiswa ITB.</p>
+    <ul class="assure" aria-label="Yang kamu dapat">
+      <li>Tanpa seleksi</li><li>Tanpa komitmen di awal</li><li>Berhenti kapan saja</li>
+    </ul>
+    <p class="hero-note">Masuk dengan email mahasiswa ITB. Proyek mahasiswa untuk STACK 2026 by GDGoC ITB.</p>
   </div>
-  <img class="mascot-prop" src="/assets/unitry-mascot.svg?v=1" alt="" aria-hidden="true">
+  <button class="mascot-btn" id="mascotBtn" type="button" aria-label="Sapa Tri, maskot UniTRY" aria-describedby="triSays"><img class="mascot-prop" src="/assets/unitry-mascot.svg?v=1" alt=""></button>
+  <p class="tri-says" id="triSays" role="status" aria-live="polite"></p>
   <button class="time-toggle" id="timeToggle" type="button" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="timeLabel">Siang di kampus</span></button>
 </div>
 
@@ -77,15 +84,25 @@
         <li><b>Tidak ada kejutan.</b> Level, durasi, biaya, dan apa yang perlu dibawa terlihat sebelum kamu memesan.</li>
         <li><b>Penuh bukan akhir.</b> Masuk daftar tunggu, dan kalau ada kursi kosong kamu naik otomatis.</li>
       </ul>
+      <div class="pick reveal" role="group" aria-label="Pilih minat untuk contoh rekomendasi">
+        <span class="label">Coba sendiri, pilih minatmu</span>
+        <div class="pick-row">
+          <button type="button" class="pick-btn" data-pick="ai" aria-pressed="true">AI dan Data</button>
+          <button type="button" class="pick-btn" data-pick="robot" aria-pressed="false">Robotika</button>
+          <button type="button" class="pick-btn" data-pick="desain" aria-pressed="false">Desain</button>
+          <button type="button" class="pick-btn" data-pick="seni" aria-pressed="false">Seni</button>
+        </div>
+        <p class="pick-live" id="pickLive" aria-live="polite"></p>
+      </div>
     </div>
     <div class="mock reveal" aria-hidden="true">
       <span class="label mock-tag">Contoh tampilan</span>
       <div class="phone">
         <div class="phone-bar"><img src="/assets/unitry-mascot.svg?v=1" alt=""><b>Untukmu</b><span class="label">Rekomendasi</span></div>
         <div class="rec main">
-          <b>Build Your First AI Mini-Project (contoh)</b>
-          <div class="pills"><span>Pemula</span><span>45 menit</span><span>Ganesha</span></div>
-          <ul>
+          <b id="recTitle">Build Your First AI Mini-Project (contoh)</b>
+          <div class="pills" id="recPills"><span>Pemula</span><span>45 menit</span><span>Ganesha</span></div>
+          <ul id="recReasons">
             <li>Sesuai minatmu di AI &amp; Data</li>
             <li>Pas untuk tujuanmu (coba skill baru)</li>
             <li>Masuk jadwal kosongmu</li>
@@ -93,8 +110,8 @@
           <span class="fake-btn">Pesan slot</span>
         </div>
         <div class="rec">
-          <b>Redesign a Campus App Screen (contoh)</b>
-          <div class="pills"><span>Pemula</span><span>60 menit</span></div>
+          <b id="recTitle2">Redesign a Campus App Screen (contoh)</b>
+          <div class="pills" id="recPills2"><span>Pemula</span><span>60 menit</span></div>
         </div>
       </div>
       <div class="toast"><img src="/assets/unitry-mascot.svg?v=1" alt=""><span><b>Kursi kosong!</b> Kamu naik dari daftar tunggu dan sudah terdaftar.</span></div>
@@ -132,10 +149,10 @@
     <p class="label kicker reveal">Cara kerjanya</p>
     <h2 class="big reveal">Empat langkah, <span class="soft">tanpa tekanan.</span></h2>
     <div class="steps reveal">
-      <div class="step"><h3>Temukan</h3><p>Pilih kampusmu. Rekomendasi makin pas seiring kamu membuka dan mengikuti sesi.</p></div>
-      <div class="step"><h3>Coba</h3><p>Sesi 20 sampai 60 menit bareng anggota unit, dengan kuota kecil supaya benar-benar ngobrol.</p></div>
-      <div class="step"><h3>Refleksi</h3><p>Empat pertanyaan singkat setelah hadir, untuk memahami kecocokanmu.</p></div>
-      <div class="step"><h3>Putuskan</h3><p>Gabung, coba unit lain, atau berhenti dulu. Yang penting kamu tahu rasanya.</p></div>
+      <div class="step"><h3>Temukan</h3><span class="step-time">Beberapa menit</span><p>Pilih kampusmu. Rekomendasi makin pas seiring kamu membuka dan mengikuti sesi.</p></div>
+      <div class="step"><h3>Coba</h3><span class="step-time">20 sampai 60 menit</span><p>Sesi 20 sampai 60 menit bareng anggota unit, dengan kuota kecil supaya benar-benar ngobrol.</p></div>
+      <div class="step"><h3>Refleksi</h3><span class="step-time">Beberapa menit</span><p>Empat pertanyaan singkat setelah hadir, untuk memahami kecocokanmu.</p></div>
+      <div class="step"><h3>Putuskan</h3><span class="step-time">Kapan pun kamu siap</span><p>Gabung, coba unit lain, atau berhenti dulu. Yang penting kamu tahu rasanya.</p></div>
     </div>
   </section>
 
@@ -203,6 +220,7 @@
   <section class="final">
     <h2 class="big reveal">Satu sesi saja <span class="soft">sudah cukup untuk mulai.</span></h2>
     <div class="hero-actions reveal"><a class="btn" href="/app/">Aku mahasiswa, ayo coba</a><a class="btn gold" href="/dashboard">Aku pengurus unit</a></div>
+    <p class="final-note reveal">Tanpa seleksi. Berhenti kapan saja. Kamu yang memutuskan.</p>
   </section>
 
   <footer>
@@ -217,5 +235,6 @@
 </div>
 </main>
 
-<script type="module" src="/assets/landing.js?v=3"></script>
+<a class="sticky-cta" id="stickyCta" href="/app/" tabindex="-1" aria-hidden="true">Coba satu sesi</a>
+<script type="module" src="/assets/landing.js?v=4"></script>
 </body></html>

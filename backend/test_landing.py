@@ -26,7 +26,7 @@ class LandingPage(unittest.TestCase):
             self.assertEqual(self.client.get(ref).status_code, 200, ref)
 
     def test_no_inline_script_or_style_and_no_third_party_hosts(self):
-        self.assertEqual(re.findall(r"<script[^>]*>", self.html), ['<script type="module" src="/assets/landing.js?v=3">'])
+        self.assertEqual(re.findall(r"<script[^>]*>", self.html), ['<script type="module" src="/assets/landing.js?v=4">'])
         self.assertNotIn("<style", self.html)
         self.assertNotIn("onclick=", self.html)
         hosts = set(re.findall(r'(?:href|src)="https?://([^/"]+)', self.html))
@@ -73,6 +73,42 @@ class LandingPage(unittest.TestCase):
         self.assertIn("Build Your First AI Mini-Project (contoh)", self.html)
         self.assertIn("Redesign a Campus App Screen (contoh)", self.html)
         self.assertIn("Contoh tampilan", self.html)
+
+    def test_night_scene_stays_blue_in_the_script_and_the_styles(self):
+        script = (ASSETS / "landing.js").read_text(encoding="utf-8")
+        night = script.split("night: {")[1].split("},")[0]
+        self.assertIn('theme: "#0a1030"', night)
+        self.assertIn('sky: ["#070d2b", "#26407a"]', night)
+        css = (ASSETS / "landing.css").read_text(encoding="utf-8")
+        self.assertIn('body[data-time="night"] { --hero-ink: #eef1ff; --hero-muted: #b9c6f2;', css)
+        self.assertIn('body[data-time="night"] .hero { background: #0a1030; }', css)
+
+    def test_hero_reassures_and_the_mascot_is_a_real_button(self):
+        hero = self.html.split('id="atas"')[1].split("</main>")[0].split('<div class="wrap">')[0]
+        self.assertIn('class="assure"', hero)
+        for promise in ("Tanpa seleksi", "Tanpa komitmen di awal", "Berhenti kapan saja"):
+            self.assertIn(promise, hero)
+        self.assertIn('<button class="mascot-btn" id="mascotBtn" type="button" aria-label=', hero)
+        self.assertIn('id="triSays"', hero)
+
+    def test_interest_picker_updates_a_labelled_example(self):
+        self.assertEqual(self.html.count('class="pick-btn"'), 4)
+        self.assertIn('aria-pressed="true"', self.html)
+        self.assertIn('id="pickLive" aria-live="polite"', self.html)
+        script = (ASSETS / "landing.js").read_text(encoding="utf-8")
+        titles = re.findall(r'title: "([^"]+)"', script)
+        self.assertGreaterEqual(len(titles), 4)
+        for title in titles:
+            self.assertTrue(title.endswith("(contoh)"), title)
+
+    def test_steps_show_effort_and_the_floating_cta_is_hidden_from_assistive_tech_until_shown(self):
+        steps = self.html.split('class="steps')[1].split("</section>")[0]
+        self.assertEqual(steps.count('class="step-time"'), 4)
+        self.assertIn('id="stickyCta" href="/app/" tabindex="-1" aria-hidden="true"', self.html)
+
+    def test_muted_headline_text_keeps_enough_contrast(self):
+        css = (ASSETS / "landing.css").read_text(encoding="utf-8")
+        self.assertNotIn("#9aa299", css)
 
     def test_script_has_reduced_motion_and_no_external_calls(self):
         script = (ASSETS / "landing.js").read_text(encoding="utf-8")
