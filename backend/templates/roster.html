@@ -23,12 +23,17 @@
     <label>Email pengurus<input name="email" type="email" autocomplete="username" required></label>
     <label>Kata sandi<input name="password" type="password" autocomplete="current-password" required></label>
     <button>Masuk ke roster</button>
+    <div class="demo-login">
+      <button id="demoLogin" type="button" class="secondary">Coba dulu dengan akun demo</button>
+      <p class="muted"><small>Akun bersama untuk melihat-lihat: email peserta disamarkan dan kehadiran tidak bisa diubah.</small></p>
+    </div>
   </form>
 </div>
 
 <section id="panel" hidden class="content">
   <div class="card work-card"><header><h1>Roster &amp; check-in</h1>
-    <button id="logout" class="secondary small">Keluar</button></header>
+    <div class="side-actions"><button id="tourBtn" type="button" class="secondary small">Tur singkat</button>
+    <button id="logout" class="secondary small">Keluar</button></div></header>
     <div class="toolbar"><label>Sesi<select id="sessions"></select></label>
       <button id="refresh" class="secondary">Muat peserta</button><button id="showQr">Tampilkan QR check-in</button></div></div>
 
