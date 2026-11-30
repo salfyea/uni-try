@@ -4,7 +4,7 @@
     "level": "beginner", "provider": {"id": 2, "name": "UKM Desain (contoh)"}, "linked_activity_id": 2,
     "steps": [
       {"type": "info", "text": "UI itu tampilan yang kamu lihat, UX itu rasanya waktu kamu pakai. Yuk, benahi satu layar bareng.",
-       "label": "Masalah", "stage": {"kind": "problem", "title": "Kok banyak yang batal daftar?", "task": "Ini layar pendaftaran Hunting Foto Sore. Coba lihat sebentar: matamu lari ke mana dulu?", "tip": "Kalau orang bingung, yang perlu dibenahi desainnya, bukan orangnya."}},
+       "label": "Masalah", "stage": {"kind": "problem", "title": "Kok banyak yang batal daftar?", "task": "Ini layar pendaftaran Hunting Foto Sore. Coba lihat sebentar. Matamu lari ke mana dulu?", "tip": "Kalau orang bingung, yang perlu dibenahi desainnya, bukan orangnya."}},
       {"type": "choice", "prompt": "Layar mana yang lebih mudah dipahami?",
        "options": [{"id": "a", "label": "Layar A", "mock": "cluttered"}, {"id": "b", "label": "Layar B", "mock": "clean"}],
        "answer": "b", "explain": "Layar B punya satu tombol utama dan ruang kosong yang cukup, jadi mata langsung tahu harus ke mana.",
@@ -14,7 +14,7 @@
       {"type": "choice", "prompt": "Teks mana yang lebih nyaman dibaca?",
        "options": [{"id": "a", "label": "Abu-abu tipis", "mock": "low_contrast"}, {"id": "b", "label": "Gelap tegas", "mock": "high_contrast"}],
        "answer": "b", "explain": "Kontras yang cukup membantu semua orang membaca, termasuk saat layar terkena matahari.",
-       "label": "Kontras", "stage": {"kind": "contrast", "title": "Teksnya kebaca nggak?", "task": "Tulisan jadwalnya samar banget. Geser sampai nyaman dibaca.", "tip": "Kontras itu selisih terang antara teks dan latarnya. Angka 4,5 : 1 jadi patokan umum untuk teks biasa."}},
+       "label": "Kontras", "stage": {"kind": "contrast", "title": "Teksnya kebaca nggak?", "task": "Tulisan jadwalnya samar banget. Geser sampai nyaman dibaca.", "tip": "Kontras itu selisih terang antara teks dan latarnya. Angka 4,5 banding 1 jadi patokan umum untuk teks biasa."}},
       {"type": "info", "text": "Bayangkan layarmu dibuka di bawah matahari. Teks yang tipis cepat banget hilang.",
        "label": "Matahari", "stage": {"kind": "sun", "title": "Gimana kalau dibuka di lapangan?", "task": "Nyalakan sakelarnya. Teksmu masih kebaca? Kalau kurang, geser lagi.", "tip": "Banyak orang buka HP di luar ruangan, jadi kasih kontras lebih dari sekadar pas."}},
       {"type": "info", "text": "Layar rapi, satu tombol utama, dan teks yang jelas. Tiga hal kecil yang bikin orang nggak gampang menyerah.",
@@ -27,7 +27,7 @@
     ]
   },
   {
-    "id": 2, "slug": "logika-robot", "title": "Logika robot: bantu Tri sampai bendera", "tags": ["robotika"], "est_minutes": 7,
+    "id": 2, "slug": "logika-robot", "title": "Logika robot, bantu Tri sampai bendera", "tags": ["robotika"], "est_minutes": 7,
     "level": "beginner", "provider": {"id": 1, "name": "UKM Robotika (contoh)"}, "linked_activity_id": 1,
     "steps": [
       {"type": "info", "text": "Tri hanya mengerti perintah maju, belok kiri, dan belok kanan. Tri mulai menghadap ke kanan."},
@@ -43,7 +43,7 @@
     ]
   },
   {
-    "id": 3, "slug": "tebak-pola-data", "title": "Data itu seru: tebak polanya", "tags": ["ai"], "est_minutes": 5,
+    "id": 3, "slug": "tebak-pola-data", "title": "Data itu seru, yuk tebak polanya", "tags": ["ai"], "est_minutes": 5,
     "level": "beginner", "provider": null, "linked_activity_id": null,
     "steps": [
       {"type": "info", "text": "AI belajar dari pola di data. Coba tebak polanya."},
@@ -68,7 +68,7 @@
       {"type": "info", "text": "Karya yang kuat sering dimulai dari cerita kecil."},
       {"type": "choice", "prompt": "Pembuka cerita mana yang bikin penasaran?",
        "options": [{"id": "a", "label": "Hari itu cerah."}, {"id": "b", "label": "Lampu kos mati tepat saat pesan itu masuk."}],
-       "answer": "b", "explain": "Pembuka kedua langsung kasih kejadian dan bikin penasaran: pesan apa?"},
+       "answer": "b", "explain": "Pembuka kedua langsung kasih kejadian dan bikin penasaran, itu pesan apa?"},
       {"type": "scenario", "text": "Pameran tinggal seminggu dan karyamu belum selesai. Kamu akan...",
        "options": [{"id": "a", "label": "Bikin jadwal harian", "signal": "terstruktur"}, {"id": "b", "label": "Kerjakan saat ide datang", "signal": "spontan"}, {"id": "c", "label": "Minta masukan teman", "signal": "kolaboratif"}]},
       {"type": "reflect", "prompt": "Bagian mana yang paling seru?"}

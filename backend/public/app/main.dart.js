@@ -30204,7 +30204,7 @@ if(p!=null){s=p.a.c.fo(b)
 if(s.a<864e8)return"\u201c"+p.b.d+"\u201d mulai "+A.b0j(s)+". Siap check-in?"}if(c.r===0)return"Halo! Coba satu kegiatan dulu, nanti kamu dapat stempel pertama."
 r=c.f
 q=A.lB(new A.aI(r,new A.aNP(),A.a2(r).i("aI<1>")))
-if(q!=null)return"Tantangan minggu ini: "+q.b.toLowerCase()+". Yuk!"
+if(q!=null)return"Tantangan minggu ini, "+q.b.toLowerCase()+". Yuk!"
 return"Mantap! Semua tantangan minggu ini sudah beres."},
 aOW:function aOW(a){this.a=a},
 aOX:function aOX(){},
@@ -31003,11 +31003,11 @@ n=a5.ga5S()
 c=a1.length
 return new A.anh(b,s,a0,m,e,k/60,i,q,o,n,A.bhF(a0.a,f,c,i))},
 bhE(a){var s,r,q=a.b
-if(q===0&&a.f===0)return a.a+" di UniTRY: aku baru mulai. Doakan aku dapat stempel pertama!"
+if(q===0&&a.f===0)return a.a+" di UniTRY, aku baru mulai. Doakan aku dapat stempel pertama!"
 s=a.c.a
 r=a.r
 r=r===B.d.lT(r)?""+B.d.aP(r):B.d.ak(r,1)
-r=A.a([a.a+" di UniTRY: "+a.Q,""+q+" stempel dari "+s+" kategori, "+r+" jam mencoba hal baru"],t.s)
+r=A.a([a.a+" di UniTRY, "+a.Q,""+q+" stempel dari "+s+" kategori, "+r+" jam mencoba hal baru"],t.s)
 q=a.w
 if(q>1)r.push("Rekor "+q+" minggu berturut-turut hadir")
 r.push("Level "+a.x+" "+a.y+" \xb7 "+a.z+" lencana")
@@ -31206,7 +31206,7 @@ if(a8&&c8===0)continue
 a9=A.a([],c)
 if(!a8){a8=new A.fx(a7,0,3,a4)
 a8.pJ(a7,0,3,a3)
-a9.push("Cocok dengan ceritamu: "+A.bdV(a8)+".")}if(c7.length!==0){a8=new A.fx(c7,0,3,a5)
+a9.push("Cocok dengan ceritamu soal "+A.bdV(a8)+".")}if(c7.length!==0){a8=new A.fx(c7,0,3,a5)
 a8.pJ(c7,0,3,s)
 a9.push("Cocok dengan "+A.beH(a8.f4(0))+".")}a2.push(new A.nS(a6,b0+c8,a9))}B.b.dO(a2,new A.aOO())
 return A.he(a2,0,A.lb(8,"count",t.S),t.dF).f4(0)},
@@ -31437,7 +31437,7 @@ auB:function auB(){},
 mq(a,b){var s=a.xD(),r=b.xD(),q=s>r,p=q?s+0.05:r+0.05
 return p/(q?r+0.05:s+0.05)},
 a6I(a){var s=B.d.ak(B.d.fL(a*10)/10,1)
-return A.hG(s,".",",")+" : 1"},
+return A.hG(s,".",",")+" banding 1"},
 yW:function yW(a){var _=this
 _.a=a
 _.b=!1
@@ -98248,7 +98248,7 @@ A.a2H.prototype={}
 A.xn.prototype={
 B(a){var s=null,r=this.c
 r=r==null?s:"GoException: "+r.a
-return A.ix(!0,A.dF(A.ay(A.a([B.a7u,B.X,A.O(r==null?"page not found":r,s,s,s,s,s,s,s,s),B.X,new A.IS(new A.acP(a),B.a6T,s)],t.p),B.p,B.jN,B.l),s,s),!1,B.K,!0)}}
+return A.ix(!0,A.dF(A.ay(A.a([B.a7u,B.X,A.O(r==null?"page not found":r,s,s,s,s,s,s,s,s),B.X,new A.IS(new A.acP(a),B.a6U,s)],t.p),B.p,B.jN,B.l),s,s),!1,B.K,!0)}}
 A.acP.prototype={
 $0(){return A.dk(this.a).e8("/",null)},
 $S:0}
@@ -102836,11 +102836,11 @@ s.a=null
 if(h!=null){s.a=h
 r=A.bV(a)
 q=A.bV(a)
-p=A.O("demo@mahasiswa.itb.ac.id\nkata sandi: "+h.b,B.aaa,n,n,n,n,A.G(a).ok.z,n,n)
-B.b.J(i,A.a([new A.c7(A.ay(A.a([B.NR,B.bq,p,B.x,A.ct(B.a6A,B.a9U,m.f?n:new A.aCo(s,o,m))],j),B.F,B.h,B.l),B.S,n,r.x,q.x,n),B.X],j))}i.push(A.hv(n,B.RM,!1,n,!0,B.u,n,A.ia(),o.d,n,n,n,n,n,2,B.OV,B.a0,!0,n,!0,n,!1,n,B.b2,n,n,n,B.FC,n,B.kF,n,n,n,1,n,n,!1,"\u2022",n,n,n,n,n,!1,n,n,!1,n,!0,n,B.bi,n,n,n,n,n,n,n,n,n,n,n,n,!0,B.ac,n,B.bs,n,n,n,n))
+p=A.O("demo@mahasiswa.itb.ac.id\ndengan kata sandi "+h.b,B.aaa,n,n,n,n,A.G(a).ok.z,n,n)
+B.b.J(i,A.a([new A.c7(A.ay(A.a([B.NR,B.bq,p,B.x,A.ct(B.a6B,B.a9U,m.f?n:new A.aCo(s,o,m))],j),B.F,B.h,B.l),B.S,n,r.x,q.x,n),B.X],j))}i.push(A.hv(n,B.RM,!1,n,!0,B.u,n,A.ia(),o.d,n,n,n,n,n,2,B.OW,B.a0,!0,n,!0,n,!1,n,B.b2,n,n,n,B.FC,n,B.kF,n,n,n,1,n,n,!1,"\u2022",n,n,n,n,n,!1,n,n,!1,n,!0,n,B.bi,n,n,n,n,n,n,n,n,n,n,n,n,!0,B.ac,n,B.bs,n,n,n,n))
 i.push(B.x)
 i.push(A.hv(n,B.SF,!1,n,!0,B.u,n,A.ia(),o.e,n,n,n,n,n,2,B.tw,B.a0,!0,n,!0,n,!1,n,B.b2,n,n,n,B.FD,n,n,n,n,n,1,n,n,!0,"\u2022",n,n,n,n,n,!1,n,n,!1,n,!0,n,B.bi,n,n,n,n,n,n,n,n,n,n,n,n,!0,B.ac,n,B.bs,n,n,n,n))
-return A.aPV(l,k,i,A.ay(A.a([A.cM(B.a6J,n,new A.aCp(a),n)],j),B.ax,B.h,B.l),new A.aCq(o,m,a),"Masuk","Coba satu kegiatan baru, kumpulkan stempelnya.","Masuk")}}
+return A.aPV(l,k,i,A.ay(A.a([A.cM(B.a6K,n,new A.aCp(a),n)],j),B.ax,B.h,B.l),new A.aCq(o,m,a),"Masuk","Coba satu kegiatan baru, kumpulkan stempelnya.","Masuk")}}
 A.aCq.prototype={
 $0(){var s=0,r=A.w(t.H),q=this,p,o
 var $async$$0=A.x(function(a,b){if(a===1)return A.t(b,r)
@@ -102889,7 +102889,7 @@ o.toString
 A.dk(o).e8("/verify",null)}case 1:return A.u(q,r)}})
 return A.v($async$Ca,r)},
 B(a){var s=this,r=null,q=A.an(a,!0,t.nT),p=q.f,o=q.r,n=s.f?new A.aGh(s,q):r
-return A.aPV(p,o,A.a([A.hv(r,B.aI,!1,r,!0,B.u,r,A.ia(),s.d,r,r,r,r,r,2,A.aQR(r,r,r,r,r,r,r,r,!0,r,r,r,2,r,s.r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,"nama@ui.ac.id",r,r,r,r,r,r,r,r,"Email kampus",!0,!0,!1,r,r,r,r,r,r,r,r,r,r,r,r,r,r),B.a0,!0,r,!0,r,!1,r,B.b2,r,r,r,B.FC,r,B.kF,r,r,r,1,r,r,!1,"\u2022",r,r,r,r,r,!1,r,r,!1,r,!0,r,B.bi,r,r,r,r,r,r,r,r,r,r,r,r,!0,B.ac,r,B.bs,r,r,r,r),B.x,A.hv(r,B.aI,!1,r,!0,B.u,r,A.ia(),s.e,r,r,r,r,r,2,B.P5,B.a0,!0,r,!0,r,!1,r,B.b2,r,r,r,B.FD,r,r,r,r,r,1,r,r,!0,"\u2022",r,r,r,r,r,!1,r,r,!1,r,!0,r,B.bi,r,r,r,r,r,r,r,r,r,r,r,r,!0,B.ac,r,B.bs,r,r,r,r),B.x,A.aUH(B.K,B.tG,B.aa1,new A.aGi(s),B.a7M,s.f)],t.p),A.cM(B.a6Z,r,new A.aGj(a),r),n,"Daftar","Pakai email kampusmu, lalu verifikasi dengan kode.","Daftar")}}
+return A.aPV(p,o,A.a([A.hv(r,B.aI,!1,r,!0,B.u,r,A.ia(),s.d,r,r,r,r,r,2,A.aQR(r,r,r,r,r,r,r,r,!0,r,r,r,2,r,s.r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,"nama@ui.ac.id",r,r,r,r,r,r,r,r,"Email kampus",!0,!0,!1,r,r,r,r,r,r,r,r,r,r,r,r,r,r),B.a0,!0,r,!0,r,!1,r,B.b2,r,r,r,B.FC,r,B.kF,r,r,r,1,r,r,!1,"\u2022",r,r,r,r,r,!1,r,r,!1,r,!0,r,B.bi,r,r,r,r,r,r,r,r,r,r,r,r,!0,B.ac,r,B.bs,r,r,r,r),B.x,A.hv(r,B.aI,!1,r,!0,B.u,r,A.ia(),s.e,r,r,r,r,r,2,B.P5,B.a0,!0,r,!0,r,!1,r,B.b2,r,r,r,B.FD,r,r,r,r,r,1,r,r,!0,"\u2022",r,r,r,r,r,!1,r,r,!1,r,!0,r,B.bi,r,r,r,r,r,r,r,r,r,r,r,r,!0,B.ac,r,B.bs,r,r,r,r),B.x,A.aUH(B.K,B.tG,B.aa1,new A.aGi(s),B.a7M,s.f)],t.p),A.cM(B.a7_,r,new A.aGj(a),r),n,"Daftar","Pakai email kampusmu, lalu verifikasi dengan kode.","Daftar")}}
 A.aGf.prototype={
 $0(){var s=this.a
 return s.r=A.bib(s.d.a.a)},
@@ -102920,7 +102920,7 @@ s.L$=0
 this.aA()},
 B(a){var s=null,r=A.an(a,!0,t.nT),q=r.f,p=r.r,o=r.w,n=t.p
 o=A.a([A.O("Kode 6 digit sudah dikirim ke "+(o==null?"email kamu":o)+".",s,s,s,s,s,s,s,s),B.x,A.hv(s,B.SC,!1,s,!0,B.u,s,A.ia(),this.d,s,s,s,s,s,2,B.P3,B.a0,!0,s,!0,s,!1,s,B.b2,s,s,s,B.aa0,s,B.fh,s,6,s,1,s,s,!1,"\u2022",s,s,s,s,s,!1,s,s,!1,s,!0,s,B.bi,s,s,s,s,s,s,s,s,s,s,s,s,!0,B.ac,s,B.bs,s,s,s,s)],n)
-return A.aPV(q,p,o,A.ay(A.a([A.cM(B.a6W,s,r.f||r.w==null?s:new A.aLF(r,a),s),A.cM(B.a6L,s,new A.aLG(a),s)],n),B.p,B.h,B.l),new A.aLH(this,r),"Verifikasi",s,"Verifikasi email")}}
+return A.aPV(q,p,o,A.ay(A.a([A.cM(B.a6X,s,r.f||r.w==null?s:new A.aLF(r,a),s),A.cM(B.a6M,s,new A.aLG(a),s)],n),B.p,B.h,B.l),new A.aLH(this,r),"Verifikasi",s,"Verifikasi email")}}
 A.aLH.prototype={
 $0(){return this.b.aGF(this.a.d.a.a)},
 $S:0}
@@ -102991,7 +102991,7 @@ A.Zf.prototype={
 gjv(){var s=this.d
 return s===$?this.d=this.a.c:s},
 B(a){var s=this,r=null,q=A.bV(a),p=A.G(a),o=A.dj(20),n=t.p
-return A.ix(!0,A.aRB(A.ay(A.a([A.dF(A.cT(B.cO,new A.nq(s.gjv(),8,"Pratinjau karakter",r),B.r,r,new A.cN(q.x,r,r,o,r,r,B.an),120,r,r,r,120),r,r),B.X,A.dF(A.O("Karaktermu",r,r,r,r,r,p.ok.r,r,r),r,r),B.X,B.NT,B.a4,new A.vm(B.UQ,s.gjv().b,new A.azL(s),r,t.e6),B.bJ,B.NY,B.a4,new A.Bd(6,A.bfP(),s.gjv().c,new A.azM(s),"warna rambut",r),B.bJ,B.NS,B.a4,new A.Bd(4,A.bfR(),s.gjv().a,new A.azN(s),"warna kulit",r),B.bJ,B.NP,B.a4,new A.Bd(6,A.bfQ(),s.gjv().d,new A.azO(s),"warna baju",r),B.bJ,B.NO,B.a4,new A.vm(B.UB,s.gjv().e,new A.azP(s),r,t.g7),B.fd,A.bB(A.a([A.bS(A.fs(B.a6t,r,new A.azQ(s),r),1),B.b6,A.bS(A.ct(B.a76,r,new A.azR(s,a)),1)],n),B.p,B.h,B.l,0)],n),B.ax,B.h,B.l),r,B.a0,B.Nd,r,B.be),!1,B.K,!0)}}
+return A.ix(!0,A.aRB(A.ay(A.a([A.dF(A.cT(B.cO,new A.nq(s.gjv(),8,"Pratinjau karakter",r),B.r,r,new A.cN(q.x,r,r,o,r,r,B.an),120,r,r,r,120),r,r),B.X,A.dF(A.O("Karaktermu",r,r,r,r,r,p.ok.r,r,r),r,r),B.X,B.NT,B.a4,new A.vm(B.UQ,s.gjv().b,new A.azL(s),r,t.e6),B.bJ,B.NY,B.a4,new A.Bd(6,A.bfP(),s.gjv().c,new A.azM(s),"warna rambut",r),B.bJ,B.NS,B.a4,new A.Bd(4,A.bfR(),s.gjv().a,new A.azN(s),"warna kulit",r),B.bJ,B.NP,B.a4,new A.Bd(6,A.bfQ(),s.gjv().d,new A.azO(s),"warna baju",r),B.bJ,B.NO,B.a4,new A.vm(B.UB,s.gjv().e,new A.azP(s),r,t.g7),B.fd,A.bB(A.a([A.bS(A.fs(B.a6t,r,new A.azQ(s),r),1),B.b6,A.bS(A.ct(B.a77,r,new A.azR(s,a)),1)],n),B.p,B.h,B.l,0)],n),B.ax,B.h,B.l),r,B.a0,B.Nd,r,B.be),!1,B.K,!0)}}
 A.azL.prototype={
 $1(a){var s=this.a
 return s.V(new A.azK(s,a))},
@@ -103210,7 +103210,7 @@ $S:77}
 A.IM.prototype={
 are(a,b){var s=a.a
 if(s.w===B.c4){s=s.z
-return"Dibatalkan: "+(s==null?"-":s)}if(a.c===B.is)return"Kamu membatalkan"
+return"Dibatalkan ("+(s==null?"-":s)+")"}if(a.c===B.is)return"Kamu membatalkan"
 if(a.e!=null)return"Hadir"
 return a.a3R(b)?"Tidak hadir":"Terdaftar"},
 B(a){var s,r,q=this,p=null,o=q.c
@@ -103242,7 +103242,7 @@ $0(){return A.cu(this.a,"/tickets/"+this.b.a.a,t.X)},
 $S:0}
 A.zG.prototype={
 B(a){var s=t.o_
-return A.e5(A.dT(A.ej(null,null,B.a6H),A.eW(new A.au9(),s),null),new A.aua(this,a),s)}}
+return A.e5(A.dT(A.ej(null,null,B.a6I),A.eW(new A.au9(),s),null),new A.aua(this,a),s)}}
 A.aua.prototype={
 $1(a){var s=new A.av(new A.au6(this.a,this.b),B.aX,$.a3(),t.o_)
 s.bi()
@@ -103277,7 +103277,7 @@ $S:679}
 A.Bi.prototype={
 asE(a){var s=this.c,r=s.a
 if(r.w===B.c4){s=r.z
-return"Dibatalkan: "+(s==null?"-":s)}if(s.c===B.is)return"Kamu membatalkan booking ini"
+return"Dibatalkan ("+(s==null?"-":s)+")"}if(s.c===B.is)return"Kamu membatalkan booking ini"
 r=s.e
 if(r!=null)return"Hadir \xb7 "+A.b0k(r)
 return s.a3R(a)?"Tidak hadir":"Terdaftar"},
@@ -103315,16 +103315,16 @@ r=t.p
 f=A.bB(A.a([A.bS(A.ay(A.a([new A.de("Tiket",n,n),B.bq,A.b4(n,n,A.O(f.d,n,n,n,n,n,b.f,n,n),!1,n,n,!1,n,!1,n,n,!0,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,B.t,n),B.aV,A.O(f.b.b,n,n,n,n,n,s,n,n)],r),B.F,B.h,B.l),1),B.b6,A.cQ($.aPy(),B.N,4,n,n)],r),B.F,B.h,B.l,0)
 q=A.O(A.qR(k.c,k.d),n,n,n,n,n,b.w,n,n)
 p=A.O(k.f+" \xb7 "+A.m(B.e7.h(0,k.e)),n,n,n,n,n,s,n,n)
-s=A.O("Fasilitator: "+k.r,n,n,n,n,n,s,n,n)
+s=A.O("Difasilitasi "+k.r,n,n,n,n,n,s,n,n)
 o=this.asE(m)
 if(k.w===B.c4||j===B.is)j=A.bV(a).at.cG(0.3)
 else if(e){A.bV(a)
 j=B.cn.cG(0.4)}else{A.bV(a)
 j=B.c0.cG(0.4)}r=A.a([new A.c7(A.ay(A.a([new A.aY(B.Nh,f,n),B.abU,new A.aY(B.Ng,A.ay(A.a([q,B.aV,p,s,B.bJ,new A.jH(o,j,n)],r),B.F,B.h,B.l),n)],r),B.ax,B.h,B.l),B.K,n,n,n,n),B.fd],r)
-if(g)r.push(A.ct(B.a77,n,new A.aKB(a)))
+if(g)r.push(A.ct(B.a78,n,new A.aKB(a)))
 if(c)r.push(A.fs(B.a7X,B.a9R,new A.aKC(a,k),n))
 if(d)r.push(A.ct(A.O(l.d?"Revisi refleksi":"Isi refleksi",n,n,n,n,n,n,n,n),n,new A.aKD(a,k)))
-if(h)r.push(A.fs(B.a86,n,new A.aKE(this,a),n))
+if(h)r.push(A.fs(B.a85,n,new A.aKE(this,a),n))
 return A.el(r,n,n,B.S,!1)}}
 A.aKA.prototype={
 $1(a){var s=null
@@ -103376,7 +103376,7 @@ B(a){var s=null
 return A.cT(s,s,B.r,s,new A.cN(this.c,s,A.wu(this.d,1.5),s,s,s,B.iu),16,s,s,s,16)}}
 A.ww.prototype={
 B(a){var s=A.an(a,!1,t.e).w,r=t.VB
-return A.e5(A.dT(A.ej(null,null,B.a83),A.eW(new A.a8M(this),r),null),new A.a8N(this,s),r)}}
+return A.e5(A.dT(A.ej(null,null,B.a82),A.eW(new A.a8M(this),r),null),new A.a8N(this,s),r)}}
 A.a8N.prototype={
 $1(a){var s=new A.av(new A.a8K(this.a,this.b),B.aX,$.a3(),t.VB)
 s.bi()
@@ -103470,7 +103470,7 @@ s=1
 break
 case 1:return A.u(q,r)}})
 return A.v($async$wa,r)},
-ahW(){var s,r,q=this,p=null,o=A.hv(p,B.aI,!1,p,!0,B.u,p,A.ia(),q.gw1(),p,p,p,p,p,2,B.P_,B.a0,!0,p,!0,p,!1,p,B.b2,p,p,p,B.a9V,p,p,p,24,p,1,p,p,!1,"\u2022",p,p,p,p,p,!1,p,p,!1,p,!0,p,B.bi,p,p,p,p,p,p,p,p,p,p,p,p,!0,B.ac,p,B.bs,p,p,p,p),n=A.hv(p,B.aI,!1,p,!0,B.u,p,A.ia(),q.gC2(),p,p,p,p,p,2,B.OY,B.a0,!0,p,!0,p,!1,p,B.b2,p,p,p,B.a9Q,p,p,p,80,p,1,p,p,!1,"\u2022",p,p,p,p,p,!1,p,p,!1,p,!0,p,B.bi,p,p,p,p,p,p,p,p,p,p,p,p,!0,B.ac,p,B.bs,p,p,p,p),m=A.hv(p,B.aI,!1,p,!0,B.u,p,A.ia(),q.gB2(),p,p,p,p,p,2,B.P1,B.a0,!0,p,!0,p,!1,p,B.b2,p,p,p,B.aa6,p,p,p,40,p,1,p,p,!1,"\u2022",p,p,p,p,p,!1,p,p,!1,p,!0,p,B.bi,p,p,p,p,p,p,p,p,p,p,p,p,!0,B.ac,p,B.bs,p,p,p,p),l=q.c
+ahW(){var s,r,q=this,p=null,o=A.hv(p,B.aI,!1,p,!0,B.u,p,A.ia(),q.gw1(),p,p,p,p,p,2,B.P_,B.a0,!0,p,!0,p,!1,p,B.b2,p,p,p,B.a9V,p,p,p,24,p,1,p,p,!1,"\u2022",p,p,p,p,p,!1,p,p,!1,p,!0,p,B.bi,p,p,p,p,p,p,p,p,p,p,p,p,!0,B.ac,p,B.bs,p,p,p,p),n=A.hv(p,B.aI,!1,p,!0,B.u,p,A.ia(),q.gC2(),p,p,p,p,p,2,B.OV,B.a0,!0,p,!0,p,!1,p,B.b2,p,p,p,B.a9Q,p,p,p,80,p,1,p,p,!1,"\u2022",p,p,p,p,p,!1,p,p,!1,p,!0,p,B.bi,p,p,p,p,p,p,p,p,p,p,p,p,!0,B.ac,p,B.bs,p,p,p,p),m=A.hv(p,B.aI,!1,p,!0,B.u,p,A.ia(),q.gB2(),p,p,p,p,p,2,B.P1,B.a0,!0,p,!0,p,!1,p,B.b2,p,p,p,B.aa6,p,p,p,40,p,1,p,p,!1,"\u2022",p,p,p,p,p,!1,p,p,!1,p,!0,p,B.bi,p,p,p,p,p,p,p,p,p,p,p,p,!0,B.ac,p,B.bs,p,p,p,p),l=q.c
 l.toString
 l=A.O("Jangan menulis tautan, email, atau nomor telepon di nama dan catatan. Emailmu tidak pernah dibagikan.",p,p,p,p,p,A.G(l).ok.Q,p,p)
 s=q.w?p:q.gar0()
@@ -103484,12 +103484,12 @@ s=t.p
 n=A.a([B.NQ,B.bq,A.O(a.b,o,o,o,o,o,A.G(n).ok.w,o,o)],s)
 r=a.c
 if(r.length!==0)n.push(A.O(r,o,o,o,o,o,o,o,o))
-r=a.d.length===0?"Tanpa kontak: ketemuan langsung di lokasi.":"Kontakmu hanya terlihat oleh orang yang kamu setujui."
+r=a.d.length===0?"Tanpa kontak, ketemuan langsung di lokasi.":"Kontakmu hanya terlihat oleh orang yang kamu setujui."
 q=p.c
 q.toString
 n.push(A.O(r,o,o,o,o,o,A.G(q).ok.Q,o,o))
 n.push(B.a4)
-q=A.fs(B.a6z,B.aa5,new A.awn(p),o)
+q=A.fs(B.a6A,B.aa5,new A.awn(p),o)
 n.push(A.d9(B.aa,A.a([q,A.fs(B.a7r,B.a9I,p.w?o:new A.awo(p),o)],s),B.ag,0,8))
 return new A.c7(A.ay(n,B.F,B.h,B.l),B.S,o,o,o,o)},
 aoV(a){var s,r,q,p,o=this,n=null,m=o.c
@@ -103497,7 +103497,7 @@ m.toString
 A.bV(m)
 m=a.d
 switch(m.a){case 0:s=o.w?n:new A.awt(o,a)
-s=A.ct(B.a80,new A.aA("buddy-invite-"+a.a,t.O),s)
+s=A.ct(B.a8_,new A.aA("buddy-invite-"+a.a,t.O),s)
 break
 case 1:s=B.a1v
 break
@@ -103505,13 +103505,13 @@ case 2:s=A.m(a.e)
 r=t.O
 q=o.w
 p=q?n:new A.awu(o,a)
-p=A.ct(B.a6U,new A.aA("buddy-accept-"+s,r),p)
+p=A.ct(B.a6V,new A.aA("buddy-accept-"+s,r),p)
 q=q?n:new A.awv(o,a)
-q=A.d9(B.aa,A.a([p,A.fs(B.a6D,new A.aA("buddy-decline-"+s,r),q,n)],t.p),B.ag,0,8)
+q=A.d9(B.aa,A.a([p,A.fs(B.a6E,new A.aA("buddy-decline-"+s,r),q,n)],t.p),B.ag,0,8)
 s=q
 break
 case 3:s=a.f
-s=s.length===0?"Kalian cocok! Dia tidak menitipkan kontak, jadi ketemuan langsung di lokasi.":"Kalian cocok! Kontaknya: "+s
+s=s.length===0?"Kalian cocok! Dia tidak menitipkan kontak, jadi ketemuan langsung di lokasi.":"Kalian cocok! Kontaknya "+s
 r=o.c
 r.toString
 r=A.O(s,new A.aA("buddy-contact-"+a.a,t.O),n,n,n,n,A.G(r).ok.z,n,n)
@@ -103529,7 +103529,7 @@ if(q.length!==0)m.push(A.O(q,n,n,n,n,n,n,n,n))
 m.push(B.aL)
 m.push(s)
 s=o.w?n:new A.aww(o,a)
-m.push(new A.dL(B.lp,n,n,A.cM(B.a6E,new A.aA("buddy-report-"+a.a,t.O),s,n),n))
+m.push(new A.dL(B.lp,n,n,A.cM(B.a6F,new A.aA("buddy-report-"+a.a,t.O),s,n),n))
 return new A.c7(A.ay(m,B.F,B.h,B.l),B.S,n,n,r,n)},
 B(a){var s,r,q,p,o=this,n=null,m=o.a.d,l=t.p,k=A.a([A.O("Datang bareng lebih seru. Buat kartu dengan nama panggilan, lalu ajak orang yang juga mencari teman di sesi ini. Kalian hanya bertukar kontak kalau sama-sama setuju.",n,n,n,n,n,A.G(a).ok.z,n,n),B.X],l),j=o.r
 if((j===$?o.r=o.a.d.a==null:j)||m.a==null)k.push(o.ahW())
@@ -103712,12 +103712,12 @@ case 6:if(n.c!=null)n.V(new A.aI3(n))
 case 1:return A.u(q,r)
 case 2:return A.t(o.at(-1),r)}})
 return A.v($async$wI,r)},
-B(a){var s,r=this,q=null,p=A.ej(q,q,B.a6G),o=A.bS(A.an(a,!1,t.KT).$1(r.gao3()),1),n=t.p,m=A.a([],n)
+B(a){var s,r=this,q=null,p=A.ej(q,q,B.a6H),o=A.bS(A.an(a,!1,t.KT).$1(r.gao3()),1),n=t.p,m=A.a([],n)
 if(r.e)m.push(B.II)
 if(r.r)B.b.J(m,A.a([A.cQ($.BM(),B.N,4,q,q),B.a4],n))
 s=r.f
 m.push(A.O(s==null?"Arahkan kamera ke QR fasilitator atau booth unit.":s,q,q,q,q,q,q,B.aD,q))
-if(r.r&&r.w!=null)m.push(A.fs(B.a88,B.a9N,new A.aI4(a),q))
+if(r.r&&r.w!=null)m.push(A.fs(B.a87,B.a9N,new A.aI4(a),q))
 if(r.r)m.push(A.ct(B.a7L,q,new A.aI5(a)))
 return A.dT(p,A.ay(A.a([o,new A.aY(B.S,A.ay(m,B.p,B.h,B.l),q)],n),B.p,B.h,B.l),q)}}
 A.aI1.prototype={
@@ -103808,7 +103808,7 @@ if(s!=null)s.aK()
 this.dd()}}
 A.xa.prototype={
 B(a){var s=t.KW
-return A.e5(A.dT(A.ej(null,null,B.a87),A.eW(new A.aaR(),s),null),new A.aaS(a),s)}}
+return A.e5(A.dT(A.ej(null,null,B.a86),A.eW(new A.aaR(),s),null),new A.aaS(a),s)}}
 A.aaS.prototype={
 $1(a){var s=new A.lq(A.an(this.a,!1,t.e).f,B.mB,B.q6,$.a3())
 s.tm()
@@ -103907,7 +103907,7 @@ if(q!=null){p=q.f==="ditutup"
 o=p?"Oprec ditutup":"Info oprec belum terverifikasi"
 o=A.a([new A.jH(o,p?f.at.cG(0.3):B.c0.cG(0.4),h)],s)
 q=q.r
-if(q.length!==0)o.push(new A.jH("Biasanya buka: "+q,f.Q.cG(0.28),h))
+if(q.length!==0)o.push(new A.jH("Biasanya buka "+q,f.Q.cG(0.28),h))
 B.b.J(r,A.a([B.bJ,A.d9(B.aa,o,B.ag,8,8)],s))}q=i.w
 if(q.length!==0){p=A.a([],s)
 for(o=q.length,n=0;n<q.length;q.length===o||(0,A.z)(q),++n)p.push(new A.jH(q[n],h,h))
@@ -104079,13 +104079,13 @@ d=A.a([A.bS(A.ay(A.a([A.O(A.qR(j.c,j.d),l,l,l,l,l,A.G(a).ok.x,l,l),B.aV,A.O(j.f+
 if(h){h=A.a([B.b6],f)
 if(j.as!=null){s=k?l:new A.aIp(m,a)
 h.push(A.fs(B.a7s,new A.aA("waitlist-leave-"+j.a,t.O),s,l))}else if(p){s=k?l:new A.aIq(m,a)
-h.push(A.rP(B.a8d,new A.aA("waitlist-join-"+j.a,t.O),s,l))}else{s=g&&j.y!==0&&!k?new A.aIr(m,a):l
+h.push(A.rP(B.a8c,new A.aA("waitlist-join-"+j.a,t.O),s,l))}else{s=g&&j.y!==0&&!k?new A.aIr(m,a):l
 h.push(A.ct(A.O(m.d===B.fB?"Aku ikut":"Daftar",l,l,l,l,l,l,l,l),l,s))}B.b.J(d,h)}h=A.bB(d,B.F,B.h,B.l,0)
 d=A.a([],f)
 if(q>0){s=A.a([],t.bJ)
 for(o=j.a*13,n=0;n<q;++n)s.push(A.kr(o+n))
 B.b.J(d,A.a([new A.OO(s,r-q,3,l),B.kC],f))}if(i){i=j.z
-i="Dibatalkan: "+(i==null?"-":i)}else if(e)i="Tanpa batas kuota"
+i="Dibatalkan ("+(i==null?"-":i)+")"}else if(e)i="Tanpa batas kuota"
 else{i=j.y
 i=i===0?"Penuh":"Sisa "+A.m(i)+" kursi"}d.push(A.bS(A.O(i,l,l,l,l,l,A.G(a).ok.Q,l,l),1))
 d=A.a([h,B.aL,A.bB(d,B.p,B.h,B.l,0)],f)
@@ -104333,7 +104333,7 @@ return A.aTh(new A.aDx(this.b,s),s,!0,!1,t.H)},
 $S:0}
 A.aDx.prototype={
 $1(a){var s,r,q,p,o,n,m=null,l=this.a,k=t.p
-if(J.dZ(l.b))l=new A.aY(B.Nk,A.ay(A.a([A.cQ($.ib(),B.N,3,m,m),B.x,B.a8a],k),B.p,B.h,B.aK),m)
+if(J.dZ(l.b))l=new A.aY(B.Nk,A.ay(A.a([A.cQ($.ib(),B.N,3,m,m),B.x,B.a89],k),B.p,B.h,B.aK),m)
 else{k=A.a([],k)
 for(s=J.al(l.b),r=this.b;s.t();){q=s.gI()
 p=q.f?$.aPu():$.aTB()
@@ -104396,7 +104396,7 @@ i=j.a
 if(i<=o)h=i===o&&j.b>f
 else h=!0
 j=h?"Mulai "+A.b0j(new A.aX(j.b-f+1000*(i-o))):"Sedang berlangsung"}if(k){l=l.z
-l="Dibatalkan: "+(l==null?"-":l)}else l=A.qR(l.c,l.d)
+l="Dibatalkan ("+(l==null?"-":l)+")"}else l=A.qR(l.c,l.d)
 l=A.a([l],p)
 k=k?$.qX():$.aPy()
 B.b.J(s,A.a([new A.jM(m.b.d,j,l,new A.aKJ(q,m),new A.f3(k,3,B.N,g,g,g),g,g),B.aL],e))}return A.ay(s,B.p,B.h,B.l)},
@@ -104542,7 +104542,7 @@ A:{if(j instanceof A.db){s=j.a
 r=s
 break A}r=B.nD
 break A}q=A.bfZ(l.gp6(),n.a.c,r)
-if(q.a.length===0)return A.dF(new A.aY(B.mJ,A.ay(A.a([A.cQ($.ib(),B.N,3,m,m),B.x,B.a6u,B.X,A.ct(B.a6R,m,new A.aCD(a))],t.p),B.p,B.h,B.aK),m),m,m)
+if(q.a.length===0)return A.dF(new A.aY(B.mJ,A.ay(A.a([A.cQ($.ib(),B.N,3,m,m),B.x,B.a6u,B.X,A.ct(B.a6S,m,new A.aCD(a))],t.p),B.p,B.h,B.aK),m),m,m)
 p=q.z1(n.d)
 if(p==null){r=q.z1("me")
 r.toString
@@ -104605,7 +104605,7 @@ if(q)d=new A.nq(k.d,2.5,j,j)
 else{d.toString
 d=A.cQ(d,B.N,r,j,j)}l=A.a([A.cT(j,d,B.r,j,l,j,j,j,B.Nm,j)],t.p)
 if(o)l.push(A.O(m,j,1,B.cg,j,j,B.a3J,B.aD,j))
-return A.nz(j,A.b4(!0,j,A.n3(B.b5,new A.eZ(!0,A.SN(A.e3(A.ay(l,B.p,B.h,B.aK),62,j),s),j),B.a0,!1,new A.aA("map-"+h,t.O),j,j,j,j,j,j,j,j,j,j,j,j,j,new A.aIy(k,b),j,j,j,j,j,j,j,j,j),!1,j,j,!1,j,!1,j,j,j,j,j,j,j,j,e+": "+n,j,j,j,j,j,j,j,j,j,j,j,j,j,j,j,j,j,j,j,g,j,j,j,j,j,j,B.t,j),j,j,i.a-p/2,j,i.b-22,p)}}
+return A.nz(j,A.b4(!0,j,A.n3(B.b5,new A.eZ(!0,A.SN(A.e3(A.ay(l,B.p,B.h,B.aK),62,j),s),j),B.a0,!1,new A.aA("map-"+h,t.O),j,j,j,j,j,j,j,j,j,j,j,j,j,new A.aIy(k,b),j,j,j,j,j,j,j,j,j),!1,j,j,!1,j,!1,j,j,j,j,j,j,j,j,e+", "+n,j,j,j,j,j,j,j,j,j,j,j,j,j,j,j,j,j,j,j,g,j,j,j,j,j,j,B.t,j),j,j,i.a-p/2,j,i.b-22,p)}}
 A.aIy.prototype={
 $0(){return this.a.x.$1(this.b.a)},
 $S:0}
@@ -104679,7 +104679,7 @@ if(!s||B.jO===f){r=A.a([],t.s)
 for(q=this.d,p=q.b,o=p.length,n=h.a,m=0;m<p.length;p.length===o||(0,A.z)(p),++m){l=p[m]
 if(l.a===n)r.push(q.z1(l.b).c)}break A}r=B.aI
 break A}B:{if(!s||B.jO===f){s=r.length
-s=s===0?"Belum ada kegiatan yang cocok dengan ini.":""+s+" kegiatan cocok: "+B.b.b1(r,", ")+"."
+s=s===0?"Belum ada kegiatan yang cocok dengan ini.":""+s+" kegiatan cocok, yaitu "+B.b.b1(r,", ")+"."
 break B}s=h.d
 break B}r=A.b_q(f)
 q=f===B.nX
@@ -104902,12 +104902,12 @@ for(n=0;n<4;++n)o.push(new A.k2(p,B.nB[n]))
 s.push(l.AW(o,new A.aFo(),r))}break A}s=l.AW(B.tU,new A.aFp(),l.y)
 r=A.B(t.S,t.N)
 for(n=0;n<5;++n){m=B.u_[n]
-r.n(0,m,""+m+" menit")}s=A.a([B.a89,s,B.X,B.a7_,l.Io(r,l.z,new A.aFq(l))],t.p)
+r.n(0,m,""+m+" menit")}s=A.a([B.a88,s,B.X,B.a70,l.Io(r,l.z,new A.aFq(l))],t.p)
 break A}return s},
 B(a){var s,r,q,p=this,o=null,n=t.HW,m=A.an(a,!0,n).c,l=p.d===4,k=m instanceof A.db&&p.asI(m.a),j=A.ej(o,o,B.a79)
 n=A.fe(new A.aFA(p,a),o,"Belum ada data.",o,A.an(a,!1,n).ga4d(),m,t.wX)
 s=A.a([],t.p)
-if(p.d>0)s.push(A.bS(A.fs(B.a6C,B.aa_,p.Q?o:new A.aFB(p),o),1))
+if(p.d>0)s.push(A.bS(A.fs(B.a6D,B.aa_,p.Q?o:new A.aFB(p),o),1))
 if(p.d>0)s.push(B.b6)
 if(!k||p.Q)r=o
 else r=l?p.gahJ():new A.aFC(p)
@@ -105168,7 +105168,7 @@ else j=!0
 if(!j){j=e.a
 if(n>=j)j=n===j&&l<e.b
 else j=!0}else j=!1
-if(j)f.push(A.ct(B.a6O,B.a9T,new A.awA(a1)))
+if(j)f.push(A.ct(B.a6P,B.a9T,new A.awA(a1)))
 else f.push(A.O("Pemindaian dibuka saat acara dimulai.",a,a,a,a,a,A.G(a1).ok.Q,a,a))
 f.push(B.X)
 for(k=k.x,j=k.length,d=0;d<k.length;k.length===j||(0,A.z)(k),++d){c=k[d]
@@ -105182,7 +105182,7 @@ b=c.e
 if(b.length!==0)e.push(b)
 g=A.a([g,B.oY,A.O(B.b.b1(e," \xb7 "),a,a,a,a,a,A.G(a1).ok.Q,a,a)],s)
 if(i){i=c.r
-e=A.a([B.aL,A.fs(A.O(i?"Tertarik: emailku dibagikan (batalkan)":"Tertarik, boleh kabari aku",a,a,a,a,a,a,a,a),new A.aA("booth-interest-"+c.a,o),new A.awB(this,c),a)],s)
+e=A.a([B.aL,A.fs(A.O(i?"Emailku sudah dibagikan (batalkan)":"Tertarik, boleh kabari aku",a,a,a,a,a,a,a,a),new A.aA("booth-interest-"+c.a,o),new A.awB(this,c),a)],s)
 if(!i)e.push(new A.aY(B.N3,A.O("Emailmu baru terlihat oleh unit ini kalau kamu menekan tombol ini.",a,a,a,a,a,A.G(a1).ok.Q,a,a),a))
 B.b.J(g,e)}B.b.J(f,A.a([new A.c7(A.ay(g,B.F,B.h,B.l),B.S,a,a,h,a),B.aL],s))}B.b.J(r,f)}return A.el(r,a,a,B.eI,!1)}}
 A.awA.prototype={
@@ -105292,8 +105292,8 @@ a5=a5?a4:a3
 d=d.dc().dF(b1)
 a6=B.dZ[A.Tm(d)-1]
 a7=B.jB[A.eC(d)-1]
-a8=g.gnu()==null?"":"\nDaftar: "+A.m(g.gnu())
-a.push(a9.XQ(b6,new A.aA("oprec-remind-"+a0,s),"Ingatkan",A.aT0(a5,"Batas akhir: "+(a6+", "+A.hU(d)+" "+a7)+"."+a8,"Oprec "+e+" ditutup")))
+a8=g.gnu()==null?"":"\nDaftar di "+A.m(g.gnu())
+a.push(a9.XQ(b6,new A.aA("oprec-remind-"+a0,s),"Ingatkan",A.aT0(a5,"Batas akhir "+(a6+", "+A.hU(d)+" "+a7)+"."+a8,"Oprec "+e+" ditutup")))
 i.push(new A.jM(e,f,c,new A.aDI(b6,g),new A.f3(b,3,B.N,b0,b0,b0),new A.ve(B.aa,8,8,B.ag,a,b0),b0))}b4=i}B.b.J(k,l.$3("Sedang dibuka","Di UniTRY",b4))
 if(q.length!==0){b4=A.a([],j)
 for(s=q.length,r=0;r<q.length;q.length===s||(0,A.z)(q),++r)b4.push(m.$2(q[r],B.fq))
@@ -105333,7 +105333,7 @@ else{f=b===B.fq
 e=f?"Ingatkan pertengahan bulan penutup":"Ingatkan saat dibuka"
 f=f?"Cek oprec "+q:"Oprec "+q+" biasanya dibuka"
 r.toString
-f=h.XQ(g,new A.aA("oprec-remind-"+s.a,t.O),e,A.aT0(o,"Perkiraan jendela rekrutmen: "+A.b1e(r)+". Info ini belum terverifikasi, jadi cek kanal resmi unit. Panduan bergabung ada di UniTRY, menu Direktori ITB.",f))}return A.Sb(s.d,f,i,k,new A.aDK(c,h,g),q)},
+f=h.XQ(g,new A.aA("oprec-remind-"+s.a,t.O),e,A.aT0(o,"Perkiraan jendela rekrutmen "+A.b1e(r)+". Info ini belum terverifikasi, jadi cek kanal resmi unit. Panduan bergabung ada di UniTRY, menu Direktori ITB.",f))}return A.Sb(s.d,f,i,k,new A.aDK(c,h,g),q)},
 $S:746}
 A.aDK.prototype={
 $0(){var s=this.a,r=s.a,q=this.b.c.a.c.h(0,r.w)
@@ -105586,7 +105586,7 @@ $S:760}
 A.AP.prototype={
 B(a){var s,r,q,p,o,n,m,l,k=null,j=t.p,i=A.a([],j),h=this.c
 if(h.r)i.push(B.a7b)
-if(h.b)i.push(B.a6X)
+if(h.b)i.push(B.a6Y)
 if(h.d+h.e+h.f!==0)i.push(B.a6r)
 i.push(B.x)
 for(h=h.a,s=h.length,r=this.d,q=0;q<h.length;h.length===s||(0,A.z)(h),++q){p=h[q]
@@ -105608,7 +105608,7 @@ p=l.at4(h)
 o={}
 o.a=null
 if(p!=null){o.a=p
-a.push(A.cM(A.O(p.b,k,k,k,k,k,k,k,k),new A.aA("open-"+h.a,t.O),new A.aJ5(o,a4),k))}if(f&&d)a.push(A.cM(B.a72,new A.aA("calendar-"+h.a,t.O),new A.aJ6(l,a4,g),k))
+a.push(A.cM(A.O(p.b,k,k,k,k,k,k,k,k),new A.aA("open-"+h.a,t.O),new A.aJ5(o,a4),k))}if(f&&d)a.push(A.cM(B.a73,new A.aA("calendar-"+h.a,t.O),new A.aJ6(l,a4,g),k))
 for(f=[B.YC,B.YD,B.YE],h=h.a,d=t.O,n=0;n<3;++n){s={}
 r=f[n]
 s.a=null
@@ -105697,7 +105697,7 @@ return s},
 $S:762}
 A.alQ.prototype={
 $3(a,b,c){var s=b.b
-return A.fe(new A.alN(this.a,a,b),A.ct(B.a71,null,new A.alO(a)),"Belum ada persona kampus. Mainkan Tri Quest untuk mendapatkannya.",new A.alP(),b.ges(),s,t.ch)},
+return A.fe(new A.alN(this.a,a,b),A.ct(B.a72,null,new A.alO(a)),"Belum ada persona kampus. Mainkan Tri Quest untuk mendapatkannya.",new A.alP(),b.ges(),s,t.ch)},
 $S:763}
 A.alP.prototype={
 $1(a){return a==null},
@@ -105709,7 +105709,7 @@ A.alN.prototype={
 $1(a){var s,r=null
 a.toString
 s=this.b
-return A.el(A.a([new A.FJ(a,r),B.X,A.rP(B.a7Q,r,new A.alK(s),r),B.a4,A.fs(B.Fm,r,new A.alL(a,s),r),B.a4,A.cM(B.a6Y,r,new A.alM(this.a,s,this.c),r)],t.p),r,r,B.S,!1)},
+return A.el(A.a([new A.FJ(a,r),B.X,A.rP(B.a7Q,r,new A.alK(s),r),B.a4,A.fs(B.Fm,r,new A.alL(a,s),r),B.a4,A.cM(B.a6Z,r,new A.alM(this.a,s,this.c),r)],t.p),r,r,B.S,!1)},
 $S:765}
 A.alK.prototype={
 $0(){return A.cu(this.a,"/quest/deep",t.X)},
@@ -105743,7 +105743,7 @@ $.a4.ok$.push(new A.aFf(this))},
 B(a){var s,r=null,q=A.an(a,!0,t.HW),p=q.gp6(),o=t.p,n=A.ej(A.a([A.cM(B.a7k,r,new A.aF6(a),r)],o),r,B.a7G),m=A.a([B.ZX,B.x,new A.dL(B.cz,r,r,new A.rO(B.FW,!0,new A.aF7(a),r,r,r,r,B.r,r,!1,r,!0,r,new A.JI(B.pf,B.OI,r,r,r),r),r),B.Mm],o),l=q.b
 if(l instanceof A.fc)B.b.J(m,A.a([A.O(l.a,r,r,r,r,r,r,r,r),A.cM(B.fk,r,q.ges(),r)],o))
 else if(p!=null){s=q.c
-m.push(A.fe(new A.aF8(this,p),r,"Belum ada data.",r,q.ga4d(),s,t.wX))}return A.dT(n,A.ix(!0,A.dF(new A.ev(B.H8,A.el(A.a([B.aaF,B.X,new A.c7(A.ay(m,B.ax,B.h,B.l),B.S,r,r,r,r),B.X,new A.c7(A.ay(A.a([B.ZV,A.is(!1,B.K,r,r,!0,r,r,r,!0,r,B.OP,r,r,r,r,new A.aF9(a),!1,r,r,r,r,r,r,r,B.Fk,r,r,r),A.is(!1,B.K,r,r,!0,r,r,r,!0,r,B.ON,r,r,r,r,new A.aFa(a),!1,r,r,r,r,r,r,r,B.a6x,r,r,r),A.is(!1,B.K,r,r,!0,r,r,r,!0,r,B.OK,r,r,r,r,new A.aFb(a),!1,r,r,r,r,r,r,r,B.a7S,r,r,r),A.is(!1,B.K,r,r,!0,r,r,r,!0,r,B.OM,r,r,r,r,new A.aFc(a),!1,r,r,r,r,B.a6K,r,r,B.a6v,r,r,r)],o),B.ax,B.h,B.l),B.S,r,r,r,r),B.X,B.a1j,B.X,new A.c7(A.ay(A.a([B.a_0,B.a4,A.is(!1,B.K,r,r,!0,r,r,r,!0,r,B.ab7,r,r,r,r,new A.aFd(this),!1,r,r,r,r,r,r,r,B.a75,r,B.jv,r),B.Ml,A.is(!1,B.K,r,r,!0,r,r,r,!0,r,B.ab6,r,r,r,r,new A.aFe(this),!1,r,r,r,r,r,A.G(a).ax.fy,r,B.a7P,r,B.jv,r)],o),B.F,B.h,B.l),B.S,r,r,r,r)],o),r,r,B.rM,!1),r),r,r),!1,B.K,!1),r)},
+m.push(A.fe(new A.aF8(this,p),r,"Belum ada data.",r,q.ga4d(),s,t.wX))}return A.dT(n,A.ix(!0,A.dF(new A.ev(B.H8,A.el(A.a([B.aaF,B.X,new A.c7(A.ay(m,B.ax,B.h,B.l),B.S,r,r,r,r),B.X,new A.c7(A.ay(A.a([B.ZV,A.is(!1,B.K,r,r,!0,r,r,r,!0,r,B.OP,r,r,r,r,new A.aF9(a),!1,r,r,r,r,r,r,r,B.Fk,r,r,r),A.is(!1,B.K,r,r,!0,r,r,r,!0,r,B.ON,r,r,r,r,new A.aFa(a),!1,r,r,r,r,r,r,r,B.a6x,r,r,r),A.is(!1,B.K,r,r,!0,r,r,r,!0,r,B.OK,r,r,r,r,new A.aFb(a),!1,r,r,r,r,r,r,r,B.a7S,r,r,r),A.is(!1,B.K,r,r,!0,r,r,r,!0,r,B.OM,r,r,r,r,new A.aFc(a),!1,r,r,r,r,B.a6L,r,r,B.a6v,r,r,r)],o),B.ax,B.h,B.l),B.S,r,r,r,r),B.X,B.a1j,B.X,new A.c7(A.ay(A.a([B.a_0,B.a4,A.is(!1,B.K,r,r,!0,r,r,r,!0,r,B.ab7,r,r,r,r,new A.aFd(this),!1,r,r,r,r,r,r,r,B.a76,r,B.jv,r),B.Ml,A.is(!1,B.K,r,r,!0,r,r,r,!0,r,B.ab6,r,r,r,r,new A.aFe(this),!1,r,r,r,r,r,A.G(a).ax.fy,r,B.a7P,r,B.jv,r)],o),B.F,B.h,B.l),B.S,r,r,r,r)],o),r,r,B.rM,!1),r),r,r),!1,B.K,!1),r)},
 pS(a){return this.anl(a)},
 anl(a){var s=0,r=A.w(t.H),q,p=this,o,n,m,l,k
 var $async$pS=A.x(function(b,c){if(b===1)return A.t(c,r)
@@ -106255,7 +106255,7 @@ $3(a,b,c){return new A.AT(b,null)},
 $S:774}
 A.AT.prototype={
 B(a){var s,r=null,q=this.c,p=q.d,o=A.O(p===B.ea?"Perdalam persona":"Tri Quest",r,r,r,r,r,r,r,r),n=t.p,m=A.a([],n)
-if(p===B.k2&&q.e.a<6)m.push(A.cM(B.a74,r,new A.aFg(a),r))
+if(p===B.k2&&q.e.a<6)m.push(A.cM(B.a75,r,new A.aFg(a),r))
 p=A.ej(m,r,o)
 o=A.a([new A.nr(q.e.a/7,r,12,14,r),B.X],n)
 m=q.db
@@ -106293,7 +106293,7 @@ B(a){var s=null
 return A.bB(A.a([A.cQ($.ib(),B.N,2,s,s),B.d3,A.bS(new A.ze(A.O(this.c,s,s,s,s,s,s,s,s),22,s),1)],t.p),B.cB,B.h,B.l,0)}}
 A.ZT.prototype={
 B(a){var s=null,r=this.c
-r=A.bb5(B.OX,r.f,B.a9K,30,r.ga7D())
+r=A.bb5(B.OY,r.f,B.a9K,30,r.ga7D())
 return A.ay(A.a([B.aco,B.X,r,new A.HS(!0,new A.aAV(a),s,s,s,s,B.r,s,!1,s,!0,s,new A.a4c(B.a6w,B.OL,s,s,s),s)],t.p),B.F,B.h,B.l)}}
 A.aAV.prototype={
 $0(){return A.b0Y(this.a)},
@@ -106365,7 +106365,7 @@ s=this.a
 r=A.lB(J.h1(o,new A.aLd(s)))
 o=r==null
 q=A.a([new A.op(o?"Belum ada kelas singkat untuk minatmu. Kita lanjut saja!":"Mau coba sebentar? Tidak ada nilai, cuma buat merasakan.",p),B.X],t.p)
-if(!o)q.push(A.ct(A.O("Coba sekarang: "+r.c,p,p,p,p,p,p,p,p),p,new A.aLe(s,a,r)))
+if(!o)q.push(A.ct(A.O("Coba kelas "+r.c,p,p,p,p,p,p,p,p),p,new A.aLe(s,a,r)))
 q.push(A.cM(A.O(o?"Lanjut":"Lewati langkah ini",p,p,p,p,p,p,p,p),p,s.c.glM(),p))
 return A.ay(q,B.F,B.h,B.l)},
 $S:777}
@@ -106469,7 +106469,7 @@ $1(a){return this.a.c.ay=a},
 $S:12}
 A.XZ.prototype={
 B(a){var s=null,r=t.p
-return A.ay(A.a([B.acl,B.x,B.a78,B.a7Y,B.a6I,B.X,A.bB(A.a([A.bS(A.rP(B.a82,s,new A.aye(this),s),1),B.b6,A.bS(A.rP(B.a7e,s,new A.ayf(this),s),1)],r),B.p,B.h,B.l,0)],r),B.F,B.h,B.l)}}
+return A.ay(A.a([B.acl,B.x,B.a6z,B.a8f,B.a6J,B.X,A.bB(A.a([A.bS(A.rP(B.a81,s,new A.aye(this),s),1),B.b6,A.bS(A.rP(B.a7e,s,new A.ayf(this),s),1)],r),B.p,B.h,B.l,0)],r),B.F,B.h,B.l)}}
 A.aye.prototype={
 $0(){return this.a.c.u0(!1)},
 $S:0}
@@ -106478,7 +106478,7 @@ $0(){return this.a.c.u0(!0)},
 $S:0}
 A.a4v.prototype={
 B(a){var s=null,r=t.p,q=A.a([],r),p=this.c,o=p.db
-if(o==null)B.b.J(q,A.a([B.k5,B.x,B.a6V],r))
+if(o==null)B.b.J(q,A.a([B.k5,B.x,B.a6W],r))
 else B.b.J(q,A.a([A.O(o,s,s,s,s,s,s,s,s),B.x,A.ct(B.fk,s,p.gaG3()),A.cM(B.Fd,s,new A.aKx(a),s)],r))
 return A.ay(q,B.p,B.h,B.l)}}
 A.aKx.prototype={
@@ -106497,7 +106497,7 @@ if(!i.gab(i)){q=A.a([B.X,A.O("Pakai di profil?",k,k,k,k,k,A.G(a).ok.x,k,k)],j)
 for(p=i.$ti,i=new A.aQ(i,i.gF(0),p.i("aQ<aG.E>")),o=l.d,p=p.i("aG.E");i.t();){n=i.d
 if(n==null)n=p.a(n)
 m=o.m(0,n)
-q.push(A.aUH(B.K,k,k,new A.aHt(l,n),A.O(n,k,k,k,k,k,k,k,k),m))}q.push(A.fs(B.a6P,k,o.a===0?k:new A.aHu(l,a),k))
+q.push(A.aUH(B.K,k,k,new A.aHt(l,n),A.O(n,k,k,k,k,k,k,k,k),m))}q.push(A.fs(B.a6Q,k,o.a===0?k:new A.aHu(l,a),k))
 B.b.J(r,q)}if(!s&&J.iL(l.a.c.cy)){j=A.a([B.X,A.O("Rekomendasi pertamamu",k,k,k,k,k,A.G(a).ok.x,k,k)],j)
 for(i=J.BR(l.a.c.cy,3),q=i.$ti,i=new A.aQ(i,i.gF(0),q.i("aQ<ar.E>")),q=q.i("ar.E");i.t();){p=i.d
 if(p==null)p=q.a(p)
@@ -106622,7 +106622,7 @@ m=r.a.c
 s=A.bgf(m.a,p,r.d,l,m.b)
 m=r.d
 o=t.p
-m=A.a([A.d9(B.aa,A.a([A.ll(q,B.a84,new A.aG_(r),m===B.ke,!1),A.ll(q,B.a73,new A.aG0(r),m===B.Dw,!1)],o),B.ag,0,8),B.X,A.dF(new A.ev(B.H9,new A.TB(s,n,l,q),q),q,q),B.X],o)
+m=A.a([A.d9(B.aa,A.a([A.ll(q,B.a83,new A.aG_(r),m===B.ke,!1),A.ll(q,B.a74,new A.aG0(r),m===B.Dw,!1)],o),B.ag,0,8),B.X,A.dF(new A.ev(B.H9,new A.TB(s,n,l,q),q),q,q),B.X],o)
 if(s.b===0&&s.f===0)m.push(A.ct(B.a7C,q,new A.aG1(a)))
 else B.b.J(m,A.a([A.ct(B.Fm,B.a9X,new A.aG2(r,s)),B.a4,A.O("Ringkasannya hanya berisi angka dan julukan, tanpa nama atau nama kegiatan.",q,q,q,q,q,A.G(a).ok.Q,q,q)],o))
 return A.el(m,q,q,B.eI,!1)}}
@@ -106671,12 +106671,12 @@ else{n=A.bB(A.a([p.$2(m,"STEMPEL"),B.kC,p.$2(""+l.a,"KATEGORI")],g),B.p,B.h,B.l,
 l=s.r
 n=A.a([n,B.aL,A.bB(A.a([p.$2(l===B.d.lT(l)?""+B.d.aP(l):B.d.ak(l,1),"JAM DICOBA"),B.kC,p.$2(""+s.w,"MINGGU BERTURUT")],g),B.p,B.h,B.l,0)],g)
 s=s.d
-if(s!=null)B.b.J(n,A.a([B.bJ,A.O("Paling sering: "+s,e,e,e,e,e,B.a2w,B.aD,e)],g))
+if(s!=null)B.b.J(n,A.a([B.bJ,A.O("Paling sering "+s,e,e,e,e,e,B.a2w,B.aD,e)],g))
 if(q.length!==0){s=A.a([],g)
 for(l=q.length,f=0;f<q.length;q.length===l||(0,A.z)(q),++f)s.push(new A.f3(A.aSJ(q[f].a),3,B.N,e,e,e))
 B.b.J(n,A.a([B.x,A.d9(B.pv,s,B.ag,8,8)],g))}B.b.J(h,n)}h.push(B.X)
 h.push(A.O("UNITRY",e,e,e,e,e,A.cI(e,e,B.c0,e,e,e,e,e,d,e,e,11,e,e,e,e,1.2,!0,e,0.6,e,e,e,e,e,e),B.aD,e))
-return A.b4(e,e,new A.eZ(!0,A.aQ5(j,A.hr(B.c5,A.a([B.Y1,A.cT(e,A.ay(h,B.ax,B.h,B.l),B.r,i,e,e,e,e,B.bi,e)],g),B.u,B.br)),e),!1,e,e,!1,e,!1,e,e,e,e,e,e,e,e,r+": "+o+". "+m+" stempel, "+k+" kategori.",e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,B.t,e)}}
+return A.b4(e,e,new A.eZ(!0,A.aQ5(j,A.hr(B.c5,A.a([B.Y1,A.cT(e,A.ay(h,B.ax,B.h,B.l),B.r,i,e,e,e,e,B.bi,e)],g),B.u,B.br)),e),!1,e,e,!1,e,!1,e,e,e,e,e,e,e,e,r+", "+o+". "+m+" stempel, "+k+" kategori.",e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,B.t,e)}}
 A.ani.prototype={
 $1(a){return a.d>=a.e},
 $S:249}
@@ -106705,7 +106705,7 @@ i.delete()}},
 ea(a){return!1}}
 A.yL.prototype={
 B(a){var s=t.D0
-return A.e5(A.dT(A.ej(null,null,B.a8_),A.eW(new A.anB(),s),null),new A.anC(this,a),s)}}
+return A.e5(A.dT(A.ej(null,null,B.a7Z),A.eW(new A.anB(),s),null),new A.anC(this,a),s)}}
 A.anC.prototype={
 $1(a){var s=new A.av(new A.any(this.a,this.b),B.aX,$.a3(),t.D0)
 s.bi()
@@ -106829,7 +106829,7 @@ p.push(A.ll(q,A.O(r.b,q,q,q,q,q,q,q,q),new A.aG7(this,c,r),J.e(r.a,b),q))}return
 TA(a,b,c){return this.afk(a,b,c,t.z)},
 B(a){var s,r,q,p,o=this,n=null
 if(o.x){s=t.p
-r=A.a([A.cQ($.BM(),B.N,5,n,n),B.x,B.a85],s)
+r=A.a([A.cQ($.BM(),B.N,5,n,n),B.x,B.a84],s)
 if(o.a.c==null)B.b.J(r,A.a([B.bq,B.NV],s))
 r.push(B.X)
 if(o.y!=null)r.push(A.ct(B.Fi,n,new A.aGa(o,a)))
@@ -106840,12 +106840,12 @@ r=t.p
 s=A.a([A.O(o.a.d.b.d,n,n,n,n,n,s.ok.r,n,n),B.X],r)
 if(o.a.d.b.c===B.de){q=A.B(t.S,t.N)
 for(p=1;p<=5;++p)q.n(0,p,""+p)
-B.b.J(s,A.a([B.a70,B.a4,o.TA(q,o.e,new A.aGd(o)),B.X],r))}s.push(B.a7a)
+B.b.J(s,A.a([B.a71,B.a4,o.TA(q,o.e,new A.aGd(o)),B.X],r))}s.push(B.a7a)
 s.push(B.a4)
 q=o.a.d.b.c===B.de?B.UT:B.UW
 s.push(o.TA(q,o.f,new A.aGe(o)))
 s.push(B.X)
-s.push(A.hv(n,B.aI,!1,n,!0,B.u,n,A.ia(),o.d,n,n,n,n,n,2,B.OW,B.a0,!0,n,!0,n,!1,n,B.b2,n,n,n,B.aa8,n,n,n,n,n,3,n,n,!1,"\u2022",n,n,n,n,n,!1,n,n,!1,n,!0,n,B.bi,n,n,n,n,n,n,n,n,n,n,n,n,!0,B.ac,n,B.bs,n,n,n,n))
+s.push(A.hv(n,B.aI,!1,n,!0,B.u,n,A.ia(),o.d,n,n,n,n,n,2,B.OX,B.a0,!0,n,!0,n,!1,n,B.b2,n,n,n,B.aa8,n,n,n,n,n,3,n,n,!1,"\u2022",n,n,n,n,n,!1,n,n,!1,n,!0,n,B.bi,n,n,n,n,n,n,n,n,n,n,n,n,!0,B.ac,n,B.bs,n,n,n,n))
 q=o.w
 if(q!=null)B.b.J(s,A.a([B.x,A.O(q,n,n,n,n,n,A.cI(n,n,A.G(a).ax.fy,n,n,n,n,n,n,n,n,n,n,n,n,n,n,!0,n,n,n,n,n,n,n,n),n,n)],r))
 s.push(B.X)
@@ -107036,7 +107036,7 @@ B(a){var s,r,q,p,o,n,m,l,k,j,i=this,h=null,g=A.bV(a),f=A.G(a),e=i.e,d=A.hv(h,B.a
 for(s=t.O,r=0;r<3;++r){q=B.u1[r]
 p=q.length>38?B.c.a_(q,0,36)+"\u2026":q
 b.push(A.aUg(A.O(p,new A.aA("example-"+B.b.ff(B.u1,q),s),h,h,h,h,h,h,h),new A.aJc(i,q)))}f=f.ok.Q
-b=A.a([B.ZY,B.x,d,B.aV,A.d9(B.aa,b,B.ag,8,8),B.X,A.ct(B.a6B,B.aa9,i.garu()),B.a4,A.O("Dihitung di perangkatmu. Ceritamu tidak dikirim ke mana pun.",h,h,h,h,h,f,h,h),B.i0],c)
+b=A.a([B.ZY,B.x,d,B.aV,A.d9(B.aa,b,B.ag,8,8),B.X,A.ct(B.a6C,B.aa9,i.garu()),B.a4,A.O("Dihitung di perangkatmu. Ceritamu tidak dikirim ke mana pun.",h,h,h,h,h,f,h,h),B.i0],c)
 d=e==null
 s=!d
 if(s&&e.length===0)b.push(i.ahe(a))
@@ -107049,9 +107049,9 @@ j=A.a([m.c],o)
 B.b.J(j,n.c)
 l=l?$.a74():$.Oi()
 B.b.J(s,A.a([new A.jM(m.b,k,j,new A.aJd(i,n),new A.f3(l,3,B.N,h,h,h),h,h),B.aL],c))}B.b.J(b,s)}b.push(A.e3(h,d?0:4,h))
-if(d)b.push(A.O("Makin spesifik makin baik: sebut topik, suasana yang kamu suka, dan kampusmu.",h,h,h,h,h,f==null?h:f.bG(g.f),h,h))
+if(d)b.push(A.O("Makin spesifik makin baik. Sebut topik, suasana yang kamu suka, dan kampusmu.",h,h,h,h,h,f==null?h:f.bG(g.f),h,h))
 return A.el(b,h,h,B.eI,!1)},
-ahe(a){var s,r,q=null,p=A.cQ($.ib(),B.N,3,q,q),o=A.O("Belum ada yang cocok dengan ceritamu. Coba kata lain, misalnya:",q,q,q,q,q,A.G(a).ok.y,B.aD,q),n=t.p,m=A.a([],n)
+ahe(a){var s,r,q=null,p=A.cQ($.ib(),B.N,3,q,q),o=A.O("Belum ada yang cocok dengan ceritamu. Coba kata lain, misalnya yang di bawah ini.",q,q,q,q,q,A.G(a).ok.y,B.aD,q),n=t.p,m=A.a([],n)
 for(s=0;s<6;++s){r=B.Qt[s]
 m.push(A.aUg(A.O(r,q,q,q,q,q,q,q,q),new A.aJ9(this,r)))}return new A.c7(A.ay(A.a([p,B.aL,o,B.x,A.d9(B.pv,m,B.ag,8,8)],n),B.p,B.h,B.l),B.S,q,q,q,q)}}
 A.aJa.prototype={
@@ -107131,14 +107131,14 @@ if(l==null)l=n.a(l)
 k=s?a1:new A.aL1(a0,l)
 j=B.zh.h(0,l)
 q.push(A.fs(A.O(j==null?l:j,a1,a1,a1,a1,a1,a1,a1,a1),new A.aA("block-"+l,m),k,a1))}q=A.d9(B.aa,q,B.ag,8,8)
-p=A.O("Program kamu (ketuk blok untuk menghapus):",a1,a1,a1,a1,a1,A.G(a9).ok.as,a1,a1)
+p=A.O("Program kamu (ketuk blok untuk menghapus)",a1,a1,a1,a1,a1,A.G(a9).ok.as,a1,a1)
 n=A.a([],o)
-if(a8.length===0)n.push(B.a8f)
+if(a8.length===0)n.push(B.a8e)
 for(b=0;l=a8.length,b<l;b=a){a=b+1
 l=B.zh.h(0,a8[b])
 if(l==null)l=a8[b]
 n.push(new A.RK(A.O(""+a+". "+l,a1,a1,a1,a1,a1,a1,a1,a1),new A.aL2(a0,b),new A.aA("program-"+b,m)))}a8=A.d9(B.aa,n,B.ag,6,6)
-a3=A.a([a3,B.x,r,B.x,q,B.x,p,B.bq,a8,B.x,A.bB(A.a([A.rP(B.a7d,B.a9S,l===0?a1:a0.gahp(),a1),B.d3,A.cM(B.a7Z,B.a9Y,a0.gatH(),a1)],o),B.p,B.h,B.l,0)],o)
+a3=A.a([a3,B.x,r,B.x,q,B.x,p,B.bq,a8,B.x,A.bB(A.a([A.rP(B.a7d,B.a9S,l===0?a1:a0.gahp(),a1),B.d3,A.cM(B.a7Y,B.a9Y,a0.gatH(),a1)],o),B.p,B.h,B.l,0)],o)
 if(!a6){if(a5.b)a6="Tri sampai bendera!"
 else{a6=a5.c
 a6.toString}B.b.J(a3,A.a([B.a4,A.O(a6,a1,a1,a1,a1,a1,A.G(a9).ok.x,a1,a1)],o))}return A.ay(a3,B.F,B.h,B.l)},
@@ -107312,7 +107312,7 @@ if(k==null)s=n
 else{s=A.a([],t.p)
 if(j)s.push(A.cM(B.a7B,B.aa3,o.gX0(),n))
 q=o.e?o.gX0():n
-s.push(A.bS(new A.dL(B.lp,n,1,A.ct(A.O(p==null?"Lanjut":"Lanjut: "+p,n,1,B.aS,n,n,n,n,n),B.aae,q),n),1))
+s.push(A.bS(new A.dL(B.lp,n,1,A.ct(A.O(p==null?"Lanjut":"Lanjut ke "+p,n,1,B.aS,n,n,n,n,n),B.aae,q),n),1))
 s=A.ix(!0,new A.aY(B.S,A.bB(s,B.p,B.h,B.l,0),n),!1,B.K,!0)}return A.dT(l,m,s)},
 apQ(a){var s,r=this,q=null
 A:{if(a instanceof A.xH){s=new A.Bk(a.c,q)
@@ -107336,12 +107336,12 @@ r.push(A.t9(k,k,m,k,new A.aA("rating-"+o,q),n,k,k,o+" dari 5"))}j=A.a([B.acm,B.X
 if(l.y)j.push(B.a7O)
 r=l.z
 if(r!=null)j.push(A.O(r+" Pilih rating untuk mencoba lagi.",k,k,k,k,k,k,k,k))
-if(l.x!=null&&!l.y&&l.z==null){r=A.a([B.a6Q,B.X],s)
+if(l.x!=null&&!l.y&&l.z==null){r=A.a([B.a6R,B.X],s)
 q=l.a
 if(q.d)r.push(A.ct(B.a7z,k,new A.aC5(l)))
 else if(q.c.w!=null)r.push(A.ct(B.a7J,k,new A.aC6(l)))
 else r.push(A.ct(B.a7E,k,new A.aC7(l)))
-if(!l.a.d)B.b.J(r,A.a([B.a4,A.fs(B.a6m,k,new A.aC8(l),k),A.cM(B.a81,k,new A.aC9(l),k)],s))
+if(!l.a.d)B.b.J(r,A.a([B.a4,A.fs(B.a6m,k,new A.aC8(l),k),A.cM(B.a80,k,new A.aC9(l),k)],s))
 B.b.J(j,r)}return A.ay(j,B.F,B.h,B.l)}}
 A.aBX.prototype={
 $0(){var s,r=this.a
@@ -107436,7 +107436,7 @@ if(n!=null)B.b.J(o,A.a([new A.Wc(n,l),B.bq],g))
 o.push(A.O(q.b,l,l,l,l,l,l,l,l))
 f.push(new A.c7(A.ay(o,B.p,B.h,B.aK),B.S,new A.axY(m,q),l,p,l))}j=A.a([h,B.x,A.d9(B.aa,f,B.ag,12,12)],g)
 if(m.d!=null){h=A.a([B.x],g)
-if(i!=null)h.push(A.O("Yang disarankan: "+i.b+".",l,l,l,l,l,l,l,l))
+if(i!=null)h.push(A.O("Saran kami, pilih \u201c"+i.b+"\u201d",l,l,l,l,l,l,l,l))
 h.push(A.O(k.f,l,l,l,l,l,l,l,l))
 B.b.J(j,h)}return A.ay(j,B.F,B.h,B.l)}}
 A.axX.prototype={
@@ -107538,7 +107538,7 @@ $S:40}
 A.aL8.prototype={
 $2(a,b){var s=null,r=b.b
 if(r==null)return B.ab
-return new A.aY(B.rJ,A.aWY(B.tv,A.O("Coba dulu: "+r.c+" ("+r.e+" menit)",s,s,s,s,s,s,s,s),new A.aL7(a,r)),s)},
+return new A.aY(B.rJ,A.aWY(B.tv,A.O("Coba dulu "+r.c+" ("+r.e+" menit)",s,s,s,s,s,s,s,s),new A.aL7(a,r)),s)},
 $S:818}
 A.aL7.prototype={
 $0(){return A.cu(this.a,"/trial/"+this.b.a,t.X)},
@@ -107643,7 +107643,7 @@ m=A.M(m,B.k,0.45)
 m.toString
 s=A.mq(m,B.k)
 m=A.a([],t.p)
-if(p.a.c.a===B.ej)m.push(new A.VK(p.e,p.garT(),B.a6F,B.K,B.a9O))
+if(p.a.c.a===B.ej)m.push(new A.VK(p.e,p.garT(),B.a6G,B.K,B.a9O))
 m.push(A.O("Geser buat menebalkan warna teks",o,o,o,o,o,n.as,o,o))
 r=p.a.d.c
 q=A.M(B.c9,B.ae,r)
@@ -107654,7 +107654,7 @@ q.toString
 m.push(A.O("Kontras "+A.a6I(A.mq(q,B.k)),o,o,o,o,o,n.w,o,o))
 r=A.M(B.c9,B.ae,p.a.d.c)
 r.toString
-r=A.mq(r,B.k)>=4.5?"Sudah lewat batas nyaman, yaitu 4,5 : 1.":"Belum nyaman. Target minimalnya 4,5 : 1."
+r=A.mq(r,B.k)>=4.5?"Sudah lewat batas nyaman, yaitu 4,5 banding 1.":"Belum nyaman. Target minimalnya 4,5 banding 1."
 q=n.Q
 m.push(A.O(r,o,o,o,o,o,q,o,o))
 if(p.e)m.push(A.O("Kena silau, rasanya tinggal "+A.a6I(s)+" (simulasi).",o,o,o,o,o,q,o,o))
@@ -112786,8 +112786,8 @@ B.ni=new A.rK(!1,!1,!1,!0)
 B.rX=new A.rL(!1,!1,!1,!1)
 B.rY=new A.rL(!1,!1,!1,!0)
 B.cb=new A.QL(0,"tight")
-B.a8b=new A.a9("Belum ada penyelenggara yang membuka oprec saat ini.",null,null,null,null,null,null,null,null,null)
-B.NH=new A.ik(1,B.cb,B.a8b,null)
+B.a8a=new A.a9("Belum ada penyelenggara yang membuka oprec saat ini.",null,null,null,null,null,null,null,null,null)
+B.NH=new A.ik(1,B.cb,B.a8a,null)
 B.a7o=new A.a9("Coba kelas 5 menit",null,null,null,null,null,null,null,null,null)
 B.NI=new A.ik(1,B.cb,B.a7o,null)
 B.NJ=new A.DT(null,null,null,null,null,null,null,null,null,null,null,null,null)
@@ -112953,11 +112953,11 @@ B.OS=new A.RF(!0,!0,B.bH)
 B.aJ=s([],t.oU)
 B.OT=new A.na("\ufffc",null,null,null,!0,!0,B.aJ)
 B.OU=new A.p4(null,null,null,null,null,null,null,null,null,B.no,B.lJ,!1,null,!1,null,null,null,null,null,null,null,null,!1,null,null,null,null,null,null,null,null,null,null,null,!1,null,null)
-B.OV=new A.fi(null,null,null,"Email kampus",null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null)
-B.OW=new A.fi(null,null,null,"Catatan pribadi (opsional)",null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null)
-B.OX=new A.fi(null,null,null,"Nama panggilan",null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null)
+B.OV=new A.fi(null,null,null,"Catatan singkat (opsional)",null,null,null,"Misalnya, baru semester 3, suka robot.",null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null)
+B.OW=new A.fi(null,null,null,"Email kampus",null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null)
+B.OX=new A.fi(null,null,null,"Catatan pribadi (opsional)",null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null)
+B.OY=new A.fi(null,null,null,"Nama panggilan",null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null)
 B.ad0=new A.fi(null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null)
-B.OY=new A.fi(null,null,null,"Catatan singkat (opsional)",null,null,null,"Misalnya: baru semester 3, suka robot.",null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null)
 B.OZ=new A.fi(null,null,null,null,null,null,null,null,null,null,"Tulis dengan bahasamu sendiri\u2026",null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null)
 B.P_=new A.fi(null,null,null,"Nama panggilan",null,null,null,"Bukan nama aslimu.",null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null)
 B.tw=new A.fi(null,null,null,"Kata sandi",null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null)
@@ -115009,24 +115009,24 @@ B.a18=new A.m1(3,"hide")
 B.adb=new A.m1(4,"remove")
 B.a19=new A.m1(5,"timeout")
 B.a1a=new A.zb(null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.a6M=new A.a9("Tautan tidak bisa dibuka.",null,null,null,null,null,null,null,null,null)
-B.EN=new A.hX(B.a6M,null,null,null,null,null,null,null,null,null,null,null,null,B.aY,!1,null,null,null,B.u,null)
-B.a8c=new A.a9("Cek email untuk kode baru.",null,null,null,null,null,null,null,null,null)
-B.a1b=new A.hX(B.a8c,null,null,null,null,null,null,null,null,null,null,null,null,B.aY,!1,null,null,null,B.u,null)
+B.a6N=new A.a9("Tautan tidak bisa dibuka.",null,null,null,null,null,null,null,null,null)
+B.EN=new A.hX(B.a6N,null,null,null,null,null,null,null,null,null,null,null,null,B.aY,!1,null,null,null,B.u,null)
+B.a8b=new A.a9("Cek email untuk kode baru.",null,null,null,null,null,null,null,null,null)
+B.a1b=new A.hX(B.a8b,null,null,null,null,null,null,null,null,null,null,null,null,B.aY,!1,null,null,null,B.u,null)
 B.a7i=new A.a9("Ringkasan disalin. Tempel di story-mu, atau ambil tangkapan layar kartunya.",null,null,null,null,null,null,null,null,null)
 B.a1c=new A.hX(B.a7i,null,null,null,null,null,null,null,null,null,null,null,null,B.aY,!1,null,null,null,B.u,null)
-B.a6N=new A.a9("Gagal menandai notifikasi sudah dibaca.",null,null,null,null,null,null,null,null,null)
-B.a1d=new A.hX(B.a6N,null,null,null,null,null,null,null,null,null,null,null,null,B.aY,!1,null,null,null,B.u,null)
+B.a6O=new A.a9("Gagal menandai notifikasi sudah dibaca.",null,null,null,null,null,null,null,null,null)
+B.a1d=new A.hX(B.a6O,null,null,null,null,null,null,null,null,null,null,null,null,B.aY,!1,null,null,null,B.u,null)
 B.a7g=new A.a9("Ringkasan disalin",null,null,null,null,null,null,null,null,null)
 B.a1e=new A.hX(B.a7g,null,null,null,null,null,null,null,null,null,null,null,null,B.aY,!1,null,null,null,B.u,null)
-B.a6S=new A.a9("Laporan terkirim",null,null,null,null,null,null,null,null,null)
-B.a1f=new A.hX(B.a6S,null,null,null,null,null,null,null,null,null,null,null,null,B.aY,!1,null,null,null,B.u,null)
+B.a6T=new A.a9("Laporan terkirim",null,null,null,null,null,null,null,null,null)
+B.a1f=new A.hX(B.a6T,null,null,null,null,null,null,null,null,null,null,null,null,B.aY,!1,null,null,null,B.u,null)
 B.a6y=new A.a9("Gagal menyimpan, coba lagi.",null,null,null,null,null,null,null,null,null)
 B.a1g=new A.hX(B.a6y,null,null,null,null,null,null,null,null,null,null,null,null,B.aY,!1,null,null,null,B.u,null)
 B.a7l=new A.a9("Booking dibatalkan",null,null,null,null,null,null,null,null,null)
 B.a1h=new A.hX(B.a7l,null,null,null,null,null,null,null,null,null,null,null,null,B.aY,!1,null,null,null,B.u,null)
-B.a8e=new A.a9("Isi nama panggilan dulu.",null,null,null,null,null,null,null,null,null)
-B.a1i=new A.hX(B.a8e,null,null,null,null,null,null,null,null,null,null,null,null,B.aY,!1,null,null,null,B.u,null)
+B.a8d=new A.a9("Isi nama panggilan dulu.",null,null,null,null,null,null,null,null,null)
+B.a1i=new A.hX(B.a8d,null,null,null,null,null,null,null,null,null,null,null,null,B.aY,!1,null,null,null,B.u,null)
 B.acg=new A.a4u(null)
 B.a1j=new A.c7(B.acg,B.S,null,null,null,null)
 B.a1k=new A.Vy(null)
@@ -115414,43 +115414,43 @@ B.a6v=new A.a9("Cabut izin AI",null,null,null,null,null,null,null,null,null)
 B.Fd=new A.a9("Ke Beranda",null,null,null,null,null,null,null,null,null)
 B.a6w=new A.a9("Atur avatar",null,null,null,null,null,null,null,null,null)
 B.a6x=new A.a9("Ulangi Tri Quest",null,null,null,null,null,null,null,null,null)
-B.a6z=new A.a9("Ubah",null,null,null,null,null,null,null,null,null)
-B.a6A=new A.a9("Masuk dengan akun demo",null,null,null,null,null,null,null,null,null)
-B.a6B=new A.a9("Cari yang cocok",null,null,null,null,null,null,null,null,null)
-B.a6C=new A.a9("Kembali",null,null,null,null,null,null,null,null,null)
+B.a6z=new A.a9("Yang dikirim cuma jawaban kartu, minat, dan jawaban terbuka (bila ada).",null,null,null,null,null,null,null,null,null)
+B.a6A=new A.a9("Ubah",null,null,null,null,null,null,null,null,null)
+B.a6B=new A.a9("Masuk dengan akun demo",null,null,null,null,null,null,null,null,null)
+B.a6C=new A.a9("Cari yang cocok",null,null,null,null,null,null,null,null,null)
+B.a6D=new A.a9("Kembali",null,null,null,null,null,null,null,null,null)
 B.Fe=new A.a9("Rekap semester",null,null,null,null,null,null,null,null,null)
-B.a6D=new A.a9("Tolak",null,null,null,null,null,null,null,null,null)
-B.a6E=new A.a9("Laporkan",null,null,null,null,null,null,null,null,null)
-B.a6F=new A.a9("Bawa ke bawah matahari",null,null,null,null,null,null,null,null,null)
-B.a6G=new A.a9("Pindai QR",null,null,null,null,null,null,null,null,null)
-B.a6H=new A.a9("Tiket",null,null,null,null,null,null,null,null,null)
-B.a6I=new A.a9("Kamu bisa menghapus hasilnya kapan saja dari Profil. Tanpa AI, persona tetap dibuat dengan aturan sederhana.",null,null,null,null,null,null,null,null,null)
-B.a6J=new A.a9("Belum punya akun? Daftar",null,null,null,null,null,null,null,null,null)
-B.a6K=new A.a9("Hasil olahan AI dihapus; persona dan jalur berbasis aturan tetap.",null,null,null,null,null,null,null,null,null)
-B.a6L=new A.a9("Ganti email",null,null,null,null,null,null,null,null,null)
-B.a6O=new A.a9("Pindai QR booth",null,null,null,null,null,null,null,null,null)
-B.a6P=new A.a9("Pakai di profil",null,null,null,null,null,null,null,null,null)
-B.a6Q=new A.a9("Tersimpan di Passport",null,null,null,null,null,null,null,null,null)
-B.a6R=new A.a9("Isi kuis",null,null,null,null,null,null,null,null,null)
-B.a6T=new A.a9("Go to home page",null,B.pd,null,null,null,null,null,null,null)
-B.a6U=new A.a9("Terima",null,null,null,null,null,null,null,null,null)
-B.a6V=new A.a9("Tri sedang berpikir...",null,null,null,null,null,null,null,null,null)
-B.a6W=new A.a9("Kirim ulang kode",null,null,null,null,null,null,null,null,null)
-B.a6X=new A.a9("Disusun dengan aturan sederhana dari riwayatmu.",null,null,null,null,null,null,null,null,null)
+B.a6E=new A.a9("Tolak",null,null,null,null,null,null,null,null,null)
+B.a6F=new A.a9("Laporkan",null,null,null,null,null,null,null,null,null)
+B.a6G=new A.a9("Bawa ke bawah matahari",null,null,null,null,null,null,null,null,null)
+B.a6H=new A.a9("Pindai QR",null,null,null,null,null,null,null,null,null)
+B.a6I=new A.a9("Tiket",null,null,null,null,null,null,null,null,null)
+B.a6J=new A.a9("Kamu bisa menghapus hasilnya kapan saja dari Profil. Tanpa AI, persona tetap dibuat dengan aturan sederhana.",null,null,null,null,null,null,null,null,null)
+B.a6K=new A.a9("Belum punya akun? Daftar",null,null,null,null,null,null,null,null,null)
+B.a6L=new A.a9("Hasil olahan AI dihapus; persona dan jalur berbasis aturan tetap.",null,null,null,null,null,null,null,null,null)
+B.a6M=new A.a9("Ganti email",null,null,null,null,null,null,null,null,null)
+B.a6P=new A.a9("Pindai QR booth",null,null,null,null,null,null,null,null,null)
+B.a6Q=new A.a9("Pakai di profil",null,null,null,null,null,null,null,null,null)
+B.a6R=new A.a9("Tersimpan di Passport",null,null,null,null,null,null,null,null,null)
+B.a6S=new A.a9("Isi kuis",null,null,null,null,null,null,null,null,null)
+B.a6U=new A.a9("Go to home page",null,B.pd,null,null,null,null,null,null,null)
+B.a6V=new A.a9("Terima",null,null,null,null,null,null,null,null,null)
+B.a6W=new A.a9("Tri sedang berpikir...",null,null,null,null,null,null,null,null,null)
+B.a6X=new A.a9("Kirim ulang kode",null,null,null,null,null,null,null,null,null)
+B.a6Y=new A.a9("Disusun dengan aturan sederhana dari riwayatmu.",null,null,null,null,null,null,null,null,null)
 B.Ff=new A.a9("Coba dulu",null,null,null,null,null,null,null,null,null)
-B.a6Y=new A.a9("Hapus hasilku",null,null,null,null,null,null,null,null,null)
-B.a6Z=new A.a9("Sudah punya akun? Masuk",null,null,null,null,null,null,null,null,null)
-B.a7_=new A.a9("Durasi maksimal",null,null,null,null,null,null,null,null,null)
-B.a70=new A.a9("Seberapa jelas kecocokanmu dengan komunitas ini sekarang? (1 = belum jelas, 5 = sangat jelas)",null,null,null,null,null,null,null,null,null)
-B.a71=new A.a9("Mulai Tri Quest",null,null,null,null,null,null,null,null,null)
-B.a72=new A.a9("Tambah ke kalender",null,null,null,null,null,null,null,null,null)
+B.a6Z=new A.a9("Hapus hasilku",null,null,null,null,null,null,null,null,null)
+B.a7_=new A.a9("Sudah punya akun? Masuk",null,null,null,null,null,null,null,null,null)
+B.a70=new A.a9("Durasi maksimal",null,null,null,null,null,null,null,null,null)
+B.a71=new A.a9("Seberapa jelas kecocokanmu dengan komunitas ini sekarang? (1 = belum jelas, 5 = sangat jelas)",null,null,null,null,null,null,null,null,null)
+B.a72=new A.a9("Mulai Tri Quest",null,null,null,null,null,null,null,null,null)
+B.a73=new A.a9("Tambah ke kalender",null,null,null,null,null,null,null,null,null)
 B.fj=new A.a9("Batal",null,null,null,null,null,null,null,null,null)
-B.a73=new A.a9("Sejak awal",null,null,null,null,null,null,null,null,null)
-B.a74=new A.a9("Lewati dulu",null,null,null,null,null,null,null,null,null)
-B.a75=new A.a9("Tarik persetujuan",null,null,null,null,null,null,null,null,null)
-B.a76=new A.a9("Simpan",null,null,null,null,null,null,null,null,null)
-B.a77=new A.a9("Scan check-in",null,null,null,null,null,null,null,null,null)
-B.a78=new A.a9("Yang dikirim: jawaban kartu, minat, dan jawaban terbuka (bila ada).",null,null,null,null,null,null,null,null,null)
+B.a74=new A.a9("Sejak awal",null,null,null,null,null,null,null,null,null)
+B.a75=new A.a9("Lewati dulu",null,null,null,null,null,null,null,null,null)
+B.a76=new A.a9("Tarik persetujuan",null,null,null,null,null,null,null,null,null)
+B.a77=new A.a9("Simpan",null,null,null,null,null,null,null,null,null)
+B.a78=new A.a9("Scan check-in",null,null,null,null,null,null,null,null,null)
 B.a79=new A.a9("Matchmaker",null,null,null,null,null,null,null,null,null)
 B.Fg=new A.a9("Kirim",null,null,null,null,null,null,null,null,null)
 B.a7a=new A.a9("Langkah berikutnya",null,null,null,null,null,null,null,null,null)
@@ -115505,24 +115505,24 @@ B.Fk=new A.a9("Persona kampus",null,null,null,null,null,null,null,null,null)
 B.a7V=new A.a9("Laporkan kegiatan",null,null,null,null,null,null,null,null,null)
 B.a7W=new A.a9("Semua perangkat akan keluar. Kamu masih bisa menghapus akun dari layar masuk.",null,null,null,null,null,null,null,null,null)
 B.a7X=new A.a9("Cari teman datang",null,null,null,null,null,null,null,null,null)
-B.a7Y=new A.a9("Yang tidak dikirim: nama, email, atau data akunmu.",null,null,null,null,null,null,null,null,null)
-B.a7Z=new A.a9("Ulang",null,null,null,null,null,null,null,null,null)
-B.a8_=new A.a9("Refleksi",null,null,null,null,null,null,null,null,null)
-B.a80=new A.a9("Ajak",null,null,null,null,null,null,null,null,null)
-B.a81=new A.a9("Kenali persona kampusmu",null,null,null,null,null,null,null,null,null)
-B.a82=new A.a9("Nanti saja",null,null,null,null,null,null,null,null,null)
-B.a83=new A.a9("Teman kegiatan",null,null,null,null,null,null,null,null,null)
-B.a84=new A.a9("Semester ini",null,null,null,null,null,null,null,null,null)
-B.a85=new A.a9("Refleksi tersimpan",null,null,null,null,null,null,null,null,null)
-B.a86=new A.a9("Batalkan",null,null,null,null,null,null,null,null,null)
-B.a87=new A.a9("Direktori ITB",null,null,null,null,null,null,null,null,null)
-B.a88=new A.a9("Lihat booth lain",null,null,null,null,null,null,null,null,null)
-B.a89=new A.a9("Format yang kamu suka (boleh dilewati)",null,null,null,null,null,null,null,null,null)
+B.a7Y=new A.a9("Ulang",null,null,null,null,null,null,null,null,null)
+B.a7Z=new A.a9("Refleksi",null,null,null,null,null,null,null,null,null)
+B.a8_=new A.a9("Ajak",null,null,null,null,null,null,null,null,null)
+B.a80=new A.a9("Kenali persona kampusmu",null,null,null,null,null,null,null,null,null)
+B.a81=new A.a9("Nanti saja",null,null,null,null,null,null,null,null,null)
+B.a82=new A.a9("Teman kegiatan",null,null,null,null,null,null,null,null,null)
+B.a83=new A.a9("Semester ini",null,null,null,null,null,null,null,null,null)
+B.a84=new A.a9("Refleksi tersimpan",null,null,null,null,null,null,null,null,null)
+B.a85=new A.a9("Batalkan",null,null,null,null,null,null,null,null,null)
+B.a86=new A.a9("Direktori ITB",null,null,null,null,null,null,null,null,null)
+B.a87=new A.a9("Lihat booth lain",null,null,null,null,null,null,null,null,null)
+B.a88=new A.a9("Format yang kamu suka (boleh dilewati)",null,null,null,null,null,null,null,null,null)
 B.Fl=new A.a9("Tutup",null,null,null,null,null,null,null,null,null)
-B.a8a=new A.a9("Belum ada notifikasi.",null,null,null,null,null,null,null,null,null)
-B.a8d=new A.a9("Antre",null,null,null,null,null,null,null,null,null)
+B.a89=new A.a9("Belum ada notifikasi.",null,null,null,null,null,null,null,null,null)
+B.a8c=new A.a9("Antre",null,null,null,null,null,null,null,null,null)
 B.Fm=new A.a9("Salin ringkasan",null,null,null,null,null,null,null,null,null)
-B.a8f=new A.a9("Belum ada blok.",null,null,null,null,null,null,null,null,null)
+B.a8e=new A.a9("Belum ada blok.",null,null,null,null,null,null,null,null,null)
+B.a8f=new A.a9("Nama, email, dan data akunmu tidak ikut dikirim.",null,null,null,null,null,null,null,null,null)
 B.a8h=new A.a9("Open House Unit",null,null,null,null,null,null,null,null,null)
 B.a8i=new A.a9("Peta Jalur",null,null,null,null,null,null,null,null,null)
 B.a8j=new A.a9("Daftar",null,null,null,null,null,null,null,null,null)

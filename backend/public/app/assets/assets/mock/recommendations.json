@@ -1,8 +1,8 @@
 [
   {"session": {"id": 10, "activity_id": 1, "starts_at": "2026-12-03T09:00:00Z", "ends_at": "2026-12-03T09:45:00Z", "campus": "ganesha", "location": "Labtek VIII", "capacity": 5, "remaining": 2, "facilitator": "Kak Rani", "status": "published", "cancel_reason": null},
    "activity": {"id": 1, "provider": {"id": 1, "name": "UKM Robotika (contoh)", "type": "ukm"}, "kind": "sprint", "title": "Gerakkan Robot Pertamamu", "description": "", "expectations": "", "requirements": "", "level": "beginner", "duration_min": 45, "tags": ["robotika"], "cost": 0, "bring_items": "Laptop", "dress_code": ""},
-   "score": 0.82, "reasons": ["Sesuai minatmu: Robotika", "Cuma 45 menit"]},
+   "score": 0.82, "reasons": ["Sesuai minatmu di Robotika", "Cuma 45 menit"]},
   {"session": {"id": 30, "activity_id": 3, "starts_at": "2026-12-02T09:30:00Z", "ends_at": "2026-12-02T10:30:00Z", "campus": "ganesha", "location": "Lapangan Saraga", "capacity": null, "remaining": null, "facilitator": "Penggagas komunitas", "status": "published", "cancel_reason": null},
    "activity": {"id": 3, "provider": {"id": 3, "name": "Komunitas Lari Sore (contoh)", "type": "community"}, "kind": "meetup", "title": "Lari Sore Saraga", "description": "", "expectations": "", "requirements": "", "level": "all", "duration_min": 60, "tags": ["olahraga"], "cost": 0, "bring_items": "Air minum", "dress_code": "Pakaian olahraga"},
-   "score": 0.61, "reasons": ["Cocok dengan jadwal Selasa sore", "Pas untuk tujuanmu: Perluas pertemanan"]}
+   "score": 0.61, "reasons": ["Cocok dengan jadwal Selasa sore", "Pas untuk tujuanmu (Perluas pertemanan)"]}
 ]
