@@ -4,7 +4,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/tri.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/dashboard.css">
-</head><body>
+</head><body class="organizer-dashboard">
 <a class="skip" href="#main">Lewati ke konten</a>
 <header class="topbar"><div class="topbar-inner">
   <a class="brand" href="/dashboard"><img src="/assets/tri.svg" alt=""><span><strong>UniTRY</strong><span class="eyebrow">Pengurus</span></span></a>
@@ -12,59 +12,55 @@
 </div></header>
 <main id="main" class="page">
 
-<div class="login-wrap" id="loginWrap"><div class="login card">
-  <div class="hero"><img src="/assets/tri-happy.svg" alt=""><h1>Dashboard pengurus</h1>
-  <p class="muted">Kelola kegiatan, sesi, dan lihat hasilnya. Masuk dengan akun pengurus yang sudah diverifikasi.</p></div>
-  <form id="login"><label>Email<input type="email" name="email" autocomplete="username" placeholder="nama@mahasiswa.itb.ac.id" required></label>
-  <label>Kata sandi<input type="password" name="password" autocomplete="current-password" required></label>
-  <button>Masuk</button>
-  <p class="muted" style="text-align:center;margin:0"><small>Belum punya akses pengurus? Minta tim UniTRY menghubungkan akunmu ke provider.</small></p></form>
-</div></div>
+<div class="login-wrap" id="loginWrap">
+  <div class="login-intro">
+    <p class="login-brand">UniTRY</p>
+    <h1>Dashboard pengurus</h1>
+    <p>Kelola kegiatan, atur sesi, dan lihat kehadiran mahasiswa.</p>
+    <img src="/assets/tri-happy.svg" alt="" width="160" height="160">
+  </div>
+  <form id="login" class="login-form">
+    <h2>Masuk</h2>
+    <label>Email pengurus<input type="email" name="email" autocomplete="username" placeholder="nama@mahasiswa.itb.ac.id" required></label>
+    <label>Kata sandi<input type="password" name="password" autocomplete="current-password" required></label>
+    <button>Masuk ke dashboard</button>
+    <p class="muted">Perlu akses? Hubungi tim UniTRY untuk menghubungkan akunmu ke unit.</p>
+  </form>
+</div>
 
 <div id="workspace" hidden><div class="layout">
-  <aside class="side" aria-label="Ringkasan">
-    <div class="card"><label>Provider<select id="org"></select></label>
-    <div class="actions"><button id="logout" class="secondary small">Keluar</button></div></div>
-    <div><div class="eyebrow" style="margin-bottom:.5rem">Ringkasan</div><div id="overview" class="stats"></div></div>
+  <aside class="side" aria-label="Unit dan navigasi">
+    <div class="unit-picker">
+      <label>Unit yang dikelola<select id="org"></select></label>
+      <p id="orgRole" class="muted"></p>
+    </div>
+    <nav class="section-nav" aria-label="Bagian dashboard">
+      <a href="#ringkasan">Ringkasan</a>
+      <a href="#kegiatan" id="activityLink" hidden>Kegiatan</a>
+      <a href="#sesi" id="sessionLink" hidden>Sesi</a>
+      <a href="#hasil" id="resultsLink" hidden>Hasil kegiatan</a>
+      <a href="#booths" id="boothLink" hidden>Booth unit</a>
+      <a href="#owner" id="profileLink" hidden>Profil dan tim</a>
+    </nav>
+    <button id="logout" class="secondary small">Keluar</button>
   </aside>
 
   <div class="content">
-    <details id="owner" class="card"><summary><span><span class="eyebrow">Pengaturan</span><br><h2>Profil dan tim</h2></span></summary>
-      <form id="profile"><fieldset>
-        <label>Nama provider<input name="name" required></label>
-        <label>Jenis provider<select name="type"><option value="ukm">UKM</option><option value="community">Komunitas</option></select></label>
-        <label>Kategori<input name="category"></label>
-        <label>Link rekrutmen<input type="url" name="join_url" placeholder="https://"></label>
-        <label>Oprec sampai<input type="date" name="oprec_until"></label>
-        <label class="wide">Deskripsi<textarea name="description"></textarea></label></fieldset>
-        <div class="actions"><button>Simpan profil</button></div></form>
-      <div class="dither" aria-hidden="true"></div>
-      <h3>Pengurus</h3><ul id="members" class="people" style="margin:.75rem 0 1rem"></ul>
-      <form id="team"><fieldset>
-        <label>Email terverifikasi<input type="email" name="email" required></label>
-        <label>Peran<select name="role"><option value="staff">Staf</option><option value="facilitator">Fasilitator</option></select></label></fieldset>
-        <div class="actions"><button>Tambah atau ubah pengurus</button></div></form>
-    </details>
-
-    <section id="booths" class="card" hidden><header><div><span class="eyebrow">Open House Unit</span><h2>Booth unit</h2></div>
-      <label style="min-width:min(100%,18rem)">Pilih booth<select id="boothPick"></select></label></header>
-      <p class="muted">Tampilkan QR ini di booth. Mahasiswa memindainya dari aplikasi UniTRY untuk mendapat stempel booth; kodenya berganti tiap 20 detik, jadi foto QR tidak bisa dipakai nanti.</p>
-      <p><img id="boothQr" alt="QR booth" width="220" height="220" hidden></p>
-      <p id="boothState" class="muted"></p>
-      <div id="boothLeads" hidden><div class="eyebrow" style="margin:1rem 0 .5rem">Mahasiswa yang tertarik</div>
-        <p class="muted">Hanya mahasiswa yang sendiri menekan "Tertarik" di aplikasi yang muncul di sini, beserta emailnya.</p>
-        <ul id="leadList" class="people"></ul></div>
+    <section id="ringkasan" class="overview-section" aria-labelledby="orgTitle">
+      <div class="overview-heading">
+        <div><p class="overview-label">Ringkasan unit</p><h1 id="orgTitle">Dashboard pengurus</h1></div>
+      </div>
+      <div id="overview"></div>
     </section>
-
     <div id="management" class="content">
-      <section class="card" id="caption"><header><div><span class="eyebrow">Jalan pintas</span><h2>Isi dari caption</h2></div></header>
+      <details class="card" id="caption"><summary><h2>Isi dari caption</h2></summary>
         <p class="muted">Tempel caption acara dari Instagram. Kami hanya mengisi formulir di bawah dari tanggal, jam, tempat, dan kuota yang terbaca; kamu yang memeriksa dan menyimpannya. Jam dibaca sebagai WIB.</p>
         <label>Caption acara<textarea id="captionText" rows="6" maxlength="4000" placeholder="Contoh caption&#10;Workshop Rakit Robot!&#10;Sabtu, 5 Desember 2026&#10;09.00 - 12.00 WIB&#10;Lokasi Labtek VIII&#10;Kuota 30 peserta"></textarea></label>
         <div class="actions"><button id="captionActivity" type="button">Isi form kegiatan baru</button><button id="captionSession" type="button" class="secondary">Isi form sesi baru</button></div>
         <div id="captionResult" aria-live="polite"></div>
-      </section>
-      <section class="card" id="kegiatan"><header><div><span class="eyebrow">Langkah 1</span><h2>Kegiatan</h2></div>
-        <label style="min-width:min(100%,18rem)">Pilih kegiatan<select id="activity"></select></label></header>
+      </details>
+      <section class="card" id="kegiatan"><header><div><h2>Kegiatan</h2></div>
+        <label class="section-select">Pilih kegiatan<select id="activity"></select></label></header>
         <form id="activityForm"><fieldset>
           <label>Judul<input name="title" required></label>
           <label>Jenis<select name="kind"><option value="sprint">Sprint</option><option value="meetup">Kumpul rutin</option></select></label>
@@ -86,8 +82,8 @@
       </section>
 
       <div id="activityPanel" class="content">
-        <section class="card" id="sesi"><header><div><span class="eyebrow">Langkah 2</span><h2>Sesi</h2></div>
-          <label style="min-width:min(100%,18rem)">Pilih sesi<select id="session"></select></label></header>
+        <section class="card" id="sesi"><header><div><h2>Sesi</h2></div>
+          <label class="section-select">Pilih sesi<select id="session"></select></label></header>
           <p><span id="sessionState" class="chip" hidden></span></p>
           <form id="sessionForm"><fieldset>
             <label>Mulai <small>(waktu perangkat)</small><input type="datetime-local" name="starts" required></label>
@@ -97,18 +93,45 @@
             <label>Fasilitator<input name="facilitator" required></label>
             <label>Kuota <small>(kosongkan untuk Kumpul rutin)</small><input type="number" min="1" name="capacity"></label></fieldset>
             <div class="actions"><button>Simpan draf</button><button id="publish" type="button" class="secondary">Terbitkan</button><button id="deleteSession" type="button" class="danger">Hapus draf</button></div></form>
-          <form id="cancel" class="card" style="margin-top:1rem"><label>Alasan pembatalan<input name="reason" required maxlength="500" placeholder="Contohnya hujan deras, lokasi tidak bisa dipakai"></label>
+          <form id="cancel" class="cancel-form"><label>Alasan pembatalan<input name="reason" required maxlength="500" placeholder="Contohnya hujan deras, lokasi tidak bisa dipakai"></label>
             <div class="actions"><button class="danger">Batalkan sesi</button></div></form>
-          <p id="cancelled" class="muted" style="margin-top:.75rem"></p>
+          <p id="cancelled" class="muted cancellation-note"></p>
         </section>
 
-        <section class="card" id="hasil"><header><div><span class="eyebrow">Langkah 3</span><h2>Hasil kegiatan</h2></div></header>
+        <section class="card" id="hasil"><header><div><h2>Hasil kegiatan</h2></div></header>
           <div id="results"></div>
-          <div class="eyebrow" style="margin:1rem 0 .5rem">Rencana lanjutan peserta</div>
+          <h3 class="subheading">Rencana lanjutan peserta</h3>
           <ul id="steps" class="chips"></ul>
         </section>
       </div>
     </div>
+    <details id="owner" class="card"><summary><h2>Profil dan tim</h2></summary>
+      <form id="profile"><fieldset>
+        <label>Nama provider<input name="name" required></label>
+        <label>Jenis provider<select name="type"><option value="ukm">UKM</option><option value="community">Komunitas</option></select></label>
+        <label>Kategori<input name="category"></label>
+        <label>Link rekrutmen<input type="url" name="join_url" placeholder="https://"></label>
+        <label>Oprec sampai<input type="date" name="oprec_until"></label>
+        <label class="wide">Deskripsi<textarea name="description"></textarea></label></fieldset>
+        <div class="actions"><button>Simpan profil</button></div></form>
+      <hr class="section-divider">
+      <h3>Pengurus</h3><ul id="members" class="people team-list"></ul>
+      <form id="team"><fieldset>
+        <label>Email terverifikasi<input type="email" name="email" required></label>
+        <label>Peran<select name="role"><option value="staff">Staf</option><option value="facilitator">Fasilitator</option></select></label></fieldset>
+        <div class="actions"><button>Tambah atau ubah pengurus</button></div></form>
+    </details>
+
+    <section id="booths" class="card" hidden><header><div><h2>Booth unit</h2></div>
+      <label class="section-select">Pilih booth<select id="boothPick"></select></label></header>
+      <p class="muted">Tampilkan QR ini di booth. Mahasiswa memindainya dari aplikasi UniTRY untuk mendapat stempel booth; kodenya berganti tiap 20 detik, jadi foto QR tidak bisa dipakai nanti.</p>
+      <p><img id="boothQr" alt="QR booth" width="220" height="220" hidden></p>
+      <p id="boothState" class="muted"></p>
+      <div id="boothLeads" hidden><h3 class="subheading">Mahasiswa yang tertarik</h3>
+        <p class="muted">Hanya mahasiswa yang sendiri menekan "Tertarik" di aplikasi yang muncul di sini, beserta emailnya.</p>
+        <ul id="leadList" class="people"></ul></div>
+    </section>
+
   </div>
 </div></div>
 <p id="notice" role="status" aria-live="polite"></p>
