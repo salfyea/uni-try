@@ -157,8 +157,6 @@ body.busy::before { content: ""; position: fixed; inset: 0 0 auto 0; height: 4px
 /* Organizer workspace. Roster keeps the shared form and attendance styles. */
 /* Day and night surfaces come from the shared UniTRY app palette above. */
 .organizer-dashboard {
-  --campus: url("/assets/dashboard-campus-day.png");
-  --campus-sky: #b3e5fb;
   --panel-edge: color-mix(in srgb, var(--forest) 18%, var(--line));
   --panel-shadow: color-mix(in srgb, var(--ink) 12%, var(--paper));
 }
@@ -200,25 +198,13 @@ body.busy::before { content: ""; position: fixed; inset: 0 0 auto 0; height: 4px
 .organizer-dashboard .stat strong { margin: 0; font: 600 1.85rem/1.1 "Pixelify", sans-serif; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .organizer-dashboard .stat span { order: -1; }
 .organizer-dashboard .upcoming {
-  position: relative;
-  isolation: isolate;
-  min-height: 8.6rem;
+  min-height: 7rem;
   justify-content: center;
   margin-bottom: .9rem;
-  padding: 1rem 37% 1rem 1.25rem;
+  padding: 1rem 1.25rem;
   border-color: var(--panel-edge);
   background: var(--forest-soft);
   box-shadow: 0 3px 0 var(--panel-shadow);
-}
-.upcoming::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 0 auto;
-  width: 35%;
-  background: var(--campus) center / cover no-repeat var(--campus-sky);
-  image-rendering: pixelated;
-  border-left: 1px solid var(--panel-edge);
 }
 .organizer-dashboard .upcoming strong { font-size: clamp(1.2rem, 2.2vw, 1.75rem); }
 .upcoming time { font-size: .9rem; color: var(--muted); }
@@ -261,18 +247,10 @@ body.busy::before { content: ""; position: fixed; inset: 0 0 auto 0; height: 4px
   border-radius: var(--radius);
   background: var(--card);
 }
-.login-intro { display: flex; flex-direction: column; padding: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem) 0; background: var(--forest-soft); }
+.login-intro { padding: clamp(1.5rem, 4vw, 3rem); background: var(--forest-soft); }
 .login-intro h1 { max-width: 12ch; font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: .65rem; }
-.login-intro > p { max-width: 32ch; color: var(--muted); margin-bottom: 1.35rem; }
-.campus-illustration {
-  position: relative;
-  min-height: 11rem;
-  flex: 1;
-  margin-inline: calc(-1 * clamp(1.5rem, 4vw, 3rem));
-  background: var(--campus) center / cover no-repeat var(--campus-sky);
-  image-rendering: pixelated;
-}
-.campus-illustration img { position: absolute; bottom: 7%; left: 11%; width: 4.5rem; height: 4.5rem; object-fit: contain; }
+.login-intro > p { max-width: 32ch; color: var(--muted); }
+.login-mascot { display: block; width: 4.5rem; height: 4.5rem; margin-top: 1rem; object-fit: contain; image-rendering: pixelated; }
 .login-form { display: grid; gap: 1rem; align-content: center; padding: clamp(1.5rem, 4vw, 3rem); }
 .login-form h2 { font-size: 1.65rem; }
 .login-form p { font-size: .85rem; margin: 0; }
@@ -282,19 +260,47 @@ body.busy::before { content: ""; position: fixed; inset: 0 0 auto 0; height: 4px
 }
 @media (max-width: 38rem) {
   .organizer-dashboard .login-wrap { grid-template-columns: minmax(0, 1fr); }
-  .campus-illustration { min-height: 6.5rem; background-position: center 70%; }
-  .campus-illustration img { width: 3.25rem; height: 3.25rem; }
-  .organizer-dashboard .upcoming { padding-right: 29%; }
-  .upcoming::after { width: 25%; }
+  .login-mascot { width: 3.25rem; height: 3.25rem; }
   #overview .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .organizer-dashboard .side { gap: .5rem; }
   .organizer-dashboard .topbar-inner { flex-wrap: wrap; gap: .35rem; }
   .organizer-dashboard .nav a { padding-inline: .55rem; font-size: .875rem; }
   .organizer-dashboard [id] { scroll-margin-top: 7rem; }
 }
+/* The landing page's campus scene sits behind both organizer workspaces. */
+.campus-page {
+  --campus: url("/assets/dashboard-campus-day.png");
+  --campus-sky: #5db8f0;
+  --campus-tint: rgb(244 244 239 / 26%);
+  isolation: isolate;
+  min-height: 100vh;
+}
+.campus-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(var(--campus-tint), var(--campus-tint)), var(--campus) center bottom / cover no-repeat var(--campus-sky);
+  image-rendering: pixelated;
+}
+.campus-page .topbar { background: var(--paper); }
+.campus-page .overview-heading {
+  padding: .8rem 1.15rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.campus-page .login-wrap { box-shadow: 0 4px 0 var(--panel-shadow); }
+.roster-page #panel { max-width: 64rem; margin-inline: auto; }
+.roster-page .roster-attendance > header { background: color-mix(in srgb, var(--sky) 18%, var(--card)); }
+.roster-page .person { background: var(--paper); }
+.roster-page .qr-box { background: var(--card); }
+.roster-page .qr-box p { color: var(--muted); text-align: center; }
+.roster-page .qr-box img { background: #fff; padding: .75rem; }
 @media (prefers-color-scheme: dark) {
-  .organizer-dashboard {
+  .campus-page {
     --campus: url("/assets/dashboard-campus-night.png");
-    --campus-sky: #14234b;
+    --campus-sky: #070d2b;
+    --campus-tint: rgb(11 16 48 / 22%);
   }
 }
