@@ -37,8 +37,13 @@ class PhoneFrame extends StatelessWidget {
       data: media.copyWith(size: Size(width, tall)),
       child: ClipRect(child: child),
     );
-    return ColoredBox(
-      color: hue.sunken,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: hue.sunken,
+        gradient: Theme.of(context).brightness == Brightness.dark
+            ? Hue.nightBackdrop
+            : null,
+      ),
       child: Center(
         child: Container(
           key: const Key('phone-frame'),

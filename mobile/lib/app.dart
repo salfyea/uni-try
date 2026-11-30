@@ -25,6 +25,7 @@ import 'features/avatar/avatar_controller.dart';
 import 'features/progress/progress_controller.dart';
 import 'features/settings/theme_controller.dart';
 import 'ui/phone_frame.dart';
+import 'ui/palette.dart';
 import 'ui/theme.dart';
 import 'features/matchmaker/profile_controller.dart';
 
@@ -211,7 +212,17 @@ class _UniTryAppState extends State<UniTryApp> {
         darkTheme: buildTheme(Brightness.dark),
         themeMode: theme.mode,
         routerConfig: _router,
-        builder: (_, child) => PhoneFrame(child: child ?? const SizedBox()),
+        builder: (context, child) {
+          final dark = Theme.of(context).brightness == Brightness.dark;
+          return PhoneFrame(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: dark ? Hue.nightBackdrop : null,
+              ),
+              child: child ?? const SizedBox(),
+            ),
+          );
+        },
       ),
     ),
   );

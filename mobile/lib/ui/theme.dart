@@ -76,7 +76,7 @@ ThemeData buildTheme(Brightness brightness) {
     colorScheme: scheme,
     fontFamily: Type.body,
     textTheme: text,
-    scaffoldBackgroundColor: h.paper,
+    scaffoldBackgroundColor: dark ? Colors.transparent : h.paper,
     canvasColor: h.paper,
     extensions: [h],
     splashFactory: InkRipple.splashFactory,

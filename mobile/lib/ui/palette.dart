@@ -74,6 +74,13 @@ class Hue extends ThemeExtension<Hue> {
     mint: Color(0xFF7FD6A8),
   );
 
+  static const nightBackdrop = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF1B2A22), Color(0xFF151E18), Color(0xFF121714)],
+    stops: [0, 0.58, 1],
+  );
+
   @override
   Hue copyWith() => this;
 

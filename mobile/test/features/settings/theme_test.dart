@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:unitry/features/settings/theme_controller.dart';
+import 'package:unitry/ui/palette.dart';
 
 import '../../support/app_harness.dart';
 
@@ -36,21 +37,30 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester, auth: await signedIn(), initial: '/profile');
-    Brightness brightness() =>
-        Theme.of(tester.element(find.byType(Scaffold).first)).brightness;
+    ThemeData theme() => Theme.of(tester.element(find.byType(Scaffold).first));
+    final nightBackdrop = find.byWidgetPredicate(
+      (widget) =>
+          widget is DecoratedBox &&
+          widget.decoration is BoxDecoration &&
+          (widget.decoration as BoxDecoration).gradient == Hue.nightBackdrop,
+    );
     final chip = find.widgetWithText(ChoiceChip, 'Malam');
     await tester.ensureVisible(chip);
     await tester.pumpAndSettle();
     await tester.tap(chip);
     await tester.pumpAndSettle();
-    expect(brightness(), Brightness.dark);
+    expect(theme().brightness, Brightness.dark);
+    expect(theme().scaffoldBackgroundColor, Colors.transparent);
+    expect(nightBackdrop, findsWidgets);
 
     final day = find.widgetWithText(ChoiceChip, 'Siang');
     await tester.ensureVisible(day);
     await tester.pumpAndSettle();
     await tester.tap(day);
     await tester.pumpAndSettle();
-    expect(brightness(), Brightness.light);
+    expect(theme().brightness, Brightness.light);
+    expect(theme().scaffoldBackgroundColor, Hue.day.paper);
+    expect(nightBackdrop, findsNothing);
   });
 }
 
