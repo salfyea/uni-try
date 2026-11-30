@@ -21,6 +21,7 @@ import 'data/path_repository.dart';
 import 'core/storage/local_store.dart';
 import 'data/recommendation_repository.dart';
 import 'features/auth/auth_controller.dart';
+import 'features/onboarding/welcome_gate.dart';
 import 'features/avatar/avatar_controller.dart';
 import 'features/progress/progress_controller.dart';
 import 'features/settings/theme_controller.dart';
@@ -139,6 +140,7 @@ class UniTryApp extends StatefulWidget {
     this.avatarStore,
     this.themeStore,
     this.localStore,
+    this.welcome,
   });
 
   final Repositories repos;
@@ -158,6 +160,9 @@ class UniTryApp extends StatefulWidget {
   /// Data pengguna di perangkat (Tri Quest, cache jalur); bawaannya hanya di memori.
   final LocalStore? localStore;
 
+  /// Sambutan untuk perangkat baru; kosong berarti tidak ada sambutan (tes).
+  final WelcomeGate? welcome;
+
   @override
   State<UniTryApp> createState() => _UniTryAppState();
 }
@@ -167,11 +172,14 @@ class _UniTryAppState extends State<UniTryApp> {
     widget.auth,
     widget.profile,
     initialLocation: widget.initialLocation,
+    welcome: _welcome,
   );
   late final AvatarController _avatar = AvatarController(
     widget.avatarStore ?? MemoryAvatarStore(),
   )..load();
   late final LocalStore _local = widget.localStore ?? MemoryLocalStore();
+  late final WelcomeGate _welcome =
+      widget.welcome ?? WelcomeGate(_local, pending: false);
   late final ThemeController _theme = ThemeController(
     widget.themeStore ?? MemoryThemeStore(),
   )..load();
@@ -184,6 +192,7 @@ class _UniTryAppState extends State<UniTryApp> {
   @override
   void dispose() {
     _theme.dispose();
+    if (widget.welcome == null) _welcome.dispose();
     _avatar.dispose();
     _progress.dispose();
     _router.dispose();
@@ -203,6 +212,7 @@ class _UniTryAppState extends State<UniTryApp> {
       ChangeNotifierProvider.value(value: _avatar),
       ChangeNotifierProvider.value(value: _progress),
       ChangeNotifierProvider.value(value: _theme),
+      ChangeNotifierProvider.value(value: _welcome),
     ],
     child: Consumer<ThemeController>(
       builder: (_, theme, _) => MaterialApp.router(

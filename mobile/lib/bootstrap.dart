@@ -1,3 +1,5 @@
+import 'features/onboarding/welcome_gate.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -60,5 +62,6 @@ Future<Widget> bootstrap(AppConfig config, {TokenStore? tokens}) async {
     avatarStore: SecureAvatarStore(),
     themeStore: SecureThemeStore(),
     localStore: local,
+    welcome: await WelcomeGate.load(local),
   );
 }

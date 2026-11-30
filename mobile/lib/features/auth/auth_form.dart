@@ -6,6 +6,7 @@ import '../../core/format/wib.dart';
 import '../../ui/avatar.dart';
 import '../../ui/palette.dart';
 import '../../ui/scene.dart';
+import '../onboarding/onboarding_widgets.dart';
 
 /// Kerangka bersama layar masuk, daftar, dan verifikasi: adegan kampus di atas, formulir di bawah.
 class AuthForm extends StatelessWidget {
@@ -19,6 +20,8 @@ class AuthForm extends StatelessWidget {
     this.error,
     this.busy = false,
     this.footer,
+    this.step,
+    this.tip,
   });
 
   final String title;
@@ -29,6 +32,12 @@ class AuthForm extends StatelessWidget {
   final String? error;
   final bool busy;
   final Widget? footer;
+
+  /// Langkah menuju Tri Quest (0 sampai 2); kosong untuk layar masuk.
+  final int? step;
+
+  /// Satu kalimat dari Tri yang menjelaskan layar ini.
+  final String? tip;
 
   @override
   Widget build(BuildContext context) {
@@ -60,6 +69,11 @@ class AuthForm extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      if (step != null) ...[
+                        const SizedBox(height: 16),
+                        OnboardingSteps(current: step!),
+                        const SizedBox(height: 18),
+                      ],
                       Semantics(
                         header: true,
                         child: Text(title, style: text.headlineMedium),
@@ -70,6 +84,10 @@ class AuthForm extends StatelessWidget {
                           subtitle!,
                           style: text.bodyLarge?.copyWith(color: h.muted),
                         ),
+                      ],
+                      if (tip != null) ...[
+                        const SizedBox(height: 14),
+                        TriTip(tip!),
                       ],
                       const SizedBox(height: 20),
                       ...fields,
