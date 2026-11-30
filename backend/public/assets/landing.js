@@ -17,9 +17,9 @@ const PALETTES = {
     wall: "#e2c9b8", shade: "#bf9fa0", roof: "#8e3f4f", glass: "#ffd27a", lit: "#ffd27a", trunk: "#4e3550", leaf: "#356c53", leaf2: "#285a47", cloud: "#ffc1a0", lamp: "#34304a", lampGlow: "#ffd27a",
   },
   night: {
-    label: "Malam di kampus", theme: "#151f19",
-    sky: ["#121c16", "#434d47"], far: "#303a34", near: "#28322c", grass: "#1c4636", grass2: "#183c2f", path: "#4e5852", path2: "#46504a",
-    wall: "#68726c", shade: "#58625c", roof: "#3a443e", glass: "#38423c", lit: "#ffd86b", trunk: "#2b352f", leaf: "#1f4f45", leaf2: "#193f3a", cloud: "#5d6761", lamp: "#242e28", lampGlow: "#ffe08a",
+    label: "Malam di kampus", theme: "#0a1030",
+    sky: ["#070d2b", "#26407a"], far: "#1b2d5a", near: "#15244d", grass: "#1c4636", grass2: "#183c2f", path: "#3a4a74", path2: "#33426a",
+    wall: "#56648f", shade: "#47547d", roof: "#2c3560", glass: "#27345f", lit: "#ffd86b", trunk: "#2a2438", leaf: "#1f4f45", leaf2: "#193f3a", cloud: "#47598f", lamp: "#1a1f35", lampGlow: "#ffe08a",
   },
 };
 const ORDER = ["day", "dusk", "night"];
@@ -100,7 +100,7 @@ function aula(c, p, x, ground, w) {
   rect(c, p.shade, mx - 4, top - 11, 8, 1);
 }
 
-const STONE = { day: "#c9c5b5", dusk: "#a8909a", night: "#758477" };
+const STONE = { day: "#c9c5b5", dusk: "#a8909a", night: "#6b749a" };
 
 // Patung Ganesha di tengah halaman: telinga lebar, belalai melengkung, dan mahkota emas di atas alas batu.
 function ganesha(c, cx, ground) {
@@ -222,7 +222,7 @@ function sun(c, p, hour) {
   const cy = Math.round(H * 0.5 - arc * H * 0.32);
   if (isNight) {
     disc(c, "#f6f2d4", cx, cy, 6);
-    disc(c, "#1a241e", cx + 3, cy - 2, 5);
+    disc(c, "#0e1740", cx + 3, cy - 2, 5);
     rect(c, "#d9d4ae", cx - 2, cy + 2, 1, 1);
   } else if (mode === "dusk") {
     disc(c, "#ffd59a", cx, cy + 14, 9);
@@ -364,6 +364,77 @@ document.querySelectorAll("canvas[data-icon]").forEach(el => {
     c.fillStyle = "#fff"; c.fillRect(ox + 1, oy + 1, 5, 5);
     c.fillStyle = "#0c1530"; c.fillRect(ox + 2, oy + 2, 3, 3);
   });
+})();
+
+// ---------- Tri menyapa saat diketuk ----------
+const TRI_LINES = [
+  "Hai! Aku Tri. Aku yang menemani sesi pertamamu.",
+  "Tidak ada seleksi. Cukup datang dan coba.",
+  "Sesinya penuh? Masuk daftar tunggu, kursi datang otomatis.",
+  "Kalau sudah siap, ketuk Aku mahasiswa.",
+];
+(function triSays() {
+  const btn = $("mascotBtn"), bubble = $("triSays");
+  if (!btn || !bubble) return;
+  let i = 0, hide;
+  btn.addEventListener("click", () => {
+    bubble.textContent = TRI_LINES[i++ % TRI_LINES.length];
+    if (!reduced) { btn.classList.remove("hop"); void btn.offsetWidth; btn.classList.add("hop"); }
+    clearTimeout(hide);
+    hide = setTimeout(() => { bubble.textContent = ""; }, 5000);
+  });
+})();
+
+// ---------- Coba sendiri: contoh rekomendasi mengikuti minat yang dipilih ----------
+const PICKS = {
+  ai: {
+    title: "Build Your First AI Mini-Project (contoh)", pills: ["Pemula", "45 menit", "Ganesha"], interest: "AI & Data",
+    next: ["Redesign a Campus App Screen (contoh)", ["Pemula", "60 menit"]],
+  },
+  robot: {
+    title: "Rakit dan Program Robot Pertamamu (contoh)", pills: ["Pemula", "60 menit", "Ganesha"], interest: "Robotika",
+    next: ["Logika Robot, Bantu Tri Sampai Bendera (contoh)", ["Pemula", "20 menit"]],
+  },
+  desain: {
+    title: "Redesign a Campus App Screen (contoh)", pills: ["Pemula", "60 menit", "Jatinangor"], interest: "Desain",
+    next: ["Build Your First AI Mini-Project (contoh)", ["Pemula", "45 menit"]],
+  },
+  seni: {
+    title: "Sketsa Pixel Art Bareng Anggota (contoh)", pills: ["Semua level", "40 menit", "Ganesha"], interest: "Seni",
+    next: ["Cerita dan Karya, Sesi Santai (contoh)", ["Pemula", "30 menit"]],
+  },
+};
+(function minatPicker() {
+  const buttons = [...document.querySelectorAll(".pick-btn")];
+  if (!buttons.length) return;
+  const fill = (el, items, tag) => el.replaceChildren(...items.map(text => { const n = document.createElement(tag); n.textContent = text; return n; }));
+  buttons.forEach(btn => btn.addEventListener("click", () => {
+    const p = PICKS[btn.dataset.pick];
+    if (!p) return;
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    $("recTitle").textContent = p.title;
+    fill($("recPills"), p.pills, "span");
+    fill($("recReasons"), ["Sesuai minatmu di " + p.interest, "Pas untuk tujuanmu (coba skill baru)", "Masuk jadwal kosongmu"], "li");
+    $("recTitle2").textContent = p.next[0];
+    fill($("recPills2"), p.next[1], "span");
+    $("pickLive").textContent = "Contoh rekomendasi untuk minat " + p.interest + ": " + p.title;
+    const card = document.querySelector(".rec.main");
+    if (card && !reduced) { card.classList.add("swap"); setTimeout(() => card.classList.remove("swap"), 260); }
+  }));
+})();
+
+// ---------- CTA melayang: tampil setelah hero, sembunyi di dekat ajakan lain ----------
+(function stickyCta() {
+  const cta = $("stickyCta");
+  if (!cta || !("IntersectionObserver" in window)) return;
+  const watched = [document.querySelector(".hero"), document.querySelector(".units"), document.querySelector(".final")].filter(Boolean);
+  const inView = new Set();
+  const show = on => { cta.classList.toggle("show", on); cta.setAttribute("aria-hidden", String(!on)); cta.tabIndex = on ? 0 : -1; };
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
+    show(inView.size === 0);
+  }, { threshold: 0.15 });
+  watched.forEach(el => io.observe(el));
 })();
 
 // ---------- Muncul pelan saat di-scroll ----------
