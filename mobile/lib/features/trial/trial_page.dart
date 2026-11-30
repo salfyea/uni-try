@@ -234,7 +234,7 @@ class _LessonRunState extends State<_LessonRun> {
                           key: const Key('trial-next'),
                           onPressed: _done ? _next : null,
                           child: Text(
-                            upcoming == null ? 'Lanjut' : 'Lanjut: $upcoming',
+                            upcoming == null ? 'Lanjut' : 'Lanjut ke $upcoming',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -401,7 +401,7 @@ class _ChoiceState extends State<_Choice> {
         ),
         if (_picked != null) ...[
           const SizedBox(height: 12),
-          if (popular != null) Text('Yang disarankan: ${popular.label}.'),
+          if (popular != null) Text('Saran kami, pilih “${popular.label}”'),
           Text(s.explain),
         ],
       ],

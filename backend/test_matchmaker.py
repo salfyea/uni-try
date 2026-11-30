@@ -41,7 +41,7 @@ class Matchmaker(unittest.TestCase):
             self.assertEqual([r["session"]["id"] for r in results],[1,2,3])
             self.assertEqual([r["score"] for r in results],[1,.8,.65])
             self.assertEqual(results[1]["activity"]["duration_min"],90)
-            self.assertIn("Pas untuk tujuanmu: Coba skill baru",results[0]["reasons"])
+            self.assertIn("Pas untuk tujuanmu (Coba skill baru)",results[0]["reasons"])
             self.assertEqual(recommendations(goals=["teman-proyek"])[0]["session"]["id"],3)
             self.assertEqual(recommendations(goals=[],format_prefs=["online"])[0]["session"]["id"],3)
             tied = recommendations(goals=[],format_prefs=[])

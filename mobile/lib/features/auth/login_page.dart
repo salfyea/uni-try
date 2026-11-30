@@ -57,7 +57,7 @@ class _LoginPageState extends State<LoginPage> {
                 const Eyebrow('Akun demo'),
                 const SizedBox(height: 6),
                 Text(
-                  '${demo.email}\nkata sandi: ${demo.password}',
+                  '${demo.email}\ndengan kata sandi ${demo.password}',
                   key: const Key('demo-credentials'),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),

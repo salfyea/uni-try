@@ -123,7 +123,7 @@ void main() {
         tags: tags(),
         recs: recs(),
       );
-      // Alasan "Pas untuk tujuanmu: Perluas pertemanan" menyebut label tag.
+      // Alasan "Pas untuk tujuanmu (Perluas pertemanan)" menyebut label tag.
       final linked = g.edges.where((e) => e.from == 'goal-cari-teman').toList();
       expect(linked, isNotEmpty);
     });

@@ -18,7 +18,7 @@
         "stage": {
           "kind": "problem",
           "title": "Kok banyak yang batal daftar?",
-          "task": "Ini layar pendaftaran Hunting Foto Sore. Coba lihat sebentar: matamu lari ke mana dulu?",
+          "task": "Ini layar pendaftaran Hunting Foto Sore. Coba lihat sebentar. Matamu lari ke mana dulu?",
           "tip": "Kalau orang bingung, yang perlu dibenahi desainnya, bukan orangnya."
         }
       },
@@ -80,7 +80,7 @@
           "kind": "contrast",
           "title": "Teksnya kebaca nggak?",
           "task": "Tulisan jadwalnya samar banget. Geser sampai nyaman dibaca.",
-          "tip": "Kontras itu selisih terang antara teks dan latarnya. Angka 4,5 : 1 jadi patokan umum untuk teks biasa."
+          "tip": "Kontras itu selisih terang antara teks dan latarnya. Angka 4,5 banding 1 jadi patokan umum untuk teks biasa."
         }
       },
       {
@@ -137,7 +137,7 @@
   {
     "id": 2,
     "slug": "logika-robot",
-    "title": "Logika robot: bantu Tri sampai bendera",
+    "title": "Logika robot, bantu Tri sampai bendera",
     "tags": [
       "robotika"
     ],
@@ -264,7 +264,7 @@
   {
     "id": 3,
     "slug": "tebak-pola-data",
-    "title": "Data itu seru: tebak polanya",
+    "title": "Data itu seru, yuk tebak polanya",
     "tags": [
       "ai"
     ],
@@ -380,7 +380,7 @@
           }
         ],
         "answer": "b",
-        "explain": "Pembuka kedua langsung kasih kejadian dan bikin penasaran: pesan apa?"
+        "explain": "Pembuka kedua langsung kasih kejadian dan bikin penasaran, itu pesan apa?"
       },
       {
         "type": "scenario",

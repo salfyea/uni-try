@@ -135,7 +135,7 @@ class _OprecBody extends StatelessWidget {
                       : 'Oprec ${c.name} biasanya dibuka',
                   day: reminderDay,
                   details:
-                      'Perkiraan jendela rekrutmen: ${windowLabel(window!)}. Info ini belum terverifikasi, jadi cek kanal resmi unit. Panduan bergabung ada di UniTRY, menu Direktori ITB.',
+                      'Perkiraan jendela rekrutmen ${windowLabel(window!)}. Info ini belum terverifikasi, jadi cek kanal resmi unit. Panduan bergabung ada di UniTRY, menu Direktori ITB.',
                 ),
               ),
       );
@@ -214,7 +214,7 @@ class _OprecBody extends StatelessWidget {
                               title: 'Oprec ${item.name} ditutup',
                               day: deadlineReminder(item.until, now),
                               details:
-                                  'Batas akhir: ${formatWibDate(item.until)}.${item.safeJoinUri == null ? '' : '\nDaftar: ${item.safeJoinUri}'}',
+                                  'Batas akhir ${formatWibDate(item.until)}.${item.safeJoinUri == null ? '' : '\nDaftar di ${item.safeJoinUri}'}',
                             ),
                           ),
                         ],

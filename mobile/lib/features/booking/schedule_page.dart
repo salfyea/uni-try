@@ -103,7 +103,7 @@ class _BookingList extends StatelessWidget {
 
   String _note(Booking b, DateTime now) {
     if (b.session.isCancelled) {
-      return 'Dibatalkan: ${b.session.cancelReason ?? '-'}';
+      return 'Dibatalkan (${b.session.cancelReason ?? '-'})';
     }
     if (b.status == BookingStatus.cancelled) return 'Kamu membatalkan';
     if (b.attendedAt != null) return 'Hadir';

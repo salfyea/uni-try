@@ -11,7 +11,7 @@ void main() {
       auth: await signedIn(),
       initial: '/activities/1',
     );
-    await tester.tap(find.textContaining('Coba dulu: Logika robot'));
+    await tester.tap(find.textContaining('Coba dulu Logika robot'));
     await tester.pumpAndSettle();
     expect(h.location, '/trial/2');
   });
@@ -24,7 +24,7 @@ void main() {
   testWidgets('an organizer page offers its topic class', (tester) async {
     await pumpApp(tester, auth: await signedIn(), initial: '/providers/2');
     expect(
-      find.textContaining('Coba dulu: Kenalan dengan UI/UX'),
+      find.textContaining('Coba dulu Kenalan dengan UI/UX'),
       findsOneWidget,
     );
   });

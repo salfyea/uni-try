@@ -171,7 +171,7 @@ class _BodyState extends State<_Body> {
                       onPressed: () => _toggleInterest(booth),
                       child: Text(
                         booth.interested
-                            ? 'Tertarik: emailku dibagikan (batalkan)'
+                            ? 'Emailku sudah dibagikan (batalkan)'
                             : 'Tertarik, boleh kabari aku',
                       ),
                     ),

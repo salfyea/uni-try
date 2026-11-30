@@ -62,7 +62,7 @@ void main() {
   test('activity without sessions key has empty sessions', () {
     final rec = parseList('recommendations', Recommendation.fromJson).first;
     expect(rec.activity.sessions, isEmpty);
-    expect(rec.reasons, ['Sesuai minatmu: Robotika', 'Cuma 45 menit']);
+    expect(rec.reasons, ['Sesuai minatmu di Robotika', 'Cuma 45 menit']);
     expect(rec.activity.provider.type, OrganizerType.ukm);
   });
 

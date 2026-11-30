@@ -440,7 +440,7 @@ class _Today extends StatelessWidget {
                   title: b.activity.title,
                   lines: [
                     b.session.isCancelled
-                        ? 'Dibatalkan: ${b.session.cancelReason ?? '-'}'
+                        ? 'Dibatalkan (${b.session.cancelReason ?? '-'})'
                         : formatWibRange(b.session.startsAt, b.session.endsAt),
                   ],
                   leading: PixelSprite(

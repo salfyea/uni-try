@@ -22,7 +22,7 @@ double contrastRatio(Color a, Color b) {
 
 // Dibulatkan ke bawah supaya 4,46 tidak tampil sebagai 4,5 yang belum lolos.
 String _ratio(double value) =>
-    '${((value * 10).floor() / 10).toStringAsFixed(1).replaceAll('.', ',')} : 1';
+    '${((value * 10).floor() / 10).toStringAsFixed(1).replaceAll('.', ',')} banding 1';
 
 /// Layar HP yang diperbaiki pengguna sepanjang kelas UI/UX.
 class ScreenDesign {
@@ -260,8 +260,8 @@ class _StageViewState extends State<StageView> {
         Text('Kontras ${_ratio(_d.contrast)}', style: text.titleMedium),
         Text(
           _d.readable
-              ? 'Sudah lewat batas nyaman, yaitu 4,5 : 1.'
-              : 'Belum nyaman. Target minimalnya 4,5 : 1.',
+              ? 'Sudah lewat batas nyaman, yaitu 4,5 banding 1.'
+              : 'Belum nyaman. Target minimalnya 4,5 banding 1.',
           style: text.bodySmall,
         ),
         if (_sun)

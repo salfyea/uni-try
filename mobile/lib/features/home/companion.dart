@@ -46,7 +46,7 @@ String companionLine({
   }
   final open = progress.quests.where((q) => !q.done).firstOrNull;
   if (open != null) {
-    return 'Tantangan minggu ini: ${open.title.toLowerCase()}. Yuk!';
+    return 'Tantangan minggu ini, ${open.title.toLowerCase()}. Yuk!';
   }
   return 'Mantap! Semua tantangan minggu ini sudah beres.';
 }

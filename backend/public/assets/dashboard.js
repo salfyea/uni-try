@@ -194,7 +194,7 @@ function loadSession() {
   el("deleteSession").hidden=el("publish").hidden=!draft;
   el("sessionForm").querySelector("button:not([type])").hidden=Boolean(row && !draft);
   el("cancel").hidden=!row?.published || row.starts*1000<=Date.now();
-  el("cancelled").textContent=row?.cancel_reason ? "Dibatalkan: "+row.cancel_reason : "";
+  el("cancelled").textContent=row?.cancel_reason ? "Dibatalkan ("+row.cancel_reason+")" : "";
   const chip=el("sessionState");
   chip.hidden=!row;
   if (row) {
@@ -300,8 +300,8 @@ function showCaption(result, filled, note) {
     box.append(chips);
   }
   const notes = [...result.warnings];
-  if (result.ambiguous.date) notes.push("Kandidat tanggal: " + result.ambiguous.date.join(", ") + ".");
-  if (result.ambiguous.time) notes.push("Kandidat jam: " + result.ambiguous.time.join(", ") + ".");
+  if (result.ambiguous.date) notes.push("Tanggal yang terbaca " + result.ambiguous.date.join(", ") + ".");
+  if (result.ambiguous.time) notes.push("Jam yang terbaca " + result.ambiguous.time.join(", ") + ".");
   if (result.start_clock && !result.starts) notes.push("Jam terbaca " + result.start_clock + (result.end_clock ? "-" + result.end_clock : "") + ", tetapi tanggalnya belum jelas. Isi tanggal sendiri.");
   if (result.date && !result.starts && !result.start_clock) notes.push("Tanggal terbaca " + result.date + ", tetapi jamnya belum jelas. Isi jam sendiri.");
   if (result.online) notes.push("Acara tampaknya daring; periksa kolom lokasi.");

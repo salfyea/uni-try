@@ -38,8 +38,8 @@ void main() {
     await pumpApp(tester, auth: await signedIn(), initial: '/trial');
     for (final title in [
       'Kenalan dengan UI/UX',
-      'Logika robot: bantu Tri sampai bendera',
-      'Data itu seru: tebak polanya',
+      'Logika robot, bantu Tri sampai bendera',
+      'Data itu seru, yuk tebak polanya',
       'Cerita dan karya',
     ]) {
       expect(find.text(title), findsOneWidget);
@@ -52,7 +52,7 @@ void main() {
       auth: await signedIn(),
       initial: '/trial?tag=robotika',
     );
-    expect(find.text('Logika robot: bantu Tri sampai bendera'), findsOneWidget);
+    expect(find.text('Logika robot, bantu Tri sampai bendera'), findsOneWidget);
     expect(find.text('Cerita dan karya'), findsNothing);
   });
 
@@ -62,7 +62,7 @@ void main() {
     await pumpApp(tester, auth: await signedIn(), initial: '/trial/1');
     expect(find.text('Langkah 1 dari 8 · Masalah'), findsOneWidget);
     expect(find.text('3 dari 10 orang berhasil daftar'), findsOneWidget);
-    expect(find.text('Lanjut: Rapikan'), findsOneWidget);
+    expect(find.text('Lanjut ke Rapikan'), findsOneWidget);
     await next(tester);
 
     expect(nextEnabled(tester), isFalse);
@@ -181,7 +181,7 @@ void main() {
     await next(tester);
     expect(nextEnabled(tester), isFalse);
     await tapText(tester, 'Hari itu cerah.');
-    expect(find.textContaining('Yang disarankan:'), findsOneWidget);
+    expect(find.textContaining('Saran kami'), findsOneWidget);
     expect(find.textContaining('Banyak orang'), findsNothing);
     expect(find.textContaining('salah'), findsNothing);
     expect(nextEnabled(tester), isTrue);

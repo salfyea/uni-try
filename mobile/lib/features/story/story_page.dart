@@ -194,7 +194,7 @@ class _StoryBodyState extends State<_StoryBody> {
         SizedBox(height: hits == null ? 0 : 4),
         if (hits == null)
           Text(
-            'Makin spesifik makin baik: sebut topik, suasana yang kamu suka, dan kampusmu.',
+            'Makin spesifik makin baik. Sebut topik, suasana yang kamu suka, dan kampusmu.',
             style: text.bodySmall?.copyWith(color: h.muted),
           ),
       ],
@@ -207,7 +207,7 @@ class _StoryBodyState extends State<_StoryBody> {
         PixelSprite(Sprites.triIdle, pixel: 3),
         const SizedBox(height: 10),
         Text(
-          'Belum ada yang cocok dengan ceritamu. Coba kata lain, misalnya:',
+          'Belum ada yang cocok dengan ceritamu. Coba kata lain, misalnya yang di bawah ini.',
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodyLarge,
         ),

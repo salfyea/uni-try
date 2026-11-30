@@ -65,7 +65,7 @@ void main() {
       initial: '/persona',
       override: (r, _) => r.copyWith(persona: repo),
     );
-    await tapText(tester, 'Sesuai minatmu: desain');
+    await tapText(tester, 'Sesuai minatmu di desain');
     expect(h.location, '/activities/2');
   });
 

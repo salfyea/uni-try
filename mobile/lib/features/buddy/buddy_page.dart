@@ -140,7 +140,7 @@ class _BodyState extends State<_Body> {
           maxLength: 80,
           decoration: const InputDecoration(
             labelText: 'Catatan singkat (opsional)',
-            helperText: 'Misalnya: baru semester 3, suka robot.',
+            helperText: 'Misalnya, baru semester 3, suka robot.',
           ),
         ),
         TextField(
@@ -191,7 +191,7 @@ class _BodyState extends State<_Body> {
         if (card.note.isNotEmpty) Text(card.note),
         Text(
           card.contact.isEmpty
-              ? 'Tanpa kontak: ketemuan langsung di lokasi.'
+              ? 'Tanpa kontak, ketemuan langsung di lokasi.'
               : 'Kontakmu hanya terlihat oleh orang yang kamu setujui.',
           style: Theme.of(context).textTheme.bodySmall,
         ),
@@ -260,7 +260,7 @@ class _BodyState extends State<_Body> {
       BuddyState.matched => Text(
         o.contact.isEmpty
             ? 'Kalian cocok! Dia tidak menitipkan kontak, jadi ketemuan langsung di lokasi.'
-            : 'Kalian cocok! Kontaknya: ${o.contact}',
+            : 'Kalian cocok! Kontaknya ${o.contact}',
         key: Key('buddy-contact-${o.id}'),
         style: Theme.of(context).textTheme.bodyMedium,
       ),
