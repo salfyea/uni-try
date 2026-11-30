@@ -90,6 +90,14 @@ class AuthController extends ChangeNotifier {
             )
           : null);
 
+  /// Tombol demo tanpa kata sandi: dipakai bila build tidak membawa kredensial demo
+  /// tetapi servernya menyediakan akun demo.
+  bool get offersDemoLogin => demo == null && _repo is HttpAuthRepository;
+
+  Future<bool> loginDemo() => _run(() async {
+    await _signIn(await _repo.loginDemo());
+  });
+
   Future<bool> loginWithSsoItb([
     String email = '13521000@mahasiswa.itb.ac.id',
   ]) => _run(() async {

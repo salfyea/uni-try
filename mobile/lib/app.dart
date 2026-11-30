@@ -24,6 +24,7 @@ import 'features/auth/auth_controller.dart';
 import 'features/avatar/avatar_controller.dart';
 import 'features/progress/progress_controller.dart';
 import 'features/settings/theme_controller.dart';
+import 'ui/phone_frame.dart';
 import 'ui/theme.dart';
 import 'features/matchmaker/profile_controller.dart';
 
@@ -210,6 +211,7 @@ class _UniTryAppState extends State<UniTryApp> {
         darkTheme: buildTheme(Brightness.dark),
         themeMode: theme.mode,
         routerConfig: _router,
+        builder: (_, child) => PhoneFrame(child: child ?? const SizedBox()),
       ),
     ),
   );

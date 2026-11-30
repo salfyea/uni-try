@@ -132,13 +132,15 @@ void main() {
     expect(find.byKey(const Key('demo-login')), findsOneWidget);
   });
 
-  testWidgets('without demo config a real repo shows no demo card', (
+  testWidgets('without demo config a real repo offers a password-free demo', (
     tester,
   ) async {
     final auth = AuthController(_realRepo(), MemoryTokenStore());
     await pumpApp(tester, auth: auth, initial: '/login');
-    expect(find.byKey(const Key('demo-login')), findsNothing);
-    expect(find.text('Akun demo'), findsNothing);
+    expect(find.text('Akun demo'), findsOneWidget);
+    expect(find.byKey(const Key('demo-login')), findsOneWidget);
+    // Tidak ada kata sandi yang ditampilkan: servernya yang menerbitkan sesi.
+    expect(find.byKey(const Key('demo-credentials')), findsNothing);
   });
 }
 
