@@ -36,6 +36,13 @@ void main() {
     expect(token, 'tok');
   });
 
+  test('demo login asks the server for a student demo session', () async {
+    final token = await repo(200, '{"token": "demo-tok"}').loginDemo();
+    expect((sent.method, sent.url.path), ('POST', '/api/auth/demo'));
+    expect(jsonDecode(sent.body), {'role': 'student'});
+    expect(token, 'demo-tok');
+  });
+
   test('register sends the consent version', () async {
     await repo(
       201,

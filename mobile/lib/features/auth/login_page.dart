@@ -77,6 +77,29 @@ class _LoginPageState extends State<LoginPage> {
             ),
           ),
           const SizedBox(height: 16),
+        ] else if (auth.offersDemoLogin) ...[
+          SoftCard(
+            color: context.hue.forestSoft,
+            borderColor: context.hue.forestSoft,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Eyebrow('Akun demo'),
+                const SizedBox(height: 6),
+                Text(
+                  'Mau lihat dulu? Masuk sebagai mahasiswa demo, tanpa daftar.',
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 12),
+                FilledButton(
+                  key: const Key('demo-login'),
+                  onPressed: auth.busy ? null : auth.loginDemo,
+                  child: const Text('Masuk dengan akun demo'),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
         ],
         TextField(
           key: const Key('email'),

@@ -10,6 +10,9 @@ abstract class AuthRepository {
   Future<void> withdrawConsent();
   Future<void> deleteAccount(String password);
   Future<String> login(String email, String password);
+
+  /// Masuk satu ketukan ke akun demo bersama; server tidak membagikan kata sandinya.
+  Future<String> loginDemo();
   Future<String> loginWithSsoItb(String email);
   Future<String> verifySsoTicket(String ticket, String service);
   Future<void> logout();
@@ -47,6 +50,11 @@ class HttpAuthRepository implements AuthRepository {
             '/api/auth/login',
             body: {'email': email, 'password': password},
           ))['token']
+          as String;
+
+  @override
+  Future<String> loginDemo() async =>
+      (await _api.post('/api/auth/demo', body: {'role': 'student'}))['token']
           as String;
 
   @override
@@ -111,6 +119,9 @@ class FakeAuthRepository implements AuthRepository {
     }
     return 'mock-token';
   }
+
+  @override
+  Future<String> loginDemo() async => 'mock-token';
 
   @override
   Future<String> loginWithSsoItb(String email) async => 'mock-token';
