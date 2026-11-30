@@ -360,6 +360,41 @@ def login():
         return signed_in(user["id"],email)
 
 
+DEMO_TOKEN_CAP = 50
+
+
+@app.post("/api/auth/demo")
+def demo_login():
+    """One-tap sign-in for the shared demo accounts. No password is published anywhere: the
+    accounts only exist when an administrator ran ensure-demo-user or ensure-demo-organizer."""
+    role = body().get("role")
+    email = {"student": DEMO_EMAIL, "organizer": DEMO_ORGANIZER}.get(role)
+    if not email:
+        abort(400, "Peran demo tidak dikenal.")
+    user = db().execute("select u.id,c.verified from users u left join consent c on c.user_id=u.id where u.email=?", (email,)).fetchone()
+    if not user or not user["verified"]:
+        abort(404, "Akun demo belum disiapkan.")
+    with db():
+        db().execute("begin immediate")
+        result = signed_in(user["id"], email)
+        # Anyone can press the button, so the table must not grow without bound.
+        db().execute("delete from tokens where user_id=? and hash not in (select hash from tokens where user_id=? order by expires desc limit ?)",
+                     (user["id"], user["id"], DEMO_TOKEN_CAP))
+        return result
+
+
+def demo_guard(what="Akun demo"):
+    """The demo organizer is shared by everyone, so it may look around and prepare drafts but
+    must not change what real students see or touch their data."""
+    if is_demo(g.uid):
+        abort(403, f"{what} hanya bisa melihat dan menyiapkan draf. Tindakan ini dinonaktifkan.")
+
+
+def mask_email(email):
+    name, _, host = email.partition("@")
+    return (name[:1] + "***@" + host) if host else "***"
+
+
 SSO_CONSENT = "sso-itb-v1"
 
 
@@ -774,6 +809,8 @@ def owner_of_sprint(sprint, roles=("owner","staff")):
 @authenticated
 def edit_sprint(sprint):
     owner_of_sprint(sprint)
+    if is_demo(g.uid) and rows("select 1 from sessions where sprint_id=? and published=1", (sprint,)):
+        demo_guard("Kegiatan yang sudah terbit")
     with db():
         data = body()
         save_details(sprint,data)
@@ -871,6 +908,7 @@ def publish(sid):
         db().execute("begin immediate")
         session = session_row(sid)
         owned(session["org_id"])
+        demo_guard()
         if session["starts"] <= time.time():
             abort(409, "session already started")
         if not db().execute("update sessions set published=1 where id=? and id not in (select session_id from cancellations)",(sid,)).rowcount:
@@ -1040,7 +1078,11 @@ def my_bookings():
 @authenticated
 def participants(sid):
     owned(session_row(sid)["org_id"], TEAM)
-    return jsonify(rows("select user_id,email,attended from bookings join users on users.id=user_id where session_id=?", (sid,)))
+    people = rows("select user_id,email,attended from bookings join users on users.id=user_id where session_id=?", (sid,))
+    if is_demo(g.uid):
+        for person in people:
+            person["email"] = mask_email(person["email"])
+    return jsonify(people)
 
 
 @app.put("/api/sessions/<int:sid>/participants/<int:uid>/attendance")
@@ -1050,6 +1092,7 @@ def attendance(sid, uid):
         db().execute("begin immediate")
         session = session_row(sid)
         owned(session["org_id"], TEAM)
+        demo_guard()
         if not session["published"]:
             abort(409,"Sesi tidak aktif.")
         if session["starts"] > time.time():
@@ -1448,7 +1491,7 @@ def booth_leads(bid):
     visits = db().execute("select count(*) as n from booth_visits where booth_id=?", (bid,)).fetchone()["n"]
     leads = rows("""select u.email,v.at from booth_visits v join users u on u.id=v.user_id
                     where v.booth_id=? and v.interested=1 order by v.at desc""", (bid,))
-    return {"visits": visits, "interested": len(leads), "leads": [dict(email=l["email"], at=iso(l["at"])) for l in leads]}, 200, {"Cache-Control": "no-store"}
+    return {"visits": visits, "interested": len(leads), "leads": [dict(email=mask_email(l["email"]) if is_demo(g.uid) else l["email"], at=iso(l["at"])) for l in leads]}, 200, {"Cache-Control": "no-store"}
 
 
 @app.get("/api/me/booths")
@@ -1712,6 +1755,7 @@ def manage_provider(org):
     owned(org, ("owner",))
     if request.method == "GET":
         return provider_fields(org)
+    demo_guard()
     data = body()
     name = string(data,"name")
     description, category = data.get("description",""), data.get("category","")
@@ -1743,7 +1787,12 @@ def manage_provider(org):
 def team(org):
     owned(org, ("owner",))
     if request.method == "GET":
-        return jsonify(rows("select u.email,m.role from provider_members m join users u on m.user_id=u.id where org_id=?",(org,)))
+        members = rows("select u.email,m.role from provider_members m join users u on m.user_id=u.id where org_id=?",(org,))
+        if is_demo(g.uid):
+            for member in members:
+                member["email"] = mask_email(member["email"])
+        return jsonify(members)
+    demo_guard()
     data = body()
     email = student_email(data)
     with db():
@@ -1771,6 +1820,7 @@ def cancel_session(sid):
         db().execute("begin immediate")
         session = session_row(sid)
         owned(session["org_id"])
+        demo_guard()
         if not session["published"] or session["starts"]<=time.time():
             abort(409,"Hanya sesi terbit yang belum mulai bisa dibatalkan.")
         db().execute("insert into cancellations values (?,?)",(sid,reason))
@@ -1878,7 +1928,9 @@ def remove_activity(aid):
         owner_of_sprint(aid)
         if rows("select 1 from sessions where sprint_id=?",(aid,)):
             abort(409,"Hapus sesi draf terlebih dahulu.")
-        db().execute("delete from activity_details where activity_id=?",(aid,))
+        # Views and reports point at the activity; leaving them would make the delete fail with a 500.
+        for table in ("activity_events","reports","activity_report_reviews","activity_preferences","activity_details"):
+            db().execute(f"delete from {table} where activity_id=?",(aid,))
         db().execute("delete from sprints where id=?",(aid,))
     return "",204
 
@@ -1993,10 +2045,11 @@ def ensure_demo_user(password):
 
 
 @app.cli.command("ensure-demo-organizer")
-@click.option("--password", envvar="DEMO_ORGANIZER_PASSWORD", required=True, help="Organizer demo password (or set DEMO_ORGANIZER_PASSWORD).")
+@click.option("--password", envvar="DEMO_ORGANIZER_PASSWORD", default=None, help="Organizer demo password (or set DEMO_ORGANIZER_PASSWORD). Leave it out to use a random one nobody knows: the dashboard's demo button needs no password.")
 def ensure_demo_organizer(password):
     """Create or reset the demo organizer and make it the owner of every sample provider."""
     from demo_seed import SEED_OWNER
+    password = password or secrets.token_urlsafe(24)
     if not 8 <= len(password) <= 256:
         raise click.ClickException("Password must be 8 to 256 characters.")
     with db():
