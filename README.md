@@ -10,7 +10,7 @@
 [![Live](https://img.shields.io/badge/Vercel-live-2d5e48?style=for-the-badge&logo=vercel&logoColor=white)](https://uni-try.vercel.app/)
 ![STACK](https://img.shields.io/badge/STACK_2026-GDGoC_ITB-f0b43c?style=for-the-badge)
 
-**[Coba langsung](https://uni-try.vercel.app/)** &nbsp;·&nbsp; **[Web app](https://uni-try.vercel.app/app/)** &nbsp;·&nbsp; **[Dashboard pengurus](https://uni-try.vercel.app/dashboard)** &nbsp;·&nbsp; **[Direktori ITB](https://uni-try.vercel.app/direktori)** &nbsp;·&nbsp; **[Jalankan lokal](#-jalankan-di-lokal)** &nbsp;·&nbsp; **[Tim](#-tim)**
+**[Coba langsung](https://uni-try.vercel.app/)** &nbsp;·&nbsp; **[Web app](https://uni-try.vercel.app/app/)** &nbsp;·&nbsp; **[Dashboard pengurus](https://uni-try.vercel.app/dashboard)** &nbsp;·&nbsp; **[Jalankan lokal](#-jalankan-di-lokal)** &nbsp;·&nbsp; **[Tim](#-tim)**
 
 </div>
 
